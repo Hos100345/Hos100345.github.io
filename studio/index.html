@@ -4563,7 +4563,7 @@ const Admin={id:'admin',label:'מנהל',
     return{pages:[page],summary:'מדוד בסרגל: הריבוע צריך להיות 50 מ"מ בדיוק'};},
   panel(){const st=el('div',{class:'status'},Object.entries(sharedStatus).map(([k,v])=>el('div',{class:v?'ok':'bad'},(v?'✓ ':'✗ ')+k+(v?' — נטען':' — לא נטען, עובד עם גיבוי מינימלי'))));
     return[
-    ordersSection(),printSection(),
+    ordersSection(),printChainSection(),
     sec('מה כבר חי באתר',false,el('div',{class:'links'},
       el('a',{href:'https://www.hoshaya.co.il/pencil-stickers.html',target:'_blank',rel:'noopener'},'מחולל המדבקות',el('span',{},'ללקוחות — קישור ישיר בלבד')),
       el('a',{href:'https://www.hoshaya.co.il/stickers-admin.html',target:'_blank',rel:'noopener'},'דשבורד הזמנות מדבקות',el('span',{},'כניסה עם קישור במייל')),
@@ -8058,7 +8058,8 @@ async function pjQueueRolls(items,fail){if(!window.jspdf){toast('ספריית ה
   return sent.length;}
 const PJ_HE={queued:'⏳ בתור',claimed:'⬇️ בהורדה',downloaded:'📁 ירד לתיקייה',printed:'✅ הודפס',failed:'⚠️ נכשל',cancelled:'✕ בוטל'};
 async function pjSha(t){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('print-agent:'+t));return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('');}
-function printSection(){const box=el('div',{class:'pjbox'},el('p',{class:'hint'},'טוען…')),add=el('div',{class:'pjadd',hidden:true}); // add מחוץ ל-load — שהקוד לא ייעלם ברענון
+/* S-210: was printSection — the same name as the admin "print and cut" section (line ~1399) overrode it, so every customer saw this admin section in the steps */
+function printChainSection(){if(!isAdmin)return null;const box=el('div',{class:'pjbox'},el('p',{class:'hint'},'טוען…')),add=el('div',{class:'pjadd',hidden:true}); // add מחוץ ל-load — שהקוד לא ייעלם ברענון
   const load=async()=>{if(!sb){box.innerHTML='';return;}
     const [{data:ags,error:e1},{data:jobs,error:e2}]=await Promise.all([sb.from('print_agents').select('*').order('created_at'),sb.from('print_jobs').select('*').order('created_at',{ascending:false}).limit(25)]);
     box.innerHTML='';if(e1||e2){box.append(el('p',{class:'err'},'שגיאה: '+((e1||e2).message)));return;}
