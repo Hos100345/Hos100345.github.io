@@ -5318,7 +5318,7 @@ const Sublim={id:'subl',label:'🎁 מתנה עם התמונה שלכם',
   panel(){const it=subItem(),list=SUB_ITEMS.filter(i=>i.cat===SB.cat),big=!((it.w+20<=297&&it.h+20<=420)||(it.w+20<=420&&it.h+20<=297));
     return[
     /* S-214: הגיעו ממוצר מסוים בחנות — אין שלב "איזה מוצר": השורה הקצרה (שם, צבע, מחיר) נצמדת לשלב התמונה, והאשף מתחיל ישר בהעלאת תמונה */
-    (SB.picked?(t,o,...k)=>el('div',{class:'subpick'},...k):sec)('🗂️ איזה מוצר',true,...(SB.picked?[el('button',{type:'button',class:'btn ghost subchg',on:{click:()=>{SB.picked=false;if(WZ.subl)WZ.subl.step=0;rebuild();}}},'🔁 מוצר אחר')]:[   // S-133: הגיעו מדף המוצר — רואים רק אותו
+    (SB.picked?(t,o,...k)=>el('div',{class:'subpick'},...k):sec)('🗂️ איזה מוצר',true,...(SB.picked?[/* S-214: בלי "מוצר אחר" — מוצר אחר = "חזרה לחנות" (בקשת הושעיה) */]:[   // S-133: הגיעו מדף המוצר — רואים רק אותו
       el('div',{class:'seg','data-wz-filter':''},SUB_CATS.map(([v,t])=>el('button',{type:'button','aria-pressed':String(SB.cat===v),on:{click:()=>{SB.cat=v;const f=SUB_ITEMS.find(i=>i.cat===v);if(f){SB.item=f.id;SB.variant='';}rebuild();}}},t))),
       el('div',{class:'sublist'},list.map(i=>el('button',{type:'button','aria-pressed':String(SB.item===i.id),on:{click:()=>{SB.item=i.id;SB.variant='';SB.mirror=!i.noMirror;rebuild();}}},el('b',{},i.name),el('small',{},i.id+' · '+i.size+' ס"מ'+(BLANK_PRICE['subl-'+i.id]>0?' · '+saleP(BLANK_PRICE['subl-'+i.id])+' ₪':'')))))]),
       el('div',{class:'subinfo'},el('p',{},el('b',{},it.name),' — מק"ט '+it.id),
