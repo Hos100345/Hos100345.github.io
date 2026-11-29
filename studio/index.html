@@ -178,6 +178,7 @@ details.face>.body{padding:0 12px 12px;display:grid;gap:8px}
 .cth .cut.on{background:#16A34A}
 .fe{display:grid;gap:6px}.fewrap{display:flex;justify-content:center}.fecv{touch-action:none;border-radius:8px;box-shadow:0 1px 6px rgba(20,41,77,.18);cursor:pointer}.fei{text-align:center;min-height:1.4em}
 .labar{height:8px;border-radius:4px;background:#E5E7EB;overflow:hidden;margin:8px 0}.lafill{height:100%;width:0;background:var(--gold,#C6A135);transition:width .2s}.labar.busy .lafill{width:40%!important;animation:labusy 1.2s ease-in-out infinite}@keyframes labusy{0%{margin-inline-start:-40%}100%{margin-inline-start:100%}}
+.pscards{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}.pscards button{flex:0 0 104px;scroll-snap-align:start;display:grid;align-content:start;justify-items:center;gap:2px;padding:6px 4px;min-height:44px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);font:inherit;cursor:pointer}.pscards button[aria-pressed=true]{border-color:var(--gold,#C6A135);background:#FFF8E1}.pscards canvas{width:72px;height:72px;border-radius:6px;background:#F3F4F6}.pscards b{font-size:.8rem}.pscards small{font-size:.68rem;color:#4B5563;line-height:1.2;text-align:center}@media (max-width:600px){.pscards small{display:none}}.psacts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.psacts .btn{min-height:44px}.pscv{touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}.psdrop{outline:3px dashed var(--gold,#C6A135);outline-offset:4px}/* S-211 */
 .lawait{display:grid;gap:6px;padding:8px 0}.lares{display:grid;gap:10px}.lares[hidden],.lawait[hidden]{display:none}.lawrap{display:flex;justify-content:center}.lacv{max-width:100%;border-radius:6px;box-shadow:0 1px 6px rgba(20,41,77,.18);background:#fff}
 .ocmark{white-space:pre-wrap;line-height:1.8;font-size:1rem;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-height:340px;overflow:auto}.ocmark mark{background:#FDE68A;border-radius:3px;padding:0 2px;outline:1px dashed #D97706}.ocacct{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.9rem;margin:0 2px 10px}.linkbtn{background:none;border:0;color:var(--navy,var(--navy));text-decoration:underline;cursor:pointer;padding:4px}.occode{border-top:1px solid var(--line);padding:8px 0}.occode code{font-size:1rem;letter-spacing:1px}
 .phgal{display:flex;flex-wrap:wrap;gap:8px}.phth{position:relative}.phth>button:first-child{border:2px solid transparent;border-radius:8px;padding:0;background:none;cursor:pointer}.phth.sel>button:first-child{border-color:var(--gold,#C6A135)}
@@ -992,6 +993,7 @@ function renderEdAdv(){const box=document.getElementById('edAdv');if(!box)return
     el('button',{type:'button',class:'btn ghost',on:{click:()=>{if(typeof cur!=='undefined'&&cur&&cur.id==='ad'&&adPhone()&&(AD.img||[]).includes(it)){closeImageEditor();openAdAI(it,'למחוק לגמרי את מה שמסומן ולהשלים את הרקע מאחוריו באופן טבעי, כאילו לא היה שם');return;}openInpaint(it);}}},'🧽 מחיקת חפץ'), // S-123: בעורך הפרסומת בטלפון — מחיקה בשרת
     el('button',{type:'button',class:'btn ghost',on:{click:()=>openAI(it,'color')}},'🎨 צביעת שחור-לבן'),
     el('button',{type:'button',class:'btn ghost',on:{click:()=>openAI(it,'style')}},'🖌️ סגנון אמנותי'),
+    isAdmin?el('button',{type:'button',class:'btn ghost adminonly',on:{click:()=>openPaint(it)}},'🔒 🎨 תמונה לציור (בבדיקה)'):null, // S-211
     isAdmin?el('button',{type:'button',class:'btn ghost adminonly',on:{click:()=>openAI(it,'face')}},'🔒 תיקון פנים (רק מנהל רואה)'):null,
     it&&it.aiSrc&&it.aiSrc[0]?el('button',{type:'button',class:'btn ghost',on:{click:()=>{const o=it.aiSrc[0],cb=CM.onDone;closeImageEditor();cb&&cb([o]);toast('חזרה לתמונה הקודמת');}}},'↩️ ביטול הבינה המלאכותית'):null,
     it&&it.lineSrc&&it.lineSrc[0]?el('button',{type:'button',class:'btn ghost',on:{click:()=>{const o=it.lineSrc[0],cb=CM.onDone;closeImageEditor();cb&&cb([o]);toast('חזרה לתמונה המקורית');}}},'↩️ חזרה לתמונה המקורית'):null);}
@@ -1102,6 +1104,84 @@ function openAI(item,kind,initMode){const K=AI_KINDS[kind],src=item;let m=docume
       .catch(e=>{busy=false;if(e&&e.name==='AbortError')return;const t=window.AIImage?AIImage.heMessage(e):'לא הצלחנו לטעון את הכלי — בדקו את החיבור ונסו שוב.';
         aiTrack(K.ev,'fail · '+String(e&&e.message||e).slice(0,80)+' · '+Math.round(performance.now()-t0)+'ms');msg.textContent='⚠️ '+t;bar.hidden=true;});};
   go();}
+// S-211: 🎨 תמונה לציור — js/paint-styles.js (שמן/אקריליק/מים/עיפרון/עפרונות צבעוניים/פסטל/קווי מתאר). במכשיר, ב-Worker, בלי הורדות.
+// בינתיים מנהל בלבד (בקשת הושעיה 29/11). תצוגה מקדימה קטנה; הגודל המלא נוצר רק בהורדה/אישור/העברה למוצר, עם פס התקדמות.
+// ⛔ שינוי ב-js/paint-styles.js = להעלות PAINT_V.
+const PAINT_V=1;let _paintP=null;
+function loadPaint(){if(window.PaintStyles)return Promise.resolve();return _paintP||(_paintP=withTimeout(loadScript('../js/paint-styles.js?v='+PAINT_V),15000,'paint').catch(e=>{_paintP=null;throw e;}));}
+function openPaint(item){
+  if(!isAdmin){toast('הכלי הזה עדיין בבדיקה');return;}
+  if(!window.PaintStyles){loadPaint().then(()=>openPaint(item),()=>toast('לא הצלחנו לטעון את הכלי — בדקו את החיבור ונסו שוב.'));return;}
+  const PS=window.PaintStyles;let m=document.getElementById('paintModal');if(m)m.remove();
+  let src=item,style='oil_painting',strength=60,ac=null,prev=null,hold=false,seq=0,busy=false,tmr=0,thAc=null;const cache={};
+  const stOf=id=>PS.STYLES.find(s=>s.id===id);
+  const close=()=>{if(ac)ac.abort();if(thAc)thAc.abort();clearTimeout(tmr);m.remove();};
+  const cv=el('canvas',{class:'lacv pscv',role:'img','aria-label':'תצוגה מקדימה. לחיצה ארוכה מראה את המקור'}),info=el('p',{class:'hint',style:'text-align:center','aria-live':'polite'});
+  const draw=()=>{const s2=hold||!prev?src.img:prev;const W=Math.min(380,innerWidth-48),H=Math.min(innerHeight*.42,420),k=Math.min(W/natW(s2),H/natH(s2));
+    cv.width=Math.max(1,Math.round(natW(s2)*k));cv.height=Math.max(1,Math.round(natH(s2)*k));const x=cv.getContext('2d'),t=8;
+    for(let y=0;y<cv.height;y+=t)for(let xx=0;xx<cv.width;xx+=t){x.fillStyle=((xx/t+y/t)&1)?'#E5E7EB':'#fff';x.fillRect(xx,y,t,t);}x.drawImage(s2,0,0,cv.width,cv.height);};
+  const holdOn=v=>e=>{if(e&&e.cancelable&&e.type==='touchstart')e.preventDefault();hold=v;draw();};
+  ['pointerdown'].forEach(ev=>cv.addEventListener(ev,holdOn(true)));['pointerup','pointerleave','pointercancel'].forEach(ev=>cv.addEventListener(ev,holdOn(false)));
+  const peek=el('button',{type:'button',class:'btn ghost'},'👁️ לחצו והחזיקו — המקור');
+  ['pointerdown'].forEach(ev=>peek.addEventListener(ev,holdOn(true)));['pointerup','pointerleave','pointercancel'].forEach(ev=>peek.addEventListener(ev,holdOn(false)));
+  peek.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!hold){e.preventDefault();hold=true;draw();}});peek.addEventListener('keyup',()=>{hold=false;draw();});
+  // כרטיסי סגנון עם תצוגה זעירה
+  const thumbs={};
+  const cards=el('div',{class:'pscards',role:'group','aria-label':'בחירת סגנון'},PS.STYLES.map(st=>{const tc=el('canvas',{width:72,height:72,'aria-hidden':'true'});thumbs[st.id]=tc;
+    return el('button',{type:'button','aria-pressed':String(st.id===style),title:st.desc,on:{click:()=>{if(st.id===style)return;style=st.id;cards.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(PS.STYLES[i].id===style)));preview();}}},
+      tc,el('b',{},st.ic+' '+st.he),el('small',{},st.desc));}));
+  async function makeThumbs(){if(thAc)thAc.abort();const a=thAc=new AbortController(),s96=document.createElement('canvas'),k=200/Math.max(natW(src.img),natH(src.img));
+    s96.width=Math.max(1,Math.round(natW(src.img)*Math.min(1,k)));s96.height=Math.max(1,Math.round(natH(src.img)*Math.min(1,k)));s96.getContext('2d').drawImage(src.img,0,0,s96.width,s96.height);
+    for(const st of PS.STYLES){if(a.signal.aborted)return;const tc=thumbs[st.id],x=tc.getContext('2d');
+      try{const r=await withTimeout(PS.render(s96,{style:st.id,strength:.6,size:200,signal:a.signal}),20000,'timeout');if(a.signal.aborted)return;x.clearRect(0,0,72,72);drawCover(x,r.canvas,0,0,72,72);}catch(e){if(e&&e.name==='AbortError')return;}}}
+  // עוצמה — כלל סליידרים: בתוך data-sl-lock
+  const sIn=el('input',{type:'range',id:'psStrength',min:0,max:100,value:strength,'aria-valuetext':strength+'%',on:{input:e=>{strength=+e.target.value;e.target.setAttribute('aria-valuetext',strength+'%');clearTimeout(tmr);tmr=setTimeout(preview,220);}}});
+  const sRow=slLockRow(el('div',{class:'sl-lock'},row('עוצמת הציור',sIn)));
+  const bar=el('div',{class:'labar'},el('div',{class:'lafill'})),msg=el('p',{class:'hint lamsg','aria-live':'polite'}),fill=bar.firstChild;
+  const stopBtn=el('button',{type:'button',class:'btn ghost',on:{click:()=>{if(ac)ac.abort();}}},'⏹ עצירה');
+  const wait=el('div',{class:'lawait',hidden:''},msg,bar,stopBtn);
+  const setBusy=(on,text,pc)=>{busy=on;wait.hidden=!on;acts.querySelectorAll('button').forEach(b=>b.disabled=on);if(!on)return;msg.textContent=text;
+    if(pc==null){bar.classList.add('busy');}else{bar.classList.remove('busy');fill.style.width=Math.round(pc*100)+'%';}};
+  function preview(){const my=++seq;if(ac)ac.abort();ac=new AbortController();const a=ac,t0=performance.now();setBusy(true,'מצייר תצוגה מקדימה…',null);stopBtn.hidden=true;
+    withTimeout(PS.render(src.img,{style,strength:strength/100,size:PS.PREVIEW,signal:a.signal}),60000,'timeout').then(r=>{if(my!==seq)return;prev=r.canvas;setBusy(false);
+        info.textContent=stOf(style).ic+' '+stOf(style).he+' · תצוגה מקדימה — הקובץ המלא נוצר בהורדה או באישור.';draw();aiTrack('paint-preview',style+' · '+strength+' · '+r.ms+'ms · '+natW(src.img)+'x'+natH(src.img));})
+      .catch(e=>{if(my!==seq||(e&&e.name==='AbortError'))return;setBusy(false);info.textContent='⚠️ '+paintMsg(e);});}
+  const paintMsg=e=>{const s=String(e&&(e.message||e)||'');return /memory|allocation|RangeError/i.test(s)?'אין מספיק זיכרון במכשיר לתמונה בגודל הזה. נסו תמונה קטנה יותר.':/timeout/.test(s)?'זה לקח יותר מדי זמן. נסו שוב, או תמונה קטנה יותר.':'הציור נכשל. התמונה המקורית לא השתנתה — נסו שוב.';};
+  // הגודל המלא — ברקע עם פס התקדמות; נשמר לפי סגנון+עוצמה
+  function full(){const key=style+'|'+strength;if(cache[key])return Promise.resolve(cache[key]);seq++;if(ac)ac.abort();ac=new AbortController();const a=ac,t0=performance.now();
+    setBusy(true,'מצייר בגודל מלא… 0%',0);stopBtn.hidden=false;
+    return withTimeout(PS.render(src.img,{style,strength:strength/100,signal:a.signal,onProgress:v=>{msg.textContent='מצייר בגודל מלא… '+Math.round(v*100)+'%';fill.style.width=Math.round(v*100)+'%';}}),300000,'timeout')
+      .then(r=>{setBusy(false);aiTrack('paint-full',style+' · '+strength+' · '+r.ms+'ms · '+r.canvas.width+'x'+r.canvas.height);for(const k in cache)delete cache[k];cache[key]=r.canvas;return r.canvas;},
+        e=>{setBusy(false);if(e&&e.name==='AbortError'){toast('נעצר — התמונה לא השתנתה');}else{info.textContent='⚠️ '+paintMsg(e);aiTrack('paint-fail',style+' · '+String(e&&e.message||e).slice(0,80));}return null;});}
+  const outName=()=>(src.name||'תמונה').replace(/\.[^.]+$/,'')+' — '+stOf(style).he;
+  const asFile=o=>({img:o,name:outName(),aiSrc:[item],edited:canvasHasAlpha(o)});
+  const blobOf=c=>new Promise(ok=>{const png=canvasHasAlpha(c);c.toBlob(b=>ok({b,ext:png?'png':'jpg'}),png?'image/png':'image/jpeg',.93);});
+  const toProduct=async(id)=>{const o=await full();if(!o)return;const f=asFile(o);
+    if(id==='mug'){if((MG.img||[]).length>=MG_MAXIMG){toast('בספל כבר יש '+MG_MAXIMG+' תמונות — מוחקים אחת ואז מעבירים שוב');return;}MG.img=(MG.img||[]).concat([f]);}
+    else if(id==='subl'){if((SB.img||[]).length>=SG_MAXIMG){toast('במתנה כבר יש '+SG_MAXIMG+' תמונות — מוחקים אחת ואז מעבירים שוב');return;}SB.img=(SB.img||[]).concat([f]);}
+    else if(id==='puzzle')PZ.img=[f];
+    close();closeImageEditor();stGoTab(id);toast('הציור עבר למוצר ✓');};
+  const fileIn=el('input',{type:'file',accept:'image/*',hidden:'','aria-label':'בחירת תמונה אחרת',on:{change:async e=>{const add=await readImages(e.target.files,1,4000);e.target.value='';if(!add.length)return;src=add[0];prev=null;for(const k in cache)delete cache[k];draw();makeThumbs();preview();}}});
+  const wrap=el('div',{class:'lawrap'},cv);
+  wrap.addEventListener('dragover',e=>{e.preventDefault();wrap.classList.add('psdrop');});wrap.addEventListener('dragleave',()=>wrap.classList.remove('psdrop'));
+  wrap.addEventListener('drop',async e=>{e.preventDefault();wrap.classList.remove('psdrop');const add=await readImages(e.dataTransfer.files,1,4000);if(!add.length)return;src=add[0];prev=null;for(const k in cache)delete cache[k];draw();makeThumbs();preview();});
+  const acts=el('div',{class:'psacts'},
+    el('button',{type:'button',class:'btn ghost',on:{click:async()=>{const o=await full();if(!o)return;const {b,ext}=await blobOf(o);download(b,'painting-'+style+'-'+stamp()+'.'+ext);toast('הציור נשמר בהורדות');}}},'⬇️ הורדה'),
+    el('button',{type:'button',class:'btn ghost',on:{click:()=>fileIn.click()}},'📂 תמונה אחרת'),
+    el('button',{type:'button',class:'btn gold',on:{click:async()=>{const o=await full();if(!o)return;const cb=CM.onDone;close();closeImageEditor();cb&&cb([asFile(o)]);toast('הציור הוחל — אפשר לבטל מעריכת התמונה');}}},'✅ אישור'));
+  const prod=el('div',{class:'psacts'},el('span',{class:'hint'},'להעביר למוצר:'),
+    el('button',{type:'button',class:'btn ghost',on:{click:()=>toProduct('mug')}},'☕ ספל'),
+    el('button',{type:'button',class:'btn ghost',on:{click:()=>toProduct('puzzle')}},'🧩 פאזל'),
+    el('button',{type:'button',class:'btn ghost',on:{click:()=>toProduct('subl')}},'🎁 מתנה'));
+  acts.append(prod);
+  m=el('div',{class:'fmodal',id:'paintModal',style:'z-index:70',role:'dialog','aria-modal':'true','aria-label':'תמונה לציור'},el('div',{class:'fsheet'},
+    el('div',{class:'fhead'},el('h2',{},'🎨 תמונה לציור'),el('span',{style:'flex:1'}),el('button',{type:'button','aria-label':'סגירה',on:{click:close}},'✕')),
+    el('div',{class:'obody lares'},
+      el('div',{class:'seg',role:'group','aria-label':'מצב עבודה'},el('button',{type:'button','aria-pressed':'true'},'🆓 חינם — במכשיר'),el('button',{type:'button',disabled:'',title:'בקרוב'},'✨ איכות גבוהה (AI) — בקרוב')),
+      wrap,info,el('div',{class:'psacts'},peek),cards,sRow,wait,acts,fileIn,
+      el('p',{class:'hint',style:'font-size:.7rem'},'🔒 בבדיקה — רק מנהל רואה. הכול רץ במכשיר, התמונה לא נשלחת לשום מקום. תמונה עם שקיפות נשמרת כ-PNG, אחרת JPEG.'))));
+  m.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  document.body.append(m);draw();makeThumbs();preview();}
 // 🧽 מחיקת חפץ (MI-GAN): מסמנים באצבע → "מחק" → אפשר לסמן עוד ולמחוק שוב על התוצאה. אישור = נגזרת עם aiSrc (המקור).
 function openInpaint(item){const orig=item;let m=document.getElementById('ipModal');if(m)m.remove();let cur=orig.img,ac=null,busy=false,t0=0,brush=28,before=false;const hist=[];
   const sw=()=>natW(cur),sh=()=>natH(cur);let mask=null,marks=0;const newMask=()=>{mask=document.createElement('canvas');mask.width=sw();mask.height=sh();marks=0;};newMask();
@@ -4424,6 +4504,8 @@ const Photo={id:'photo',label:'עריכת תמונות',
         bgOpt('🤖','בינה מלאכותית — קלה','לכל רקע, מתאימה לכל טלפון. בפעם הראשונה יורד כלי קטן.',()=>{openImageEditor(f,out=>phReplace(f,out));openAI(CM.item,'bg','object');}),
         preciseAllowed()?bgOpt('✨','בינה מלאכותית — מדויקת','הכי נקייה: אנשים, חפצים, לוגו וכיתוב. בפעם הראשונה יורד כלי גדול (88MB, עדיף בוויי-פיי) — אחר כך מהיר.',()=>{openImageEditor(f,out=>phReplace(f,out));openAI(CM.item,'bg','precise');},true):null),
         el('p',{class:'hint'},'ההורדה קורית רק בפעם הראשונה — אחר כך הכלי שמור במכשיר. אחרי הסרת הרקע אפשר לבחור רקע שקוף, לבן, צבע או המקור מטושטש.')),
+      isAdmin?sec('🔒 🎨 תמונה לציור — בבדיקה, רק מנהל רואה',true,el('div',{class:'inline'},btn('🎨 תמונה לציור',()=>{openImageEditor(f,out=>phReplace(f,out));openPaint(CM.item);},'btn gold')), // S-211
+        el('p',{class:'hint adminonly'},'שמן, אקריליק, צבעי מים, עיפרון, עפרונות צבעוניים, פסטל וקווי מתאר — בחינם, במכשיר. אחר כך אפשר להוריד, להחיל או להעביר לספל/פאזל/מתנה.')):null,
       sec('✂️ חיתוך וציור קווים',true,el('div',{class:'inline'},
         btn('✂️ חיתוך',()=>openImageEditor(f,out=>phReplace(f,out))),
         btn('✏️ ציור קווים',()=>{openImageEditor(f,out=>phReplace(f,out));openLineArt(CM.item);})),
