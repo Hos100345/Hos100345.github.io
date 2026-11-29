@@ -240,3 +240,6 @@ ITZ_I18N.add('en', {
   'מתכננים פעילות לחנוכה?': 'Planning a Hanukkah activity?',
   'שלחו הודעה עם התאריך ומספר המשתתפים — ותקבלו הצעת מחיר.': 'Send a message with the date and number of participants — and get a quote.'
 });
+
+/* Arrows in CSS (content:) — in English the forward arrow points right */
+(function () { var s = document.createElement('style'); s.textContent = 'html[dir=ltr] .game-details summary::after{content:"→"}'; document.head.appendChild(s); })();
