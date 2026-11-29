@@ -87,7 +87,8 @@ catch (e) { err('setup', 'חסרים playwright / axe-core — npm i --no-save p
 
 if (chromium) {
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] } : {});
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 800 }, locale: 'he-IL' });
+  // reducedMotion: the site turns transitions off for it (css/style.css) — otherwise axe measures a .reveal element mid fade-in, and the contrast result depends on the machine's load (one-match.html, 29/11)
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 800 }, locale: 'he-IL', reducedMotion: 'reduce' });
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, rt => rt.abort()); // בלי רשת חיצונית — הבדיקה יציבה ומהירה
   for (const u of AXE_PAGES) {
     const pg = await ctx.newPage(); const jsErr = [];

@@ -4565,7 +4565,7 @@ const Admin={id:'admin',label:'מנהל',
     return{pages:[page],summary:'מדוד בסרגל: הריבוע צריך להיות 50 מ"מ בדיוק'};},
   panel(){const st=el('div',{class:'status'},Object.entries(sharedStatus).map(([k,v])=>el('div',{class:v?'ok':'bad'},(v?'✓ ':'✗ ')+k+(v?' — נטען':' — לא נטען, עובד עם גיבוי מינימלי'))));
     return[
-    ordersSection(),printSection(),
+    ordersSection(),printChainSection(),
     sec('מה כבר חי באתר',false,el('div',{class:'links'},
       el('a',{href:'https://www.hoshaya.co.il/pencil-stickers.html',target:'_blank',rel:'noopener'},'מחולל המדבקות',el('span',{},'ללקוחות — קישור ישיר בלבד')),
       el('a',{href:'https://www.hoshaya.co.il/stickers-admin.html',target:'_blank',rel:'noopener'},'דשבורד הזמנות מדבקות',el('span',{},'כניסה עם קישור במייל')),
@@ -7740,7 +7740,7 @@ function openOrder(){if(pzHomeOnly())return homeOrderView();CART.view='';
   const ed=cartEditing(),err=el('p',{class:'err'}),send=el('button',{type:'button',class:ed?'btn ghost':'btn gold'},'שלח הזמנה'),addB=el('button',{type:'button',class:ed?'btn gold':'btn ghost'},ed?'✓ עדכון הפריט בסל':'🛒 הוסף לסל'),priceBox=el('div',{class:'price','aria-live':'polite'},isQuote()?'הצעת מחיר':'');
   const showPrice=pct=>{priceBox.innerHTML='';if(pct>0)priceBox.append(el('s',{class:'was'},price+' ₪'),' '+Math.round(price*(100-pct)/100)+' ₪',el('small',{class:'off'},' (−'+pct+'%'+(pct===SALE.pct?' '+SALE.title:'')+')'));else priceBox.textContent=price+' ₪';};if(!isQuote())showPrice(SALE.pct); // S-139: מבצע כללי — קוד הנחה לא מצטבר, מוצג הגבוה מהשניים (כמו בשרת)
   let coupon='';const cpBox=isQuote()?null:couponBox(price,(code,pct)=>{coupon=code;showPrice(Math.max(code?pct:0,SALE.pct));});
-  oBody().innerHTML='';oBody().append(...[orderChooser(false),el('img',{class:'prev',src:prev.toDataURL('image/jpeg',.8),alt:'תצוגת הדף הראשון'}),
+  oBody().innerHTML='';oBody().append(...[orderChooser(false),el('img',{class:'prev',src:onWhite(prev).toDataURL('image/jpeg',.8),alt:'תצוגת הדף הראשון'}),
     priceBox,cpBox,el('p',{class:'hint'},isQuote()?'נחזור אליכם עם מחיר, משלוח או איסוף וזמן הכנה. משלמים רק אחרי שאישרתם.':'זה מחיר ההדפסה. נחזור אליכם לאישור סופי — משלוח או איסוף וזמן הכנה. משלמים רק אחרי שאישרתם.'),el('p',{class:'hint'},orderLine(b)),
     name,phone,note,termsLine(),err,send,addB].filter(Boolean)); // S-188: בלי "null" (orderChooser/cpBox ריקים בספל, מחזיקים והצעת מחיר)
   send.onclick=()=>submitOrder({name:name.value.trim(),phone:phone.value.trim(),note:note.value.trim(),coupon},send,err);addB.onclick=()=>cartAdd(addB,err); // S-188
@@ -7748,12 +7748,14 @@ function openOrder(){if(pzHomeOnly())return homeOrderView();CART.view='';
 }
 async function putSigned(url,blob){const fd=new FormData();fd.append('cacheControl','3600');fd.append('',blob);
   const r=await fetch(url,{method:'PUT',headers:{'x-upsert':'false',apikey:SB_KEY,authorization:'Bearer '+SB_KEY},body:fd});if(!r.ok)throw new Error('upload '+r.status);}
+/* S-210: תלת־ממד (WebGL) שקוף → JPEG יוצא עם רקע שחור. מעתיקים על לבן לפני JPEG (חלון ההזמנה + preview.jpg) */
+function onWhite(c){const w=document.createElement('canvas');w.width=c.width;w.height=c.height;const x=w.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w.width,w.height);x.drawImage(c,0,0);return w;}
 // S-188: קבצי ההזמנה של המוצר שעל המסך (print.pdf, preview.jpg, קובץ חיתוך) — משותף להזמנה בודדת ולסל.
 // live=false (בסל): לא מצלמים את התלת־ממד שעל המסך, כי הוא עשוי להראות מוצר אחר — הסל שולח את התמונה שצולמה בהוספה.
 async function buildOrderFiles(live=true){
     await ensureFonts();const b=cur.build();let pdfBlob,pvBlob,cutPages=[],nSheets=0,summary=b.summary||'';
     if(cur.id==='mug'){const M=mugType(),pdf=new jspdf.jsPDF({unit:'mm',format:'a4',orientation:'l',compress:true}),pp=300/25.4,c=document.createElement('canvas');c.width=Math.round((MUG_W+4)*pp);c.height=Math.round((M.ph+4)*pp);const x=c.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.scale(pp,pp);x.translate(2,2);mugArt(x,2);
-      pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',(297-MUG_W-4)/2,(210-M.ph-4)/2,MUG_W+4,M.ph+4);pdfBlob=pdf.output('blob');nSheets=1;summary=M.label+' ('+MG.type+') × '+(MG.qty|0||1);const pv=(live&&typeof MG3!=='undefined'&&MG3.r)?MG3.r.domElement:c;pvBlob=await new Promise(r=>pv.toBlob(r,'image/jpeg',.85));} // S-91: ספל = פס העטיפה בגודל אמיתי הפוך במראה + צילום התלת־ממד
+      pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',(297-MUG_W-4)/2,(210-M.ph-4)/2,MUG_W+4,M.ph+4);pdfBlob=pdf.output('blob');nSheets=1;summary=M.label+' ('+MG.type+') × '+(MG.qty|0||1);const pv=(live&&typeof MG3!=='undefined'&&MG3.r)?MG3.r.domElement:c;pvBlob=await new Promise(r=>onWhite(pv).toBlob(r,'image/jpeg',.85));} // S-91: ספל = פס העטיפה בגודל אמיתי הפוך במראה + צילום התלת־ממד
     else if(cur.id==='tshirt'){const o=await shOrderPdfBlob();pdfBlob=o.blob;nSheets=Math.min(40,o.pages);summary=shOrderText();const pv=shWorkCanvas(4);pvBlob=await new Promise(r=>pv.toBlob(r,'image/jpeg',.85));} // S-85: חולצה = דפי A3 + ציור החולצה עם הסימון
     else{const pdf=new jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'}),cv2=document.createElement('canvas');cv2.width=2480;cv2.height=3508;
     for(let i=0;i<b.pages.length;i++){if(i)pdf.addPage();drawPage(cv2.getContext('2d'),b.pages[i],2480/210,{print:true});pdf.addImage(cv2.toDataURL('image/jpeg',.9),'JPEG',0,0,210,297);await new Promise(r=>setTimeout(r,0));}
@@ -8058,7 +8060,8 @@ async function pjQueueRolls(items,fail){if(!window.jspdf){toast('ספריית ה
   return sent.length;}
 const PJ_HE={queued:'⏳ בתור',claimed:'⬇️ בהורדה',downloaded:'📁 ירד לתיקייה',printed:'✅ הודפס',failed:'⚠️ נכשל',cancelled:'✕ בוטל'};
 async function pjSha(t){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('print-agent:'+t));return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('');}
-function printSection(){const box=el('div',{class:'pjbox'},el('p',{class:'hint'},'טוען…')),add=el('div',{class:'pjadd',hidden:true}); // add מחוץ ל-load — שהקוד לא ייעלם ברענון
+/* S-210: was printSection — the same name as the admin "print and cut" section (line ~1399) overrode it, so every customer saw this admin section in the steps */
+function printChainSection(){if(!isAdmin)return null;const box=el('div',{class:'pjbox'},el('p',{class:'hint'},'טוען…')),add=el('div',{class:'pjadd',hidden:true}); // add מחוץ ל-load — שהקוד לא ייעלם ברענון
   const load=async()=>{if(!sb){box.innerHTML='';return;}
     const [{data:ags,error:e1},{data:jobs,error:e2}]=await Promise.all([sb.from('print_agents').select('*').order('created_at'),sb.from('print_jobs').select('*').order('created_at',{ascending:false}).limit(25)]);
     box.innerHTML='';if(e1||e2){box.append(el('p',{class:'err'},'שגיאה: '+((e1||e2).message)));return;}
