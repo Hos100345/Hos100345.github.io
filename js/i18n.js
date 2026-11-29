@@ -145,6 +145,12 @@
         return out;
       }
     }
+    /* a summary line built from parts ("Memory · 12 pairs · 24 cards · 2 pages") — translate each part on its own */
+    if (k.indexOf(' · ') > 0) {
+      var segs = k.split(' · '), ok = true;
+      for (var q = 0; q < segs.length && ok; q++) if (HEB.test(segs[q])) { var ts = tr(segs[q], false); if (ts == null) ok = false; else segs[q] = ts; }
+      if (ok) return segs.join(' · ');
+    }
     if (record !== false) API.missing[k] = (API.missing[k] || 0) + 1;
     return null;
   }
