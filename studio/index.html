@@ -1113,7 +1113,7 @@ function openAI(item,kind,initMode){const K=AI_KINDS[kind],src=item;let m=docume
       .catch(e=>{busy=false;if(e&&e.name==='AbortError')return;const t=window.AIImage?AIImage.heMessage(e):'לא הצלחנו לטעון את הכלי — בדקו את החיבור ונסו שוב.';
         aiTrack(K.ev,'fail · '+String(e&&e.message||e).slice(0,80)+' · '+Math.round(performance.now()-t0)+'ms');msg.textContent='⚠️ '+t;bar.hidden=true;});};
   go();}
-// S-212: 🎨 תמונה לציור — js/paint-styles.js (שמן/אקריליק/מים/עיפרון/עפרונות צבעוניים/פסטל/קווי מתאר). במכשיר, ב-Worker, בלי הורדות.
+// S-211: 🎨 תמונה לציור — js/paint-styles.js (שמן/אקריליק/מים/עיפרון/עפרונות צבעוניים/פסטל/קווי מתאר). במכשיר, ב-Worker, בלי הורדות.
 // בינתיים מנהל בלבד (בקשת הושעיה 29/11). תצוגה מקדימה קטנה; הגודל המלא נוצר רק בהורדה/אישור/העברה למוצר, עם פס התקדמות.
 // ⛔ שינוי ב-js/paint-styles.js = להעלות PAINT_V.
 const PAINT_V=1;let _paintP=null;
