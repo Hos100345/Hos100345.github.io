@@ -131,6 +131,18 @@ details.face>.body{padding:0 12px 12px;display:grid;gap:8px}
 .addrow .btn{padding:8px 12px}
 .egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
 .egrid button{font-size:1.6rem;height:52px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+.llist{display:grid;gap:4px}
+.llist .lrow{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 4px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.llist .lrow.on{border-color:var(--gold);background:var(--c-accent-soft)}
+.llist .lrow>button{border:0;background:transparent;cursor:pointer;min-height:44px;font:inherit}
+.llist .lrow .lsel{flex:1;text-align:start;display:flex;align-items:center;gap:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.llist .lrow .lsel canvas{width:28px;height:28px;flex:none;border-radius:6px}
+.llist .lrow .ldel{width:44px;border-radius:8px;color:#B91C1C}
+.phpick{display:flex;flex-wrap:wrap;gap:6px}
+.phpick button{padding:0;width:56px;height:56px;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;overflow:hidden;font:inherit;font-size:.75rem}
+.phpick button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.phpick canvas{width:100%;height:100%;display:block}
+.sgrid button{padding:6px}.sgrid canvas{width:36px;height:36px;display:block;margin:auto}
 .lpanel{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
 .kids{display:grid;gap:8px}
 .kid{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff}
@@ -516,7 +528,7 @@ body.focus-min .cart-top{gap:5px;padding:.4rem .8rem}body.focus-min .cart-top[hi
 <script>
 const NETS={"d4":{"faces":4,"sides":3,"pos":[[[1.2247,0.9659],[0.2588,1.2247],[0.5176,0.2588]],[[0,2.1907],[0.2588,1.2247],[0.9659,1.9319]],[[0.9659,1.9319],[0.2588,1.2247],[1.2247,0.9659]],[[1.2247,0.9659],[0.5176,0.2588],[1.4836,0]]],"tabs":[{"e":[[0.2588,1.2247],[0.5176,0.2588]],"f":0,"d":0.28,"t":0.25},{"e":[[0.9659,1.9319],[0,2.1907]],"f":1,"d":0.28,"t":0.25},{"e":[[1.2247,0.9659],[0.9659,1.9319]],"f":2,"d":0.28,"t":0.25}],"cuts":[[[0,2.1907],[0.2588,1.2247]],[[0.5176,0.2588],[1.4836,0]],[[1.4836,0],[1.2247,0.9659]]],"folds":[[[1.2247,0.9659],[0.2588,1.2247]],[[0.5176,0.2588],[1.2247,0.9659]],[[0.2588,1.2247],[0.9659,1.9319]]],"w":1.4836,"h":2.3964,"opp":[-1,-1,-1,-1],"maxEdge":104.3},"d6":{"faces":6,"sides":4,"pos":[[[1.1953,4.1008],[0.2557,3.7588],[0.5977,2.8191],[1.5374,3.1611]],[[0,1.5374],[0.342,0.5977],[1.2817,0.9397],[0.9397,1.8794]],[[1.2817,0.9397],[1.6237,0],[2.5634,0.342],[2.2214,1.2817]],[[1.5374,3.1611],[0.5977,2.8191],[0.9397,1.8794],[1.8794,2.2214]],[[2.8191,2.5634],[2.4771,3.5031],[1.5374,3.1611],[1.8794,2.2214]],[[0.9397,1.8794],[1.2817,0.9397],[2.2214,1.2817],[1.8794,2.2214]]],"tabs":[{"e":[[1.1953,4.1008],[0.2557,3.7588]],"f":0,"d":0.28,"t":0.25},{"e":[[0.2557,3.7588],[0.5977,2.8191]],"f":0,"d":0.28,"t":0.25},{"e":[[1.5374,3.1611],[1.1953,4.1008]],"f":0,"d":0.28,"t":0.25},{"e":[[0.342,0.5977],[1.2817,0.9397]],"f":1,"d":0.28,"t":0.25},{"e":[[0.9397,1.8794],[0,1.5374]],"f":1,"d":0.28,"t":0.25},{"e":[[2.5634,0.342],[2.2214,1.2817]],"f":2,"d":0.28,"t":0.25},{"e":[[1.8794,2.2214],[2.8191,2.5634]],"f":4,"d":0.28,"t":0.25}],"cuts":[[[1.6237,0],[2.5634,0.342]],[[0,1.5374],[0.342,0.5977]],[[2.4771,3.5031],[1.5374,3.1611]],[[1.2817,0.9397],[1.6237,0]],[[0.5977,2.8191],[0.9397,1.8794]],[[2.8191,2.5634],[2.4771,3.5031]],[[2.2214,1.2817],[1.8794,2.2214]]],"folds":[[[0.5977,2.8191],[1.5374,3.1611]],[[1.2817,0.9397],[0.9397,1.8794]],[[2.2214,1.2817],[1.2817,0.9397]],[[0.9397,1.8794],[1.8794,2.2214]],[[1.8794,2.2214],[1.5374,3.1611]]],"w":2.8191,"h":4.2784,"opp":[5,4,3,2,1,0],"maxEdge":58.4},"d8":{"faces":8,"sides":3,"pos":[[[0.684,1.172],[1.3268,1.9381],[0.342,2.1117]],[[0.342,2.1117],[1.3268,1.9381],[0.9848,2.8778]],[[1.6688,0.9984],[1.3268,1.9381],[0.684,1.172]],[[0.9848,2.8778],[1.3268,1.9381],[1.9696,2.7041]],[[0.0413,0.406],[1.0261,0.2323],[0.684,1.172]],[[0.9848,2.8778],[0,3.0514],[0.342,2.1117]],[[0.684,1.172],[1.0261,0.2323],[1.6688,0.9984]],[[1.6688,0.9984],[1.0261,0.2323],[2.0109,0.0587]]],"tabs":[{"e":[[0.342,2.1117],[0.684,1.172]],"f":0,"d":0.28,"t":0.25},{"e":[[1.6688,0.9984],[1.3268,1.9381]],"f":2,"d":0.28,"t":0.25},{"e":[[1.9696,2.7041],[0.9848,2.8778]],"f":3,"d":0.28,"t":0.25},{"e":[[0.0413,0.406],[1.0261,0.2323]],"f":4,"d":0.28,"t":0.25},{"e":[[0.9848,2.8778],[0,3.0514]],"f":5,"d":0.28,"t":0.25}],"cuts":[[[0.684,1.172],[0.0413,0.406]],[[1.3268,1.9381],[1.9696,2.7041]],[[2.0109,0.0587],[1.6688,0.9984]],[[0,3.0514],[0.342,2.1117]],[[1.0261,0.2323],[2.0109,0.0587]]],"folds":[[[0.684,1.172],[1.3268,1.9381]],[[1.3268,1.9381],[0.342,2.1117]],[[1.3268,1.9381],[0.9848,2.8778]],[[0.9848,2.8778],[0.342,2.1117]],[[0.684,1.172],[1.6688,0.9984]],[[1.0261,0.2323],[0.684,1.172]],[[1.0261,0.2323],[1.6688,0.9984]]],"w":2.0109,"h":3.2837,"opp":[7,6,5,4,3,2,1,0],"maxEdge":76.1},"d12":{"faces":12,"sides":5,"pos":[[[2.9967,3.8222],[3.0491,4.8209],[2.1155,5.1792],[1.4862,4.4021],[2.0308,3.5634]],[[3.1337,6.4367],[2.1678,6.1778],[2.1155,5.1792],[3.0491,4.8209],[3.6784,5.598]],[[0.5526,4.7604],[1.4862,4.4021],[2.1155,5.1792],[1.5708,6.0179],[0.6049,5.7591]],[[3.5414,2.9836],[2.9967,3.8222],[2.0308,3.5634],[1.9785,2.5648],[2.912,2.2064]],[[1.0125,2.306],[1.9785,2.5648],[2.0308,3.5634],[1.0972,3.9218],[0.4679,3.1446]],[[3.5414,2.9836],[4.5073,3.2424],[4.5596,4.241],[3.626,4.5994],[2.9967,3.8222]],[[3.7631,7.2138],[3.1337,6.4367],[3.6784,5.598],[4.6443,5.8568],[4.6966,6.8554]],[[4.4226,1.6266],[4.4749,2.6252],[3.5414,2.9836],[2.912,2.2064],[3.4567,1.3677]],[[1.3491,1.7876],[0.3832,1.5288],[0.3309,0.5302],[1.2645,0.1718],[1.8938,0.949]],[[0.6896,7.3749],[0.0603,6.5977],[0.6049,5.7591],[1.5708,6.0179],[1.6232,7.0165]],[[2.912,2.2064],[1.9785,2.5648],[1.3491,1.7876],[1.8938,0.949],[2.8597,1.2078]],[[3.4043,0.3691],[4.3379,0.0107],[4.9672,0.7879],[4.4226,1.6266],[3.4567,1.3677]]],"tabs":[{"e":[[2.9967,3.8222],[3.0491,4.8209]],"f":0,"d":0.22,"t":0.3},{"e":[[1.4862,4.4021],[2.0308,3.5634]],"f":0,"d":0.22,"t":0.3},{"e":[[3.1337,6.4367],[2.1678,6.1778]],"f":1,"d":0.28,"t":0.25},{"e":[[2.1678,6.1778],[2.1155,5.1792]],"f":1,"d":0.22,"t":0.3},{"e":[[3.0491,4.8209],[3.6784,5.598]],"f":1,"d":0.28,"t":0.25},{"e":[[0.5526,4.7604],[1.4862,4.4021]],"f":2,"d":0.28,"t":0.25},{"e":[[0.6049,5.7591],[0.5526,4.7604]],"f":2,"d":0.28,"t":0.25},{"e":[[1.0125,2.306],[1.9785,2.5648]],"f":4,"d":0.22,"t":0.3},{"e":[[0.4679,3.1446],[1.0125,2.306]],"f":4,"d":0.28,"t":0.25},{"e":[[3.5414,2.9836],[4.5073,3.2424]],"f":5,"d":0.22,"t":0.3},{"e":[[4.5073,3.2424],[4.5596,4.241]],"f":5,"d":0.28,"t":0.25},{"e":[[3.7631,7.2138],[3.1337,6.4367]],"f":6,"d":0.28,"t":0.25},{"e":[[4.6443,5.8568],[4.6966,6.8554]],"f":6,"d":0.28,"t":0.25},{"e":[[4.6966,6.8554],[3.7631,7.2138]],"f":6,"d":0.28,"t":0.25},{"e":[[2.912,2.2064],[3.4567,1.3677]],"f":7,"d":0.22,"t":0.3},{"e":[[0.3309,0.5302],[1.2645,0.1718]],"f":8,"d":0.28,"t":0.25},{"e":[[1.2645,0.1718],[1.8938,0.949]],"f":8,"d":0.28,"t":0.25},{"e":[[0.6896,7.3749],[0.0603,6.5977]],"f":9,"d":0.28,"t":0.25},{"e":[[1.8938,0.949],[2.8597,1.2078]],"f":10,"d":0.28,"t":0.25}],"cuts":[[[3.626,4.5994],[2.9967,3.8222]],[[2.0308,3.5634],[1.0972,3.9218]],[[1.5708,6.0179],[1.6232,7.0165]],[[2.1155,5.1792],[1.5708,6.0179]],[[4.5596,4.241],[3.626,4.5994]],[[1.0972,3.9218],[0.4679,3.1446]],[[0.3832,1.5288],[0.3309,0.5302]],[[1.9785,2.5648],[1.3491,1.7876]],[[1.3491,1.7876],[0.3832,1.5288]],[[4.4749,2.6252],[3.5414,2.9836]],[[3.6784,5.598],[4.6443,5.8568]],[[1.6232,7.0165],[0.6896,7.3749]],[[4.4226,1.6266],[4.4749,2.6252]],[[4.9672,0.7879],[4.4226,1.6266]],[[2.8597,1.2078],[2.912,2.2064]],[[0.0603,6.5977],[0.6049,5.7591]],[[3.4043,0.3691],[4.3379,0.0107]],[[4.3379,0.0107],[4.9672,0.7879]],[[3.4567,1.3677],[3.4043,0.3691]]],"folds":[[[3.0491,4.8209],[2.1155,5.1792]],[[2.1155,5.1792],[1.4862,4.4021]],[[2.0308,3.5634],[2.9967,3.8222]],[[3.6784,5.598],[3.1337,6.4367]],[[1.5708,6.0179],[0.6049,5.7591]],[[3.5414,2.9836],[2.9967,3.8222]],[[2.0308,3.5634],[1.9785,2.5648]],[[1.9785,2.5648],[2.912,2.2064]],[[2.912,2.2064],[3.5414,2.9836]],[[3.4567,1.3677],[4.4226,1.6266]],[[1.8938,0.949],[1.3491,1.7876]]],"w":4.9672,"h":7.3856,"opp":[11,10,7,9,6,8,4,2,5,3,1,0],"maxEdge":33.6},"d20":{"faces":20,"sides":3,"pos":[[[2.0234,2.2854],[1.0386,2.1117],[1.6814,1.3457]],[[1.6814,1.3457],[1.0386,2.1117],[0.6966,1.172]],[[1.3806,3.0514],[1.0386,2.1117],[2.0234,2.2854]],[[0.7378,3.8175],[0.3958,2.8778],[1.3806,3.0514]],[[0.6966,1.172],[1.0386,2.1117],[0.0538,1.9381]],[[2.0234,2.2854],[1.6814,1.3457],[2.6662,1.5193]],[[2.6662,1.5193],[1.6814,1.3457],[2.3242,0.5796]],[[1.3394,0.406],[1.6814,1.3457],[0.6966,1.172]],[[2.3654,3.2251],[2.0234,2.2854],[3.0082,2.459]],[[1.3806,3.0514],[2.0234,2.2854],[2.3654,3.2251]],[[2.6662,1.5193],[2.3242,0.5796],[3.309,0.7533]],[[0.3546,0.2323],[1.3394,0.406],[0.6966,1.172]],[[2.7075,4.1648],[3.0495,5.1044],[2.0647,4.9308]],[[2.7075,4.1648],[2.3654,3.2251],[3.3502,3.3987]],[[1.3806,3.0514],[2.3654,3.2251],[1.7226,3.9911]],[[1.7226,3.9911],[2.3654,3.2251],[2.7075,4.1648]],[[0.7378,3.8175],[1.3806,3.0514],[1.7226,3.9911]],[[1.0799,4.7571],[0.095,4.5835],[0.7378,3.8175]],[[1.0799,4.7571],[0.7378,3.8175],[1.7226,3.9911]],[[1.7226,3.9911],[2.7075,4.1648],[2.0647,4.9308]]],"tabs":[{"e":[[1.3806,3.0514],[1.0386,2.1117]],"f":2,"d":0.28,"t":0.25},{"e":[[0.7378,3.8175],[0.3958,2.8778]],"f":3,"d":0.28,"t":0.25},{"e":[[0.0538,1.9381],[0.6966,1.172]],"f":4,"d":0.28,"t":0.25},{"e":[[2.6662,1.5193],[2.0234,2.2854]],"f":5,"d":0.28,"t":0.25},{"e":[[1.6814,1.3457],[2.3242,0.5796]],"f":6,"d":0.28,"t":0.25},{"e":[[3.0082,2.459],[2.3654,3.2251]],"f":8,"d":0.28,"t":0.25},{"e":[[2.3242,0.5796],[3.309,0.7533]],"f":10,"d":0.28,"t":0.25},{"e":[[3.309,0.7533],[2.6662,1.5193]],"f":10,"d":0.28,"t":0.25},{"e":[[0.3546,0.2323],[1.3394,0.406]],"f":11,"d":0.28,"t":0.25},{"e":[[0.6966,1.172],[0.3546,0.2323]],"f":11,"d":0.28,"t":0.25},{"e":[[1.7226,3.9911],[1.0799,4.7571]],"f":18,"d":0.28,"t":0.25}],"cuts":[[[0.3958,2.8778],[1.3806,3.0514]],[[1.0386,2.1117],[0.0538,1.9381]],[[0.095,4.5835],[0.7378,3.8175]],[[2.0234,2.2854],[3.0082,2.459]],[[1.3394,0.406],[1.6814,1.3457]],[[2.3654,3.2251],[3.3502,3.3987]],[[2.7075,4.1648],[3.0495,5.1044]],[[3.3502,3.3987],[2.7075,4.1648]],[[3.0495,5.1044],[2.0647,4.9308]],[[1.0799,4.7571],[0.095,4.5835]],[[2.0647,4.9308],[1.7226,3.9911]]],"folds":[[[2.0234,2.2854],[1.0386,2.1117]],[[1.0386,2.1117],[1.6814,1.3457]],[[1.6814,1.3457],[2.0234,2.2854]],[[1.0386,2.1117],[0.6966,1.172]],[[0.6966,1.172],[1.6814,1.3457]],[[2.0234,2.2854],[1.3806,3.0514]],[[1.3806,3.0514],[0.7378,3.8175]],[[1.6814,1.3457],[2.6662,1.5193]],[[2.3242,0.5796],[2.6662,1.5193]],[[0.6966,1.172],[1.3394,0.406]],[[2.3654,3.2251],[2.0234,2.2854]],[[2.3654,3.2251],[1.3806,3.0514]],[[2.0647,4.9308],[2.7075,4.1648]],[[2.7075,4.1648],[2.3654,3.2251]],[[2.3654,3.2251],[1.7226,3.9911]],[[1.7226,3.9911],[1.3806,3.0514]],[[2.7075,4.1648],[1.7226,3.9911]],[[1.7226,3.9911],[0.7378,3.8175]],[[0.7378,3.8175],[1.0799,4.7571]]],"w":3.3628,"h":5.1044,"opp":[19,15,12,10,13,18,16,14,17,11,3,9,2,4,7,1,6,8,5,0],"maxEdge":49}};
 'use strict';
-const VERSION='studio-v2.03';
+const VERSION='studio-v2.04';
 // ═══════════ קבצים משותפים מהריפו (פונטים, עיצובי גב) ═══════════
 // נעוץ לקומיט ספציפי — שינוי בריפו לא ישבור את הקובץ הזה בלי שנעדכן כאן במכוון.
 const SHARED_COMMIT='f196a73a41a063231ba207a4296395f889aac265';
@@ -650,7 +662,7 @@ function cutSvg(page){
 // כל צורה מחזירה מצולע במ"מ (קשתות נדגמות). זה מה שנחתך וזה מה שמצויר — אותה רשימה.
 const SHAPES={
   rect:{he:'מלבן'},rounded:{he:'מעוגל'},circle:{he:'עיגול'},oval:{he:'אליפסה'},banner:{he:'סרט'},
-  heart:{he:'לב'},star:{he:'כוכב'},hex:{he:'משושה'},cloud:{he:'ענן'},
+  heart:{he:'לב'},star:{he:'כוכב'},hex:{he:'משושה'},cloud:{he:'ענן'},wave:{he:'גלים'},
   tri:{he:'משולש'},oct:{he:'מתומן'},house:{he:'בית'},flower:{he:'פרח'},drop:{he:'טיפה'},shield:{he:'מגן'}, // S-62
   custom:{he:'✏️ הצורה שציירתי'} // S-151: MM.cut — נקודות מנורמלות 0..1
 };
@@ -681,6 +693,8 @@ function shapePts(shape,w,h,r=3){
       ell(w-q,q,q,q,-Math.PI/2,0,10);ell(w-q,h-q,q,q,0,Math.PI/2,10);ell(q,h-q,q,q,Math.PI/2,Math.PI,10);ell(q,q,q,q,Math.PI,Math.PI*1.5,10);P.pop();return P;}
     case 'circle':case 'oval':{const rx=w/2,ry=shape==='circle'?Math.min(w,h)/2:h/2;ell(w/2,h/2,shape==='circle'?Math.min(w,h)/2:rx,ry,0,Math.PI*2,120);P.pop();return P;}
     case 'banner':{const d=Math.min(h*.32,w*.2);return[[0,0],[w,0],[w-d,h/2],[w,h],[0,h],[d,h/2]];}
+    case 'wave':{const A=h*.1,N=48,T=[],B=[];for(let i=0;i<=N;i++){const u=i/N;T.push([u*w,A-A*Math.sin(2*Math.PI*u)]);B.push([u*w,h-A-A*Math.sin(2*Math.PI*u)]);} // מסגרת גלים מהמדבקות הישנות: גל אחד למעלה ואחד למטה, בתוך התיבה
+      const out=[],P0=roundPoly(T.concat(B.reverse()),Math.min(r,h/3)),dm=Math.min(w,h)/120;P0.forEach(q=>{const z=out[out.length-1];if(!z||Math.hypot(q[0]-z[0],q[1]-z[1])>dm)out.push(q);});return out;}
     case 'hex':return[[w*.25,0],[w*.75,0],[w,h/2],[w*.75,h],[w*.25,h],[0,h/2]];
     case 'star':{for(let i=0;i<10;i++){const rr=i%2?.45:1,a=-Math.PI/2+i*Math.PI/5;P.push([Math.cos(a)*rr,Math.sin(a)*rr]);}return fitBox(P,w,h);}
     case 'heart':{for(let i=0;i<120;i++){const t=i/120*Math.PI*2;P.push([16*Math.pow(Math.sin(t),3),-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))]);}return fitBox(P,w,h);}
@@ -1574,7 +1588,8 @@ const KC_FIT={};
 function kcFitW(cx,cy,h,w){const g=kcGeom(KC.shape),key=KC.shape;let c=KC_FIT[key];if(!c){const cv=document.createElement('canvas');cv.width=cv.height=1;c=KC_FIT[key]={x:cv.getContext('2d'),P:pathOf(g.pts)};}
   const span=y=>{const st=KC.w/240;if(!c.x.isPointInPath(c.P,cx,y))return 0;let a=cx,b=cx;while(a>0&&c.x.isPointInPath(c.P,a-st,y))a-=st;while(b<KC.w&&c.x.isPointInPath(c.P,b+st,y))b+=st;return 2*Math.min(cx-a,b-cx);};
   const m=span(cy);return m>0?Math.min(w,m*.96):w;}
-function paintLayer(ctx,l,D,name,photo){const W=D.w,H=D.h,w=l.sw*W,h=l.sh*H;
+function paintLayer(ctx,l,D,name,photo,pool=D.photo){const W=D.w,H=D.h,w=l.sw*W,h=l.sh*H;
+  if(l.type==='photo'&&l.pi!=null&&pool&&pool.length)photo=pool[l.pi%pool.length]; // תמונה קבועה לשכבה הזו (כמה תמונות שונות במדבקה אחת, כמו במדבקות הישנות)
   ctx.save();ctx.translate(l.x*W,l.y*H);if(l.rot)ctx.rotate(l.rot*Math.PI/180);
   if(l.type==='text'){const fw=D===KC&&!l.rot?kcFitW(l.x*W,l.y*H,h,w):w;drawTextLayer(ctx,l.bind?name:l.text,{family:l.font,color:l.color,outline:l.outline,x:-fw/2,y:-h/2,w:fw,h});}
   else if(l.type==='emoji'){const s=Math.min(w,h);ctx.font=`${s*.86}px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(l.emoji||'⭐',0,s*.04);}
@@ -1604,7 +1619,7 @@ const T=()=>SE.target||STICKER_TARGET;
 function seBox(l){return{w:l.sw*T().w,h:l.sh*T().h};}
 function seHandles(l){const {w,h}=seBox(l),r=(l.rot||0)*Math.PI/180,cx=l.x*T().w,cy=l.y*T().h,off=5/SE.k*2;
   const P=(dx,dy)=>[cx+dx*Math.cos(r)-dy*Math.sin(r),cy+dx*Math.sin(r)+dy*Math.cos(r)];
-  return{del:P(w/2,-h/2),scale:P(-w/2,h/2),rot:P(0,-h/2-off*3),corners:[P(-w/2,-h/2),P(w/2,-h/2),P(w/2,h/2),P(-w/2,h/2)]};}
+  return{del:P(w/2,-h/2),scale:P(-w/2,h/2),rot:P(0,-h/2-off*3),sides:l.type==='text'?[P(-w/2,0),P(w/2,0)]:[],corners:[P(-w/2,-h/2),P(w/2,-h/2),P(w/2,h/2),P(-w/2,h/2)]};}
 function seDraw(){const cv=document.getElementById('seCv');if(!cv)return;const pad=34,ctx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);
   /* S-216: במחזיקי מפתחות העורך עובר לתצוגה שלמעלה (instage) וממלא אותה, במקום קנבס נוסף בהגדרות */const inS=cv.classList.contains('instage'),cssH=inS?(cv.clientHeight||300):0,hd=inS&&innerWidth<900&&document.body.classList.contains('focus-min')?44:0;
   const cssW=cv.clientWidth||320,k=inS?Math.max(.1,Math.min((cssW-2*pad)/T().w,(cssH-hd-2*pad)/T().h)):Math.min((cssW-2*pad)/T().w,220/T().h);SE.k=k;cv.width=Math.round(cssW*dpr);cv.height=Math.round((inS?cssH:T().h*k+2*pad)*dpr);if(!inS)cv.style.height=(T().h*k+2*pad)+'px';
@@ -1617,7 +1632,7 @@ function seDraw(){const cv=document.getElementById('seCv');if(!cv)return;const p
     const dot=(p,fill,txt)=>{ctx.beginPath();ctx.arc(p[0],p[1],9/k,0,7);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5/k;ctx.stroke();
       ctx.fillStyle='#fff';ctx.font=`700 ${11/k}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,p[0],p[1]+.5/k);};
     ctx.beginPath();ctx.moveTo(...H.rot);ctx.lineTo((H.corners[0][0]+H.corners[1][0])/2,(H.corners[0][1]+H.corners[1][1])/2);ctx.stroke();
-    dot(H.del,'#B91C1C','✕');dot(H.scale,'#14294D','⤡');dot(H.rot,'#14294D','⟳');}
+    H.sides.forEach(p=>dot(p,'#C6A135','↔'));dot(H.del,'#B91C1C','✕');dot(H.scale,'#14294D','⤡');dot(H.rot,'#14294D','⟳');}
   ctx.restore();}
 function sePoint(e){const cv=document.getElementById('seCv'),r=cv.getBoundingClientRect();return[(e.clientX-r.left-SE.ox)/SE.k,(e.clientY-r.top-SE.oy)/SE.k];}
 function seHit(x,y){for(const l of [...T().D.layers].reverse()){const {w,h}=seBox(l),r=-(l.rot||0)*Math.PI/180,dx=x-l.x*T().w,dy=y-l.y*T().h;
@@ -1625,13 +1640,14 @@ function seHit(x,y){for(const l of [...T().D.layers].reverse()){const {w,h}=seBo
 function seDown(e){const [x,y]=sePoint(e),l=T().D.layers.find(q=>q.id===SE.sel),near=(p)=>Math.hypot(p[0]-x,p[1]-y)<=16/SE.k;
   if(l){const H=seHandles(l);
     if(near(H.del)){T().D.layers=T().D.layers.filter(q=>q!==l);SE.sel=null;rebuild();return;}
-    if(near(H.scale)){SE.mode='scale';}else if(near(H.rot)){SE.mode='rot';}}
+    if(near(H.scale)){SE.mode='scale';}else if(near(H.rot)){SE.mode='rot';}else if(H.sides.some(near)){SE.mode='side';}}
   if(!SE.mode){const hit=seHit(x,y);if(!hit){if(SE.sel){SE.sel=null;rebuild();}return;}
     const changed=hit.id!==SE.sel;SE.sel=hit.id;SE.mode='move';if(changed){SE.pending=true;}}
   const t=T().D.layers.find(q=>q.id===SE.sel);SE.start=[x,y];SE.orig={...t};e.target.setPointerCapture(e.pointerId);e.preventDefault();seDraw();}
 function seMove(e){if(!SE.mode)return;const [x,y]=sePoint(e),l=T().D.layers.find(q=>q.id===SE.sel);if(!l)return;const o=SE.orig,cx=o.x*T().w,cy=o.y*T().h;
   if(SE.mode==='move'){l.x=Math.max(0,Math.min(1,o.x+(x-SE.start[0])/T().w));l.y=Math.max(0,Math.min(1,o.y+(y-SE.start[1])/T().h));}
   else if(SE.mode==='scale'){const f=Math.max(.15,Math.min(6,Math.hypot(x-cx,y-cy)/Math.max(.5,Math.hypot(SE.start[0]-cx,SE.start[1]-cy))));l.sw=o.sw*f;l.sh=o.sh*f;}
+  else if(SE.mode==='side'){const r=(o.rot||0)*Math.PI/180,lx=(x-cx)*Math.cos(r)+(y-cy)*Math.sin(r);l.sw=Math.max(.08,Math.min(1.6,2*Math.abs(lx)/T().w));} // ↔ רוחב תיבת הטקסט בלבד: הטקסט יורד שורה במקום להתכווץ (כמו במדבקות הישנות)
   else if(SE.mode==='rot'){let a=Math.round((Math.atan2(y-cy,x-cx)-Math.atan2(SE.start[1]-cy,SE.start[0]-cx))*180/Math.PI+(o.rot||0));a=((a+180)%360+360)%360-180;if(Math.abs(a)<4)a=0;l.rot=a;}
   seDraw();rerender();}
 function seUp(){if(!SE.mode)return;SE.mode=null;if(SE.pending){SE.pending=false;rebuild();}else seDraw();}
@@ -1658,18 +1674,46 @@ function layerEditor(target,title,top,open=true){SE.target=target;if(!Array.isAr
   return sec(title,open,
     top,
     cv,
-    el('p',{class:'hint'},'לוחצים על טקסט או אימוג\'י כדי לבחור, וגוררים להזזה. ⤡ משנה גודל, ⟳ מסובב, ✕ מוחק.'),
+    el('p',{class:'hint'},'לוחצים על טקסט או אימוג\'י כדי לבחור, וגוררים להזזה. ⤡ משנה גודל, ↔ מרחיב את הטקסט לצדדים, ⟳ מסובב, ✕ מוחק.'),
     el('div',{class:'addrow'},
       el('button',{type:'button',class:'btn ghost',on:{click:()=>addLayer({type:'text',bind:false,text:'טקסט',font:(T().D.layers.find(q=>q.type==='text')||{}).font||'Secular One',color:'#14294D',outline:null,sw:.6,sh:.3})}},'+ טקסט'),
       el('button',{type:'button',class:'btn ghost',on:{click:()=>openEmojiPicker(em=>addLayer({type:'emoji',emoji:em}))}},'+ אימוג\'י'),
-      el('button',{type:'button',class:'btn ghost',on:{click:()=>addLayer({type:'symbol',sym:symbols()[0].id,color:'#C6A135'})}},'+ סמל'),
-      el('button',{type:'button',class:'btn ghost',on:{click:()=>addLayer({type:'photo'})}},'+ תמונה'),
+      el('button',{type:'button',class:'btn ghost',on:{click:()=>openSymbolPicker(id=>addLayer({type:'symbol',sym:id,color:'#C6A135'}))}},'+ סמל'),
+      el('button',{type:'button',class:'btn ghost',on:{click:()=>{const n=T().D.layers.filter(q=>q.type==='photo').length;addLayer(n?{type:'photo',pi:n}:{type:'photo'});}}},'+ תמונה'),
       !target.bind||T().D.layers.some(q=>q.type==='text'&&q.bind)?null:el('button',{type:'button',class:'btn ghost',on:{click:()=>addLayer({type:'text',bind:true,font:'Secular One',color:'#14294D',outline:'#FFFFFF',sw:.8,sh:.6})}},'+ השם')),
+    layerList(),
     l?layerPanel(l):el('p',{class:'hint'},'בחרו שכבה ב'+target.what+' כדי לשנות פונט, צבע וגודל.'));}
+// שכפול שכבה (כמו "שכפל" במדבקות הישנות) — אותה שכבה קצת בצד, נבחרת מיד
+function dupLayer(l){const c=JSON.parse(JSON.stringify(l));c.id=layerId();if(c.bind)c.bind=false,c.text=seName()||'טקסט';
+  c.x=Math.min(.92,l.x+.08);c.y=Math.min(.92,l.y+.08);const L=T().D.layers;L.splice(L.indexOf(l)+1,0,c);SE.sel=c.id;rebuild();}
+// רשימת השכבות מתחת למדבקה — בחירה גם של שכבה קטנה או מוסתרת (כמו "שכבות" במדבקות הישנות). העליונה ראשונה.
+function layerName(l){if(l.type==='text')return l.bind?'השם: '+(seName()||''):'טקסט: '+String(l.text||'').split('\n')[0];
+  if(l.type==='emoji')return l.emoji+' אימוג\'י';if(l.type==='symbol')return'סמל: '+((symById(l.sym)||{}).he||'');return'תמונה'+(l.pi!=null?' '+(l.pi+1):'');}
+function layerList(){const L=T().D.layers;if(L.length<2)return null;
+  return el('div',{class:'llist',role:'list','aria-label':'השכבות ב'+T().what},el('div',{class:'hint'},'השכבות (העליונה ראשונה):'),
+    [...L].reverse().map(l=>el('div',{class:'lrow'+(l.id===SE.sel?' on':''),role:'listitem'},
+      el('button',{type:'button',class:'lsel','aria-pressed':String(l.id===SE.sel),on:{click:()=>{SE.sel=l.id;rebuild();}}},
+        l.type==='symbol'?symThumb(l.sym,l.color):el('span',{style:'width:28px;text-align:center;flex:none'},l.type==='text'?'T':l.type==='emoji'?l.emoji:'📷'),layerName(l)),
+      el('button',{type:'button',class:'ldel','aria-label':'מחיקה: '+layerName(l),on:{click:()=>{T().D.layers=T().D.layers.filter(q=>q!==l);if(SE.sel===l.id)SE.sel=null;rebuild();}}},'🗑'))));}
+// איזו תמונה בשכבה הזו: כמה תמונות שונות על אותה מדבקה. "לכל ילד" = התמונה של הילד לפי הסדר ברשימת השמות (כמו היום)
+function photoPick(l){const ph=T().photoOwner().photo||[],named=T().bind&&lines(seOwner().names).length>1;if(ph.length<2&&!(named&&l.pi!=null))return null;
+  const set=v=>{if(v==null)delete l.pi;else l.pi=v;rebuild();},cur=l.pi==null?(named?null:0):l.pi%Math.max(1,ph.length);
+  return el('div',{},el('div',{class:'hint'},'איזו תמונה כאן?'),el('div',{class:'phpick'},
+    named?el('button',{type:'button','aria-pressed':String(cur==null),on:{click:()=>set(null)}},'👧 לכל ילד שלו'):null,
+    ph.map((f,i)=>el('button',{type:'button','aria-pressed':String(cur===i),'aria-label':'תמונה '+(i+1),on:{click:()=>set(i)}},thumbCanvas(f.img,56)))));}
+function symThumb(id,color){const c=el('canvas',{width:56,height:56,'aria-hidden':'true',style:'width:28px;height:28px;vertical-align:middle'}),x=c.getContext('2d');drawSymbolAt(x,id,28,28,24,color||'#14294D');return c;}
+// סמלים כתמונות (במקום רשימה נפתחת) — כמו חלון האייקונים במדבקות הישנות
+function openSymbolPicker(cb){const from=document.activeElement;let m=document.getElementById('symModal');if(m)m.remove();
+  m=el('div',{class:'fmodal',id:'symModal',role:'dialog','aria-modal':'true','aria-label':'בחירת סמל'},el('div',{class:'fsheet'},
+    el('div',{class:'fhead'},el('h2',{},'בחירת סמל'),el('span',{style:'flex:1'}),el('button',{type:'button','aria-label':'סגירה',on:{click:()=>m.hidden=true}},'✕')),
+    el('div',{class:'obody'},el('div',{class:'egrid sgrid'},symbols().filter(s=>s.id!=='none').map(s=>{const c=el('canvas',{width:72,height:72,'aria-hidden':'true'});drawSymbolAt(c.getContext('2d'),s.id,36,36,30,'#14294D');
+      return el('button',{type:'button','aria-label':s.he||s.id,title:s.he||s.id,on:{click:()=>{m.hidden=true;pickDone(from);cb&&cb(s.id);}}},c);})))));
+  m.addEventListener('click',e=>{if(e.target===m)m.hidden=true;});document.body.append(m);m.hidden=false;}
 function layerPanel(l){const up=()=>{seDraw();rerender();};
   const common=[rng(l,'rot','סיבוב',-180,180,1),
     el('div',{class:'inline'},el('button',{type:'button',class:'btn ghost',on:{click:()=>{T().D.layers=T().D.layers.filter(q=>q!==l);T().D.layers.push(l);rebuild();}}},'קדימה'),
       el('button',{type:'button',class:'btn ghost',on:{click:()=>{T().D.layers=T().D.layers.filter(q=>q!==l);T().D.layers.unshift(l);rebuild();}}},'אחורה'),
+      el('button',{type:'button',class:'btn ghost',on:{click:()=>dupLayer(l)}},'⧉ שכפול'),
       el('button',{type:'button',class:'btn ghost',on:{click:()=>{T().D.layers=T().D.layers.filter(q=>q!==l);SE.sel=null;rebuild();}}},'מחיקה'))];
   let body=[];
   if(l.type==='text'){
@@ -1679,8 +1723,8 @@ function layerPanel(l){const up=()=>{seDraw();rerender();};
       (()=>{const t=el('input',{type:'checkbox',on:{change:e=>{l.outline=e.target.checked?'#FFFFFF':null;rebuild();}}});t.checked=!!l.outline;return el('label',{class:'inline'},t,'קו מתאר סביב האותיות');})(),
       l.outline?col(l,'outline','צבע קו מתאר'):null];}
   else if(l.type==='emoji')body=[row('אימוג\'י',el('button',{type:'button',class:'btn ghost',style:'font-size:1.4rem',on:{click:()=>openEmojiPicker(em=>{l.emoji=em;rebuild();})}},l.emoji+' החלפה'))];
-  else if(l.type==='symbol')body=[sel(l,'sym','סמל',symbols().map(s=>[s.id,s.he||s.id])),col(l,'color','צבע')];
-  else if(l.type==='photo')body=[filesInput(T().photoOwner(),'photo',T().photoLabel,{max:200,after:()=>seDraw()}),
+  else if(l.type==='symbol')body=[row('סמל',el('button',{type:'button',class:'btn ghost',on:{click:()=>openSymbolPicker(id=>{l.sym=id;rebuild();})}},symThumb(l.sym,l.color),' '+((symById(l.sym)||{}).he||'')+' · החלפה')),col(l,'color','צבע')];
+  else if(l.type==='photo')body=[filesInput(T().photoOwner(),'photo',T().photoLabel,{max:200,after:()=>rebuild()}),photoPick(l),
     (()=>{const inp=el('input',{type:'range',id:'slPhotoRound',min:0,max:100,step:1,value:Math.round(photoRound(l)*100),
         'aria-valuetext':'',on:{input:e=>{const v=+e.target.value/100;if(v>=1)delete l.pr;else l.pr=v;e.target.setAttribute('aria-valuetext',prTxt(v));}, // input מבעבע ל-up() של הפאנל (ציור מחדש)
         change:()=>{if((photoRound(l)<1)!==wh0)rebuild();}}}),wh0=photoRound(l)<1,prTxt=v=>v>=1?'עיגול':v<=0?'ריבוע':'ריבוע מעוגל '+Math.round(v*100)+'%';inp.setAttribute('aria-valuetext',prTxt(photoRound(l)));
@@ -1737,10 +1781,10 @@ const Stickers={id:'stickers',label:'מדבקות',
   panel(){return[
     sec('גודל וצורה',true,
       el('div',{class:'seg'},STICKER_SIZES.map(([t,w,h,s])=>el('button',{type:'button','aria-pressed':String(ST.w===w&&ST.h===h),on:{click:()=>{Object.assign(ST,{w,h,shape:s});rebuild();}}},t+' \u2066'+w+'×'+h+'\u2069'))),
-      shapePicker(ST,'shape',['banner','rounded','rect','circle','oval','heart','star','hex','cloud'],{w:id=>['circle','heart','star','cloud'].includes(id)?ST.h*1.6:ST.w,h:id=>['circle','heart','star','cloud'].includes(id)?ST.h*1.6:ST.h,r:ST.r,
+      shapePicker(ST,'shape',['banner','rounded','rect','wave','circle','oval','heart','star','hex','cloud'],{w:id=>['circle','heart','star','cloud'].includes(id)?ST.h*1.6:ST.w,h:id=>['circle','heart','star','cloud'].includes(id)?ST.h*1.6:ST.h,r:ST.r,
         after:id=>{if(['circle','heart','star','cloud'].includes(id)&&ST.w!==ST.h){const s=Math.max(ST.h,24);ST.w=ST.h=s;}}}),
       num(ST,'w','רוחב (מ"מ)',{min:8,max:180,step:.5}),num(ST,'h','גובה (מ"מ)',{min:8,max:180,step:.5}),
-      ST.shape==='rounded'?rng(ST,'r','עיגול פינות',0,15,.5):null),
+      ST.shape==='rounded'||ST.shape==='wave'?(()=>{const r=rng(ST,'r','עיגול פינות',0,15,.5);const i=r.querySelector('input');i.id='slStR';i.addEventListener('change',()=>rebuild());return slLockRow(r);})():null),
     stickerEditor(),
     sec('רשימת שמות',lines(ST.names).length>0,(()=>{const a=area(ST,'names','שם בכל שורה. כל שם יודפס במספר העותקים שבחרתם','נועה\nאיתי\nמאיה');a.addEventListener('change',()=>rebuild());return a;})(),num(ST,'copies','עותקים לכל שם',{min:1,max:200})),
     kidsSection(),
@@ -2161,7 +2205,7 @@ const BACK_TARGET={get D(){return CD.back;},get w(){return cardDims().w;},get h(
   photoLabel:'תמונה לגב',what:'הגב'};
 function cardDims(){if(CD.type==='war')return{w:CD.war.w,h:CD.war.h,shape:'rounded',r:CD.war.r};if(CD.type==='round')return{w:CD.round.d,h:CD.round.d,shape:'circle',r:0};return{w:CD.rect.w,h:CD.rect.h,shape:'rounded',r:CD.rect.r};}
 function backItem(d,deco){const pts=shapePts(d.shape,d.w,d.h,d.r);return{w:d.w,h:d.h,pts,draw(ctx,pp){drawDeco(ctx,d.shape,d.w,d.h,d.r,deco,pp);
-  (deco.layers||[]).forEach(l=>paintLayer(ctx,l,d,'',(deco.photo||[])[0]||null));}};} // שכבות מהעורך (טקסט/אימוג'י/סמל/תמונה) מעל העיצוב
+  (deco.layers||[]).forEach(l=>paintLayer(ctx,l,d,'',(deco.photo||[])[0]||null,deco.photo));}};} // שכבות מהעורך (טקסט/אימוג'י/סמל/תמונה) מעל העיצוב
 // S-149: מלבן שנכנס כולו בתוך צורת הקלף — כדי שתמונה וכיתוב לא ייחתכו בקו החיתוך (לב, כוכב, פרח, משושה…).
 function ptIn(P,x,y){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
 function rectIn(P,x,y,rw,rh){const n=16;for(let i=0;i<=n;i++){const u=i/n;for(const q of [[x+rw*u,y],[x+rw*u,y+rh],[x,y+rh*u],[x+rw,y+rh*u]])if(!ptIn(P,q[0],q[1]))return false;}return true;}
