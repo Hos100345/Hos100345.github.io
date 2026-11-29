@@ -86,8 +86,9 @@
       if (codes.length === 2) {
         var other = codes[0] === lang ? codes[1] : codes[0];
         w = document.createElement('button'); w.type = 'button';
-        w.lang = other; w.setAttribute('aria-label', LANGS[other].label);
-        w.innerHTML = '<span aria-hidden="true">🌐</span><span class="itz-f">' + LANGS[other].label + '</span><span class="itz-s" aria-hidden="true">' + (SHORT[other] || other.toUpperCase()) + '</span>';
+        /* no aria-label: the accessible name = the visible text (English / EN), as axe label-content-name-mismatch requires */
+        w.lang = other; w.title = LANGS[other].label;
+        w.innerHTML = '<span aria-hidden="true">🌐</span><span class="itz-f">' + LANGS[other].label + '</span><span class="itz-s">' + (SHORT[other] || other.toUpperCase()) + '</span>';
         w.addEventListener('click', function () { setLang(other); });
       } else {
         w = document.createElement('label');
