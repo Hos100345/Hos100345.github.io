@@ -20,13 +20,20 @@
  *
  * WhatsApp: links and window.open to wa.me get the translated text + a Hebrew line for Hoshaya ("לקוח דובר אנגלית").
  * Adding a language = an entry in LANGS + a dictionary js/i18n/<code>-<name>.js. Nothing else.
+ * Until a page has every dictionary in a language, limit it with data-langs (studio: he,en).
  */
 (function () {
   'use strict';
   var LANGS = { he: { label: 'עברית', dir: 'rtl', note: '' },
-                en: { label: 'English', dir: 'ltr', note: 'לקוח דובר אנגלית' } };
+                en: { label: 'English', dir: 'ltr', note: 'לקוח דובר אנגלית' },
+                fr: { label: 'Français', dir: 'ltr', note: 'לקוח דובר צרפתית' },
+                ru: { label: 'Русский', dir: 'ltr', note: 'לקוח דובר רוסית' } };
   var KEY = 'itz.lang';
   var me = document.currentScript;
+  /* data-langs="he,en": a page whose dictionaries exist only for some languages offers only those.
+     A saved choice the page lacks (French on a page with no French yet) shows English, and the saved choice is kept for the other pages. */
+  var only = me && me.getAttribute('data-langs');
+  if (only) { var keep = {}; only.split(/[\s,]+/).forEach(function (c) { if (LANGS[c]) keep[c] = LANGS[c]; }); if (keep.he) LANGS = keep; }
   var base = me ? me.src.replace(/[^\/]*$/, '') : 'js/';
   var ver = me && /[?&]v=([^&]+)/.exec(me.src); ver = ver ? ver[1] : '1';
   var dictNames = ((me && me.getAttribute('data-dicts')) || 'site').split(/[\s,]+/).filter(Boolean);
@@ -34,7 +41,7 @@
   function readLang() {
     var q = /[?&]lang=([a-z]{2})/.exec(location.search);
     if (q && LANGS[q[1]]) { try { localStorage.setItem(KEY, q[1]); } catch (e) {} return q[1]; }
-    try { var s = localStorage.getItem(KEY); if (s && LANGS[s]) return s; } catch (e) {}
+    try { var s = localStorage.getItem(KEY); if (s && LANGS[s]) return s; if (s && s !== 'he' && LANGS.en) return 'en'; } catch (e) {}
     return 'he';
   }
   var lang = readLang();
@@ -74,7 +81,7 @@
     '.itz-lang--float{position:fixed;z-index:9990;bottom:12px;inset-inline-start:12px;background:#fff;color:#1e1b4b;border-color:#c7d2fe;box-shadow:0 2px 10px rgba(0,0,0,.18)}' +
     /* English: the page body becomes LTR even when the page CSS fixes body{direction:rtl} */
     'html[dir=ltr] body{direction:ltr}';
-  var SHORT = { he: 'עב', en: 'EN' };
+  var SHORT = { he: 'עב', en: 'EN', fr: 'FR', ru: 'RU' };
   function picker() {
     if (me && me.getAttribute('data-picker') === 'none') return;
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
@@ -258,6 +265,8 @@
   function waText(t) {
     var heb = HEB.test(t), en = heb ? tr(t, true) : null, note = LANGS[lang].note;
     if (t.indexOf(note) >= 0) return t;
+    /* French/Russian: Hoshaya does not read them — the Hebrew original goes along under the customer's text */
+    if (heb && en && lang !== 'en') return en + '\n\n— — —\n' + t + '\n(' + note + ')';
     return (en || t) + '\n\n(' + note + ')';
   }
   function waUrl(u) {

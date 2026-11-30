@@ -2639,6 +2639,7 @@ function currentLang(){
     if(q==='en'||q==='he'){try{localStorage.setItem('itz.lang',q);localStorage.setItem('dobble_lang',q);}catch(e){}return q;}
     const g=localStorage.getItem('itz.lang');
     if(g==='en'||g==='he')return g;
+    if(g==='fr'||g==='ru')return 'en'; // אין עדיין צרפתית/רוסית במחולל — אנגלית קרובה יותר מעברית
     const s=localStorage.getItem('dobble_lang');
     if(s==='en'||s==='he')return s;
   }catch(e){}
