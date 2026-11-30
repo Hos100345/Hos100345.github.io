@@ -69,5 +69,7 @@ ITZ_I18N.add('en', {
   '➕ עוד עיצוב': '➕ Another design',
   'רק להושעיה. נשלח קישור (וקוד) למייל.': 'For Hoshaya only. A link (and code) will be sent by email.',
   'שליחת קישור': 'Send link',
-  'הקוד מהמייל': 'The code from the email'
+  'הקוד מהמייל': 'The code from the email',
+  "לא הצלחנו לטעון את העיצובים. אין חיבור לשרת — בדקו את האינטרנט ונסו שוב": "We couldn’t load the designs. No connection to the server — check your internet and try again",
+  "🔄 נסו שוב": "🔄 Try again"
 });
