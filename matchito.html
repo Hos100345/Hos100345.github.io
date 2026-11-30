@@ -2631,10 +2631,14 @@ const I18N={
 // ?lang= בכתובת גובר תמיד — כך קישור ששותף נפתח בשפה שבו. אחרת הבחירה
 // האחרונה מהמתג (localStorage). ⛔ אין זיהוי שפת דפדפן — לקוחה ישראלית עם
 // דפדפן באנגלית תקבל אנגלית בלי שביקשה.
+// שפה אחת לכל האתר: 'itz.lang' הוא המפתח של js/i18n.js (החנות, הסטודיו, דפי השיווק) —
+// בחירה באחד מהם חלה גם כאן ולהפך. 'dobble_lang' נשאר רק לקריאה של בחירה ישנה.
 function currentLang(){
   try{
     const q=new URLSearchParams(location.search).get('lang');
-    if(q==='en'||q==='he')return q;
+    if(q==='en'||q==='he'){try{localStorage.setItem('itz.lang',q);localStorage.setItem('dobble_lang',q);}catch(e){}return q;}
+    const g=localStorage.getItem('itz.lang');
+    if(g==='en'||g==='he')return g;
     const s=localStorage.getItem('dobble_lang');
     if(s==='en'||s==='he')return s;
   }catch(e){}
@@ -4303,7 +4307,7 @@ applyI18n();
 document.getElementById('btn-lang').addEventListener('click',()=>{
   const next=(LANG==='en')?'he':'en';
   if(S.assets.length>0&&!confirm(t('lang.switchConfirm')))return;
-  try{localStorage.setItem('dobble_lang',next);}catch(e){}
+  try{localStorage.setItem('dobble_lang',next);localStorage.setItem('itz.lang',next);}catch(e){}
   const url=new URL(location.href);
   url.searchParams.set('lang',next);
   location.href=url.toString();
