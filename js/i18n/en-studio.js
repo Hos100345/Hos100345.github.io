@@ -1207,7 +1207,9 @@ ITZ_I18N.add('en', {
   'עוגה': 'Cake', 'כדור קונפטי': 'Confetti ball', 'חנוכייה': 'Hanukkah menorah', 'מגן דוד': 'Star of David', 'יונה': 'Dove',
   'כוכב זוהר': 'Glowing star', 'עיגול כחול': 'Blue circle', 'קשר': 'Knot', 'קשת': 'Rainbow', 'חמנייה': 'Sunflower',
   'נחש': 'Snake', 'סולם': 'Ladder', 'מגלשה': 'Slide', 'קובייה': 'Die', 'מנורת המקדש': 'Temple menorah', 'שופר': 'Shofar',
-  'כינור': 'Harp', 'רימון': 'Pomegranate', 'כד שמן': 'Oil jug', 'ענבים': 'Grapes', 'שער העיר': 'City gate'
+  'כינור': 'Harp', 'רימון': 'Pomegranate', 'כד שמן': 'Oil jug', 'ענבים': 'Grapes', 'שער העיר': 'City gate',
+  "גלילה שמאלה": "Scroll left",
+  "גלילה ימינה": "Scroll right"
 });
 
 /* Text that lives in CSS (content:) — replaced only in English, since this file loads only then */
