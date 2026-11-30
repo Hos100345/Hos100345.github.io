@@ -177,6 +177,12 @@ ITZ_I18N.add('en', {
   'תמונה מעור עם מעמד': 'Leather photo with stand',
   'משקל זכוכית דיגיטלי': 'Digital glass scale',
   'סינר סובלימציה': 'Sublimation apron',
+'סינר סגול עם כיס להדפסה': 'Purple apron with a printable pocket',
+'סינר מבוגר': 'Adult apron',
+'סינר ילדים': 'Kids apron',
+'הדפסה על כל הסינר · 58×79 ס״מ': 'Printed on the whole apron · 58×79 cm',
+'הדפסה על כל הסינר · 34×45 ס״מ': 'Printed on the whole apron · 34×45 cm',
+'הדפסה על הכיס הלבן 18×25.5 ס״מ': 'Printed on the white pocket, 18×25.5 cm',
   'ראנר שולחן פשתן': 'Linen table runner',
   'שטיחון כניסה': 'Doormat',
 

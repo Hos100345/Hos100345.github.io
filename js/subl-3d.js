@@ -64,7 +64,9 @@
     '8381': { kind: 'panel', name: 'מגנט עץ 10×15', w: 100, h: 150, t: 3, mat: 'wood', edge: '#E9E2D2', gloss: .5, radius: .02 },
     '8609': { kind: 'panel', name: 'תמונה מעור עם מעמד', w: 200, h: 250, bw: 210, bh: 260, t: 8, mat: 'leather', edge: '#F3F1EC', stand: 'easel', radius: .05 },
     '9608': { kind: 'panel', name: 'משקל זכוכית דיגיטלי', w: 260, h: 260, bw: 280, bh: 280, t: 22, mat: 'glass', radius: .06, stand: 'feet', display: true, spin: 'full', tilt: -1.0 },
-    '7603': { kind: 'apron', name: 'סינר סובלימציה', w: 570, h: 777 },
+    'apron-p': { kind: 'photo', key: 'apron-purple', w: 180, h: 255 }, // S-226 סינר סגול — מדפיסים רק על הכיס הלבן
+    '7602': { kind: 'photo', key: 'apron-kid', w: 330, h: 440 }, // S-226 סינר ילדים — הצילום האמיתי
+    '7603': { kind: 'photo', key: 'apron', w: 570, h: 777 }, // S-226: הצילום האמיתי במקום המודל המצויר
     '7410-17': { kind: 'panel', name: 'ראנר שולחן פשתן', w: 1200, h: 320, t: 2.5, mat: 'fabric', fabric: 'linen', base: '#EFE8DA', edge: '#EFE8DA', radius: .005, spin: 'sway', tilt: -.5 },
     '7413': { kind: 'doormat', name: 'שטיחון כניסה', w: 560, h: 250 },
     '6442': { kind: 'glass', name: 'זכוכית עם מעמד יהלום', w: 180, h: 130 },
