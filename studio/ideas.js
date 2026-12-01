@@ -87,13 +87,13 @@ async function addBlob(pid,b,name,extra){
       const ti=SB.layers.findIndex(q=>q.k==='text'&&q!==L);if(ti>=0&&SB.layers.indexOf(L)>ti){SB.layers=SB.layers.filter(o=>o!==L);SB.layers.splice(ti,0,L);} // מתחת לכיתובים
       if(SGE)SGE.sel=L.id;}}
   toastDone();rebuild();toast('✓ התמונה '+(isMug(pid)?'על הספל':'על המתנה')+' — אפשר להזיז, להגדיל ולהוסיף כיתוב');return true;}
-// ── S-229: 💬 יועץ מתנות (שלב 2) — Edge Function gift-ideas. בינתיים רק למנהל ולמי שיש לו קוד של עורך הפרסומת (AD_CODE) ──
-const aiOk=()=>!!(isAdmin||AD_CODE);
+// ── S-229: 💬 יועץ מתנות (שלב 2) — Edge Function gift-ideas. פתוח לכל הלקוחות (הושעיה 1/12); ההגבלות בשרת: 3 ציורים ביום ללקוח ──
+const aiOk=()=>true;
 const AIST={hist:[],res:null,gen:{},busy:false};
 async function giftCall(body){const h={'Content-Type':'application/json',apikey:SB_KEY};
-  if(isAdmin){const {data}=await sb.auth.getSession(),tok=data&&data.session&&data.session.access_token;if(!tok)throw new Error('צריך להיכנס כמנהל');h.Authorization='Bearer '+tok;}
-  else body=Object.assign({},body,{code:AD_CODE});
-  const r=await withTimeout(fetch(SB_URL+'/functions/v1/gift-ideas',{method:'POST',headers:h,body:JSON.stringify(body)}),60000,'timeout');
+  if(isAdmin&&sb){const {data}=await sb.auth.getSession(),tok=data&&data.session&&data.session.access_token;if(tok)h.Authorization='Bearer '+tok;}
+  else if(AD_CODE)body=Object.assign({},body,{code:AD_CODE});
+  const r=await withTimeout(fetch(SB_URL+'/functions/v1/gift-ideas',{method:'POST',headers:h,body:JSON.stringify(body)}),body.action==='image'?130000:60000,'timeout');
   const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(j.error||('שגיאה '+r.status));return j;}
 function addCaption(pid,t,L){t=String(t).slice(0,120);
   if(isMug(pid)){mgSnap();const T=mgTexts();L=L||T.find(o=>!o.text);
@@ -120,7 +120,7 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
   // לשוניות
   const tabs=el('div',{class:'seg idtabs',role:'tablist'}),body=el('div',{class:'idbody','aria-live':'polite'});
   const tabBtn=(id,t)=>el('button',{type:'button',role:'tab','aria-selected':String(ST.tab===id),'aria-pressed':String(ST.tab===id),on:{click:()=>{ST.tab=id;tabs.querySelectorAll('button').forEach(b=>{const on=b.dataset.t===id;b.setAttribute('aria-selected',String(on));b.setAttribute('aria-pressed',String(on));});paint();}},'data-t':id},t);
-  tabs.append(tabBtn('des','🖼️ עיצובים'),tabBtn('cap','✍️ כיתובים'),aiOk()?tabBtn('ai',(isAdmin?'🔒 ':'')+'💬 ספרו לנו'):null);if(ST.tab==='ai'&&!aiOk())ST.tab='des';
+  tabs.append(tabBtn('des','🖼️ עיצובים'),tabBtn('cap','✍️ כיתובים'),aiOk()?tabBtn('ai','💬 ספרו לנו'):null);if(ST.tab==='ai'&&!aiOk())ST.tab='des';
   // תצוגה גדולה של עיצוב
   const pv=el('div',{class:'idprev',hidden:''});let pvIt=null;
   let pvY=0;const back=()=>{pv.hidden=true;main.hidden=false;pv.parentElement.scrollTop=pvY;const b=pvIt&&body.querySelector(`[data-id="${pvIt.id}"]`);if(b)b.focus({preventScroll:true});};
@@ -164,7 +164,7 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
     body.append(tops,list);}
   // 💬 ספרו לנו — שיחה קצרה עם היועץ: עיצובים מהספרייה + כיתובים חדשים + תמונות חדשות
   function paintAI(){const capItem=t=>el('button',{type:'button',style:`font-family:"${font}",sans-serif`,on:{click:()=>{addCaption(pid,t,L);close();}}},t);
-    body.append(el('p',{class:'hint'},'ספרו לנו למי המתנה: מי זה, מה הוא או היא אוהבים, לאיזה אירוע. נמצא עיצובים מתאימים, נמציא כיתובים ונצייר תמונות חדשות.'));
+    body.append(el('p',{class:'hint'},'ספרו לנו למי המתנה: מי זה, מה הוא או היא אוהבים, לאיזה אירוע. נמצא עיצובים מתאימים, נמציא כיתובים ונצייר תמונות חדשות (עד 3 ביום).'));
     AIST.hist.forEach(t=>body.append(el('p',{class:'idmsg'},t)));
     const R=AIST.res;
     if(R){if(R.say||R.ask)body.append(el('p',{class:'idsay'},'💡 '+[R.say,R.ask].filter(Boolean).join(' ')));
@@ -193,8 +193,9 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
         box.append(el('div',{class:'idbig'},el('img',{src:url,alt:g.he})),el('div',{class:'inline idgenb'},put,mk('🔄 תמונה אחרת')));}
       else box.append(el('div',{class:'inline idgenb'},mk('🎨 תציירו לי')));};
     const mk=t=>{const b=el('button',{type:'button',class:'btn ghost',on:{click:async()=>{b.disabled=true;b.textContent='⏳ מצייר… (עד דקה)';
-      try{const j=await adCall({action:'generate',task:'image_from_text',prompt:g.prompt,aspect:'1:1',for_code:''});if(!j.image)throw new Error('לא חזרה תמונה');AIST.gen[k]=j.image;aiTrack('idea-ai-img',pid+' · '+g.he);show();}
-      catch(e){toast('⚠ הציור נכשל: '+e.message);b.disabled=false;b.textContent=t;}}}},t);return b;};
+      try{const j=await giftCall({action:'image',req_id:AIST.res&&AIST.res.req_id,idx:k});if(!j.image)throw new Error('לא חזרה תמונה');AIST.gen[k]=j.image;aiTrack('idea-ai-img',pid+' · '+g.he);show();
+        if(j.left!=null)toast(j.left>0?'🎨 אפשר לצייר עוד '+j.left+' היום':'🎨 זו התמונה האחרונה שאפשר לצייר היום');}
+      catch(e){toast('⚠ '+(e.message==='timeout'?'הציור לקח יותר מדי זמן — נסו שוב':e.message));b.disabled=false;b.textContent=t;}}}},t);return b;};
     show();return box;}
   const main=el('div',{class:'idmain'},
     el('p',{class:'hint'},'בוחרים עיצוב מוכן או כיתוב — והוא נכנס למוצר. אחר כך אפשר לשנות הכול.'),
