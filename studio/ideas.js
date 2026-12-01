@@ -67,24 +67,34 @@ function rank(items,q,pid){const pc=prodCat(pid);
 // ── מוסיפים למוצר ──
 const isMug=pid=>pid==='mug';
 async function addDesign(pid,it,btn){
-  const O=isMug(pid)?MG:SB,max=isMug(pid)?MG_MAXIMG:SG_MAXIMG,nm=isMug(pid)?'בספל':'במתנה';
-  if((O.img||[]).length>=max){toast(nm+' כבר יש '+max+' תמונות — מוחקים אחת ואז בוחרים שוב');return false;}
   if(btn)btn.disabled=true;toastStay('⏳ מביא את העיצוב…');
-  try{const r=await withTimeout(fetch(it.url),30000,'timeout');if(!r.ok)throw new Error('http '+r.status);const b=await r.blob();
-    const out=await readImages([new File([b],'design.'+(((b.type||'').split('/')[1])||'jpg'),{type:b.type||'image/jpeg'})],1,2400);
-    if(!out.length)return false;const f=out[0];f.name=niceTitle(it.title);f.libId=it.id;
-    if(isMug(pid)){mgEnsure();mgSnap();MG.img=(MG.img||[]).concat([f]);mgEnsure();
-      const L=MG.layers.find(o=>o.src===phId(f)),M=mugType();
-      if(L){const a=natW(f.img)/natH(f.img);Object.assign(L,{x:MUG_W/2,y:M.ph/2,w:Math.min(MUG_W,M.ph*a)*.96,rot:0});if(MGE)MGE.sel=L.id;}}
-    else{sgEnsure();sgSnap();SB.img=(SB.img||[]).concat([f]);sgEnsure();
-      const L=SB.layers.find(o=>o.src===phId(f)),M=subItem();
-      if(L){const a=natW(f.img)/natH(f.img);Object.assign(L,{x:SGW()/2,y:M.h/2,w:Math.min(SGW(),M.h*a)*.96,rot:0});
-        const ti=SB.layers.findIndex(q=>q.k==='text'&&q!==L);if(ti>=0&&SB.layers.indexOf(L)>ti){SB.layers=SB.layers.filter(o=>o!==L);SB.layers.splice(ti,0,L);} // מתחת לכיתובים
-        if(SGE)SGE.sel=L.id;}}
-    toastDone();rebuild();aiTrack('idea-design',pid+' · '+(it.title||it.id));
-    toast('✓ העיצוב '+(isMug(pid)?'על הספל':'על המתנה')+' — אפשר להזיז, להגדיל ולהוסיף כיתוב');return true;}
+  try{const r=await withTimeout(fetch(it.url),30000,'timeout');if(!r.ok)throw new Error('http '+r.status);
+    const ok=await addBlob(pid,await r.blob(),niceTitle(it.title),{libId:it.id});if(ok)aiTrack('idea-design',pid+' · '+(it.title||it.id));return ok;}
   catch(e){toastDone();toast('⚠ לא הצלחתי להביא את העיצוב — בדקו את האינטרנט ונסו שוב');console.warn('idea design',e);return false;}
   finally{if(btn)btn.disabled=false;}}
+// תמונה (blob) → שכבה שלמה במרכז המוצר, מתחת לכיתובים. משותף לעיצוב מהספרייה ולתמונה שנוצרה ב-AI
+async function addBlob(pid,b,name,extra){
+  const O=isMug(pid)?MG:SB,max=isMug(pid)?MG_MAXIMG:SG_MAXIMG,nm=isMug(pid)?'בספל':'במתנה';
+  if((O.img||[]).length>=max){toastDone();toast(nm+' כבר יש '+max+' תמונות — מוחקים אחת ואז בוחרים שוב');return false;}
+  const out=await readImages([new File([b],'design.'+(((b.type||'').split('/')[1])||'jpg'),{type:b.type||'image/jpeg'})],1,2400);
+  if(!out.length)return false;const f=Object.assign(out[0],{name},extra||{});
+  if(isMug(pid)){mgEnsure();mgSnap();MG.img=(MG.img||[]).concat([f]);mgEnsure();
+    const L=MG.layers.find(o=>o.src===phId(f)),M=mugType();
+    if(L){const a=natW(f.img)/natH(f.img);Object.assign(L,{x:MUG_W/2,y:M.ph/2,w:Math.min(MUG_W,M.ph*a)*.96,rot:0});if(MGE)MGE.sel=L.id;}}
+  else{sgEnsure();sgSnap();SB.img=(SB.img||[]).concat([f]);sgEnsure();
+    const L=SB.layers.find(o=>o.src===phId(f)),M=subItem();
+    if(L){const a=natW(f.img)/natH(f.img);Object.assign(L,{x:SGW()/2,y:M.h/2,w:Math.min(SGW(),M.h*a)*.96,rot:0});
+      const ti=SB.layers.findIndex(q=>q.k==='text'&&q!==L);if(ti>=0&&SB.layers.indexOf(L)>ti){SB.layers=SB.layers.filter(o=>o!==L);SB.layers.splice(ti,0,L);} // מתחת לכיתובים
+      if(SGE)SGE.sel=L.id;}}
+  toastDone();rebuild();toast('✓ התמונה '+(isMug(pid)?'על הספל':'על המתנה')+' — אפשר להזיז, להגדיל ולהוסיף כיתוב');return true;}
+// ── S-229: 💬 יועץ מתנות (שלב 2) — Edge Function gift-ideas. פתוח לכל הלקוחות (הושעיה 1/12); ההגבלות בשרת: 3 ציורים ביום ללקוח ──
+const aiOk=()=>true;
+const AIST={hist:[],res:null,gen:{},busy:false};
+async function giftCall(body){const h={'Content-Type':'application/json',apikey:SB_KEY};
+  if(isAdmin&&sb){const {data}=await sb.auth.getSession(),tok=data&&data.session&&data.session.access_token;if(tok)h.Authorization='Bearer '+tok;}
+  else if(AD_CODE)body=Object.assign({},body,{code:AD_CODE});
+  const r=await withTimeout(fetch(SB_URL+'/functions/v1/gift-ideas',{method:'POST',headers:h,body:JSON.stringify(body)}),body.action==='image'?130000:60000,'timeout');
+  const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(j.error||('שגיאה '+r.status));return j;}
 function addCaption(pid,t,L){t=String(t).slice(0,120);
   if(isMug(pid)){mgSnap();const T=mgTexts();L=L||T.find(o=>!o.text);
     if(!L){const M=mugType();L=mgNewText(t);if(T.some(o=>Math.abs(o.y-L.y)<M.ph*.15))L.y=M.ph*.2;MG.layers.push(L);}else L.text=t;if(MGE)MGE.sel=L.id;}
@@ -106,10 +116,11 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
   function drawWho(){whoRow.innerHTML='';
     [{t:'',ic:'✨',l:'הכול'}].concat(WHO).forEach(W=>whoRow.append(el('button',{type:'button','aria-pressed':String(ST.who===W.t&&!(W.t===''&&ST.typed.trim())),
       on:{click:()=>{ST.who=W.t;ST.typed='';inp.value='';drawWho();paint();}}},W.ic+' '+(W.l||W.t))));}
+  const whoBox=el('div',{class:'idwhobox'},el('p',{class:'idq'},'🎁 למי המתנה?'),whoRow,inp);
   // לשוניות
   const tabs=el('div',{class:'seg idtabs',role:'tablist'}),body=el('div',{class:'idbody','aria-live':'polite'});
   const tabBtn=(id,t)=>el('button',{type:'button',role:'tab','aria-selected':String(ST.tab===id),'aria-pressed':String(ST.tab===id),on:{click:()=>{ST.tab=id;tabs.querySelectorAll('button').forEach(b=>{const on=b.dataset.t===id;b.setAttribute('aria-selected',String(on));b.setAttribute('aria-pressed',String(on));});paint();}},'data-t':id},t);
-  tabs.append(tabBtn('des','🖼️ עיצובים מוכנים'),tabBtn('cap','✍️ כיתובים'));
+  tabs.append(tabBtn('des','🖼️ עיצובים'),tabBtn('cap','✍️ כיתובים'),aiOk()?tabBtn('ai','💬 ספרו לנו'):null);if(ST.tab==='ai'&&!aiOk())ST.tab='des';
   // תצוגה גדולה של עיצוב
   const pv=el('div',{class:'idprev',hidden:''});let pvIt=null;
   let pvY=0;const back=()=>{pv.hidden=true;main.hidden=false;pv.parentElement.scrollTop=pvY;const b=pvIt&&body.querySelector(`[data-id="${pvIt.id}"]`);if(b)b.focus({preventScroll:true});};
@@ -120,16 +131,17 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
       el('p',{class:'hint'},'אחרי שהעיצוב על המוצר אפשר להזיז, להגדיל, להוסיף תמונה שלכם או לשנות את הכיתוב.'));
     const sc=pv.parentElement;pvY=sc.scrollTop;main.hidden=true;pv.hidden=false;sc.scrollTop=0;go.focus({preventScroll:true});}
   // ציור התוכן
+  const grid=list=>el('ul',{class:'idgrid'},...list.map(({it})=>el('li',{},el('button',{type:'button','data-id':it.id,'aria-label':niceTitle(it.title),on:{click:()=>preview(it)}},
+    el('span',{class:'ph'},(()=>{const i=el('img',{src:it.thumb||it.url,alt:'',loading:'lazy',decoding:'async'});i.onerror=()=>{if(it.url&&i.src!==it.url)i.src=it.url;};return i;})()),
+    el('span',{class:'tt'},niceTitle(it.title))))));
   let seq=0;
-  function paint(){const q=query(ST.who,ST.typed),my=++seq;body.innerHTML='';
+  function paint(){const q=query(ST.who,ST.typed),my=++seq;body.innerHTML='';whoBox.hidden=ST.tab==='ai';
     if(ST.tab==='cap')return paintCaps(q);
+    if(ST.tab==='ai')return paintAI();
     body.append(el('p',{class:'hint'},'⏳ טוען עיצובים…'));
     libLoad().then(items=>{if(my!==seq)return;body.innerHTML='';
       if(!items.length){body.append(el('p',{class:'hint'},'עוד אין עיצובים בספרייה.'));return;}
       const R=rank(items,q,pid),hits=R.filter(x=>x.hit),rest=R.filter(x=>!x.hit);
-      const grid=list=>el('ul',{class:'idgrid'},...list.map(({it})=>el('li',{},el('button',{type:'button','data-id':it.id,'aria-label':niceTitle(it.title),on:{click:()=>preview(it)}},
-        el('span',{class:'ph'},(()=>{const i=el('img',{src:it.thumb||it.url,alt:'',loading:'lazy',decoding:'async'});i.onerror=()=>{if(it.url&&i.src!==it.url)i.src=it.url;};return i;})()),
-        el('span',{class:'tt'},niceTitle(it.title))))));
       if(q.any){body.append(el('p',{class:'idsum'},hits.length?'✨ '+hits.length+' עיצובים שמתאימים במיוחד':'לא מצאתי עיצוב מתויג למילה הזו — הנה כל העיצובים. אפשר גם לעבור ל"✍️ כיתובים".'));
         if(hits.length){body.append(grid(hits),el('p',{class:'idsum'},'עוד עיצובים'));}}
       body.append(grid(q.any&&hits.length?rest:R));
@@ -150,9 +162,44 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
     CAP.forEach(c=>tops.append(el('button',{type:'button','aria-pressed':String(c.id===ST.topic),on:{click:()=>{ST.topic=c.id;paint();}}},c.t)));
     const c=CAP.find(c=>c.id===ST.topic);if(c)list.append(...c.items.map(clean).map(item));
     body.append(tops,list);}
+  // 💬 ספרו לנו — שיחה קצרה עם היועץ: עיצובים מהספרייה + כיתובים חדשים + תמונות חדשות
+  function paintAI(){const capItem=t=>el('button',{type:'button',style:`font-family:"${font}",sans-serif`,on:{click:()=>{addCaption(pid,t,L);close();}}},t);
+    body.append(el('p',{class:'hint'},'ספרו לנו למי המתנה: מי זה, מה הוא או היא אוהבים, לאיזה אירוע. נמצא עיצובים מתאימים, נמציא כיתובים ונצייר תמונות חדשות (עד 3 ביום).'));
+    AIST.hist.forEach(t=>body.append(el('p',{class:'idmsg'},t)));
+    const R=AIST.res;
+    if(R){if(R.say||R.ask)body.append(el('p',{class:'idsay'},'💡 '+[R.say,R.ask].filter(Boolean).join(' ')));
+      if(R.ids&&R.ids.length){const box=el('div',{class:'idbody'},el('p',{class:'hint'},'⏳ טוען עיצובים…'));body.append(el('p',{class:'idsum'},'🖼️ עיצובים מוכנים שמתאימים'),box);
+        libLoad().then(items=>{box.innerHTML='';const pick=R.ids.map(id=>items.find(x=>x.id===id)).filter(Boolean).map(it=>({it}));
+          box.append(pick.length?grid(pick):el('p',{class:'hint'},'העיצובים לא נטענו — נסו שוב.'));}).catch(()=>{box.innerHTML='';box.append(el('p',{class:'hint'},'⚠ העיצובים לא נטענו — בדקו את האינטרנט.'));});}
+      if(R.captions&&R.captions.length)body.append(el('p',{class:'idsum'},'✍️ כיתובים חדשים בשבילכם'),el('div',{class:'caplist'},...R.captions.map(capItem)));
+      if(R.images&&R.images.length){body.append(el('p',{class:'idsum'},'🎨 תמונות חדשות שאפשר לצייר'));
+        R.images.forEach((g,k)=>body.append(genCard(g,k)));}}
+    const ta=el('textarea',{class:'idtyped idask',rows:3,maxlength:500,placeholder:AIST.hist.length?'רוצים לדייק? למשל: היא אוהבת חתולים, משהו מצחיק יותר…':'למשל: לסבתא שלי בת 80, אוהבת לגדל עגבניות ולאפות עוגות',
+      'aria-label':'למי המתנה — ספרו במילים'});
+    const go=el('button',{type:'button',class:'btn gold shbig',on:{click:send}},AIST.hist.length?'✨ עוד רעיונות':'✨ תמצאו לי רעיונות');
+    async function send(){const t=ta.value.trim();if(!t){ta.focus();return;}if(AIST.busy)return;AIST.busy=true;go.disabled=true;go.textContent='⏳ חושב…';
+      try{const j=await giftCall({action:'suggest',text:t,history:AIST.hist,product:isMug(pid)?'ספל':subItem().name});AIST.hist.push(t);AIST.res=j;AIST.gen={};aiTrack('idea-ai',pid+' · '+t);paint();body.parentElement&&(m.querySelector('.obody').scrollTop=0);}
+      catch(e){toast('⚠ '+(e.message==='timeout'?'היועץ לא ענה בזמן — נסו שוב':e.message));go.disabled=false;go.textContent='✨ נסו שוב';}
+      finally{AIST.busy=false;}}
+    ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))send();});
+    body.append(ta,go);
+    if(AIST.hist.length)body.append(el('button',{type:'button',class:'btn ghost',on:{click:()=>{AIST.hist=[];AIST.res=null;AIST.gen={};paint();}}},'🔄 להתחיל מחדש'));
+    if(!R)setTimeout(()=>ta.focus({preventScroll:true}),50);}
+  // תמונה חדשה: תיאור → "צרו" → ai-image (generate) → תצוגה → על המוצר
+  function genCard(g,k){const box=el('div',{class:'idgen'},el('p',{},g.he));
+    const show=()=>{const url=AIST.gen[k];box.querySelectorAll('.idbig,.idgenb').forEach(n=>n.remove());
+      if(url){const put=el('button',{type:'button',class:'btn gold',on:{click:async()=>{put.disabled=true;toastStay('⏳ שם את התמונה…');
+          try{const b=await (await fetch(url)).blob();if(await addBlob(pid,b,g.he.slice(0,40),{aiSrc:[g.prompt]}))close();}catch(e){toastDone();toast('⚠ לא הצלחתי לשים את התמונה');}finally{put.disabled=false;}}}},isMug(pid)?'✅ לשים על הספל':'✅ לשים על המתנה');
+        box.append(el('div',{class:'idbig'},el('img',{src:url,alt:g.he})),el('div',{class:'inline idgenb'},put,mk('🔄 תמונה אחרת')));}
+      else box.append(el('div',{class:'inline idgenb'},mk('🎨 תציירו לי')));};
+    const mk=t=>{const b=el('button',{type:'button',class:'btn ghost',on:{click:async()=>{b.disabled=true;b.textContent='⏳ מצייר… (עד דקה)';
+      try{const j=await giftCall({action:'image',req_id:AIST.res&&AIST.res.req_id,idx:k});if(!j.image)throw new Error('לא חזרה תמונה');AIST.gen[k]=j.image;aiTrack('idea-ai-img',pid+' · '+g.he);show();
+        if(j.left!=null)toast(j.left>0?'🎨 אפשר לצייר עוד '+j.left+' היום':'🎨 זו התמונה האחרונה שאפשר לצייר היום');}
+      catch(e){toast('⚠ '+(e.message==='timeout'?'הציור לקח יותר מדי זמן — נסו שוב':e.message));b.disabled=false;b.textContent=t;}}}},t);return b;};
+    show();return box;}
   const main=el('div',{class:'idmain'},
     el('p',{class:'hint'},'בוחרים עיצוב מוכן או כיתוב — והוא נכנס למוצר. אחר כך אפשר לשנות הכול.'),
-    el('p',{class:'idq'},'🎁 למי המתנה?'),whoRow,inp,tabs,body);
+    whoBox,tabs,body);
   const m=el('div',{class:'fmodal',id:'ideaModal',style:'z-index:70',role:'dialog','aria-modal':'true','aria-label':'רעיונות מוכנים'},el('div',{class:'fsheet idsheet'},
     el('div',{class:'fhead'},el('h2',{},'💡 רעיונות מוכנים'),el('span',{style:'flex:1'}),el('button',{type:'button','aria-label':'סגירה',on:{click:close}},'✕')),
     el('div',{class:'obody'},main,pv)));
