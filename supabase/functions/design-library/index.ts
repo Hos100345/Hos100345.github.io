@@ -153,8 +153,13 @@ async function isAdmin(db: any, req: Request, env: (k: string) => string | undef
   if (!jwt || jwt.split(".").length !== 3) return false;
   const res = await db.auth.getUser(jwt).catch(() => null);
   const email = res?.data?.user?.email;
+  if (!email) return false;
+  const em = String(email).toLowerCase();
   const admins = (env("ADMIN_EMAILS") || "hoshaya@gmail.com").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
-  return !!email && admins.includes(String(email).toLowerCase());
+  if (admins.includes(em)) return true;
+  // W-83: מנהלי ספרייה בלבד (לא מנהלי האתר כולו) — טבלה design_library_admins, service_role בלבד
+  const { data } = await db.from("design_library_admins").select("email").eq("email", em).maybeSingle();
+  return !!data;
 }
 
 // ════════════════════════════════════════════════════════════════════
