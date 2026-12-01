@@ -10,7 +10,7 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 export const BUCKET = "design-library";
-export const CATS = ["כוסות", "מזוזות", "תמונות", "מחזיקי מפתחות", "אחר"];
+export const CATS = ["כוסות", "מזוזות", "תמונות", "מחזיקי מפתחות", "אחר", "קטלוג"]; // "קטלוג" — כבר חי בשרת (גרסה 3), מסונכרן לגיט ב-W-84
 export const LIMITS = { uploadsPerCodeHour: 30, uploadsPerDay: 300, ratesPerHour: 60, badCodes15m: 20, tagsPerHour: 300 };
 export const MAX_IMAGE = 10 * 1024 * 1024;
 const MAX_BODY = 29 * 1024 * 1024; // שתי תמונות של 10MB ב-base64 (+33%)
@@ -157,7 +157,7 @@ async function isAdmin(db: any, req: Request, env: (k: string) => string | undef
   const em = String(email).toLowerCase();
   const admins = (env("ADMIN_EMAILS") || "hoshaya@gmail.com").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
   if (admins.includes(em)) return true;
-  // W-83: מנהלי ספרייה בלבד (לא מנהלי האתר כולו) — טבלה design_library_admins, service_role בלבד
+  // W-84: מנהלי ספרייה בלבד (לא מנהלי האתר כולו) — טבלה design_library_admins, service_role בלבד
   const { data } = await db.from("design_library_admins").select("email").eq("email", em).maybeSingle();
   return !!data;
 }

@@ -772,7 +772,7 @@ function initAdmin(){
     // מנויי המחולל באותו דומיין מחוברים גם הם ל-Supabase — שואלים את השרת רק כשהמייל ברשימת המנהלים (ההרשאה האמיתית בשרת)
     var em=(session&&session.user&&session.user.email||'').toLowerCase(),list=(CFG.adminEmails||[]).map(function(x){return String(x).toLowerCase();});
     var was=false;try{was=localStorage.getItem('dl_admin')===em;}catch(e){}
-    // W-83: מנהלת ספרייה שלא ברשימה הכללית — בודקים גם כשחזרה מקישור כניסה או כשכבר אושרה במכשיר הזה
+    // W-84: מנהלת ספרייה שלא ברשימה הכללית — בודקים גם כשחזרה מקישור כניסה או כשכבר אושרה במכשיר הזה
     if(session&&(!list.length||list.indexOf(em)>=0||was||/access_token=|[?&]code=/.test(location.hash+location.search)))checkAdmin(false);
   }).catch(function(){});
 }

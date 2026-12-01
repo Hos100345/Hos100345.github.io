@@ -1,4 +1,4 @@
--- W-83: מנהלי ספרייה בלבד — אישור/דחייה/מחיקה/קוד שותף בספריית העיצובים, בלי שום הרשאה אחרת באתר.
+-- W-84: מנהלי ספרייה בלבד — אישור/דחייה/מחיקה/קוד שותף בספריית העיצובים, בלי שום הרשאה אחרת באתר.
 -- design-library בודקת: ADMIN_EMAILS (מנהל האתר) או שורה כאן. service_role בלבד (אין policy) — המיילים לא בריפו הציבורי.
 -- הוספה:  insert into public.design_library_admins (email, note) values (lower('name@example.com'), 'שם');
 -- הסרה:   delete from public.design_library_admins where email = lower('name@example.com');
