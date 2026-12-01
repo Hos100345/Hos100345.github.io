@@ -536,7 +536,8 @@
         if (i < 0 || it.indexOf('shirt-glb') >= 0) return; it.splice(i + 1, 0, 'shirt-glb'); nm.splice(i + 1, 0, '👕 חולצה (קובץ מוכן)'); lk.splice(i + 1, 0, lk[i] || '');
         st.setAttribute('data-items', it.join(',')); st.setAttribute('data-names', nm.join(',')); st.setAttribute('data-links', lk.join(',')); });
     }).catch(function () {});
-    var start = function (st) { if (!st._s3d) { st._s3d = 1; mount(st); } };
+    // W-83: מחכים לרשימת המוצרים הכבויים (js/products-off.js, עד 2.5 שנ׳) — כדי שמוצר כבוי לא יסתובב בקרוסלה
+    var start = function (st) { if (!st._s3d) { st._s3d = 1; (window.SITE_PRODUCTS_READY || Promise.resolve()).then(function () { mount(st); }); } };
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { start(e.target); io.unobserve(e.target); } }); });
       stages.forEach(function (s) { io.observe(s); });

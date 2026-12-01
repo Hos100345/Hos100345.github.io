@@ -216,6 +216,7 @@
 | `js/print-fit.js` | `games/index.html` (דף המוצר, `js/zikit-products.js`), `studio/index.html` (`subl-3d.js` סוג `photo`; נטען עצל מ-`loadSubl3d`) | שטחי ההדפסה של 27 המתנות מזיקית וההלבשה בקוד. בשני הדפים: ההדפסה יושבת בשטח הנכון, לא גולשת מחוץ לגוף המוצר, ספלים/בקבוקים עוטפים חזית בלבד · ⛔ שינוי = להעלות `?v=` **בשני הדפים** (`games/index.html` + `loadSubl3d` בסטודיו) |
 | `js/i18n.js` + `js/i18n/en-*.js` (W-77) | **עיצובישי בלבד:** `studio/index.html` (W-79, `site,store,studio`), `store/index.html`, `store/hebrew.html`, `card-games.html`, `hanukkah.html`, `library/index.html`, `matchito-info.html` (מפנה ל-`one-match.html`), `one-match.html` (נטען כ-`js/i18n.js?v=N` או `../js/…`). ⛔ **אסור** לטעון אותו באתר הבלונים או ב-`mikdash/` | עברית: אין שינוי מלבד כפתור השפה (צילום מול `main` עם הכפתור מוסתר = זהה) · `?lang=en`: הדף LTR, אין מחרוזת עברית פרט לתוכן לקוח (`ITZ_I18N.missing` ריק), וואטסאפ = טקסט באנגלית + שורת "לקוח דובר אנגלית" · מעבר חזרה לעברית בכפתור · ⛔ שינוי = להעלות `?v=` **בכל הדפים ברשימה** (גרסת המילונים = גרסת `i18n.js`) |
 
+| `js/products-off.js` (W-83) | `store/index.html`, `card-games.html`, `library/index.html` (נטען כסקריפט רגיל **לפני** `share-link.js` ולפני סקריפטי `defer`) | מוצר כבוי ב-`site_products`: הכרטיס/הקישור נעלם, נעלם גם מבמת התלת־ממד בחנות; מנהל מחובר רואה מעומעם; תקלת רשת = שום דבר לא נעלם · ⛔ שינוי = להעלות `?v=` **בכל הדפים ברשימה** |
 הרשימה תגדל — הסטודיו צפוי לטעון את `back-assets.js` ו-`hebrew-fonts.js`. **מי שמוסיף דף לרשימה מעדכן את הטבלה הזו באותו PR.**
 
 ### ניקוי ברנצ'ים

@@ -20,7 +20,7 @@
   <script src="../js/play-engine.js?v=10"></script>
   <script>/* G-50: מבצע כללי (studio_sales). pct=0 עד שהשרת עונה; p = מחיר אחרי הנחה (אותו עיגול כמו בשרת); text = מחליף "N ₪" בכיתוב */
   window.HSALE={pct:0,title:'',p:function(v){return this.pct>0&&v>0?Math.round(v*(100-this.pct)/100):v},text:function(s){var t=this;return t.pct>0?String(s).replace(/(\d+) ₪/g,function(m,n){return t.p(+n)+' ₪ במקום '+n+' ₪'}):s}};</script>
-  <script src="../js/showcase-3d.js?v=12" defer></script>
+  <script src="../js/showcase-3d.js?v=13" defer></script>
   <script src="../js/zikit-3d.js?v=9" defer></script>
   <script src="../js/print-fit.js?v=2" defer></script>
   <script src="../js/zikit-products.js?v=3" defer></script>
@@ -1332,6 +1332,7 @@ const GAMES=[
   show(idx());fromDb();
   addEventListener('storage',function(e){if(e.key==='studio.cart')show(idx());});
   addEventListener('pageshow',function(e){if(e.persisted){show(idx());fromDb();}});})();</script>
+<script src="../js/products-off.js?v=1"></script>
 <script src="../js/share-link.js?v=1"></script>
 </body>
 </html>
