@@ -1,17 +1,24 @@
 ﻿# עיצובישי — התקנת סוכן ההדפסה (S-209). מריצים פעם אחת במחשב שליד המדפסת:
-#   Win+R → מדביקים את הפקודה מהסטודיו (אדמין → 🖨️ שרשרת הדפסה) → Enter
+#   סטודיו → 🖨️ שרשרת הדפסה → "➕ חיבור מחשב הדפסה" → מורידים את קובץ ההתקנה (.cmd, הקוד כבר בתוכו) → לחיצה כפולה.
+#   S-236: הפקודה הישנה ב-Win+R נחסמה ב-Windows 11 ע"י Defender (Trojan:Win32/ClickFix) — לא חוזרים אליה.
+#   הרצה חוזרת = עדכון הסוכן לגרסה האחרונה (הקוד הקיים נשמר אם לא נותנים חדש).
+param([string]$Token = '')
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $Base = Join-Path $env:LOCALAPPDATA 'Itzuvishi'
 New-Item -ItemType Directory -Force -Path $Base | Out-Null
 Write-Host ''
-Write-Host '=== Itzuvishi print agent / סוכן ההדפסה של עיצובישי ===' -ForegroundColor Cyan
-$token = (Read-Host 'Paste the computer code from the studio / הדביקו את קוד המחשב מהסטודיו').Trim()
-if ($token -notmatch '^[A-Za-z0-9_-]{24,100}$') { Write-Host 'The code is not valid / הקוד לא תקין' -ForegroundColor Red; Read-Host 'Enter'; exit 1 }
+Write-Host '=== Itzuvishi print agent ===' -ForegroundColor Cyan
+$cfgFile = Join-Path $Base 'print-agent.json'
+$token = $Token.Trim()
+if (-not $token -and (Test-Path $cfgFile)) { try { $token = [string](Get-Content $cfgFile -Raw -Encoding UTF8 | ConvertFrom-Json).token; Write-Host 'Updating the existing agent (keeping its code)' } catch {} }
+if (-not $token) { $token = (Read-Host 'Paste the computer code from the studio').Trim() }
+if ($token -notmatch '^[A-Za-z0-9_-]{24,100}$') { Write-Host 'The code is not valid' -ForegroundColor Red; Read-Host 'Enter'; exit 1 }
 $folder = 'C:\Itzuvishi\print'
 $cfg = [ordered]@{ token = $token; folder = $folder; sumatra = '' } | ConvertTo-Json
-[IO.File]::WriteAllText((Join-Path $Base 'print-agent.json'), $cfg, (New-Object Text.UTF8Encoding $false))
-Invoke-WebRequest -Uri 'https://www.hoshaya.co.il/tools/print-agent/print-agent.ps1' -OutFile (Join-Path $Base 'print-agent.ps1') -UseBasicParsing
+[IO.File]::WriteAllText($cfgFile, $cfg, (New-Object Text.UTF8Encoding $false))
+Stop-ScheduledTask -TaskName 'Itzuvishi Print Agent' -ErrorAction SilentlyContinue
+Invoke-WebRequest -Uri ('https://www.hoshaya.co.il/tools/print-agent/print-agent.ps1?t=' + [DateTime]::UtcNow.Ticks) -OutFile (Join-Path $Base 'print-agent.ps1') -UseBasicParsing
 $haveSumatra = (Test-Path "$env:LOCALAPPDATA\SumatraPDF\SumatraPDF.exe") -or (Test-Path "$env:ProgramFiles\SumatraPDF\SumatraPDF.exe")
 if (-not $haveSumatra) {
   Write-Host 'Installing SumatraPDF (free PDF reader used for printing)...'
@@ -26,5 +33,5 @@ Register-ScheduledTask -TaskName 'Itzuvishi Print Agent' -Action $act -Trigger $
 Start-ScheduledTask -TaskName 'Itzuvishi Print Agent'
 Write-Host ''
 Write-Host 'Done! The agent runs in the background and starts with Windows.' -ForegroundColor Green
-Write-Host 'מוכן! בסטודיו יופיע: מחובר. קבצים יורדים ל- C:\Itzuvishi\print'
-Read-Host 'Enter'
+Write-Host 'In the studio press refresh - it will show connected. Files go to C:\Itzuvishi\print'
+Read-Host 'Press Enter to close'
