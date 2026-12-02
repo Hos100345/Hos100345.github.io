@@ -502,6 +502,15 @@ body.focus-min .cart-top{gap:5px;padding:.4rem .8rem}body.focus-min .cart-top[hi
 .cdone li{padding:6px 0;border-bottom:1px solid var(--line)}.ctot{font-size:.9rem;font-weight:600}
 .oview{display:flex;gap:6px;flex-wrap:wrap}.oview button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:.85rem;color:var(--navy)}.oview button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:transparent;font-weight:700}
 .oitem details.omore>summary{cursor:pointer;font-size:.8rem;color:var(--navy);width:max-content;padding:4px 2px}.oitem details.omore[open]>summary{margin-bottom:6px}.oitem .acts button.del{color:#B91C1C;border-color:#FCA5A5}
+.ocard{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px;font-size:.88rem}
+.ocard-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:start;cursor:pointer;min-height:56px}
+.ocard-main:hover .ocard-l1 b{text-decoration:underline}.ocard-th{width:56px;height:56px;flex:none;border-radius:8px;object-fit:cover;background:var(--panel);display:grid;place-items:center;font-size:1.4rem}
+.ocard-t{flex:1;min-width:0;display:grid;gap:2px}.ocard-l1,.ocard-l2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ocard-l1 b{font-family:var(--display);font-weight:400;color:var(--navy);font-size:1rem}.ocard-l2{color:#64748B;font-size:.8rem}
+.ocard-st{display:grid;gap:3px;justify-items:end}.ocard-st .st{font-size:.72rem;border-radius:999px;padding:2px 8px;background:var(--panel);white-space:nowrap}.ocard-st .st.new{background:#FEF3C7}.ocard-st .st.uploading{background:#FEE2E2}.ocard-st .st.done{background:#DCFCE7}
+.ocard-chk{display:grid;gap:4px;font-size:.75rem;border-inline-start:1px solid var(--line);padding-inline-start:6px}.ocard-chk label{display:flex;gap:4px;align-items:center;white-space:nowrap;min-height:28px;cursor:pointer}
+.pvmodal .fsheet{max-width:900px;max-height:94vh}.pvmodal .obody{overflow-x:hidden}.pvbox{display:grid;gap:8px;min-width:0}.pvfig{margin:0;display:grid;gap:4px}
+.pvpage,.pvimg{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;box-shadow:0 2px 8px rgba(20,41,77,.12)}
+.pjrow .pjeye{min-width:40px}.pjform{border:1px dashed var(--line);border-radius:10px;padding:8px;margin:6px 0 10px}.pjform>summary{cursor:pointer;font-weight:700;color:var(--navy)}.pjform[open]{display:grid;gap:8px}.pjform select{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:6px}
 .ocart{border:2px solid var(--c-primary);border-radius:14px;padding:8px;margin:8px 0;display:grid;gap:6px}.ocart-h{font-weight:800;color:var(--navy)}
 .pzpcs button{display:flex;flex-direction:column;align-items:center;line-height:1.15}.pzpcs button small{font-size:.66rem;font-weight:500;opacity:.8}
 /* S-220: חצי גלילה לסרגלים אופקיים במחשב (עכבר לא גולל הצידה) */
@@ -558,7 +567,7 @@ body.focus-min .cart-top{gap:5px;padding:.4rem .8rem}body.focus-min .cart-top[hi
 <script>
 const NETS={"d4":{"faces":4,"sides":3,"pos":[[[1.2247,0.9659],[0.2588,1.2247],[0.5176,0.2588]],[[0,2.1907],[0.2588,1.2247],[0.9659,1.9319]],[[0.9659,1.9319],[0.2588,1.2247],[1.2247,0.9659]],[[1.2247,0.9659],[0.5176,0.2588],[1.4836,0]]],"tabs":[{"e":[[0.2588,1.2247],[0.5176,0.2588]],"f":0,"d":0.28,"t":0.25},{"e":[[0.9659,1.9319],[0,2.1907]],"f":1,"d":0.28,"t":0.25},{"e":[[1.2247,0.9659],[0.9659,1.9319]],"f":2,"d":0.28,"t":0.25}],"cuts":[[[0,2.1907],[0.2588,1.2247]],[[0.5176,0.2588],[1.4836,0]],[[1.4836,0],[1.2247,0.9659]]],"folds":[[[1.2247,0.9659],[0.2588,1.2247]],[[0.5176,0.2588],[1.2247,0.9659]],[[0.2588,1.2247],[0.9659,1.9319]]],"w":1.4836,"h":2.3964,"opp":[-1,-1,-1,-1],"maxEdge":104.3},"d6":{"faces":6,"sides":4,"pos":[[[1.1953,4.1008],[0.2557,3.7588],[0.5977,2.8191],[1.5374,3.1611]],[[0,1.5374],[0.342,0.5977],[1.2817,0.9397],[0.9397,1.8794]],[[1.2817,0.9397],[1.6237,0],[2.5634,0.342],[2.2214,1.2817]],[[1.5374,3.1611],[0.5977,2.8191],[0.9397,1.8794],[1.8794,2.2214]],[[2.8191,2.5634],[2.4771,3.5031],[1.5374,3.1611],[1.8794,2.2214]],[[0.9397,1.8794],[1.2817,0.9397],[2.2214,1.2817],[1.8794,2.2214]]],"tabs":[{"e":[[1.1953,4.1008],[0.2557,3.7588]],"f":0,"d":0.28,"t":0.25},{"e":[[0.2557,3.7588],[0.5977,2.8191]],"f":0,"d":0.28,"t":0.25},{"e":[[1.5374,3.1611],[1.1953,4.1008]],"f":0,"d":0.28,"t":0.25},{"e":[[0.342,0.5977],[1.2817,0.9397]],"f":1,"d":0.28,"t":0.25},{"e":[[0.9397,1.8794],[0,1.5374]],"f":1,"d":0.28,"t":0.25},{"e":[[2.5634,0.342],[2.2214,1.2817]],"f":2,"d":0.28,"t":0.25},{"e":[[1.8794,2.2214],[2.8191,2.5634]],"f":4,"d":0.28,"t":0.25}],"cuts":[[[1.6237,0],[2.5634,0.342]],[[0,1.5374],[0.342,0.5977]],[[2.4771,3.5031],[1.5374,3.1611]],[[1.2817,0.9397],[1.6237,0]],[[0.5977,2.8191],[0.9397,1.8794]],[[2.8191,2.5634],[2.4771,3.5031]],[[2.2214,1.2817],[1.8794,2.2214]]],"folds":[[[0.5977,2.8191],[1.5374,3.1611]],[[1.2817,0.9397],[0.9397,1.8794]],[[2.2214,1.2817],[1.2817,0.9397]],[[0.9397,1.8794],[1.8794,2.2214]],[[1.8794,2.2214],[1.5374,3.1611]]],"w":2.8191,"h":4.2784,"opp":[5,4,3,2,1,0],"maxEdge":58.4},"d8":{"faces":8,"sides":3,"pos":[[[0.684,1.172],[1.3268,1.9381],[0.342,2.1117]],[[0.342,2.1117],[1.3268,1.9381],[0.9848,2.8778]],[[1.6688,0.9984],[1.3268,1.9381],[0.684,1.172]],[[0.9848,2.8778],[1.3268,1.9381],[1.9696,2.7041]],[[0.0413,0.406],[1.0261,0.2323],[0.684,1.172]],[[0.9848,2.8778],[0,3.0514],[0.342,2.1117]],[[0.684,1.172],[1.0261,0.2323],[1.6688,0.9984]],[[1.6688,0.9984],[1.0261,0.2323],[2.0109,0.0587]]],"tabs":[{"e":[[0.342,2.1117],[0.684,1.172]],"f":0,"d":0.28,"t":0.25},{"e":[[1.6688,0.9984],[1.3268,1.9381]],"f":2,"d":0.28,"t":0.25},{"e":[[1.9696,2.7041],[0.9848,2.8778]],"f":3,"d":0.28,"t":0.25},{"e":[[0.0413,0.406],[1.0261,0.2323]],"f":4,"d":0.28,"t":0.25},{"e":[[0.9848,2.8778],[0,3.0514]],"f":5,"d":0.28,"t":0.25}],"cuts":[[[0.684,1.172],[0.0413,0.406]],[[1.3268,1.9381],[1.9696,2.7041]],[[2.0109,0.0587],[1.6688,0.9984]],[[0,3.0514],[0.342,2.1117]],[[1.0261,0.2323],[2.0109,0.0587]]],"folds":[[[0.684,1.172],[1.3268,1.9381]],[[1.3268,1.9381],[0.342,2.1117]],[[1.3268,1.9381],[0.9848,2.8778]],[[0.9848,2.8778],[0.342,2.1117]],[[0.684,1.172],[1.6688,0.9984]],[[1.0261,0.2323],[0.684,1.172]],[[1.0261,0.2323],[1.6688,0.9984]]],"w":2.0109,"h":3.2837,"opp":[7,6,5,4,3,2,1,0],"maxEdge":76.1},"d12":{"faces":12,"sides":5,"pos":[[[2.9967,3.8222],[3.0491,4.8209],[2.1155,5.1792],[1.4862,4.4021],[2.0308,3.5634]],[[3.1337,6.4367],[2.1678,6.1778],[2.1155,5.1792],[3.0491,4.8209],[3.6784,5.598]],[[0.5526,4.7604],[1.4862,4.4021],[2.1155,5.1792],[1.5708,6.0179],[0.6049,5.7591]],[[3.5414,2.9836],[2.9967,3.8222],[2.0308,3.5634],[1.9785,2.5648],[2.912,2.2064]],[[1.0125,2.306],[1.9785,2.5648],[2.0308,3.5634],[1.0972,3.9218],[0.4679,3.1446]],[[3.5414,2.9836],[4.5073,3.2424],[4.5596,4.241],[3.626,4.5994],[2.9967,3.8222]],[[3.7631,7.2138],[3.1337,6.4367],[3.6784,5.598],[4.6443,5.8568],[4.6966,6.8554]],[[4.4226,1.6266],[4.4749,2.6252],[3.5414,2.9836],[2.912,2.2064],[3.4567,1.3677]],[[1.3491,1.7876],[0.3832,1.5288],[0.3309,0.5302],[1.2645,0.1718],[1.8938,0.949]],[[0.6896,7.3749],[0.0603,6.5977],[0.6049,5.7591],[1.5708,6.0179],[1.6232,7.0165]],[[2.912,2.2064],[1.9785,2.5648],[1.3491,1.7876],[1.8938,0.949],[2.8597,1.2078]],[[3.4043,0.3691],[4.3379,0.0107],[4.9672,0.7879],[4.4226,1.6266],[3.4567,1.3677]]],"tabs":[{"e":[[2.9967,3.8222],[3.0491,4.8209]],"f":0,"d":0.22,"t":0.3},{"e":[[1.4862,4.4021],[2.0308,3.5634]],"f":0,"d":0.22,"t":0.3},{"e":[[3.1337,6.4367],[2.1678,6.1778]],"f":1,"d":0.28,"t":0.25},{"e":[[2.1678,6.1778],[2.1155,5.1792]],"f":1,"d":0.22,"t":0.3},{"e":[[3.0491,4.8209],[3.6784,5.598]],"f":1,"d":0.28,"t":0.25},{"e":[[0.5526,4.7604],[1.4862,4.4021]],"f":2,"d":0.28,"t":0.25},{"e":[[0.6049,5.7591],[0.5526,4.7604]],"f":2,"d":0.28,"t":0.25},{"e":[[1.0125,2.306],[1.9785,2.5648]],"f":4,"d":0.22,"t":0.3},{"e":[[0.4679,3.1446],[1.0125,2.306]],"f":4,"d":0.28,"t":0.25},{"e":[[3.5414,2.9836],[4.5073,3.2424]],"f":5,"d":0.22,"t":0.3},{"e":[[4.5073,3.2424],[4.5596,4.241]],"f":5,"d":0.28,"t":0.25},{"e":[[3.7631,7.2138],[3.1337,6.4367]],"f":6,"d":0.28,"t":0.25},{"e":[[4.6443,5.8568],[4.6966,6.8554]],"f":6,"d":0.28,"t":0.25},{"e":[[4.6966,6.8554],[3.7631,7.2138]],"f":6,"d":0.28,"t":0.25},{"e":[[2.912,2.2064],[3.4567,1.3677]],"f":7,"d":0.22,"t":0.3},{"e":[[0.3309,0.5302],[1.2645,0.1718]],"f":8,"d":0.28,"t":0.25},{"e":[[1.2645,0.1718],[1.8938,0.949]],"f":8,"d":0.28,"t":0.25},{"e":[[0.6896,7.3749],[0.0603,6.5977]],"f":9,"d":0.28,"t":0.25},{"e":[[1.8938,0.949],[2.8597,1.2078]],"f":10,"d":0.28,"t":0.25}],"cuts":[[[3.626,4.5994],[2.9967,3.8222]],[[2.0308,3.5634],[1.0972,3.9218]],[[1.5708,6.0179],[1.6232,7.0165]],[[2.1155,5.1792],[1.5708,6.0179]],[[4.5596,4.241],[3.626,4.5994]],[[1.0972,3.9218],[0.4679,3.1446]],[[0.3832,1.5288],[0.3309,0.5302]],[[1.9785,2.5648],[1.3491,1.7876]],[[1.3491,1.7876],[0.3832,1.5288]],[[4.4749,2.6252],[3.5414,2.9836]],[[3.6784,5.598],[4.6443,5.8568]],[[1.6232,7.0165],[0.6896,7.3749]],[[4.4226,1.6266],[4.4749,2.6252]],[[4.9672,0.7879],[4.4226,1.6266]],[[2.8597,1.2078],[2.912,2.2064]],[[0.0603,6.5977],[0.6049,5.7591]],[[3.4043,0.3691],[4.3379,0.0107]],[[4.3379,0.0107],[4.9672,0.7879]],[[3.4567,1.3677],[3.4043,0.3691]]],"folds":[[[3.0491,4.8209],[2.1155,5.1792]],[[2.1155,5.1792],[1.4862,4.4021]],[[2.0308,3.5634],[2.9967,3.8222]],[[3.6784,5.598],[3.1337,6.4367]],[[1.5708,6.0179],[0.6049,5.7591]],[[3.5414,2.9836],[2.9967,3.8222]],[[2.0308,3.5634],[1.9785,2.5648]],[[1.9785,2.5648],[2.912,2.2064]],[[2.912,2.2064],[3.5414,2.9836]],[[3.4567,1.3677],[4.4226,1.6266]],[[1.8938,0.949],[1.3491,1.7876]]],"w":4.9672,"h":7.3856,"opp":[11,10,7,9,6,8,4,2,5,3,1,0],"maxEdge":33.6},"d20":{"faces":20,"sides":3,"pos":[[[2.0234,2.2854],[1.0386,2.1117],[1.6814,1.3457]],[[1.6814,1.3457],[1.0386,2.1117],[0.6966,1.172]],[[1.3806,3.0514],[1.0386,2.1117],[2.0234,2.2854]],[[0.7378,3.8175],[0.3958,2.8778],[1.3806,3.0514]],[[0.6966,1.172],[1.0386,2.1117],[0.0538,1.9381]],[[2.0234,2.2854],[1.6814,1.3457],[2.6662,1.5193]],[[2.6662,1.5193],[1.6814,1.3457],[2.3242,0.5796]],[[1.3394,0.406],[1.6814,1.3457],[0.6966,1.172]],[[2.3654,3.2251],[2.0234,2.2854],[3.0082,2.459]],[[1.3806,3.0514],[2.0234,2.2854],[2.3654,3.2251]],[[2.6662,1.5193],[2.3242,0.5796],[3.309,0.7533]],[[0.3546,0.2323],[1.3394,0.406],[0.6966,1.172]],[[2.7075,4.1648],[3.0495,5.1044],[2.0647,4.9308]],[[2.7075,4.1648],[2.3654,3.2251],[3.3502,3.3987]],[[1.3806,3.0514],[2.3654,3.2251],[1.7226,3.9911]],[[1.7226,3.9911],[2.3654,3.2251],[2.7075,4.1648]],[[0.7378,3.8175],[1.3806,3.0514],[1.7226,3.9911]],[[1.0799,4.7571],[0.095,4.5835],[0.7378,3.8175]],[[1.0799,4.7571],[0.7378,3.8175],[1.7226,3.9911]],[[1.7226,3.9911],[2.7075,4.1648],[2.0647,4.9308]]],"tabs":[{"e":[[1.3806,3.0514],[1.0386,2.1117]],"f":2,"d":0.28,"t":0.25},{"e":[[0.7378,3.8175],[0.3958,2.8778]],"f":3,"d":0.28,"t":0.25},{"e":[[0.0538,1.9381],[0.6966,1.172]],"f":4,"d":0.28,"t":0.25},{"e":[[2.6662,1.5193],[2.0234,2.2854]],"f":5,"d":0.28,"t":0.25},{"e":[[1.6814,1.3457],[2.3242,0.5796]],"f":6,"d":0.28,"t":0.25},{"e":[[3.0082,2.459],[2.3654,3.2251]],"f":8,"d":0.28,"t":0.25},{"e":[[2.3242,0.5796],[3.309,0.7533]],"f":10,"d":0.28,"t":0.25},{"e":[[3.309,0.7533],[2.6662,1.5193]],"f":10,"d":0.28,"t":0.25},{"e":[[0.3546,0.2323],[1.3394,0.406]],"f":11,"d":0.28,"t":0.25},{"e":[[0.6966,1.172],[0.3546,0.2323]],"f":11,"d":0.28,"t":0.25},{"e":[[1.7226,3.9911],[1.0799,4.7571]],"f":18,"d":0.28,"t":0.25}],"cuts":[[[0.3958,2.8778],[1.3806,3.0514]],[[1.0386,2.1117],[0.0538,1.9381]],[[0.095,4.5835],[0.7378,3.8175]],[[2.0234,2.2854],[3.0082,2.459]],[[1.3394,0.406],[1.6814,1.3457]],[[2.3654,3.2251],[3.3502,3.3987]],[[2.7075,4.1648],[3.0495,5.1044]],[[3.3502,3.3987],[2.7075,4.1648]],[[3.0495,5.1044],[2.0647,4.9308]],[[1.0799,4.7571],[0.095,4.5835]],[[2.0647,4.9308],[1.7226,3.9911]]],"folds":[[[2.0234,2.2854],[1.0386,2.1117]],[[1.0386,2.1117],[1.6814,1.3457]],[[1.6814,1.3457],[2.0234,2.2854]],[[1.0386,2.1117],[0.6966,1.172]],[[0.6966,1.172],[1.6814,1.3457]],[[2.0234,2.2854],[1.3806,3.0514]],[[1.3806,3.0514],[0.7378,3.8175]],[[1.6814,1.3457],[2.6662,1.5193]],[[2.3242,0.5796],[2.6662,1.5193]],[[0.6966,1.172],[1.3394,0.406]],[[2.3654,3.2251],[2.0234,2.2854]],[[2.3654,3.2251],[1.3806,3.0514]],[[2.0647,4.9308],[2.7075,4.1648]],[[2.7075,4.1648],[2.3654,3.2251]],[[2.3654,3.2251],[1.7226,3.9911]],[[1.7226,3.9911],[1.3806,3.0514]],[[2.7075,4.1648],[1.7226,3.9911]],[[1.7226,3.9911],[0.7378,3.8175]],[[0.7378,3.8175],[1.0799,4.7571]]],"w":3.3628,"h":5.1044,"opp":[19,15,12,10,13,18,16,14,17,11,3,9,2,4,7,1,6,8,5,0],"maxEdge":49}};
 'use strict';
-const VERSION='studio-v2.15';
+const VERSION='studio-v2.16';
 // ═══════════ קבצים משותפים מהריפו (פונטים, עיצובי גב) ═══════════
 // נעוץ לקומיט ספציפי — שינוי בריפו לא ישבור את הקובץ הזה בלי שנעדכן כאן במכוון.
 const SHARED_COMMIT='f196a73a41a063231ba207a4296395f889aac265';
@@ -8402,7 +8411,7 @@ async function pjQueueRolls(items,fail){if(!window.jspdf){toast('ספריית ה
 const PJ_HE={queued:'⏳ בתור',claimed:'⬇️ בהורדה',downloaded:'📁 ירד לתיקייה',printed:'✅ הודפס',failed:'⚠️ נכשל',cancelled:'✕ בוטל'};
 async function pjSha(t){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('print-agent:'+t));return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 /* S-210: was printSection — the same name as the admin "print and cut" section (line ~1399) overrode it, so every customer saw this admin section in the steps */
-function printChainSection(){if(!isAdmin)return null;const box=el('div',{class:'pjbox'},el('p',{class:'hint'},'טוען…')),add=el('div',{class:'pjadd',hidden:true}); // add מחוץ ל-load — שהקוד לא ייעלם ברענון
+function printChainSection(){if(!isAdmin)return null;const box=el('div',{class:'pjbox'},el('p',{class:'hint'},'טוען…')),add=el('div',{class:'pjadd',hidden:true}),qform=pjAddForm(()=>load()); // add מחוץ ל-load — שהקוד לא ייעלם ברענון
   const load=async()=>{if(!sb){box.innerHTML='';return;}
     const [{data:ags,error:e1},{data:jobs,error:e2}]=await Promise.all([sb.from('print_agents').select('*').order('created_at'),sb.from('print_jobs').select('*').order('created_at',{ascending:false}).limit(25)]);
     box.innerHTML='';if(e1||e2){box.append(el('p',{class:'err'},'שגיאה: '+((e1||e2).message)));return;}
@@ -8435,17 +8444,85 @@ function printChainSection(){if(!isAdmin)return null;const box=el('div',{class:'
           el('li',{},'כשמבקשים קוד — מדביקים את הקוד הזה (מוצג פעם אחת בלבד!):'),el('pre',{dir:'ltr',class:'pjcmd'},tok),cp(tok,'📋 העתקת הקוד'),
           el('li',{},'חוזרים לכאן ולוחצים רענון — יופיע 🟢 מחובר ורשימת המדפסות. בוחרים את מדפסת הסובלימציה.')),
         el('p',{class:'hint'},'בהתחלה המחשב רק מוריד קבצים לתיקייה (בדיקה). אחרי הדפסת ניסיון טובה — "🖨️ להדפיס באמת".'));load();}}},'➕ חיבור מחשב הדפסה'),el('button',{type:'button',class:'btn ghost',on:{click:load}},'רענון')),add);
-    box.append(el('h4',{},'📋 תור ההדפסה (האחרונים)'));
+    box.append(el('h4',{},'📋 תור ההדפסה (האחרונים)'),qform);
     if(!jobs.length)box.append(el('p',{class:'hint'},'התור ריק. מסמנים הזמנות ברשימה → "🖨️ לשלוח לתור ההדפסה" (גליל לכל חומר), או בהזמנה אחת "🖨️ לאשר ולהדפיס".'));
     jobs.forEach(j=>{const upd=async p=>{const {error}=await sb.from('print_jobs').update(p).eq('id',j.id);if(error)toast(error.message);load();};
-      box.append(el('div',{class:'pjrow'},el('b',{},j.code||'—'),el('span',{},PJ_MAT[j.material]||''),el('span',{},PJ_HE[j.status]||j.status),el('span',{class:'hint'},(j.copies>1?'×'+j.copies+' · ':'')+new Date(j.created_at).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})),
+      box.append(el('div',{class:'pjrow'},el('button',{type:'button',class:'pjeye','aria-label':'לראות מה מדפיסים: '+(j.code||''),on:{click:()=>pvJob(j)}},'👁'),el('b',{},j.code||'—'),el('span',{},PJ_MAT[j.material]||''),el('span',{},PJ_HE[j.status]||j.status),el('span',{class:'hint'},(j.copies>1?'×'+j.copies+' · ':'')+new Date(j.created_at).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})),
         j.error?el('span',{class:'err'},j.error):null,
         ['failed','downloaded','cancelled','printed'].includes(j.status)?el('button',{type:'button',on:{click:()=>upd({status:'queued',attempts:0,error:null,agent_id:null})}},j.status==='printed'?'🔁 להדפיס שוב':'🔁 שוב'):null,
         ['queued','claimed'].includes(j.status)?el('button',{type:'button',on:{click:()=>upd({status:'cancelled'})}},'✕ ביטול'):null));});};
   load();
   return sec('🖨️ שרשרת הדפסה',false,el('p',{class:'hint'},'מאשרים הזמנה → נכנסת לתור → המחשב שליד המדפסת מוריד ומדפיס לבד. בשבת התור עוצר (מ-40 דק׳ לפני השקיעה עד 40 דק׳ אחרי מוצ"ש).'),box);}
+// ═══ S-234: חלון "בגדול" + תצוגה של קובץ ההדפסה (PDF מצויר לתמונה). pdf.js נטען רק כשפותחים תצוגה, עם timeout.
+const PDFJS_BASE='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';let _pdfjsP=null;
+function ensurePdfJs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
+  if(!_pdfjsP)_pdfjsP=withTimeout(loadScriptOnce(PDFJS_BASE+'pdf.min.js'),15000,'timeout').then(()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_BASE+'pdf.worker.min.js';return pdfjsLib;}).catch(e=>{_pdfjsP=null;throw e;});
+  return _pdfjsP;}
+function pvClose(){const m=document.getElementById('pvModal');if(m&&m._close)m._close();}
+function pvOpen(title,...kids){pvClose();const back=document.activeElement;let m;
+  const esc=e=>{if(e.key==='Escape'){e.stopPropagation();close();}},close=()=>{m.remove();document.body.style.overflow='';removeEventListener('keydown',esc,true);try{back&&back.isConnected&&back.focus();}catch(e){}};
+  m=el('div',{class:'fmodal pvmodal',id:'pvModal',role:'dialog','aria-modal':'true','aria-label':title,on:{click:e=>{if(e.target===m)close();}}},
+    el('div',{class:'fsheet'},el('div',{class:'fhead'},el('h2',{},title),el('span',{style:'flex:1'}),el('button',{type:'button','aria-label':'סגירה',on:{click:close}},'✕')),el('div',{class:'obody'},...kids)));
+  m._close=close;document.body.append(m);document.body.style.overflow='hidden';addEventListener('keydown',esc,true);m.querySelector('.fhead button').focus();return m;}
+// מצייר את דפי ה-PDF לתוך box, עם הגודל האמיתי בס"מ מתחת לכל דף. עד 6 דפים.
+async function pdfPreview(box,blob,max=6){box.innerHTML='';box.append(el('p',{class:'hint'},'מצייר את קובץ ההדפסה…'));
+  try{const lib=await ensurePdfJs(),doc=await withTimeout(lib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise,30000,'timeout');
+    box.innerHTML='';const n=Math.min(doc.numPages,max),cm=v=>(v/72*2.54).toFixed(1);
+    for(let i=1;i<=n;i++){const pg=await doc.getPage(i),v0=pg.getViewport({scale:1}),W=Math.max(320,Math.min(1400,(box.clientWidth||600)*(devicePixelRatio||1)));
+      const vp=pg.getViewport({scale:Math.min(W/v0.width,7000/v0.height)}),c=el('canvas',{class:'pvpage'});c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await withTimeout(pg.render({canvasContext:x,viewport:vp}).promise,30000,'timeout');
+      box.append(el('figure',{class:'pvfig'},c,el('figcaption',{class:'hint'},(doc.numPages>1?'דף '+i+' מתוך '+doc.numPages+' · ':'')+cm(v0.width)+' × '+cm(v0.height)+' ס"מ')));}
+    if(doc.numPages>n)box.append(el('p',{class:'hint'},'ועוד '+(doc.numPages-n)+' דפים — מורידים את הקובץ כדי לראות הכול.'));
+    doc.destroy();return true;}
+  catch(e){console.error(e);box.innerHTML='';box.append(el('p',{class:'err'},e.message==='timeout'?'התצוגה לוקחת יותר מדי זמן — אפשר להוריד את הקובץ ולפתוח אותו':'אי אפשר להציג את הקובץ כאן — אפשר להוריד אותו ולפתוח'));return false;}}
+// קובץ מהאחסון studio-orders → תצוגה + כפתור הורדה
+async function pvStorage(path,box,name){box.innerHTML='';box.append(el('p',{class:'hint'},'מוריד את קובץ ההדפסה…'));
+  let blob;try{const {data,error}=await withTimeout(sb.storage.from('studio-orders').download(path),60000,'timeout');if(error||!data)throw new Error(error?error.message:'notfound');blob=data;}
+  catch(e){box.innerHTML='';box.append(el('p',{class:'err'},e.message==='timeout'?'ההורדה לוקחת יותר מדי זמן — בדקו את החיבור ונסו שוב':'הקובץ לא נמצא'));return;}
+  const pv=el('div');box.innerHTML='';box.append(pv,el('div',{class:'inline'},el('button',{type:'button',class:'btn ghost',on:{click:()=>{download(blob,name);toast('נשמר בהורדות: '+name);}}},'⬇️ הורדת הקובץ')));
+  if(/\.pdf$/i.test(path))await pdfPreview(pv,blob);else{const u=URL.createObjectURL(blob);pv.append(el('img',{src:u,alt:'',class:'pvimg'}));}}
+function pvOrderPdf(o,box){return pvStorage(o.id+'/print.pdf',box,o.code+'-print.pdf');}
+function pvJob(j){const path=j.order_id?j.order_id+'/'+j.file:j.file,box=el('div',{class:'pvbox'});
+  pvOpen('🖨️ '+(j.code||'עבודת הדפסה'),el('p',{class:'hint'},(PJ_MAT[j.material]||'')+' · '+(PJ_HE[j.status]||j.status)+(j.copies>1?' · ×'+j.copies+' עותקים':'')+' — זה בדיוק הקובץ שהמחשב יוריד וידפיס.'),box);
+  pvStorage(path,box,(j.code||'print').replace(/[\\/:*?"<>|]+/g,'-').slice(0,60)+'.pdf');}
+// ═══ S-234: ➕ המנהל שם קובץ בתור ההדפסה בעצמו — PDF כמו שהוא, או תמונה שהופכת ל-PDF בגודל שבוחרים (ס"מ).
+function pjAddForm(reload){
+  const file=el('input',{type:'file',accept:'application/pdf,.pdf,image/*','aria-label':'קובץ להדפסה'}),
+    name=el('input',{type:'text',maxlength:'50',placeholder:'שם קצר (למשל: ספל לשכנה)','aria-label':'שם לעבודה'}),
+    mat=el('select',{'aria-label':'חומר'},el('option',{value:''},'— על מה מדפיסים? —'),...Object.entries(PJ_MAT).map(([k,v])=>el('option',{value:k},v))),
+    copies=el('input',{type:'number',min:'1',max:'50',value:'1',style:'width:5em','aria-label':'כמה עותקים'}),
+    wcm=el('input',{type:'number',min:'1',max:'200',step:'0.1',style:'width:6em','aria-label':'רוחב בס"מ'}),hcm=el('span',{class:'hint'}),
+    wrow=el('div',{class:'inline',style:'display:none'},el('span',{},'↔️ רוחב ההדפסה:'),wcm,el('span',{},'ס"מ'),hcm),
+    pv=el('div',{class:'pvbox'}),msg=el('p',{class:'hint'});
+  let img=null,kind='';
+  const hUpd=()=>{const w=parseFloat(wcm.value)||0;hcm.textContent=img&&w?'× '+(w*img.naturalHeight/img.naturalWidth).toFixed(1)+' ס"מ גובה':'';};wcm.addEventListener('input',hUpd);
+  file.addEventListener('change',async()=>{const f=file.files[0];img=null;kind='';wrow.style.display='none';pv.innerHTML='';msg.textContent='';if(!f)return;
+    if(!name.value.trim())name.value=f.name.replace(/\.[^.]+$/,'').slice(0,50);
+    if(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)){kind='pdf';await pdfPreview(pv,f);return;}
+    const u=URL.createObjectURL(f),im=new Image();
+    try{await withTimeout(new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u;}),30000,'timeout');}catch(e){URL.revokeObjectURL(u);msg.textContent='⚠ אי אפשר לפתוח את הקובץ הזה. שולחים PDF, JPG או PNG.';return;}
+    img=im;kind='img';wcm.value=Math.min(200,im.naturalWidth/300*2.54).toFixed(1);wrow.style.display='';hUpd(); // ברירת מחדל: 300 DPI
+    pv.append(el('img',{src:u,alt:'',class:'pvimg'}));});
+  const btn=el('button',{type:'button',class:'btn gold',on:{click:async()=>{
+    const f=file.files[0];if(!f||!kind){msg.textContent='⚠ קודם בוחרים קובץ.';return;}if(!mat.value){msg.textContent='⚠ בוחרים על מה מדפיסים (לפי זה נבחרת המדפסת).';mat.focus();return;}
+    const n=Math.max(1,Math.min(50,parseInt(copies.value)||1)),label=(name.value.trim()||'קובץ').slice(0,50);let blob=f,size='';
+    btn.disabled=true;msg.textContent='שולח לתור…';
+    try{if(kind==='img'){if(!window.jspdf)throw new Error('ספריית ה-PDF לא נטענה — צריך חיבור לאינטרנט');
+        const w=Math.max(1,Math.min(200,parseFloat(wcm.value)||0))*10,h=w*img.naturalHeight/img.naturalWidth,k=Math.min(1,8000/Math.max(img.naturalWidth,img.naturalHeight));
+        const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height);
+        const pdf=new jspdf.jsPDF({unit:'mm',format:[w,h],orientation:w>h?'landscape':'portrait'});pdf.addImage(c.toDataURL('image/jpeg',.95),'JPEG',0,0,w,h,undefined,'FAST');c.width=c.height=0;
+        blob=pdf.output('blob');size=' · '+(w/10).toFixed(1)+'×'+(h/10).toFixed(1)+' ס"מ';}
+      const path='batch/'+new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')+'-manual-'+Math.random().toString(36).slice(2,8)+'.pdf';
+      const {error:ue}=await withTimeout(sb.storage.from('studio-orders').upload(path,blob,{contentType:'application/pdf',upsert:false}),60000,'timeout');if(ue)throw new Error('העלאה: '+ue.message);
+      const {error:je}=await withTimeout(sb.from('print_jobs').insert({file:path,code:'✋ '+label+size,material:mat.value,order_ids:[],copies:n}),20000,'timeout');if(je)throw new Error(je.message);
+      toast('🖨️ נכנס לתור: '+label+(n>1?' ×'+n:''));file.value='';name.value='';copies.value='1';img=null;kind='';wrow.style.display='none';pv.innerHTML='';msg.textContent='';reload();}
+    catch(e){console.error(e);msg.textContent='⚠ '+(e.message==='timeout'?'השליחה לוקחת יותר מדי זמן — בדקו את החיבור ונסו שוב':e.message);}
+    finally{btn.disabled=false;}}}},'🖨️ להכניס לתור');
+  return el('details',{class:'pjform'},el('summary',{},'➕ להוסיף קובץ לתור ההדפסה'),
+    el('p',{class:'hint'},'קובץ PDF נכנס כמו שהוא. תמונה (JPG / PNG) הופכת ל-PDF ברוחב שבוחרים. המדפסת נבחרת לפי החומר.'),
+    file,pv,wrow,el('div',{class:'inline'},name),el('div',{class:'inline'},mat,el('span',{},'עותקים:'),copies),el('div',{class:'inline'},btn),msg);}
 function ordersSection(){
-  const list=el('div',{class:'olist'},el('p',{class:'hint'},'טוען הזמנות…'));
+  const list=el('div',{class:'olist'},el('p',{class:'hint'},'טוען הזמנות…')),thumbs={};let _ordRefresh=()=>{};
   const sel=new Map(),rollBtn=el('button',{type:'button',class:'btn gold',hidden:true,on:{click:async()=>{rollBtn.disabled=true;try{await sublBatch([...sel.values()]);}finally{rollBtn.disabled=false;}}}},''); // S-146
   const qBtn=el('button',{type:'button',class:'btn gold',hidden:true,on:{click:async()=>{qBtn.disabled=true;try{if(await sublBatch([...sel.values()],{queue:true}))load();}finally{qBtn.disabled=false;}}}},''); // S-209
   const ksel=new Map(),kcBtn=el('button',{type:'button',class:'btn gold',hidden:true,on:{click:async()=>{kcBtn.disabled=true;try{await kcMerge([...ksel.values()]);}finally{kcBtn.disabled=false;}}}},''); // S-155
@@ -8460,7 +8537,7 @@ function ordersSection(){
     const cnt={open:all.filter(ordOpen).length,closed:all.filter(o=>!ordOpen(o)).length,all:all.length};
     viewBar.innerHTML='';viewBar.append(...[['open','📋 פתוחות'],['closed','📦 גמורות'],['all','הכול']].map(([v,t])=>el('button',{type:'button','aria-pressed':String(view===v),on:{click:()=>{view=v;try{localStorage.setItem('studio_ord_view',v);}catch(x){}load();}}},t+' ('+cnt[v]+')')));
     const data=view==='all'?all:all.filter(o=>view==='open'?ordOpen(o):!ordOpen(o));
-    if(!data.length){list.append(el('p',{class:'hint'},all.length?(view==='open'?'אין הזמנות פתוחות 🎉':'אין כאן הזמנות.'):'אין עדיין הזמנות.'));return;}
+    if(!data.length){pvClose();list.append(el('p',{class:'hint'},all.length?(view==='open'?'אין הזמנות פתוחות 🎉':'אין כאן הזמנות.'):'אין עדיין הזמנות.'));return;}
     const row=o=>{// v0.18: מורידים את הקובץ לזיכרון ושומרים כמו כל הורדה אחרת באפליקציה. קודם: location.href לקישור חתום —
       // באפליקציה המותקנת באנדרואיד השרת החזיר 200 אבל לא הופיע כלום על המסך.
       const dl=async n=>{const name=o.code+'-'+n;toast('מוריד '+name+'…');
@@ -8474,7 +8551,7 @@ function ordersSection(){
           el('span',{class:'hint',style:'margin-inline-start:auto'},d.toLocaleDateString('he-IL')+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}))),
         el('div',{},(o.customer_name||'ללא שם')+' · ',el('a',{href:'tel:'+o.customer_phone,dir:'ltr'},o.customer_phone),' · '+o.sheets+' דפים · '+o.price_ils+' ₪'),
         o.summary?el('div',{class:'hint'},o.summary):null,o.customer_note?el('div',{},'💬 '+o.customer_note):null,
-        el('div',{class:'acts'},(o.files||[]).includes('design.zip')?el('button',{type:'button',class:'open',on:{click:()=>openOrderDesign(o)}},'✏️ פתח בסטודיו'):null,o.product==='keychains'&&(o.files||[]).includes('design.zip')?[el('button',{type:'button',class:'open',on:{click:()=>kcMerge([o])}},'🔑 דף שבלונה'),el('label',{class:'inline'},el('input',{type:'checkbox',on:{change:e=>{e.target.checked?ksel.set(o.id,o):ksel.delete(o.id);kUpd();}}}),'לאיחוד על שבלונה')]:null,o.product==='puzzle'&&(o.files||[]).includes('design.zip')?el('button',{type:'button',class:'open',on:{click:()=>pzCustomerSend(o)}},'🧩 תמונה ללקוח'):null,sublOrderOk(o)?[el('button',{type:'button',class:'open',on:{click:()=>o.product==='puzzle'?openOrderDesign(o,true):sublBatch([o])}},'🖨️ קובץ סובלימציה'),el('label',{class:'inline'},el('input',{type:'checkbox',on:{change:e=>{e.target.checked?sel.set(o.id,o):sel.delete(o.id);selUpd();}}}),'לגליל משותף')]:null,
+        el('div',{class:'acts'},(o.files||[]).includes('design.zip')?el('button',{type:'button',class:'open',on:{click:()=>{pvClose();openOrderDesign(o);}}},'✏️ פתח בסטודיו'):null,o.product==='keychains'&&(o.files||[]).includes('design.zip')?[el('button',{type:'button',class:'open',on:{click:()=>kcMerge([o])}},'🔑 דף שבלונה')]:null,o.product==='puzzle'&&(o.files||[]).includes('design.zip')?el('button',{type:'button',class:'open',on:{click:()=>pzCustomerSend(o)}},'🧩 תמונה ללקוח'):null,sublOrderOk(o)?[el('button',{type:'button',class:'open',on:{click:()=>o.product==='puzzle'?openOrderDesign(o,true):sublBatch([o])}},'🖨️ קובץ סובלימציה')]:null,
           (o.files||[]).includes('print.pdf')&&!['cancelled','uploading'].includes(o.status)?el('button',{type:'button',class:'open',on:{click:async()=>{if(await sublBatch([o],{queue:true}))load();}}},o.status==='done'?'🖨️ להדפיס שוב':'🖨️ לאשר ולהדפיס'):null, /* S-209: נבנה מחדש מהעיצוב, בלי מראה, עם החומר */
           el('a',{href:`https://wa.me/972${o.customer_phone.slice(1)}?text=${encodeURIComponent('שלום, לגבי הזמנה '+o.code)}`,target:'_blank',rel:'noopener'},'וואטסאפ')),
         // S-222: פעולות פחות שכיחות — מקופלות, כדי שכל הזמנה תהיה קצרה
@@ -8484,10 +8561,36 @@ function ordersSection(){
           o.status!=='done'?el('button',{type:'button',on:{click:()=>upd({status:'done',printed:true})}},'סמן הודפס'):null,
           el('button',{type:'button',on:{click:()=>upd({archived:!o.archived})}},o.archived?'↩ להחזיר לפתוחות':'📦 לארכיון'),
           el('button',{type:'button',class:'del',on:{click:()=>ordDelete(o,load)}},'🗑 מחיקה'))));};
+    // S-234: כל הזמנה — כרטיס קטן (תמונה, קוד, לקוח, מחיר, סטטוס). לחיצה פותחת אותה בגדול עם מה שמדפיסים.
+    // תיבות הסימון לגליל/שבלונה נשארות על הכרטיס הקטן — כדי לסמן כמה הזמנות בלי לפתוח כל אחת.
+    const card=o=>{const d=new Date(o.created_at),th=thumbs[o.id];
+      const chk=[sublOrderOk(o)?el('label',{},el('input',{type:'checkbox',checked:sel.has(o.id)?'':undefined,on:{change:e=>{e.target.checked?sel.set(o.id,o):sel.delete(o.id);selUpd();}}}),' לגליל'):null,
+        o.product==='keychains'&&(o.files||[]).includes('design.zip')?el('label',{},el('input',{type:'checkbox',on:{change:e=>{e.target.checked?ksel.set(o.id,o):ksel.delete(o.id);kUpd();}}}),' לשבלונה'):null].filter(Boolean);
+      return el('div',{class:'ocard'},el('button',{type:'button',class:'ocard-main','aria-label':'לפתוח את הזמנה '+o.code+' בגדול',on:{click:()=>big(o)}},
+          th?el('img',{src:th,alt:'',loading:'lazy',class:'ocard-th'}):el('span',{class:'ocard-th','aria-hidden':'true'},'📦'),
+          el('span',{class:'ocard-t'},el('span',{class:'ocard-l1'},el('b',{dir:'ltr'},o.code),' '+(PROD_HE[o.product]||o.product)),
+            el('span',{class:'ocard-l2'},(o.customer_name||'ללא שם')+' · '+o.price_ils+' ₪ · '+d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}))),
+          el('span',{class:'ocard-st'},el('span',{class:'st '+o.status},STATUS_HE[o.status]||o.status),o.paid?el('span',{class:'st done'},'שולם'):null)),
+        chk.length?el('div',{class:'ocard-chk'},...chk):null);};
+    // בגדול: הפרטים והפעולות (כמו קודם) + קובץ ההדפסה מצויר. פעולה שמרעננת את הרשימה מרעננת גם את הפרטים בחלון.
+    const big=o=>{const det=el('div',{class:'ordbig-det'},row(o)),files=o.files||[];
+      const prv=el('div',{class:'pvbox'}),m=pvOpen('הזמנה '+o.code,det,el('h3',{class:'ohh'},'🖨️ מה מדפיסים'),prv,
+        files.includes('preview.jpg')&&files.includes('print.pdf')&&thumbs[o.id]?el('details',{},el('summary',{},'👀 מה הלקוח ראה כשהזמין'),el('img',{src:thumbs[o.id],alt:'התצוגה של הלקוח',class:'pvimg'})):null);
+      m.dataset.oid=o.id;m._det=det;
+      if(files.includes('print.pdf'))pvOrderPdf(o,prv);
+      else if(thumbs[o.id]){prv.append(el('p',{class:'hint'},'אין להזמנה הזו קובץ הדפסה — זו התצוגה של הלקוח:'),el('img',{src:thumbs[o.id],alt:'התצוגה של הלקוח',class:'pvimg'}));}
+      else prv.append(el('p',{class:'hint'},'אין להזמנה הזו קבצים.'));};
+    _ordRefresh=()=>{const m=document.getElementById('pvModal');if(!m||!m.dataset.oid)return;const o=data.find(x=>x.id===m.dataset.oid);
+      if(!o){pvClose();return;}m._det.innerHTML='';m._det.append(row(o));};
+    // תמונות קטנות: קישור חתום אחד לכל preview.jpg, בבקשה אחת
+    const need=data.filter(o=>(o.files||[]).includes('preview.jpg')&&!thumbs[o.id]);
+    if(need.length){try{const {data:su}=await withTimeout(sb.storage.from('studio-orders').createSignedUrls(need.map(o=>o.id+'/preview.jpg'),3600),20000,'timeout');
+      (su||[]).forEach((r,i)=>{if(r&&r.signedUrl)thumbs[need[i].id]=r.signedUrl;});}catch(e){console.warn('thumbs',e);}}
     // S-188: הזמנות מאותו סל (cart_code) — יחד, תחת כותרת אחת. כל הזמנה בפנים עם הפעולות שלה כמו תמיד
-    const seen=new Set();data.forEach(o=>{if(!o.cart_code){list.append(row(o));return;}if(seen.has(o.cart_code))return;seen.add(o.cart_code);
+    const seen=new Set();data.forEach(o=>{if(!o.cart_code){list.append(card(o));return;}if(seen.has(o.cart_code))return;seen.add(o.cart_code);
       const g=data.filter(x=>x.cart_code===o.cart_code),tot=g.reduce((a,x)=>a+(x.price_ils|0),0);
-      list.append(el('div',{class:'ocart',role:'group','aria-label':'סל '+o.cart_code},el('div',{class:'ocart-h'},'🛒 סל ',el('span',{dir:'ltr'},o.cart_code),' · '+g.length+(g.length===1?' מוצר':' מוצרים')+' · '+tot+' ₪ · '+(o.customer_name||'ללא שם')),...g.map(row)));});};
+      list.append(el('div',{class:'ocart',role:'group','aria-label':'סל '+o.cart_code},el('div',{class:'ocart-h'},'🛒 סל ',el('span',{dir:'ltr'},o.cart_code),' · '+g.length+(g.length===1?' מוצר':' מוצרים')+' · '+tot+' ₪ · '+(o.customer_name||'ללא שם')),...g.map(card)));});
+    _ordRefresh();};
   load();
   return sec('הזמנות מהסטודיו',true,el('div',{class:'inline'},el('button',{type:'button',class:'btn ghost',on:{click:load}},'רענון'),
     el('button',{type:'button',class:'btn ghost',on:{click:async()=>{await sb.auth.signOut();setAdmin(false);}}},'יציאה')),
