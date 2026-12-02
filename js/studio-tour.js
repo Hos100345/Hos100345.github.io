@@ -2,6 +2,7 @@
  * כפתור קבוע בצד המסך. לחיצה מפעילה "סרטון": סמן עכבר עובר על הכפתורים האמיתיים של המוצר הפתוח, מסמן כל אחד ומסביר מה הוא עושה.
  * הצעדים נבנים אוטומטית מהממשק של המוצר (טאב, במה, צ'יפים, חלונות הבחירה ומה שבתוכם, כפתור ההזמנה) — מוצר חדש מקבל הסבר בלי קוד נוסף.
  * לא לוחץ באמת על שום דבר ולא משנה את העיצוב. חלונות סגורים נפתחים לרגע ונסגרים בסוף.
+ * S-235: גם במסך המנהל (הסבר מפורט לכל כפתור בשרשרת ההדפסה ובהזמנות) וגם בתוך כל חלון (.fmodal עם .fhead) — כפתור 🎬 בכותרת החלון מסביר את מה שבתוכו.
  * נגן: ⏯ השהיה, ⏮⏭ צעד, ✕ סגירה, 🔊 הקראה בעברית (אם יש קול עברי במכשיר). מקלדת: רווח, חיצים, Esc. reduced-motion = בלי תנועה חלקה.
  */
 (function () {
@@ -64,7 +65,124 @@
     return null;
   }
 
+  // S-235: הסבר לפי הטקסט של הכפתור — כפתורי המנהל וחלונות ההזמנה. הראשון שמתאים מנצח.
+  const EXPL = [
+    [/^רענון$/, '🔄 רענון — טוען מחדש, כדי לראות הזמנות ועבודות חדשות.'],
+    [/^יציאה$/, '🚪 יציאה — יוצאים מחשבון המנהל.'],
+    [/רק להוריד/, '📁 רק להוריד (בדיקה) — המחשב שומר את הקבצים בתיקייה ולא מדפיס. ככה בודקים שהכול תקין בלי לבזבז נייר.'],
+    [/להדפיס באמת/, '🖨️ להדפיס באמת — מעכשיו המחשב מדפיס לבד. לוחצים רק אחרי הדפסת ניסיון טובה.'],
+    [/להשבית|^▶ להפעיל/, '⏸ להשבית / ▶ להפעיל — עוצרים את המחשב לזמן מה, בלי למחוק אותו.'],
+    [/חיבור מחשב הדפסה/, '➕ חיבור מחשב הדפסה — מחברים מחשב חדש שליד המדפסת. מקבלים פקודה וקוד ומדביקים אותם שם. עושים פעם אחת.'],
+    [/להוסיף קובץ לתור/, '➕ להוסיף קובץ לתור — שמים בתור קובץ משלכם: PDF, או תמונה עם רוחב בס"מ. בשביל הדפסות שלא באו מהזמנה באתר.'],
+    [/להכניס לתור/, '🖨️ להכניס לתור — הקובץ עולה לתור, והמחשב שליד המדפסת מוריד אותו.'],
+    [/^👁$/, '👁 רואים בדיוק את הקובץ שהמחשב יוריד וידפיס — כדי לבדוק לפני ההדפסה.'],
+    [/^✕ ביטול$/, '✕ ביטול — מוציאים עבודה מהתור לפני שהודפסה.'],
+    [/^🔁/, '🔁 שוב — מחזירים עבודה לתור: אחרי תקלה, או כשצריך עוד עותק.'],
+    [/לשלוח לתור ההדפסה/, '🖨️ לשלוח לתור — כל ההזמנות שסימנתם נכנסות לגליל אחד לכל חומר, והולכות לתור. חוסך נייר וזמן.'],
+    [/קובץ אחד לגליל/, '🖨️ קובץ אחד לגליל — אותו גליל, אבל הקובץ יורד אליכם במקום ללכת לתור.'],
+    [/לדף שבלונה$|אחד .* לדף שבלונה/, '🔑 מאחדים כמה הזמנות של מחזיקי מפתחות לדף שבלונה אחד — מנצלים את הדף.'],
+    [/פתח בסטודיו/, '✏️ פתח בסטודיו — פותחים את העיצוב של הלקוח, כדי לראות או לתקן.'],
+    [/לאשר ולהדפיס/, '🖨️ לאשר ולהדפיס — ההזמנה נכנסת לתור ההדפסה ועוברת ל"בעבודה".'],
+    [/להדפיס שוב/, '🖨️ להדפיס שוב — שולחים שוב לתור הזמנה שכבר הודפסה.'],
+    [/קובץ סובלימציה/, '🖨️ קובץ סובלימציה — מורידים אליכם את קובץ ההדפסה של ההזמנה הזו, בלי לשלוח לתור.'],
+    [/^🔑 דף שבלונה$/, '🔑 דף שבלונה — דף שבלונה להזמנה הזו בלבד.'],
+    [/תמונה ללקוח/, '🧩 תמונה ללקוח — תמונה של הפאזל עם קווי החיתוך, לשלוח ללקוח לאישור.'],
+    [/^וואטסאפ$/, '💬 וואטסאפ — פותחים שיחה עם הלקוח, עם קוד ההזמנה כבר כתוב.'],
+    [/^עוד ▾$/, '▾ עוד — פעולות שצריך פחות: הורדת קבצים, שולם, הודפס, ארכיון ומחיקה.'],
+    [/^(PDF הדפסה|תצוגה|קובץ חיתוך)$/, '⬇️ מורידים את הקובץ הזה של ההזמנה למכשיר.'],
+    [/סמן שולם|בטל שולם/, '💰 סמן שולם — מעקב מי כבר שילם.'],
+    [/סמן הודפס/, '✅ סמן הודפס — ההזמנה עוברת ל"גמורות".'],
+    [/לארכיון|להחזיר לפתוחות/, '📦 לארכיון — מורידים מהרשימה בלי למחוק. אפשר להחזיר.'],
+    [/^0\d{8,9}$/, '📞 הטלפון של הלקוח — לוחצים כדי להתקשר.'],
+    [/^🗑 מחיקה$/, '🗑 מחיקה — מוחקים לתמיד, עם הקבצים. יש אזהרה לפני.'],
+    [/הורדת הקובץ/, '⬇️ הורדת הקובץ — שומרים את קובץ ההדפסה במכשיר.'],
+    [/מה הלקוח ראה/, '👀 התמונה שהלקוח ראה כשהזמין.'],
+    [/שמור הזמנה/, '💾 שמור הזמנה — ההזמנה הידנית נשמרת ברשימה כמו כל הזמנה.']
+  ];
+  const explText = t => { for (const [r, x] of EXPL) if (r.test(t)) return x; return null; };
+  const sumOf = d => d && d.querySelector(':scope > summary');
+  const findSec = re => [...document.querySelectorAll('#controls details.sec')].find(d => vis(d) && re.test(txt(sumOf(d) || d)));
+  let PRE = []; // חלונות (details) שנפתחו כדי לבנות את הצעדים — נסגרים בסוף ההסבר
+  function preOpen(d) { if (d && !d.open) { d.open = true; PRE.push(d); } }
+  function adminSteps() { // S-235: מסך המנהל — לפי הסדר במסך, עם הסבר אמיתי לכל דבר
+    [findSec(/שרשרת הדפסה/), findSec(/הזמנות מהסטודיו/)].forEach(preOpen); preOpen(document.querySelector('#controls .pjform'));
+    const S = [], add = (el, text, more) => { if (el && vis(el)) S.push(Object.assign({ el, text }, more || {})); };
+    const btn = (root, re) => root && [...root.querySelectorAll('button,a,summary')].find(b => vis(b) && re.test(txt(b)));
+    const btnText = (root, re) => { const b = btn(root, re); if (b) add(b, explText(txt(b)) || '👆 ' + txt(b)); };
+    S.push({ el: document.querySelector('#tabs [aria-selected="true"]') || document.querySelector('.brand'), text: '👋 מסך המנהל: למעלה שרשרת ההדפסה (המחשב שליד המדפסת), ומתחת ההזמנות מהלקוחות.', click: false });
+    const pc = findSec(/שרשרת הדפסה/);
+    if (pc) {
+      S.push({ el: sumOf(pc), text: '🖨️ שרשרת הדפסה — מאשרים הזמנה, והמחשב שליד המדפסת מוריד ומדפיס לבד. בשבת התור עוצר מעצמו.', open: pc });
+      const ag = pc.querySelector('.pjbox .oitem');
+      if (ag) {
+        add(ag.querySelector('.top'), '💻 מחשב הדפסה: 🟢 מחובר = המחשב דולק והתוכנה רצה. ⚪ = אין מי שידפיס.', { click: false });
+        add(ag.querySelector('select'), '🖨️ מדפסת ברירת מחדל — באיזו מדפסת להדפיס כשלא בחרתם אחרת.');
+        const det = ag.querySelector('details'); if (det) add(sumOf(det), '🎨 מדפסת לכל חומר — לכל חומר (עץ, ספלים, בד…) מדפסת עם ההגדרות שלו. ככה ספל לא יודפס בהגדרות של עץ.');
+        btnText(ag, /רק להוריד/); btnText(ag, /להדפיס באמת/); btnText(ag, /להשבית|להפעיל/);
+      }
+      btnText(pc, /חיבור מחשב הדפסה/);
+      const f = pc.querySelector('.pjform');
+      if (f) {
+        S.push({ el: sumOf(f), text: explText('להוסיף קובץ לתור'), open: f });
+        add(f.querySelector('input[type=file]'), '📄 בוחרים קובץ: PDF נכנס כמו שהוא. תמונה (JPG / PNG) הופכת ל-PDF, ובוחרים לה רוחב בס"מ.');
+        add(f.querySelector('select'), '📋 על מה מדפיסים — לפי זה נבחרת המדפסת. חובה לבחור.');
+        add(f.querySelector('.inline input[type=number][max="50"]') || [...f.querySelectorAll('input[type=number]')].pop(), '🔢 כמה עותקים להדפיס.');
+        btnText(f, /להכניס לתור/);
+      }
+      const jr = pc.querySelector('.pjrow');
+      if (jr) {
+        add(jr, '📋 תור ההדפסה — כל מה שנשלח להדפסה, מהחדש לישן: ⏳ בתור · ⬇️ בהורדה · 📁 ירד לתיקייה · ✅ הודפס · ⚠️ נכשל.', { click: false });
+        btnText(jr, /^👁$/); btnText(jr, /^✕ ביטול$/); btnText(jr, /^🔁/);
+      }
+    }
+    const os = findSec(/הזמנות מהסטודיו/);
+    if (os) {
+      S.push({ el: sumOf(os), text: '📦 הזמנות מהסטודיו — כל מה שהלקוחות הזמינו.', open: os });
+      btnText(os, /^רענון$/); btnText(os, /^יציאה$/);
+      const gap = [...os.querySelectorAll('label')].find(l => /לבן בין תמונות/.test(txt(l))); add(gap, '⬜ לבן בין תמונות בגליל — כמה מ"מ רווח בין תמונה לתמונה, כדי שיהיה מקום לגזור.');
+      add(os.querySelector('.oview'), '📋 פתוחות / 📦 גמורות / הכול — איזה הזמנות לראות. "פתוחות" = מה שעוד צריך לעשות.');
+      const c = os.querySelector('.ocard');
+      if (c) {
+        add(c.querySelector('.ocard-main') || c, '🧾 כל הזמנה בשורה קטנה: תמונה, קוד, לקוח, מחיר וסטטוס. לוחצים עליה — נפתח חלון גדול עם כל הפרטים ומה שמדפיסים. גם בחלון יש 🎬 שמסביר את הכפתורים שלו.');
+      }
+      const ck = os.querySelector('.ocard-chk label');
+      if (ck) add(ck, '☑️ לגליל / לשבלונה — מסמנים כמה הזמנות בלי לפתוח אותן, ואז מופיע כפתור שמחבר את כולן יחד.');
+      ['לשלוח לתור ההדפסה', 'קובץ אחד לגליל', 'לדף שבלונה'].forEach(t => btnText(os, new RegExp(t)));
+      add(os.querySelector('.ocart'), '🛒 סל — הזמנות של אותו לקוח מאותה קנייה, יחד במסגרת אחת.', { click: false });
+      const mo = [...os.querySelectorAll('details.sec')].find(d => /הזמנה ידנית/.test(txt(sumOf(d) || d)));
+      if (mo) add(sumOf(mo), '➕ הזמנה ידנית — לקוח שהזמין בטלפון או פנים מול פנים: רושמים מוצר, שם, טלפון, כמות ומחיר, וההזמנה נשמרת ברשימה.');
+    }
+    S.push({ el: null, text: '🎉 זהו! אפשר לראות את ההסבר שוב בכל רגע — בכפתור 🎬 בצד, ובכל חלון בכפתור 🎬 שבכותרת.' });
+    return S.filter(s => !s.el || vis(s.el));
+  }
+  function modalSteps(m) { // S-235: מה שיש בתוך חלון פתוח — לפי הסדר, בלי כפילויות
+    const S = [], seen = new Set(), body = m.querySelector('.obody') || m.querySelector('.fsheet') || m, h = m.querySelector('.fhead h2');
+    S.push({ el: h || m, text: '👋 ' + (h ? txt(h) : 'החלון הזה') + ' — ככה משתמשים בו.', click: false });
+    if (m.querySelector('.ordbig-det')) S.push({ el: m.querySelector('.ordbig-det .top') || m.querySelector('.ordbig-det'), text: '🧾 למעלה: קוד ההזמנה, המוצר, הסטטוס, הלקוח, הטלפון והמחיר.', click: false });
+    const els = [...body.querySelectorAll('h3,summary,button,a[href],select,input,textarea,.seg,.pvbox')];
+    for (const e of els) {
+      if (S.length >= 18) break;
+      if (e.closest('.seg') && !e.matches('.seg')) continue;
+      if (e.matches('input[type=hidden]')) continue;
+      let s = null;
+      if (e.matches('.pvbox')) { if (e.querySelector('canvas,img')) s = { el: e.querySelector('canvas,img'), text: '🖨️ כאן רואים את קובץ ההדפסה כמו שהוא יודפס, והגודל שלו בס"מ מתחת.', click: false }; }
+      else if (e.matches('h3')) { if (/מה מדפיסים/.test(txt(e))) continue; s = { el: e, text: '📌 ' + txt(e), click: false }; }
+      else if (e.matches('summary')) { const t = explText(txt(e)); s = { el: e, text: t || '📂 ' + txt(e) + ' — לוחצים כדי לפתוח.', open: e.parentElement }; }
+      else if (e.matches('button,a')) { const t = txt(e) || e.getAttribute('aria-label') || ''; if (!t) continue; s = { el: e, text: explText(t) || '👆 ' + t }; }
+      else s = explainControl(e);
+      if (!s || !s.el) continue;
+      const key = s.text; if (seen.has(key)) continue; seen.add(key);
+      if (!vis(s.el) && !(s.el.closest('details') && !s.el.closest('details').open)) continue;
+      if (s.el.closest('details:not([open])') && !s.open) { const d = s.el.closest('details:not([open])'); if (!S.some(x => x.open === d)) continue; }
+      S.push(s);
+    }
+    S.push({ el: null, text: '🎉 זהו! אפשר לראות את ההסבר שוב בכפתור 🎬 בכותרת החלון.' });
+    return S;
+  }
+  let SCOPE = null; // חלון שההסבר רץ בתוכו
   function buildSteps() {
+    if (SCOPE) return modalSteps(SCOPE);
+    { const P0 = curProd(); if (P0 && P0.id === 'admin') return adminSteps(); }
     const S = [], P = curProd(), add = s => { if (s && s.el && vis(s.el)) S.push(s); };
     const tab = document.querySelector('#tabs [aria-selected="true"]') || document.querySelector('.brand');
     add({ el: tab, text: '👋 ' + (P ? P.label.replace(/^\S+\s/, '') + ': ' + (P.intro || '') : 'ככה משתמשים בסטודיו.'), click: false });
@@ -139,17 +257,17 @@
     if (!T) return; clearTimeout(T.t); clearTimeout(T.t2); clearTimeout(T.t3); try { speechSynthesis.cancel(); } catch (e) { /* */ }
     T.opened.forEach(d => { d.open = false; }); [T.cur, T.ring, T.bar].forEach(n => n.remove());
     removeEventListener('scroll', onScroll, true); removeEventListener('resize', onScroll); document.removeEventListener('keydown', onKey, true);
-    const back = T.from; T = null; if (back) back.focus();
+    const back = T.from; T = null; SCOPE = null; if (back && back.isConnected) back.focus();
   }
   function onKey(e) {
     if (!T) return;
-    if (e.key === 'Escape') { close(); e.preventDefault(); }
+    if (e.key === 'Escape') { close(); e.preventDefault(); e.stopPropagation(); } // לא לסגור גם את החלון שמתחת
     else if (e.key === 'ArrowLeft') { show(T.i + 1); e.preventDefault(); }
     else if (e.key === 'ArrowRight') { show(T.i - 1); e.preventDefault(); }
     else if (e.key === ' ' && e.target.closest && e.target.closest('.st-bar')) { /* כפתור עם פוקוס — הדפדפן לוחץ בעצמו */ }
   }
-  function open(from) {
-    if (T) close();
+  function open(from, scope) {
+    if (T) close(); SCOPE = scope || null;
     const cur = document.createElement('div'); cur.className = 'st-cur'; cur.innerHTML = CURSOR;
     const ring = document.createElement('div'); ring.className = 'st-ring'; ring.style.opacity = '0';
     const bar = document.createElement('div'); bar.className = 'st-bar bot'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'סרטון הסבר');
@@ -166,7 +284,8 @@
     const x = B('✕', 'סגירת ההסבר', close);
     row.append(...[prev, pp, next, progW, num, snd, x].filter(Boolean)); bar.append(cap, row);
     document.body.append(ring, cur, bar);
-    T = { cur, ring, bar, cap, prog, num, pp, steps: buildSteps(), i: 0, playing: true, opened: [], from, voice: null, t: 0, t2: 0, t3: 0, ended: false };
+    PRE = []; const steps = buildSteps();
+    T = { cur, ring, bar, cap, prog, num, pp, steps, i: 0, playing: true, opened: PRE, from, voice: null, t: 0, t2: 0, t3: 0, ended: false };
     const r0 = from && from.getBoundingClientRect(); if (r0) { cur.style.left = (r0.right + 4) + 'px'; cur.style.top = (r0.top + r0.height / 2) + 'px'; }
     requestAnimationFrame(() => { if (T && !RM) cur.classList.add('mv'); show(0); });
     addEventListener('scroll', onScroll, true); addEventListener('resize', onScroll); document.addEventListener('keydown', onKey, true);
@@ -178,8 +297,15 @@
     const b = document.createElement('button'); b.type = 'button'; b.className = 'st-tab'; b.setAttribute('aria-label', 'סרטון הסבר — סמן עכבר מראה איך משתמשים במוצר הזה');
     b.innerHTML = '<span aria-hidden="true">🎬</span>סרטון הסבר'; b.addEventListener('click', () => open(b));
     document.body.append(b);
+    // S-235: 🎬 בכותרת של כל חלון — גם בחלונות שנבנים אחר כך (מוסיפים ל-body)
+    const modalBtn = m => { const h = m.querySelector('.fhead'); if (!h || h.querySelector('.st-mbtn')) return;
+      const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'st-mbtn'; mb.textContent = '🎬'; mb.title = 'סרטון הסבר לחלון הזה'; mb.setAttribute('aria-label', 'סרטון הסבר — מה כל כפתור בחלון הזה עושה');
+      mb.addEventListener('click', ev => { ev.stopPropagation(); open(mb, m); });
+      const x = [...h.children].filter(c => c.tagName === 'BUTTON').pop(); if (x) h.insertBefore(mb, x); else h.append(mb); };
+    const scan = () => document.querySelectorAll('.fmodal').forEach(modalBtn);
+    scan(); try { new MutationObserver(ms => { if (ms.some(r => r.addedNodes.length)) scan(); }).observe(document.body, { childList: true }); } catch (e) { /* */ }
     if (window.speechSynthesis) try { speechSynthesis.getVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => {}); } catch (e) { /* */ }
   }
-  window.StudioTour = { open: () => open(document.querySelector('.st-tab')), close, steps: buildSteps };
+  window.StudioTour = { open: (scope) => open(scope ? scope.querySelector('.st-mbtn') : document.querySelector('.st-tab'), scope), close, steps: (scope) => { SCOPE = scope || null; PRE = []; const r = buildSteps(); SCOPE = null; PRE.forEach(d => { d.open = false; }); PRE = []; return r; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
