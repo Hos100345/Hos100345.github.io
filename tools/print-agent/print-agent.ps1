@@ -9,7 +9,7 @@ $Base = Join-Path $env:LOCALAPPDATA 'Itzuvishi'
 $Cfg = Get-Content -Path (Join-Path $Base 'print-agent.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $EP = 'https://sccivxenkyzxolpraexf.supabase.co/functions/v1/print-queue'
 $KEY = 'sb_publishable_Ctloh48bIY2Lxm_YmTiSGA_1ADr5FDz'
-$VER = '3'
+$VER = '3.1'
 $LogFile = Join-Path $Base 'print-agent.log'
 
 function Write-Log([string]$m) {
@@ -106,11 +106,37 @@ function Find-Sumatra {
   return $null
 }
 
+# v3.1: הדפסה שלא נגמרת תוך 2 דק' (למשל המדפסת כבויה והדרייבר של Epson פתח חלון) לא עוצרת את הסוכן — הוא ממשיך לדבר עם השרת
+# (אחרת הסטודיו מראה "לא מחובר"), ובודק כל סבב אם ההדפסה נגמרה. אחרי 10 דק' בלי תשובה — "נכשל" עם הסבר, לפני שהשרת מחזיר
+# את העבודה לתור (15 דק') ומדפיס אותה פעמיים.
+# שימו לב: כש-Windows מקבל את העבודה לתור של המדפסת (גם כשהיא כבויה) — SumatraPDF מסיים, והעבודה מסומנת "הודפס".
+$Pending = New-Object System.Collections.ArrayList
+function Update-Pending {
+  foreach ($q in @($Pending)) {
+    $st = $null; $err = $null
+    if ($q.proc.HasExited) {
+      if ($q.proc.ExitCode -eq 0) { $st = 'printed' } else { $st = 'failed'; $err = "SumatraPDF exit code $($q.proc.ExitCode)" }
+    }
+    elseif (((Get-Date) - $q.since).TotalMinutes -ge 10) {
+      try { $q.proc.Kill() } catch {}
+      $st = 'failed'; $err = 'המדפסת לא ענתה 10 דקות — לבדוק שהיא דלוקה ומחוברת, ואז 🔁 שוב'
+    }
+    if ($st) {
+      try {
+        if ($st -eq 'printed') { Invoke-Queue @{ action = 'report'; id = $q.job.id; status = 'printed' } | Out-Null; Write-Log "printed (late) x$($q.job.copies): $($q.file) -> $($q.prn)" }
+        else { Invoke-Queue @{ action = 'report'; id = $q.job.id; status = 'failed'; error = $err } | Out-Null; Write-Log "failed (late): $($q.file) - $err" }
+        $Pending.Remove($q)
+      } catch { Write-Log "report later: $($_.Exception.Message)" }
+    }
+  }
+}
+
 New-Item -ItemType Directory -Force -Path $Cfg.folder | Out-Null
 Write-Log "start ver $VER · folder $($Cfg.folder)"
 $lastHold = ''
 while ($true) {
   $wait = 20; $job = $null
+  try { Update-Pending } catch { Write-Log "pending check: $($_.Exception.Message)" }
   try {
     $printers = @()
     try { $printers = @(Get-Printer | Select-Object -ExpandProperty Name) } catch {}
@@ -145,8 +171,14 @@ while ($true) {
           Write-Log ("paper {0:N0}x{1:N0}mm -> {2}" -f $sz.w, $sz.h, $res)
         }
         $args2 = @('-print-to', ('"{0}"' -f $prn), '-print-settings', ('"noscale,{0},{1}x"' -f $orient, $job.copies), '-silent', ('"{0}"' -f $file))
-        $p = Start-Process -FilePath $s -ArgumentList $args2 -PassThru -Wait -WindowStyle Hidden
-        if ($p.ExitCode -eq 0) {
+        $p = Start-Process -FilePath $s -ArgumentList $args2 -PassThru -WindowStyle Hidden
+        $null = $p.Handle # בלי זה ExitCode יוצא ריק אחרי שהתהליך נגמר
+        if (-not $p.WaitForExit(120000)) {
+          Write-Log "still waiting for the printer: $file -> $prn"
+          [void]$Pending.Add(@{ proc = $p; job = $job; file = $file; prn = $prn; since = (Get-Date).AddMinutes(-2) })
+          $job = $null
+        }
+        elseif ($p.ExitCode -eq 0) {
           Invoke-Queue @{ action = 'report'; id = $job.id; status = 'printed' } | Out-Null
           Write-Log "printed x$($job.copies): $file -> $prn"
         }
