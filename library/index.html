@@ -771,13 +771,15 @@ function initAdmin(){
     session=r.data.session;
     // מנויי המחולל באותו דומיין מחוברים גם הם ל-Supabase — שואלים את השרת רק כשהמייל ברשימת המנהלים (ההרשאה האמיתית בשרת)
     var em=(session&&session.user&&session.user.email||'').toLowerCase(),list=(CFG.adminEmails||[]).map(function(x){return String(x).toLowerCase();});
-    if(session&&(!list.length||list.indexOf(em)>=0))checkAdmin(false);
+    var was=false;try{was=localStorage.getItem('dl_admin')===em;}catch(e){}
+    // W-84: מנהלת ספרייה שלא ברשימה הכללית — בודקים גם כשחזרה מקישור כניסה או כשכבר אושרה במכשיר הזה
+    if(session&&(!list.length||list.indexOf(em)>=0||was||/access_token=|[?&]code=/.test(location.hash+location.search)))checkAdmin(false);
   }).catch(function(){});
 }
 var QS={st:'pending',page:0,items:[],more:false,counts:{},code:null};
 function checkAdmin(loud){
   return api({action:'admin_list',status:'pending',size:1},{admin:true}).then(function(j){
-    QS.counts=j.counts||{};QS.code=j.code;setAdmin(true);hide($('dlgLogin'));
+    QS.counts=j.counts||{};QS.code=j.code;setAdmin(true);try{localStorage.setItem('dl_admin',(session&&session.user&&session.user.email||'').toLowerCase());}catch(e){}hide($('dlgLogin'));
   },function(e){
     setAdmin(false);
     if(loud){show($('dlgLogin'));say($('lgMsg'),e.status===401?'החשבון הזה לא מנהל של הספרייה':'⚠️ '+e.message,'bad');}
@@ -800,7 +802,7 @@ function selectTab(t){
   if(t==='code')drawCode();
 }
 document.querySelectorAll('.admin-bar .tab').forEach(function(b){b.addEventListener('click',function(){selectTab(b.dataset.tab);});});
-$('logoutBtn').addEventListener('click',function(){if(sb)sb.auth.signOut().catch(function(){});session=null;setAdmin(false);});
+$('logoutBtn').addEventListener('click',function(){try{localStorage.removeItem('dl_admin');}catch(e){}if(sb)sb.auth.signOut().catch(function(){});session=null;setAdmin(false);});
 $('adminLogin').addEventListener('click',function(){
   say($('lgMsg'),'');$('lgCodeRow').hidden=true;show($('dlgLogin'));
   ensureSb().catch(function(){say($('lgMsg'),'לא הצלחנו לטעון את מערכת הכניסה — בדקו את האינטרנט','bad');});
@@ -810,7 +812,7 @@ $('lgSend').addEventListener('click',function(){
   var email=$('lgEmail').value.trim(),m=$('lgMsg');
   if(!/^\S+@\S+\.\S+$/.test(email)){say(m,'כתבו מייל תקין','bad');$('lgEmail').focus();return;}
   $('lgSend').disabled=true;say(m,'שולח…');
-  ensureSb().then(function(){return sb.auth.signInWithOtp({email:email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:false}});})
+  ensureSb().then(function(){return sb.auth.signInWithOtp({email:email,options:{emailRedirectTo:location.origin+location.pathname}});})
   .then(function(r){
     if(r.error)throw r.error;
     say(m,'📩 נשלח קישור למייל. פתחו אותו במכשיר הזה'+(CFG.otpCode?', או כתבו כאן את הקוד מהמייל.':'.'),'ok');

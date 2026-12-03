@@ -108,7 +108,7 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
   if(opt.tab)ST.tab=opt.tab;const L=opt.layer||null,ret=document.activeElement,CAP=window.STUDIO_CAPTIONS||[];
   const font=fam(L?L.font:'Secular One');loadFont(font);
   const close=()=>{m.remove();document.removeEventListener('keydown',esc,true);if(ret&&ret.isConnected)ret.focus({preventScroll:true});};
-  const esc=e=>{if(e.key==='Escape'){e.stopPropagation();if(!pv.hidden)back();else close();}};
+  const esc=e=>{if(e.key==='Escape'&&!document.querySelector('.st-bar')){e.stopPropagation();if(!pv.hidden)back();else close();}};
   // למי המתנה
   const whoRow=el('div',{class:'captops idwho',role:'group','aria-label':'למי המתנה'});
   const inp=el('input',{type:'search',class:'idtyped',placeholder:'או כתבו: למשל דודה, שכנה, חתן…','aria-label':'למי המתנה — כתבו במילים',value:ST.typed});
