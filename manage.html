@@ -43,6 +43,12 @@
   .kpi b{display:block;font-size:1.6rem;color:var(--navy)} .kpi span{font-size:.82rem;color:var(--muted)}
   .bar{height:8px;border-radius:999px;background:#E0E7FF;overflow:hidden;margin-top:4px} .bar i{display:block;height:100%;background:var(--indigo)}
   .seg{display:flex;gap:6px;margin-bottom:10px} .seg button{font:inherit;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}
+  .sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700}
+  .sw input{appearance:none;-webkit-appearance:none;width:52px;height:30px;padding:0;border-radius:999px;background:#D1D5DB;position:relative;cursor:pointer;border:0;transition:background .15s;flex:0 0 auto}
+  .sw input::after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:inset-inline-start .15s}
+  .sw input:checked{background:var(--ok)} .sw input:checked::after{inset-inline-start:25px}
+  .sw input:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+  tr.off td:first-child{color:var(--muted);text-decoration:line-through}
   .seg button[aria-pressed=true]{border-color:var(--indigo);color:var(--indigo);font-weight:800}
   [hidden]{display:none!important}
 </style>
@@ -63,6 +69,7 @@
   <button role="tab" data-tab="home" aria-selected="true">🏠 הכל</button>
   <button role="tab" data-tab="orders" aria-selected="false">🖨️ הזמנות הדפסה <span class="badge" id="newcount" hidden></span></button>
   <button role="tab" data-tab="prices" aria-selected="false">💰 מחירים</button>
+  <button role="tab" data-tab="products" aria-selected="false">🔌 מוצרים</button>
   <button role="tab" data-tab="stats" aria-selected="false">📈 כניסות לאתר</button>
 </nav>
 
@@ -71,6 +78,7 @@
     <div class="tiles">
       <a class="tile" href="#orders" data-go="orders"><i>🖨️</i><b>הזמנות הדפסה</b><span>משחקים ומדבקות שלקוחות שלחו מהסטודיו</span></a>
       <a class="tile" href="#prices" data-go="prices"><i>💰</i><b>מחירי משחקים להדפסה</b><span>המחיר שהלקוח רואה והשרת גובה</span></a>
+      <a class="tile" href="#products" data-go="products"><i>🔌</i><b>כיבוי והדלקה של מוצרים</b><span>מוצר כבוי נעלם ללקוחות מהחנות ומהסטודיו</span></a>
       <a class="tile" href="#stats" data-go="stats"><i>📈</i><b>כניסות לאתר</b><span>כמה נכנסו, לאן ומאיפה</span></a>
       <a class="tile" href="https://hos100345.github.io/hoshaya-quotes/"><i>🎈</i><b>המחירון</b><span>הצעות מחיר, קטלוג תמונות, רישום, מלאי בלונים</span></a>
       <a class="tile" href="gallery-admin.html"><i>📷</i><b>תמונות האתר</b><span>העלאה, הסתרה, ⭐ נבחרות</span></a>
@@ -141,6 +149,15 @@
     </div>
   </section>
 
+  <section data-panel="products" hidden>
+    <div class="card">
+      <h2>🔌 מוצרים באתר — דלוק / כבוי</h2>
+      <p class="hint">מוצר כבוי נעלם ללקוחות: מהחנות, מעמוד המשחקים ומהסטודיו. מי שנכנס בקישור ישיר רואה "המוצר הזה לא זמין כרגע". אתה (מנהל) ממשיך לראות אותו בסטודיו עם 🚫, ויכול להדליק בכל רגע. השינוי נכנס מיד.</p>
+      <table style="margin-top:10px"><thead><tr><th>מוצר</th><th>באתר</th></tr></thead><tbody id="prod-rows"></tbody></table>
+      <p class="msg" id="prod-msg" aria-live="polite"></p>
+    </div>
+  </section>
+
   <section data-panel="stats" hidden>
     <div class="card">
       <h2>📈 כניסות לאתר</h2>
@@ -165,7 +182,7 @@ function show(tab){
   document.querySelectorAll('nav.tabs [role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
   document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==tab);
   if(history.replaceState)history.replaceState(null,'','#'+tab);
-  if(tab==='orders'){loadOrders();loadGrants();loadDobbleGifts();}if(tab==='prices'){loadPrices();loadBlankPrices();loadCoupons();}if(tab==='stats')loadStats();
+  if(tab==='orders'){loadOrders();loadGrants();loadDobbleGifts();}if(tab==='prices'){loadPrices();loadBlankPrices();loadCoupons();}if(tab==='stats')loadStats();if(tab==='products')loadProducts();
 }
 document.querySelectorAll('nav.tabs [role=tab]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.go);}));
@@ -177,7 +194,7 @@ function setSession(s){
   $('login').hidden=ok;$('logout').hidden=!s;
   if(s&&!ok){$('login-msg').style.color='var(--err)';$('login-msg').textContent='המייל '+s.user.email+' אינו מורשה.';}
   if(ok)countNew();
-  const t=(location.hash||'#home').slice(1);show(['home','orders','prices','stats'].includes(t)?t:'home');
+  const t=(location.hash||'#home').slice(1);show(['home','orders','prices','products','stats'].includes(t)?t:'home');
 }
 sb.auth.getSession().then(({data})=>setSession(data.session));
 sb.auth.onAuthStateChange((_e,s)=>{if((s&&s.access_token)!==(session&&session.access_token))setSession(s);});
@@ -333,6 +350,19 @@ async function loadStats(){
   v.forEach(e=>{const p=PAGE_HE[e.label]||e.label||'?';pages[p]=(pages[p]||0)+1;const s=SRC_HE[e.detail]||e.detail||'לא ידוע';src[s]=(src[s]||0)+1;});
   bars($('by-page'),pages,v.length);bars($('by-src'),src,v.length);
 }
+
+// W-83: כיבוי מוצר באתר (טבלה site_products). כבוי = נעלם ללקוחות בחנות, בעמוד המשחקים ובסטודיו (js/products-off.js + הסטודיו).
+async function loadProducts(){const tb=$('prod-rows');if(!isAdmin()){tb.innerHTML='<tr><td colspan="2"></td></tr>';return needLogin(tb.querySelector('td'));}
+  tb.innerHTML='<tr><td colspan="2" class="hint">טוען…</td></tr>';
+  const{data,error}=await sb.from('site_products').select('key,label,enabled,sort').order('sort');
+  if(error){tb.innerHTML='<tr><td colspan="2" class="hint">שגיאה: '+esc(error.message)+'</td></tr>';return;}
+  tb.innerHTML=(data||[]).map(r=>`<tr class="${r.enabled?'':'off'}"><td>${esc(r.label)} <a href="studio/?p=${encodeURIComponent(r.key)}" target="_blank" rel="noopener" style="font-size:.8rem">פתח ↗</a></td><td><label class="sw"><input type="checkbox" role="switch" data-pk="${esc(r.key)}" ${r.enabled?'checked':''} aria-label="${esc(r.label)} — באתר"><span>${r.enabled?'דלוק':'כבוי'}</span></label></td></tr>`).join('');
+  tb.querySelectorAll('[data-pk]').forEach(b=>b.addEventListener('change',async()=>{const m=$('prod-msg'),on=b.checked,tr=b.closest('tr'),lbl=tr.querySelector('td').firstChild.textContent.trim();b.disabled=true;
+    const{data:d,error:e}=await sb.from('site_products').update({enabled:on,updated_at:new Date().toISOString()}).eq('key',b.dataset.pk).select();b.disabled=false;
+    if(e||!d||!d.length){b.checked=!on;m.style.color='var(--err)';m.textContent='לא נשמר'+(e?': '+e.message:' — צריך להיכנס שוב');return;}
+    tr.classList.toggle('off',!on);b.nextElementSibling.textContent=on?'דלוק':'כבוי';
+    try{const off=JSON.parse(localStorage.getItem('site_products_off')||'[]').filter(k=>k!==b.dataset.pk);if(!on)off.push(b.dataset.pk);localStorage.setItem('site_products_off',JSON.stringify(off));}catch(x){}
+    m.style.color='var(--ok)';m.textContent=on?'✓ '+lbl+' חזר לאתר':'✓ '+lbl+' כבוי — הלקוחות לא רואים אותו';}));}
 </script>
 </body>
 </html>
