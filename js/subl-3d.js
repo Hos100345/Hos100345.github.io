@@ -665,7 +665,7 @@
     const B = it.bleed || 0, pr = art(it.w + 2 * B, it.h + 2 * B, 'front');
     const ft = tex(pr || sampleArt(it.w + 2 * B, it.h + 2 * B, 'front')); ft.flipY = false; // UV של glTF: v=0 למעלה
     const wood = PHYS(TH, { color: '#A8754C', roughness: .75 }), back = PHYS(TH, { color: '#C89D6C', roughness: .7 });
-    const front = PHYS(TH, { map: ft, color: 0xc8c8c8, roughness: .55, clearcoat: .25, clearcoatRoughness: .3, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }); // החזית יושבת על אותו מישור כמו גוף הלוח — מקדימים אותה
+    const front = new TH.MeshBasicMaterial({ map: ft, color: 0xf4f4f4, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }); // S-242: בלי תאורה — הצבעים בתלת־ממד = הצבעים בקובץ (עם תאורה רקע בהיר נשרף ללבן). החזית יושבת על אותו מישור כמו גוף הלוח — מקדימים אותה
     const foot = PHYS(TH, { color: opt.foot || '#C89D6C', roughness: .5, clearcoat: .4, clearcoatRoughness: .25 }); // חומר נפרד לרגל בלבד — לא צובע את גב החזית
     e.data.forEach((nd, ni) => nd.prims.forEach(p => {
       const geo = new TH.BufferGeometry(), P = new Float32Array(p.pos.length); for (let i = 0; i < P.length; i++) P[i] = p.pos[i] * 1000; // מ' → מ"מ
