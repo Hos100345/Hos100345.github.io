@@ -75,6 +75,8 @@
     'wood-stand': { kind: 'stand', name: 'מעמד טלפון מעץ', w: 82.5, h: 174.6, bleed: 30, glb: 'models/phone-stand-3mm.glb' },
     // S-244: תיק גב לגן עם קלפה (זיקית 7309-1) — לפי הצילום של הושעיה: תיק אדום, קלפה אדומה ועליה לוח לבן 19×23.5 להדפסה
     '7309-1': { kind: 'backpack', name: 'תיק גב לגן עם קלפה', w: 190, h: 235, bw: 250, bh: 320, d: 110, base: '#C62A24', colors: { '7309-r': ['אדום', '#C62A24'], '7309-1': ['ורוד', '#D9849A'], '7309-m': ['פוקסיה', '#D63384'], '7309-2': ['כחול כהה', '#3A3F55'], '7309-3': ['אפור', '#8A8D93'] } },
+    // S-244: קלמר 3 תאים (זיקית 7326-1) — לפי הצילום: גוף ירוק, קלפה שחורה ועליה לוח לבן 19.8×11.8, לולאת יד בצד
+    '7326-1': { kind: 'backpack', name: 'קלמר 3 תאים עם קלפה', w: 198, h: 118, bw: 215, bh: 145, d: 70, bv: 9, rr: 12, ftop: 20, fw: 211, base: '#6BD84A', flap: '#26282B', loop: true, colors: { '7326-g': ['ירוק', '#6BD84A'], '7326-b': ['כחול', '#2F6FD6'], '7326-p': ['ורוד', '#F06AA6'], '7326-r': ['אדום', '#D6332B'] } },
   };
   const SRC = (document.currentScript && document.currentScript.src) || W.location.href;
   const LEATHER = { white: ['לבן', '#F7F5F0'], pink: ['ורוד עתיק', '#D9A3A8'], turq: ['טורקיז', '#4FB3B0'], tan: ['חום בהיר', '#C49A6C'] };
@@ -681,18 +683,18 @@
 
   /* ───────── S-244: תיק גב לגן — גוף מרופד, קלפה מלמעלה עם לוח לבן להדפסה, ידית, כתפיות וכיסי רשת בצדדים ───────── */
   function buildBackpack(it, art, opt) {
-    const TH = T(), G = new TH.Group(), W0 = it.bw, H0 = it.bh, D = it.d, bv = 14, base = (it.colors && opt.color && it.colors[opt.color]) ? it.colors[opt.color][1] : it.base;
+    const TH = T(), G = new TH.Group(), W0 = it.bw, H0 = it.bh, D = it.d, bv = it.bv || 14, rr = it.rr || 34, base = (it.colors && opt.color && it.colors[opt.color]) ? it.colors[opt.color][1] : it.base;
     const red = new TH.Color(base), dark = red.clone().multiplyScalar(.78);
     const plain = faceCanvas(W0, H0, base, null, 1, 1, 'canvas', { pp: 3, weave: .45 }), bodyMap = tex(plain);
     const body = PHYS(TH, { map: bodyMap, roughness: .82, bumpMap: bumpTex('canvas', 4, W0, H0), bumpScale: .45, sheen: new TH.Color(.25, .2, .2) });
-    G.add(slab(roundRectPts(W0 - 2 * bv, H0 - 2 * bv, 34, 10), D - 2 * bv, body, { bevel: bv }));
+    G.add(slab(roundRectPts(W0 - 2 * bv, H0 - 2 * bv, rr, 10), D - 2 * bv, body, { bevel: bv }));
     // פספול לבן בתפר העליון (כמו בצילום)
     const pipe = PHYS(TH, { color: 0xF2F0EC, roughness: .8 });
-    [D / 2 - bv, -D / 2 + bv].forEach(z => G.add(tube(resample(roundRectPts(W0 + 1, H0 + 1, 48, 10), 160).filter(([, y]) => y < -H0 * .2), 1.4, pipe, false, z)));
+    [D / 2 - bv, -D / 2 + bv].forEach(z => G.add(tube(resample(roundRectPts(W0 + 1, H0 + 1, rr + bv, 10), 160).filter(([, y]) => y < -H0 * .2), 1.4, pipe, false, z)));
     // הקלפה: יורדת מלמעלה על החזית. רוחב כמעט כל התיק; הלוח הלבן בגודל ההדפסה בתחתית הקלפה
-    const fw = W0 - 16, fh = it.h + 42, wy = fh - it.h - 6, wx = (fw - it.w) / 2;
+    const fl = it.flap || base, fw = it.fw || W0 - 16, fh = it.h + (it.ftop || 42), wy = fh - it.h - 6, wx = (fw - it.w) / 2;
     const pr = art(it.w, it.h, 'front');
-    const fc = faceCanvas(fw, fh, base, null, 1, 1, 'canvas', { pp: ppFor(fw, fh, 1600), weave: .4, after: x => {
+    const fc = faceCanvas(fw, fh, fl, null, 1, 1, 'canvas', { pp: ppFor(fw, fh, 1600), weave: .4, after: x => {
       x.save(); x.beginPath(); x.roundRect ? x.roundRect(wx, wy, it.w, it.h, 9) : x.rect(wx, wy, it.w, it.h); x.clip();
       x.fillStyle = '#FBFBF9'; x.fillRect(wx, wy, it.w, it.h); if (pr) x.drawImage(pr, wx, wy, it.w, it.h); x.restore();
       x.strokeStyle = 'rgba(255,255,255,.9)'; x.lineWidth = .7; x.setLineDash([2.6, 1.8]);
@@ -705,11 +707,16 @@
     const flapM = PHYS(TH, { map: tex(fc), roughness: .8, bumpMap: bumpTex('canvas', 4, fw, fh), bumpScale: .3, side: TH.DoubleSide });
     const flap = new TH.Mesh(flapG, flapM); flap.position.set(0, H0 / 2 - 6 - fh / 2, D / 2 + 2.5); G.add(flap);
     // קיפול הקלפה מעל השפה העליונה
-    const fold = new TH.Mesh(new TH.CylinderGeometry(9, 9, fw, 24, 1, true, 0, PI / 2), PHYS(TH, { map: bodyMap, roughness: .82, side: TH.DoubleSide }));
+    const fold = new TH.Mesh(new TH.CylinderGeometry(9, 9, fw, 24, 1, true, 0, PI / 2), PHYS(TH, { color: fl, roughness: .82, side: TH.DoubleSide }));
     fold.rotation.z = PI / 2; fold.position.set(0, H0 / 2 - 6, D / 2 - 6.5); G.add(fold);
     // עובי הקלפה — שפה כהה מתחת
-    const lip = new TH.Mesh(new TH.BoxGeometry(fw, 2.5, 3), PHYS(TH, { color: dark, roughness: .85 })); lip.position.set(0, H0 / 2 - 6 - fh, D / 2 + 1.5); G.add(lip);
-    const strapM = new TH.MeshStandardMaterial({ color: dark, roughness: 1, side: TH.DoubleSide, bumpMap: bumpTex('canvas', 3, 30, 400), bumpScale: .3 });
+    const lip = new TH.Mesh(new TH.BoxGeometry(fw, 2.5, 3), PHYS(TH, { color: new TH.Color(fl).multiplyScalar(.78), roughness: .85 })); lip.position.set(0, H0 / 2 - 6 - fh, D / 2 + 1.5); G.add(lip);
+    const strapM = new TH.MeshStandardMaterial({ color: it.loop ? red : dark, roughness: 1, side: TH.DoubleSide, bumpMap: bumpTex('canvas', 3, 30, 400), bumpScale: .3 });
+    if (it.loop) { // לולאת יד בצד (קלמר)
+      const lp = new TH.CatmullRomCurve3([new TH.Vector3(-W0 / 2 + 8, H0 / 2 - 4, 6), new TH.Vector3(-W0 / 2 - 4, H0 / 2 + 40, 4), new TH.Vector3(-W0 / 2 - 14, H0 / 2 + 70, 0), new TH.Vector3(-W0 / 2 - 22, H0 / 2 + 40, -4), new TH.Vector3(-W0 / 2 - 2, H0 / 2 - 4, -6)]);
+      G.add(new TH.Mesh(ribbon(lp, 14, 50), strapM));
+      return { group: G, spin: 'full' };
+    }
     // ידית עליונה
     const hp = []; for (let i = 0; i <= 24; i++) { const a = i / 24 * PI; hp.push(new TH.Vector3(-34 * Math.cos(a), H0 / 2 + 46 * Math.sin(a) - 2, -D * .22)); }
     const handle = new TH.Mesh(ribbon(new TH.CatmullRomCurve3(hp), 22, 60), strapM); handle.rotation.x = -.1; G.add(handle);
