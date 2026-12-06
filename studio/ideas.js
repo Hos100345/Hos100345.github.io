@@ -156,7 +156,7 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
     const sc=pv.parentElement;pvY=sc.scrollTop;main.hidden=true;pv.hidden=false;sc.scrollTop=0;go.focus({preventScroll:true});}
   const kitGrid=list=>el('ul',{class:'idgrid'},...list.map(K=>el('li',{},el('button',{type:'button','data-id':'kit-'+K.id,'aria-label':K.t,on:{click:()=>kitPreview(K)}},
     el('span',{class:'ph'},el('img',{src:K.thumb,alt:'',loading:'lazy',decoding:'async'})),el('span',{class:'tt'},K.ic+' '+K.t)))));
-  function kitRow(q){const k=kitHits(q);if(!k.length)return[];return[el('p',{class:'idsum'},q.any?'✨ עיצוב מוכן שמתאים בדיוק':'🎁 עיצוב מוכן לבקבוק'),kitGrid(k)];}
+  function kitRow(q){const k=kitHits(q);if(!k.length)return[];return[el('p',{class:'idsum'},q.any?(k.length>1?'✨ עיצובים מוכנים שמתאימים':'✨ עיצוב מוכן שמתאים בדיוק'):'🎁 עיצובים מוכנים לבקבוק'),kitGrid(k)];}
   let seq=0;
   function paint(){const q=query(ST.who,ST.typed),my=++seq;body.innerHTML='';whoBox.hidden=ST.tab==='ai';
     if(ST.tab==='cap')return paintCaps(q);
