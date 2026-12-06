@@ -106,6 +106,35 @@ Deno.serve(async (req) => {
       return json({ ok: true, id: row.id, code: row.code });
     }
 
+    // S-254: המנהל שומר את העיצוב שעל המסך כהזמנה (עם design.zip) — כדי לאסוף כמה עיצובים ולהכין מהם גליל ב"הזמנות מהסטודיו".
+    // רק למנהל (JWT כאן). בלי הגבלת 5 ביום, טלפון לא חובה, מחיר 0. אותו מסלול העלאה ו-finalize כמו create.
+    if (body.action === 'admin_create') {
+      const tok = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
+      const { data: u, error: ue } = await admin.auth.getUser(tok);
+      if (ue || !u?.user || String(u.user.email ?? '').toLowerCase() !== 'hoshaya@gmail.com') return fail('forbidden', 403);
+      const product = String(body.product ?? '');
+      if (!PRODUCTS.includes(product)) return fail('invalid_product', 400);
+      const sheets = Number(body.sheets);
+      if (!Number.isInteger(sheets) || sheets < 1 || sheets > 40) return fail('invalid_sheets', 400);
+      const design = body.design;
+      if (!design || typeof design !== 'object' || Array.isArray(design)) return fail('invalid_design', 400);
+      if (new TextEncoder().encode(JSON.stringify(design)).length >= MAX_DESIGN_BYTES) return fail('design_too_large', 400);
+      const cutExt = body.cutExt === 'zip' ? 'zip' : 'svg';
+      const { data: row, error } = await admin.from('studio_orders').insert({
+        product, customer_name: truncate(body.name, 80) ?? 'הזמנה פנימית', customer_phone: validatePhone(body.phone) ?? '-',
+        customer_note: truncate(body.note, 300), sheets, price_ils: 0, design, summary: truncate(body.summary, 200), status: 'uploading', files: [],
+      }).select('id,code').single();
+      if (error || !row) { console.error('ADMIN_INSERT_ERROR', JSON.stringify(error)); return fail('server_error', 500); }
+      const uploads: Record<string, string> = {};
+      for (const n of ['print.pdf', 'preview.jpg', `cut.${cutExt}`, 'design.zip']) {
+        const { data: s2, error: e } = await admin.storage.from(BUCKET).createSignedUploadUrl(`${row.id}/${n}`);
+        if (e || !s2) { console.error('SIGN_ERROR', n, JSON.stringify(e)); await admin.from('studio_orders').delete().eq('id', row.id); return fail('server_error', 500); }
+        uploads[n] = s2.signedUrl;
+      }
+      console.log('STUDIO_ORDER_ADMIN', row.code, product, 'sheets=', sheets);
+      return json({ ok: true, id: row.id, code: row.code, uploads });
+    }
+
     // S-188: סל קניות. כל מוצר נבדק כמו create; שורות ההזמנה נוצרות בטרנזקציה אחת (מוצר אחד לא תקין = כלום לא נוצר).
     if (body.action === 'cart') {
       const phone = validatePhone(body.phone);
