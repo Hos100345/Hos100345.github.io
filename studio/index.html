@@ -8657,20 +8657,33 @@ function pjMatNow(){const id=cur&&cur.id,it=id==='subl'&&typeof subItem==='funct
   if(id==='mug'||(it&&(it.mug||it.cat==='mugs')))return'ceramic';if((it&&it.cat==='wood')||['puzzle','domino','tangram','ludo','keychains'].includes(id))return'wood';return'other';}
 // גליל לכל חומר: אריזה (3 ס"מ בין תמונות) → PDF בגודל אמיתי → studio-orders/batch/ → עבודה בתור עם ההזמנות שבתוכה
 // S-237: העיצוב שעל המסך (מנהל) → ישר לשרשרת ההדפסה, בחומר הנכון. אותה אריזה ואותו PDF כמו הזמנות (pjQueueRolls), בלי מראה (הדרייבר הופך).
-async function pjQueueDesign(save){if(!isAdmin||SUBL.busy)return;if(!save&&!window.jspdf){toast('ספריית ה-PDF לא נטענה — צריך חיבור לאינטרנט');return;}
+async function pjQueueDesign(){if(!isAdmin||SUBL.busy)return;if(!window.jspdf){toast('ספריית ה-PDF לא נטענה — צריך חיבור לאינטרנט');return;}
   const id=cur.id,it=id==='subl'&&typeof subItem==='function'?subItem():null,name=({domino:'דומינו',puzzle:'פאזל',tangram:'טנגרם',ludo:'לודו',mug:'ספל',tshirt:'חולצה'})[id]||(it&&it.name)||'עיצוב',mat=pjMatNow();
   /* S-251: בלי confirm — חלון "בדיקה לפני הדפסה" מראה הכול ואפשר לבטל שם */
   const mir0=SUBL.mirror;SUBL.mirror=false;let r=null;
   try{await ensureFonts();r=sublPiecesNow();}catch(e){console.error(e);}finally{SUBL.mirror=mir0;}
   if(!r||!r.length){toast('אין כאן עדיין קובץ להדפסה — בוחרים מוצר מוכן ותמונה');return;}
   if(id==='puzzle'){const n=Math.max(1,Math.min(12,SUBL.copies|0||1));r=Array(n).fill(r[0]);}
-  if(save){ /* S-254: 📥 לשמור — נכנס לשרשרת כ"שמור" ולא מודפס. בוחרים ושולחים אחר כך מ"🖨️ שרשרת הדפסה" (חלון הבדיקה) */
-    sublBusy(true,'שומר בשרשרת ההדפסה…');
-    try{await pjHold({code:'✋ '+name,oid:null,mat},r);toast('📥 נשמר: '+name+(r.length>1?' ×'+r.length:'')+'. כשרוצים להדפיס: "🖨️ שרשרת הדפסה" → "🧻 לבחור מה להדפיס"');}
-    catch(e){console.error(e);toast('⚠ '+(e.message==='timeout'?'השמירה לוקחת יותר מדי זמן — בדקו את החיבור':e.message));}
-    finally{sublBusy(false);new Set(r.map(i=>i.c)).forEach(c=>{if(c)c.width=c.height=0;});}return;}
   await pjQueueRolls(r.map(i=>({...i,code:'✋ '+name,oid:null,mat})),[]);}
-const pjQBtn=()=>isAdmin?el('span',{class:'inline'},el('button',{type:'button',class:'btn gold',on:{click:()=>pjQueueDesign(true)}},'📥 לשמור להדפסה (לבחור אחר כך)'),
+// S-254: המנהל שומר את העיצוב שעל המסך ב"הזמנות מהסטודיו" (עם design.zip, כמו הזמנת לקוח) — ושם מסמנים כמה הזמנות → גליל אחד.
+// studio-order action=admin_create (מנהל בלבד, בלי הגבלת 5 ביום, טלפון לא חובה, מחיר 0) → העלאה חתומה → finalize.
+async function pjSaveOrder(btn){if(!isAdmin||SUBL.busy)return;if(!window.jspdf||!window.JSZip){toast('ספריות ה-PDF/ZIP לא נטענו — צריך חיבור לאינטרנט');return;}
+  const nm=prompt('שם להזמנה (למשל: ספל לשכנה). אפשר להשאיר ריק:','');if(nm===null)return;
+  const t0=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent='מכין…';}
+  try{const {data}=await sb.auth.getSession(),tok=data&&data.session&&data.session.access_token;if(!tok)throw new Error('צריך להיכנס כמנהל');
+    const {pdfBlob,pvBlob,cutBlob,cutExt,nSheets,summary}=await buildOrderFiles(),design=productDesign(),{blob:zip}=await withTimeout(designZipBlob(),30000,'timeout');
+    sublBusy(true,'שומר בהזמנות מהסטודיו…');
+    const r=await withTimeout(fetch(ORDER_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+tok},
+      body:JSON.stringify({action:'admin_create',name:nm.trim()||'✋ '+(cur.label||cur.id),product:cur.id,sheets:Math.max(1,Math.min(40,nSheets|0||1)),design,summary,cutExt})}),30000,'timeout');
+    const j=await r.json().catch(()=>null);if(!j||!j.ok)throw new Error(({forbidden:'צריך להיכנס כמנהל',design_too_large:'העיצוב גדול מדי'})[j&&j.error]||('שגיאה '+r.status+(j&&j.error?' '+j.error:'')));
+    await withTimeout(putSigned(j.uploads['print.pdf'],new Blob([pdfBlob],{type:'application/pdf'})),120000,'timeout');await withTimeout(putSigned(j.uploads['preview.jpg'],pvBlob),60000,'timeout');
+    if(cutBlob)await withTimeout(putSigned(j.uploads['cut.'+cutExt],cutBlob),60000,'timeout');
+    await withTimeout(putSigned(j.uploads['design.zip'],new Blob([zip],{type:'application/zip'})),60000,'timeout');
+    const f=await fetch(ORDER_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'finalize',id:j.id,code:j.code})}).then(x=>x.json()).catch(()=>null);if(!f||!f.ok)throw new Error((f&&f.error)||'finalize');
+    toast('📋 נשמר בהזמנות מהסטודיו: '+j.code+'. שם מסמנים כמה הזמנות → "🖨️ לשלוח לתור ההדפסה" (גליל אחד)');}
+  catch(e){console.error(e);toast('⚠ '+(e.message==='timeout'?'השמירה לוקחת יותר מדי זמן — בדקו את החיבור ונסו שוב':e.message));}
+  finally{sublBusy(false);if(btn){btn.disabled=false;btn.textContent=t0;}}}
+const pjQBtn=()=>isAdmin?el('span',{class:'inline'},el('button',{type:'button',class:'btn gold',on:{click:e=>pjSaveOrder(e.currentTarget)}},'📋 לשמור בהזמנות מהסטודיו'),
   el('button',{type:'button',class:'btn',on:{click:()=>pjQueueDesign()}},'🖨️ להדפיס עכשיו')):null;
 async function pjQueueRolls(items,fail){if(!window.jspdf){toast('ספריית ה-PDF לא נטענה — צריך חיבור לאינטרנט');return;}
   const paper=!SUBL_PAPER[SUBL.paper][2]?SUBL.paper:'r35',sw=SUBL_PAPER[paper][1],free=()=>new Set(items.map(i=>i.c)).forEach(c=>{if(c)c.width=c.height=0;});
@@ -8746,7 +8759,7 @@ function pjReview(groups,sw){return new Promise(res=>{const cfg=new Map(groups.m
         const ctl=g.same?el('span',{class:'pjcnt'},el('button',{type:'button',class:'btn ghost','aria-label':'פחות עכשיו — '+g.code,disabled:v<=0?'':undefined,on:{click:()=>set(v-1)}},'−'),
             el('b',{'aria-live':'polite'},v+' מתוך '+tot+' עכשיו'),el('button',{type:'button',class:'btn ghost','aria-label':'יותר עכשיו — '+g.code,disabled:v>=tot?'':undefined,on:{click:()=>set(v+1)}},'+'))
           :el('div',{class:'seg pjseg',role:'group','aria-label':'מתי להדפיס — '+g.code},el('button',{type:'button','aria-pressed':String(!!v),on:{click:()=>set(tot)}},'🖨️ עכשיו'),el('button',{type:'button','aria-pressed':String(!v),on:{click:()=>set(0)}},'⏳ לפעם הבאה')); // S-252: שני כפתורים ברורים — כפתור אחד שמתחלף נראה כמו "לשלוח" ונלחץ בטעות
-        return el('div',{class:'pjitem'+(v?'':' off')},pjThumb(it0.c),el('div',{class:'pjinfo'},el('b',{},g.code),el('span',{class:'hint'},(tot>1?(g.same?'×'+tot+' · ':tot+' חלקים · '):'')+sz+(g.holdId?' · 📥 שמור מקודם':''))),groups.length===1&&!g.same?null:ctl);});
+        return el('div',{class:'pjitem'+(v?'':' off')},pjThumb(it0.c),el('div',{class:'pjinfo'},el('b',{},g.code),el('span',{class:'hint'},(tot>1?(g.same?'×'+tot+' · ':tot+' חלקים · '):'')+sz+(g.holdId?' · ⏳ חיכה מהפעם הקודמת':''))),groups.length===1&&!g.same?null:ctl);});
       secs.push(el('section',{class:'pjmat'},el('h3',{},(PJ_MAT[mat]||mat)+' · '+(L/10).toFixed(0)+' ס"מ נייר'+(P.parts.length>1?' ('+P.parts.length+' חלקים)':'')),
         el('div',{class:'pjgrid'},pjRollPreview(P,sw),el('div',{class:'pjlist'},...rows)),
         P.skipped.length?el('p',{class:'err'},P.skipped.length+' רחבים מהגליל — לא נכנסים'):null));}
@@ -8779,7 +8792,7 @@ async function pjHold(g,its){const idx=new Map(),imgs=[];
   const {error:je}=await withTimeout(sb.from('print_jobs').insert({file:path,code:g.code+(its.length>1?' ×'+its.length:''),material:g.mat,order_ids:g.oid?[g.oid]:[],copies:1,status:'held'}),20000,'timeout');if(je)throw new Error(je.message);}
 async function pjUnhold(id,file){const {error}=await withTimeout(sb.from('print_jobs').delete().eq('id',id),20000,'timeout');if(error)throw new Error(error.message);
   if(file)try{await withTimeout(sb.storage.from('studio-orders').remove([file]),20000,'timeout');}catch(e){console.error(e);}}
-const PJ_HE={held:'📥 שמור — מחכה',queued:'⏳ בתור',claimed:'⬇️ בהורדה',downloaded:'📁 ירד לתיקייה',printed:'✅ הודפס',failed:'⚠️ נכשל',cancelled:'✕ בוטל'};
+const PJ_HE={held:'⏳ לפעם הבאה',queued:'⏳ בתור',claimed:'⬇️ בהורדה',downloaded:'📁 ירד לתיקייה',printed:'✅ הודפס',failed:'⚠️ נכשל',cancelled:'✕ בוטל'};
 async function pjSha(t){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('print-agent:'+t));return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 /* S-210: was printSection — the same name as the admin "print and cut" section (line ~1399) overrode it, so every customer saw this admin section in the steps */
 function printChainSection(){if(!isAdmin)return null;const box=el('div',{class:'pjbox'},el('p',{class:'hint'},'טוען…')),add=el('div',{class:'pjadd',hidden:true}),qform=pjAddForm(()=>load()); // add מחוץ ל-load — שהקוד לא ייעלם ברענון
@@ -8821,8 +8834,8 @@ function printChainSection(){if(!isAdmin)return null;const box=el('div',{class:'
           el('li',{},'חוזרים לכאן ולוחצים רענון — יופיע 🟢 מחובר ורשימת המדפסות. בוחרים את מדפסת הסובלימציה.')),
         el('p',{class:'hint'},'בהתחלה המחשב רק מוריד קבצים לתיקייה (בדיקה). אחרי הדפסת ניסיון טובה — "🖨️ להדפיס באמת".'));load();}}},'➕ חיבור מחשב הדפסה'),el('button',{type:'button',class:'btn ghost',on:{click:load}},'רענון')),add);
     box.append(el('h4',{},'📋 תור ההדפסה (האחרונים)'),qform);
-    box.append(el('div',{class:'pjtip'},el('span',{},held&&held.length?'📥 '+held.length+(held.length===1?' עיצוב שמור':' עיצובים שמורים')+' — מחכים שתבחרו מה להדפיס':'📥 אין עיצובים שמורים. בכל מוצר לוחצים "📥 לשמור להדפסה".'),
-      held&&held.length?el('button',{type:'button',class:'btn gold',on:{click:async e=>{e.target.disabled=true;try{await pjQueueRolls([],[]);}finally{load();}}}},'🧻 לבחור מה להדפיס ולשלוח'):null));
+    if(held&&held.length)box.append(el('div',{class:'pjtip'},el('span',{},'⏳ '+held.length+(held.length===1?' עבודה מחכה':' עבודות מחכות')+' לפעם הבאה (לא מודפסות עד שמחליטים)'),
+      el('button',{type:'button',class:'btn gold',on:{click:async e=>{e.target.disabled=true;try{await pjQueueRolls([],[]);}finally{load();}}}},'🧻 לבדוק ולהדפיס עכשיו')));
     if(!jobs.length)box.append(el('p',{class:'hint'},'התור ריק. מסמנים הזמנות ברשימה → "🖨️ לשלוח לתור ההדפסה" (גליל לכל חומר), או בהזמנה אחת "🖨️ לאשר ולהדפיס".'));
     jobs.forEach(j=>{const upd=async p=>{const {error}=await sb.from('print_jobs').update(p).eq('id',j.id);if(error)toast(error.message);load();};
       box.append(el('div',{class:'pjrow'+(j.status==='held'?' held':'')},j.status==='held'?el('span',{class:'pjeye','aria-hidden':'true'},'⏳'):el('button',{type:'button',class:'pjeye','aria-label':'לראות מה מדפיסים: '+(j.code||''),on:{click:()=>pvJob(j)}},'👁'),el('b',{},j.code||'—'),el('span',{},PJ_MAT[j.material]||''),el('span',{},PJ_HE[j.status]||j.status),el('span',{class:'hint'},(j.copies>1?'×'+j.copies+' · ':'')+new Date(j.created_at).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})),
