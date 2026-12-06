@@ -70,7 +70,7 @@
     '7410-17': { kind: 'panel', name: 'ראנר שולחן פשתן', w: 1200, h: 320, t: 2.5, mat: 'fabric', fabric: 'linen', base: '#EFE8DA', edge: '#EFE8DA', radius: .005, spin: 'sway', tilt: -.5 },
     '7413': { kind: 'doormat', name: 'שטיחון כניסה', w: 560, h: 250 },
     '6442': { kind: 'glass', name: 'זכוכית עם מעמד יהלום', w: 180, h: 130 },
-    // S-241: מעמד טלפון מעץ (לייזר + סובלימציה). המודל = js/models/phone-stand-3mm.glb (מקבצי הלייזר; לתצוגה בלבד, לא שרטוט ייצור).
+    // S-242: מעמד טלפון מעץ (לייזר + סובלימציה). המודל = js/models/phone-stand-3mm.glb (מקבצי הלייזר; לתצוגה בלבד, לא שרטוט ייצור).
     // החזית (PRINT_FRONT) ממופה לקנבס ההדפסה עם 30 מ"מ שוליים מכל צד — art(w+60, h+60). הרגל בצבע אחיד (opt.foot), הקנטים בגוון עץ.
     'wood-stand': { kind: 'stand', name: 'מעמד טלפון מעץ', w: 82.5, h: 174.6, bleed: 30, glb: 'models/phone-stand-3mm.glb' },
   };
@@ -642,7 +642,7 @@
     return { group: G, spin: 'full', tilt: -1.05 };
   }
 
-  /* ───────── S-241: מעמד טלפון — GLB קטן (Blender, מטרים) נקרא ידנית: מיקום, נורמל, UV, אינדקסים לכל פרימיטיב ───────── */
+  /* ───────── S-242: מעמד טלפון — GLB קטן (Blender, מטרים) נקרא ידנית: מיקום, נורמל, UV, אינדקסים לכל פרימיטיב ───────── */
   const GLB = {};
   function prep(id) {
     const it = ITEMS[id]; if (!it || !it.glb) return Promise.resolve();
@@ -754,7 +754,7 @@
     }
     function set(id, art, o2 = {}) {
       while (holder.children.length) { const o = holder.children.pop(); o.traverse(n => { if (n.geometry) n.geometry.dispose(); if (n.material) [].concat(n.material).forEach(m => { if (m.map) m.map.dispose(); m.dispose && m.dispose(); }); }); }
-      const keep = o2.keepView && S.cur && S.cur.id === id; // S-241: החלפת עיצוב באותו מוצר — לא מאפסים את זווית הסיבוב
+      const keep = o2.keepView && S.cur && S.cur.id === id; // S-242: החלפת עיצוב באותו מוצר — לא מאפסים את זווית הסיבוב
       const res = build(id, art, o2), inner = new TH.Group(); inner.add(res.group);
       // השתקפויות רק לחומרים מבריקים (פלדה, קרמיקה, זכוכית, גליטר) — בד נשאר מט, וצבעי ההדפסה לא נשטפים
       res.group.traverse(n => { if (!n.material) return; [].concat(n.material).forEach(m => { if (m.metalness > .3 || m.clearcoat > 0 || m.transparent) { m.envMap = ENV; m.envMapIntensity = m.metalness > .3 ? 1 : .55; m.needsUpdate = true; } }); });
