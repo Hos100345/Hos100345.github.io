@@ -45,9 +45,9 @@
     '8503-1': { kind: 'mug', name: 'ספל פלא שחור סאטן', w: 190, h: 80, mh: 98, r: 40, top: 40, body: '#1C1C1E', inner: '#111', handle: '#1C1C1E', matte: true },
     '8510': { kind: 'mug', name: 'ספל עם כפית', w: 200, h: 95, mh: 98, r: 40, top: 40, spoon: '#2B5FD9', colors: { '8510-1': ['כחול', '#2B5FD9', { spoon: '#2B5FD9' }], '8510-2': ['תכלת', '#5BC0EB', { spoon: '#5BC0EB' }], '8510-3': ['אדום', '#E03131', { spoon: '#E03131' }], '8510-4': ['ורוד', '#F06595', { spoon: '#F06595' }] } },
     '8714-1': { kind: 'mug', name: 'האג מאג טרמי', w: 200, h: 90, mh: 120, r: 40, top: 43, metal: true, lid: 'clear', hr: .24 },
-    '8714-3': { kind: 'vessel', style: 'goblet', name: 'גביע יין נירוסטה', w: 200, h: 70, r: 30, top: 36, bh: 100, stem: 70, metal: true },
+    '8714-3': { kind: 'vessel', style: 'goblet', colors: { '8714-3': ['לבן', '#FDFDFB'], '8714-4': ['כסף', '#C9CDD3'] }, name: 'גביע יין נירוסטה', w: 200, h: 70, r: 30, top: 36, bh: 100, stem: 70, metal: true },
     '8715-1': { kind: 'vessel', style: 'mega', name: 'מגה מאג טרמי עם קשית', w: 220, h: 210, r: 42, top: 46, bh: 215, metal: true },
-    '8706-1': { kind: 'mug', name: 'ספל טרמי נירוסטה', w: 200, h: 90, mh: 164, r: 38, top: 42, metal: true, inner: '#D9DCDF', handle: '#1A1A1A', hr: .2, hy: 8 },
+    '8706-1': { kind: 'mug', name: 'ספל טרמי נירוסטה', colors: { '8706-1': ['לבן', '#FDFDFB'], '8706-2': ['כסף', '#C9CDD3', { body: '#C9CDD3' }] }, w: 200, h: 90, mh: 164, r: 38, top: 42, metal: true, inner: '#D9DCDF', handle: '#1A1A1A', hr: .2, hy: 8 },
     '8703-2': { kind: 'vessel', style: 'bottle', name: 'בקבוק אלומיניום 600 מ״ל', w: 200, h: 110, r: 36, bh: 170, neck: 14, metal: true },
     '8703-1': { kind: 'vessel', style: 'bottle-straw', name: 'בקבוק עם קשית', w: 200, h: 110, r: 36, bh: 165, neck: 22, metal: true },
     '8582': { kind: 'panel', name: 'אבן בזלת 12×22', w: 100, h: 200, bw: 120, bh: 220, t: 10, shape: 'stone', mat: 'stone', base: '#F4F4F2', stand: 'clear', gloss: .5 },
@@ -414,7 +414,7 @@
   }
 
   function buildOpener(it, art, opt) {
-    const TH = T(), G = new TH.Group(), col = (LEATHER[opt.leather] || LEATHER.white)[1];
+    const TH = T(), G = new TH.Group(), col = (opt.color && /-3$/.test(opt.color) ? LEATHER.turq : LEATHER[opt.leather] || LEATHER.white)[1]; // S-246: 8672-3/8671-3/8678-3 = טורקיז (קטלוג)
     const steel = new TH.MeshStandardMaterial({ color: 0xD4D6D9, metalness: 1, roughness: .22 });
     const leatherSide = new TH.MeshPhysicalMaterial({ color: col, roughness: .55, bumpMap: bumpTex('leather', 20, 100, 100), bumpScale: .5, clearcoat: .3 });
     const face = (pw, ph, P) => capFace(P, null, new TH.MeshPhysicalMaterial({ map: tex(faceCanvas(pw, ph, col, art(it.w, it.h, 'front'), it.w, it.h, 'leather', { weave: .18, pp: 16 })), roughness: .5, clearcoat: .35, bumpMap: bumpTex('leather', 20, pw, ph), bumpScale: .4 }), 0);
@@ -545,9 +545,10 @@
     const m = PHYS(TH, Object.assign({ map: tex(c), roughness: .22, metalness: o.metal || 0, clearcoat: .9, clearcoatRoughness: .12 }, o.matOpt || {}));
     return new TH.Mesh(new TH.CylinderGeometry(top, r, hh, 96, 1, true), m);
   }
-  function buildVessel(it, art) {
-    const TH = T(), G = new TH.Group(), white = PHYS(TH, { color: 0xFDFDFB, roughness: .22, metalness: it.metal ? .3 : 0, clearcoat: .9, clearcoatRoughness: .12 }), dark = PHYS(TH, { color: 0x1F2124, roughness: .5 }), steel = PHYS(TH, { color: 0xC9CDD3, roughness: .25, metalness: .9 });
-    const body = printedBody(TH, it, art, { r: it.r, top: it.top || it.r, h: it.bh, metal: it.metal ? .3 : 0 }); G.add(body);
+  function buildVessel(it, art, opt) {
+    const vc = it.colors && opt && opt.color && it.colors[opt.color] ? it.colors[opt.color][1] : '#FDFDFB'; // S-246: לבן / כסף לפי המק"ט
+    const TH = T(), G = new TH.Group(), white = PHYS(TH, { color: vc, roughness: .22, metalness: it.metal ? .3 : 0, clearcoat: .9, clearcoatRoughness: .12 }), dark = PHYS(TH, { color: 0x1F2124, roughness: .5 }), steel = PHYS(TH, { color: 0xC9CDD3, roughness: .25, metalness: .9 });
+    const body = printedBody(TH, it, art, { r: it.r, top: it.top || it.r, h: it.bh, metal: it.metal ? .3 : 0, color: vc }); G.add(body);
     const bot = new TH.Mesh(new TH.CircleGeometry(it.r, 64), white); bot.rotation.x = PI / 2; bot.position.y = -it.bh / 2; G.add(bot);
     const topY = it.bh / 2;
     if (it.style === 'bottle' || it.style === 'bottle-straw') {
