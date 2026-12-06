@@ -70,7 +70,11 @@
     '7410-17': { kind: 'panel', name: 'ראנר שולחן פשתן', w: 1200, h: 320, t: 2.5, mat: 'fabric', fabric: 'linen', base: '#EFE8DA', edge: '#EFE8DA', radius: .005, spin: 'sway', tilt: -.5 },
     '7413': { kind: 'doormat', name: 'שטיחון כניסה', w: 560, h: 250 },
     '6442': { kind: 'glass', name: 'זכוכית עם מעמד יהלום', w: 180, h: 130 },
+    // S-241: מעמד טלפון מעץ (לייזר + סובלימציה). המודל = js/models/phone-stand-3mm.glb (מקבצי הלייזר; לתצוגה בלבד, לא שרטוט ייצור).
+    // החזית (PRINT_FRONT) ממופה לקנבס ההדפסה עם 30 מ"מ שוליים מכל צד — art(w+60, h+60). הרגל בצבע אחיד (opt.foot), הקנטים בגוון עץ.
+    'wood-stand': { kind: 'stand', name: 'מעמד טלפון מעץ', w: 82.5, h: 174.6, bleed: 30, glb: 'models/phone-stand-3mm.glb' },
   };
+  const SRC = (document.currentScript && document.currentScript.src) || W.location.href;
   const LEATHER = { white: ['לבן', '#F7F5F0'], pink: ['ורוד עתיק', '#D9A3A8'], turq: ['טורקיז', '#4FB3B0'], tan: ['חום בהיר', '#C49A6C'] };
 
   /* ───────── עזרים ───────── */
@@ -638,7 +642,42 @@
     return { group: G, spin: 'full', tilt: -1.05 };
   }
 
-  const BUILD = { pouch: buildPouch, tote: buildTote, diecut: buildDiecut, mitt: buildMitt, mat: buildFlat, coaster: buildFlat, mug: buildMug, opener: buildOpener, shade: buildShade, glass: buildGlass, photo: buildPhoto, panel: buildPanel, vessel: buildVessel, tin: buildTin, cuff: buildCuff, brush: buildBrush, apron: buildApron, doormat: buildDoormat };
+  /* ───────── S-241: מעמד טלפון — GLB קטן (Blender, מטרים) נקרא ידנית: מיקום, נורמל, UV, אינדקסים לכל פרימיטיב ───────── */
+  const GLB = {};
+  function prep(id) {
+    const it = ITEMS[id]; if (!it || !it.glb) return Promise.resolve();
+    if (GLB[it.glb]) return GLB[it.glb].p;
+    const e = { data: null }; GLB[it.glb] = e;
+    const ctl = W.AbortController ? new AbortController() : null, tm = setTimeout(() => ctl && ctl.abort(), 15000); // כלל timeout
+    e.p = fetch(new URL(it.glb, SRC).href, ctl ? { signal: ctl.signal } : {}).then(r => { if (!r.ok) throw new Error('glb ' + r.status); return r.arrayBuffer(); })
+      .then(buf => { clearTimeout(tm); e.data = parseGlb(buf); }, err => { clearTimeout(tm); delete GLB[it.glb]; throw err; });
+    return e.p;
+  }
+  function parseGlb(buf) {
+    const dv = new DataView(buf), n = dv.getUint32(12, true), g = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, n))), bin = 20 + n + 8;
+    const acc = i => { const A = g.accessors[i], B = g.bufferViews[A.bufferView], k = { SCALAR: 1, VEC2: 2, VEC3: 3 }[A.type], Ty = A.componentType === 5126 ? Float32Array : A.componentType === 5125 ? Uint32Array : Uint16Array;
+      return new Ty(buf.slice(bin + (B.byteOffset || 0) + (A.byteOffset || 0), bin + (B.byteOffset || 0) + (A.byteOffset || 0) + A.count * k * Ty.BYTES_PER_ELEMENT)); };
+    return g.nodes.map(nd => ({ name: nd.name, prims: g.meshes[nd.mesh].primitives.map(p => ({ mat: g.materials[p.material].name, pos: acc(p.attributes.POSITION), nrm: acc(p.attributes.NORMAL), uv: acc(p.attributes.TEXCOORD_0), idx: acc(p.indices) })) }));
+  }
+  function buildStand(it, art, opt) {
+    const TH = T(), G = new TH.Group(), e = GLB[it.glb];
+    if (!e || !e.data) throw new Error('subl-3d: stand model not loaded — call SUBL3D.prep first');
+    const B = it.bleed || 0, pr = art(it.w + 2 * B, it.h + 2 * B, 'front');
+    const ft = tex(pr || sampleArt(it.w + 2 * B, it.h + 2 * B, 'front')); ft.flipY = false; // UV של glTF: v=0 למעלה
+    const wood = PHYS(TH, { color: '#A8754C', roughness: .75 }), back = PHYS(TH, { color: '#C89D6C', roughness: .7 });
+    const front = PHYS(TH, { map: ft, roughness: .35, clearcoat: .5, clearcoatRoughness: .2, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }); // החזית יושבת על אותו מישור כמו גוף הלוח — מקדימים אותה
+    const foot = PHYS(TH, { color: opt.foot || '#C89D6C', roughness: .5, clearcoat: .4, clearcoatRoughness: .25 }); // חומר נפרד לרגל בלבד — לא צובע את גב החזית
+    e.data.forEach((nd, ni) => nd.prims.forEach(p => {
+      const geo = new TH.BufferGeometry(), P = new Float32Array(p.pos.length); for (let i = 0; i < P.length; i++) P[i] = p.pos[i] * 1000; // מ' → מ"מ
+      geo.setAttribute('position', new TH.BufferAttribute(P, 3)); geo.setAttribute('normal', new TH.BufferAttribute(p.nrm, 3)); geo.setAttribute('uv', new TH.BufferAttribute(p.uv, 2)); geo.setIndex(new TH.BufferAttribute(p.idx, 1));
+      const m = p.mat === 'PRINT_FRONT' ? front : p.mat === 'Wood edge' ? wood : ni === 1 ? foot : back;
+      m.side = TH.DoubleSide; // ב-GLB כל החומרים doubleSided
+      const mesh = new TH.Mesh(geo, m); mesh.name = nd.name + ' · ' + p.mat; G.add(mesh);
+    }));
+    return { group: G, spin: 'sway', tilt: 0 };
+  }
+
+  const BUILD = { stand: buildStand, pouch: buildPouch, tote: buildTote, diecut: buildDiecut, mitt: buildMitt, mat: buildFlat, coaster: buildFlat, mug: buildMug, opener: buildOpener, shade: buildShade, glass: buildGlass, photo: buildPhoto, panel: buildPanel, vessel: buildVessel, tin: buildTin, cuff: buildCuff, brush: buildBrush, apron: buildApron, doormat: buildDoormat };
 
   function build(id, art, opt = {}) {
     const it = ITEMS[id]; if (!it) throw new Error('subl-3d: unknown ' + id);
@@ -715,12 +754,13 @@
     }
     function set(id, art, o2 = {}) {
       while (holder.children.length) { const o = holder.children.pop(); o.traverse(n => { if (n.geometry) n.geometry.dispose(); if (n.material) [].concat(n.material).forEach(m => { if (m.map) m.map.dispose(); m.dispose && m.dispose(); }); }); }
+      const keep = o2.keepView && S.cur && S.cur.id === id; // S-241: החלפת עיצוב באותו מוצר — לא מאפסים את זווית הסיבוב
       const res = build(id, art, o2), inner = new TH.Group(); inner.add(res.group);
       // השתקפויות רק לחומרים מבריקים (פלדה, קרמיקה, זכוכית, גליטר) — בד נשאר מט, וצבעי ההדפסה לא נשטפים
       res.group.traverse(n => { if (!n.material) return; [].concat(n.material).forEach(m => { if (m.metalness > .3 || m.clearcoat > 0 || m.transparent) { m.envMap = ENV; m.envMapIntensity = m.metalness > .3 ? 1 : .55; m.needsUpdate = true; } }); });
       const b = new TH.Box3().setFromObject(res.group), c = new TH.Vector3(); b.getCenter(c); res.group.position.sub(c);
       inner.rotation.x = res.tilt || 0; const wrap = new TH.Group(); wrap.add(inner); holder.add(wrap);
-      S.cur = { wrap, inner, res }; S.mode = res.spin; S.ry = res.spin === 'full' ? -.5 : 0; S.t0 = performance.now(); frame(); return res;
+      S.cur = { wrap, inner, res, id }; S.mode = res.spin; if (!keep) { S.ry = res.spin === 'full' ? -.5 : 0; S.t0 = performance.now(); } frame(); return res;
     }
     const dom = r.domElement; dom.style.touchAction = 'pan-y'; dom.style.cursor = 'grab';
     dom.addEventListener('pointerdown', e => { S.drag = { x: e.clientX, y: e.clientY, ry: S.ry, rx: S.rx }; S.spin = false; dom.setPointerCapture(e.pointerId); });
@@ -738,5 +778,5 @@
     return S;
   }
 
-  W.SUBL3D = { ITEMS, LEATHER, build, fit, stage, sampleArt, photoArt };
+  W.SUBL3D = { ITEMS, LEATHER, build, fit, stage, sampleArt, photoArt, prep };
 })(window);
