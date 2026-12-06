@@ -103,7 +103,38 @@ function addCaption(pid,t,L){t=String(t).slice(0,120);
   rebuild();aiTrack('idea-caption',pid+' · '+t);toast('✓ הכיתוב נכנס — אפשר לשנות בו כל מילה בתיבת הכיתוב');}
 
 // ── החלון ──
-const ST={who:'',typed:'',tab:'des',topic:null};
+const ST={who:'',typed:'',tab:'des',topic:null,rav:'',rq:''};
+// ── S-241: 📜 רבנים וציטוטים (studio/rabbis.js, נטען בלחיצה) — חיפוש בלי AI: שם הרב/כינוי/נושא → דיוקנאות מאוירים + ציטוטים עם מקור ──
+let RAVP=null;
+function ravLoad(){if(window.STUDIO_RABBIS)return Promise.resolve(window.STUDIO_RABBIS);
+  if(!RAVP){RAVP=withTimeout(loadScript('rabbis.js?v=1'),15000,'timeout').then(()=>window.STUDIO_RABBIS||{rabbis:[],assets:[],quotes:[]});RAVP.catch(()=>{RAVP=null;});}return RAVP;}
+const RAV_STOP=new Set(['הרב','רב','רבי','ר','הרבי','הגאון','מרן','זצל','זצוקל','זיע','ציטוט','ציטוטים','רבנים','של','עם','על','את']);
+// הטקסט שהלקוח כתב → הרבנים שמתאימים ({rabbis}) + המילים שנשארו לחיפוש נושא ({words})
+function ravQuery(D,typed){const n=norm(typed).replace(/[,.\-–/]+/g,' ').replace(/\s+/g,' ').trim();if(!n)return{rabbis:[],words:[],any:false};
+  const hit=new Set();let rest=' '+n+' ';
+  D.rabbis.forEach(R=>{[R.name,R.sign].concat(R.aka).map(a=>norm(a).replace(/,/g,'')).forEach(a=>{
+    const core=a.split(' ').filter(w=>!RAV_STOP.has(w)).join(' ');if(!core)return;
+    if((' '+n+' ').includes(' '+core+' ')||(' '+n+' ').includes(' ל'+core+' ')){hit.add(R.id);rest=rest.split(' '+core+' ').join(' ');}});
+  });
+  const toks=rest.trim().split(' ').filter(w=>w.length>=2&&!RAV_STOP.has(w)&&!STOP.has(w));
+  // שם משפחה או חלק משם (קוק, פיינשטיין, לוין) — מילה אחת ש"יושבת" בשם או בכינוי
+  toks.forEach(w=>{if(w.length<3)return;D.rabbis.forEach(R=>{if([R.name,R.sign].concat(R.aka).some(a=>norm(a).split(/[\s,]+/).some(x=>x===w||x==='ה'+w||strip(w).includes(x)&&x.length>=3)))hit.add(R.id);});});
+  const words=toks.filter(w=>!D.rabbis.some(R=>hit.has(R.id)&&[R.name,R.sign].concat(R.aka).some(a=>norm(a).split(/[\s,]+/).includes(w))));
+  return{rabbis:[...hit],words,any:true};}
+const ravQuoteHit=(q,words)=>words.length&&words.some(w=>strip(w).some(v=>v.length>=2&&(toks(q.topics).has(v)||toks(q.text).has(v))));
+// ציטוט → שכבות כיתוב: הציטוט (שורה אחת, או שתיים כשהוא ארוך) + חתימה קטנה מתחת. כל שכבה נערכת כרגיל אחר כך.
+function addQuote(pid,q,R){const mug=isMug(pid),W=mug?MUG_W:SGW(),H=mug?mugType().ph:subItem().h,New=mug?mgNewText:sgNewText,size=mug?mgSize:sgSize;
+  if(mug){mgEnsure();mgSnap();}else{sgEnsure();sgSnap();}const O=mug?MG:SB,tr=q.kind==='primary_translation';
+  const txt=tr?q.text:'״'+q.text+'״',fit=(L,max)=>{L.fs=Math.min(L.fs,H*.12);const w=size(L)[0];if(w>W*max)L.fs*=W*max/w;return L.fs;};
+  let lines=[txt];const one=New(txt);if(fit(one,.92)<H*.06&&txt.includes(' ')){const mid=txt.length/2;let b=-1,bd=1e9;for(let i=1;i<txt.length-1;i++)if(txt[i]===' '&&Math.abs(i-mid)<bd){bd=Math.abs(i-mid);b=i;}if(b>0)lines=[txt.slice(0,b),txt.slice(b+1)];}
+  const Ls=lines.map(t=>New(t)),fs=Math.min(...Ls.map(L=>fit(L,.92)));Ls.forEach(L=>L.fs=fs);
+  const sg=New('— '+R.sign+(tr?' (בתרגום חופשי)':''));sg.fs=fs*.62;fit(sg,.8);
+  const gap=fs*1.25,top=H*.93-sg.fs*.7-gap*(Ls.length-1)-fs*1.05;Ls.forEach((L,i)=>L.y=top+gap*i);sg.y=H*.93-sg.fs*.6;
+  const empty=O.layers.find(o=>o.k==='text'&&!String(o.text||'').trim());if(empty){Object.assign(empty,Ls[0],{id:empty.id,font:empty.font,color:empty.color,outline:empty.outline});Ls[0]=empty;}else O.layers.push(Ls[0]);
+  Ls.slice(1).concat([sg]).forEach(L=>O.layers.push(L));
+  if(mug){if(MGE)MGE.sel=Ls[0].id;}else if(SGE)SGE.sel=Ls[0].id;
+  rebuild();aiTrack('idea-quote',pid+' · '+q.id);toast('✓ הציטוט נכנס עם שם הרב — אפשר להזיז, לשנות גודל וצבע');}
+
 function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal');if(old)old.remove();
   if(opt.tab)ST.tab=opt.tab;const L=opt.layer||null,ret=document.activeElement,CAP=window.STUDIO_CAPTIONS||[];
   const font=fam(L?L.font:'Secular One');loadFont(font);
@@ -118,9 +149,9 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
       on:{click:()=>{ST.who=W.t;ST.typed='';inp.value='';drawWho();paint();}}},W.ic+' '+(W.l||W.t))));}
   const whoBox=el('div',{class:'idwhobox'},el('p',{class:'idq'},'🎁 למי המתנה?'),whoRow,inp);
   // לשוניות
-  const tabs=el('div',{class:'seg idtabs',role:'tablist'}),body=el('div',{class:'idbody','aria-live':'polite'});
+  const ravBox=el('div',{class:'idravbox'}),tabs=el('div',{class:'seg idtabs',role:'tablist'}),body=el('div',{class:'idbody','aria-live':'polite'});
   const tabBtn=(id,t)=>el('button',{type:'button',role:'tab','aria-selected':String(ST.tab===id),'aria-pressed':String(ST.tab===id),on:{click:()=>{ST.tab=id;tabs.querySelectorAll('button').forEach(b=>{const on=b.dataset.t===id;b.setAttribute('aria-selected',String(on));b.setAttribute('aria-pressed',String(on));});paint();}},'data-t':id},t);
-  tabs.append(tabBtn('des','🖼️ עיצובים'),tabBtn('cap','✍️ כיתובים'),aiOk()?tabBtn('ai','💬 ספרו לנו'):null);if(ST.tab==='ai'&&!aiOk())ST.tab='des';
+  tabs.append(tabBtn('des','🖼️ עיצובים'),tabBtn('cap','✍️ כיתובים'),tabBtn('rav','📜 רבנים'),aiOk()?tabBtn('ai','💬 ספרו לנו'):null);if(ST.tab==='ai'&&!aiOk())ST.tab='des';
   // תצוגה גדולה של עיצוב
   const pv=el('div',{class:'idprev',hidden:''});let pvIt=null;
   let pvY=0;const back=()=>{pv.hidden=true;main.hidden=false;pv.parentElement.scrollTop=pvY;const b=pvIt&&body.querySelector(`[data-id="${pvIt.id}"]`);if(b)b.focus({preventScroll:true});};
@@ -135,7 +166,9 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
     el('span',{class:'ph'},(()=>{const i=el('img',{src:it.thumb||it.url,alt:'',loading:'lazy',decoding:'async'});i.onerror=()=>{if(it.url&&i.src!==it.url)i.src=it.url;};return i;})()),
     el('span',{class:'tt'},niceTitle(it.title))))));
   let seq=0;
-  function paint(){const q=query(ST.who,ST.typed),my=++seq;body.innerHTML='';whoBox.hidden=ST.tab==='ai';
+  function paint(){const q=query(ST.who,ST.typed),my=++seq;body.innerHTML='';whoBox.hidden=ST.tab==='ai'||ST.tab==='rav';ravBox.innerHTML='';
+    if(ST.tab==='rav')return paintRav();
+    if(ST.typed.trim())ravHint(my);
     if(ST.tab==='cap')return paintCaps(q);
     if(ST.tab==='ai')return paintAI();
     body.append(el('p',{class:'hint'},'⏳ טוען עיצובים…'));
@@ -148,6 +181,40 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
       body.append(el('p',{class:'hint'},'העיצובים מספריית העיצובים שלנו. רוצים משהו אחר? כתבו לנו בהזמנה ונעצב בשבילכם.'));})
     .catch(()=>{if(my!==seq)return;body.innerHTML='';body.append(el('p',{class:'hint'},'⚠ לא הצלחתי לטעון את העיצובים — בדקו את האינטרנט.'),
       el('button',{type:'button',class:'btn ghost',on:{click:paint}},'🔄 נסו שוב'));});}
+  // מי שכתב שם של רב בחיפוש "למי המתנה" — כפתור שמעביר ללשונית הרבנים עם אותו חיפוש
+  function ravHint(my){ravLoad().then(D=>{if(my!==seq)return;const r=ravQuery(D,ST.typed);if(!r.rabbis.length)return;
+    const R=D.rabbis.find(x=>x.id===r.rabbis[0]);
+    ravBox.append(el('button',{type:'button',class:'btn gold idravhint',on:{click:()=>{ST.rq=ST.typed;ST.rav='';ST.tab='rav';tabs.querySelectorAll('button').forEach(b=>{const on=b.dataset.t==='rav';b.setAttribute('aria-selected',String(on));b.setAttribute('aria-pressed',String(on));});paint();}}},'📜 '+R.sign+' — דיוקנאות וציטוטים'));}).catch(()=>{});}
+  function paintRav(){const my=seq;body.append(el('p',{class:'hint'},'⏳ טוען…'));
+    ravLoad().then(D=>{if(my!==seq)return;body.innerHTML='';
+      const inp=el('input',{type:'search',class:'idtyped',placeholder:'חפשו רב או נושא: הרב קוק, בבא סאלי, שמחה, חינוך…','aria-label':'חיפוש רב או נושא',value:ST.rq});
+      let t=0;inp.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{ST.rq=inp.value;ST.rav='';draw();},250);});
+      const out=el('div',{class:'idbody','aria-live':'polite'});body.append(inp,out);
+      function draw(){out.innerHTML='';const r=ravQuery(D,ST.rq),pick=ST.rav?[ST.rav]:r.rabbis;
+        // רשימת כל הרבנים — כשלא נבחר ולא נמצא אף אחד
+        const chips=el('div',{class:'idravs',role:'group','aria-label':'רבנים'},...D.rabbis.map(R=>{const na=D.assets.filter(a=>a.r===R.id&&a.src).length,nq=D.quotes.filter(q=>q.r===R.id).length;
+          return el('button',{type:'button','aria-pressed':String(pick.includes(R.id)),on:{click:()=>{ST.rav=ST.rav===R.id?'':R.id;draw();out.scrollIntoView({block:'start',behavior:'smooth'});}}},
+            el('b',{},R.sign),el('small',{},[na?na+' דיוקנאות':'',nq?nq+(nq>1?' ציטוטים':' ציטוט'):''].filter(Boolean).join(' · ')||'בקרוב'));}));
+        if(!pick.length){const qs=r.any?D.quotes.filter(q=>ravQuoteHit(q,r.words)):[];
+          if(qs.length){out.append(el('p',{class:'idsum'},'✨ ציטוטים בנושא'),...qs.map(q=>quoteCard(q,D.rabbis.find(R=>R.id===q.r))));}
+          else if(r.any)out.append(el('p',{class:'hint'},'לא מצאתי רב או נושא כזה. בחרו רב מהרשימה:'));
+          out.append(el('p',{class:'idsum'},'📜 בחרו רב'),chips);return;}
+        pick.forEach(id=>{const R=D.rabbis.find(x=>x.id===id);if(!R)return;
+          const art=D.assets.filter(a=>a.r===id&&a.src),ph=D.assets.filter(a=>a.r===id&&a.kind==='photo'),qs=D.quotes.filter(q=>q.r===id);
+          out.append(el('h3',{class:'idravh'},R.name));
+          if(art.length)out.append(el('p',{class:'idsum'},'🖼️ דיוקנאות מאוירים'),grid(art.map(a=>({it:{id:a.id,url:a.src,thumb:a.thumb,title:R.sign+' — '+a.title}}))));
+          else out.append(el('p',{class:'hint'},'עוד אין דיוקן מאויר של '+R.sign+'. אפשר לבחור ציטוט ולהוסיף תמונה משלכם.'));
+          if(ph.length&&isAdmin)out.append(el('p',{class:'hint idravph'},'🔒 למנהל: '+ph.length+(ph.length>1?' תצלומים':' תצלום')+' של '+R.sign+' ('+ph.map(a=>a.file).join(', ')+') — לא מוצגים ללקוחות עד בדיקת הרשאה.'));
+          out.append(el('p',{class:'idsum'},qs.length?'✍️ ציטוטים עם מקור':'✍️ ציטוטים'));
+          if(qs.length)qs.forEach(q=>out.append(quoteCard(q,R)));else out.append(el('p',{class:'hint'},'עוד אין ציטוט עם מקור בדוק. אפשר לכתוב כיתוב משלכם.'));});
+        out.append(el('button',{type:'button',class:'btn ghost',on:{click:()=>{ST.rav='';ST.rq='';inp.value='';draw();}}},'📜 כל הרבנים'));}
+      function quoteCard(q,R){const tr=q.kind==='primary_translation';
+        return el('div',{class:'idquote'},el('p',{class:'idqt',style:`font-family:"${font}",sans-serif`},(tr?'':'״')+q.text+(tr?'':'״')),
+          el('p',{class:'idqs'},'— '+R.sign+(tr?' · תרגום חופשי':'')),
+          el('p',{class:'idqr'},'📖 ',el('a',{href:q.url,target:'_blank',rel:'noopener'},q.ref)),q.note?el('p',{class:'idqn'},q.note):null,
+          el('button',{type:'button',class:'btn gold',on:{click:()=>{addQuote(pid,q,R);close();}}},isMug(pid)?'✍️ לשים על הספל':'✍️ לשים על המתנה'));}
+      draw();})
+    .catch(()=>{if(my!==seq)return;body.innerHTML='';body.append(el('p',{class:'hint'},'⚠ לא הצלחתי לטעון — בדקו את האינטרנט.'),el('button',{type:'button',class:'btn ghost',on:{click:paint}},'🔄 נסו שוב'));});}
   function paintCaps(q){const clean=t=>t.replace(/^\*/,''),item=t=>el('button',{type:'button',style:`font-family:"${font}",sans-serif`,on:{click:()=>{addCaption(pid,t,L);close();}}},t);
     if(!CAP.length){body.append(el('p',{class:'hint'},'⏳ טוען כיתובים…'));return;}
     if(q.any){const hit=[],near=[];
@@ -199,7 +266,7 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
     show();return box;}
   const main=el('div',{class:'idmain'},
     el('p',{class:'hint'},'בוחרים עיצוב מוכן או כיתוב — והוא נכנס למוצר. אחר כך אפשר לשנות הכול.'),
-    whoBox,tabs,body);
+    whoBox,tabs,ravBox,body);
   const m=el('div',{class:'fmodal',id:'ideaModal',style:'z-index:70',role:'dialog','aria-modal':'true','aria-label':'רעיונות מוכנים'},el('div',{class:'fsheet idsheet'},
     el('div',{class:'fhead'},el('h2',{},'💡 רעיונות מוכנים'),el('span',{style:'flex:1'}),el('button',{type:'button','aria-label':'סגירה',on:{click:close}},'✕')),
     el('div',{class:'obody'},main,pv)));
@@ -207,5 +274,5 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
   document.body.append(m);drawWho();paint();
   const s=whoRow.querySelector('[aria-pressed="true"]');if(s){s.scrollIntoView({inline:'nearest',block:'nearest'});s.focus({preventScroll:true});}
 }
-window.studioIdeas={open,_t:{query,rank,niceTitle,has,WHO}};
+window.studioIdeas={open,_t:{query,rank,niceTitle,has,WHO,ravQuery,ravLoad,addQuote}};
 })();
