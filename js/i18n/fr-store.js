@@ -268,6 +268,8 @@ ITZ_I18N.add('fr', {
   "מתנות לחנוכה עם התמונות שלכם": "Cadeaux de Hanoukka avec vos photos",
   "20% הנחה": "20 % de réduction",
   "על כל המשחקים והמתנות · עד יום שני, 14.12, כדי שהמתנה תגיע בזמן לחג": "Sur tous les jeux et cadeaux · jusqu’au lundi 14.12, pour que votre cadeau arrive à temps pour la fête",
+  "על כל המשחקים והמתנות · עד יום שני, 14.12": "Sur tous les jeux et cadeaux · jusqu’au lundi 14.12",
+  "צריכים את המתנה לפני סוף החג? בדקו איתנו זמינות לאיסוף.": "Besoin du cadeau avant la fin de la fête ? Vérifiez avec nous la disponibilité pour un retrait.",
   "ההנחה כבר בתוך המחיר — לא צריך קוד.": "La réduction est déjà incluse dans le prix — pas besoin de code.",
   "🎁 לבחור מתנה": "🎁 Choisir un cadeau"
 });
