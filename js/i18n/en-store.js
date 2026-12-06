@@ -1,6 +1,7 @@
 /* Itzuvishi — English dictionary: the store (store/index.html, js/zikit-products.js, js/showcase-3d.js).
  * Glossary: see the top of js/i18n/en-site.js. Specific patterns come first (the first match wins). */
 ITZ_I18N.add('en', {
+  'הדמיה': 'Illustration',
   /* patterns */
   'מ-{0} ₪ במקום {1} ₪': 'from {0} ₪ (was {1} ₪)',
   '{0} ₪ במקום {1} ₪': '{0} ₪ (was {1} ₪)',
