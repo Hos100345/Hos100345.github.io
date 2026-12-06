@@ -10,7 +10,7 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 export const BUCKET = "design-library";
-export const CATS = ["כוסות", "מזוזות", "תמונות", "מחזיקי מפתחות", "אחר", "קטלוג"]; // "קטלוג" — כבר חי בשרת (גרסה 3), מסונכרן לגיט ב-W-84
+export const CATS = ["כוסות", "בקבוקים", "מזוזות", "תמונות", "מחזיקי מפתחות", "מעמדי טלפון", "חולצות", "סינרים", "מגנטים", "פאזלים ומשחקים", "מתנות לבית", "רקעים", "אחר", "קטלוג"]; // W-86: קטגוריה לכל מוצר (בקשת הושעיה 6/12). "קטלוג" — מגרסה 3
 export const LIMITS = { uploadsPerCodeHour: 30, uploadsPerDay: 300, ratesPerHour: 60, badCodes15m: 20, tagsPerHour: 300 };
 export const MAX_IMAGE = 10 * 1024 * 1024;
 const MAX_BODY = 29 * 1024 * 1024; // שתי תמונות של 10MB ב-base64 (+33%)
