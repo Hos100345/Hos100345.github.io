@@ -401,8 +401,8 @@
   <div class="stage st-gifts" data-3d-stage data-zikit data-items="shirt,mug,puzzle" data-names="👕 חולצה · 100 ₪,☕ ספל · מ-45 ₪,🧩 פאזל עץ · מ-89 ₪" data-links="../studio/?p=tshirt,../studio/?p=mug,../studio/?p=puzzle"><a href="../studio/?p=tshirt"><img src="../images/games/tshirt.webp" alt="חולצה לבנה עם הדפסת בלונים צבעוניים" width="800" height="600"></a><span class="tag">רואים בתלת־ממד לפני ההזמנה</span></div>
   <h2 id="gifts" class="ptitle">מתנה עם התמונה שלכם</h2>
   <p class="psub">מעצבים בטלפון, אנחנו מדפיסים ושולחים.</p>
-  <a class="btn pcta" href="../studio/?p=tshirt">בואו נעצב מתנה</a>
-  <nav class="hub" aria-label="מתנות">
+  <a class="btn pcta" href="#gift-pick">בואו נעצב מתנה</a>
+  <nav class="hub" id="gift-pick" aria-label="מתנות" style="scroll-margin-top:140px">
     <a href="../studio/?p=tshirt" class="new"><img src="../images/games/tshirt.webp" alt="חולצה לבנה עם הדפסת בלונים צבעוניים והכיתוב יום הולדת שמח" width="800" height="600" loading="lazy"><i>👕</i><b>🆕 חולצה עם התמונה שלכם</b><em class="price">100 ₪</em><span>מעצבים, רואים בתלת־ממד ומזמינים — שרוול קצר או ארוך, כל המידות</span></a>
     <a href="../studio/?p=mug" class="new"><img src="../images/games/mug.webp" alt="ספל לבן עם הדפסת בלונים צבעוניים והכיתוב סבתא" width="800" height="600" loading="lazy"><i>☕</i><b>🆕 ספל עם התמונה שלכם</b><em class="price">מ-45 ₪</em><span>תמונה וכיתוב מסביב לספל — רואים בתלת־ממד ומזמינים</span></a>
     <a href="../studio/?p=subl&amp;item=wood-stand" class="new"><img src="../images/games/wood-stand.webp" alt="מעמד טלפון מעץ עם הדפסה צבעונית" width="800" height="600" loading="lazy"><i>📱</i><b>🆕 מעמד טלפון מעץ</b><em class="price">30 ₪</em><span>עם שם, תמונה ורקע לבחירה — רואים בתלת־ממד ומזמינים</span></a>
@@ -1296,14 +1296,14 @@ const GAMES=[
   function open(s,until){
     if(!modal){
       modal=document.createElement('div');modal.className='sale-modal';modal.hidden=true;modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','sale-t');
-      modal.innerHTML='<div class="sale-box"><button type="button" class="sale-x" aria-label="סגירה">✕</button><div class="sale-ic" aria-hidden="true">🕎</div><h2 id="sale-t">מתנות לחנוכה עם התמונות שלכם</h2><div class="sale-big"></div><p class="sale-l1"></p><p class="sale-sm">ההנחה כבר בתוך המחיר — לא צריך קוד.</p><button type="button" class="btn sale-go">🎁 לבחור מתנה</button></div>';
+      modal.innerHTML='<div class="sale-box"><button type="button" class="sale-x" aria-label="סגירה">✕</button><div class="sale-ic" aria-hidden="true">🕎</div><h2 id="sale-t">מתנות לחנוכה עם התמונות שלכם</h2><div class="sale-big"></div><p class="sale-l1"></p><p class="sale-l2">צריכים את המתנה לפני סוף החג? בדקו איתנו זמינות לאיסוף.</p><p class="sale-sm">ההנחה כבר בתוך המחיר — לא צריך קוד.</p><button type="button" class="btn sale-go">🎁 לבחור מתנה</button></div>';
       document.body.appendChild(modal);
       modal.addEventListener('click',function(e){if(e.target===modal||e.target.classList.contains('sale-x'))close();});
       modal.querySelector('.sale-go').addEventListener('click',function(){close();var t=document.getElementById('tab-gifts');if(t)t.click();var p=document.getElementById('pan-gifts');if(p){p.style.scrollMarginTop='140px';p.scrollIntoView({block:'start',behavior:'smooth'});}});
       document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
     }
     modal.querySelector('.sale-big').textContent=s.percent+'% הנחה';
-    modal.querySelector('.sale-l1').textContent='על כל המשחקים והמתנות · עד '+until+', כדי שהמתנה תגיע בזמן לחג';
+    modal.querySelector('.sale-l1').textContent='על כל המשחקים והמתנות · עד '+until;
     last=document.activeElement;modal.hidden=false;document.body.style.overflow='hidden';modal.querySelector('.sale-go').focus();
   }
   fetch(URL_,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.json()}).then(function(s){
