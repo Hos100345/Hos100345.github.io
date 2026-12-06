@@ -11,13 +11,16 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 export const BUCKET = "design-library";
 export const CATS = ["כוסות", "בקבוקים", "מזוזות", "תמונות", "מחזיקי מפתחות", "מעמדי טלפון", "חולצות", "סינרים", "מגנטים", "פאזלים ומשחקים", "מתנות לבית", "רקעים", "אחר", "קטלוג"]; // W-86: קטגוריה לכל מוצר (בקשת הושעיה 6/12). "קטלוג" — מגרסה 3
+// W-87: לאילו מוצרים עיצוב מתאים (fits) ולאיזה קהל — ניחוש בטריגר design_library_fit, מנהל מתקן. רקעים = כל המוצרים
+export const PRODUCTS = ["כוסות", "בקבוקים", "מזוזות", "תמונות", "מחזיקי מפתחות", "מעמדי טלפון", "חולצות", "סינרים", "מגנטים", "פאזלים ומשחקים", "מתנות לבית", "תיקים", "ילקוטים וקלמרים", "מטבח ותחתיות"];
+export const AUDIENCES = ["kids", "adults", "all"];
 export const LIMITS = { uploadsPerCodeHour: 30, uploadsPerDay: 300, ratesPerHour: 60, badCodes15m: 20, tagsPerHour: 300 };
 export const MAX_IMAGE = 10 * 1024 * 1024;
 const MAX_BODY = 29 * 1024 * 1024; // שתי תמונות של 10MB ב-base64 (+33%)
 const SIGN_TTL = 3600;
 const T = "design_library", LOG = "design_library_log", CODES = "design_library_codes", RATINGS = "design_ratings";
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const PUBLIC_COLS = "id,created_at,title,category,contributor,rating_avg,rating_count,width,height,asset_path,tags";
+const PUBLIC_COLS = "id,created_at,title,category,contributor,rating_avg,rating_count,width,height,asset_path,tags,fits,audience";
 const TAGS = "design_tag_votes";
 
 const CORS = {
@@ -142,6 +145,7 @@ const pub = (r: any) => ({
   id: r.id, created_at: r.created_at, title: r.title || "", category: r.category, contributor: r.contributor || "",
   rating_avg: Number(r.rating_avg) || 0, rating_count: r.rating_count || 0, width: r.width || null, height: r.height || null,
   url: r.url, thumb: r.thumb, tags: (r.tags && typeof r.tags === "object") ? r.tags : {},
+  fits: Array.isArray(r.fits) ? r.fits : [], audience: r.audience || "all",
 });
 // W-76: תיוג — "בן", "בת", "בוס"… בלי # ובלי סימנים, עד 24 תווים
 export function cleanTag(s: unknown): string {
@@ -187,6 +191,8 @@ export async function handle(req: Request, db: any, env: (k: string) => string |
       }
       let q = db.from(T).select(PUBLIC_COLS).eq("status", "approved");
       if (body.category && CATS.includes(body.category)) q = q.eq("category", body.category);
+      if (body.product && PRODUCTS.includes(body.product)) q = q.contains("fits", [body.product]); // W-87
+      if (body.audience === "kids" || body.audience === "adults") q = q.in("audience", [body.audience, "all"]);
       q = body.sort === "top"
         ? q.order("rating_avg", { ascending: false }).order("rating_count", { ascending: false }).order("created_at", { ascending: false })
         : q.order("created_at", { ascending: false });
@@ -333,7 +339,7 @@ export async function handle(req: Request, db: any, env: (k: string) => string |
       const { data: cd } = await db.from(CODES).select("label,created_at").eq("active", true).order("created_at", { ascending: false }).limit(1).maybeSingle();
       return json({
         items: items.map((r) => ({
-          ...pub(r), status: r.status, cut: r.cut, correction: r.correction || "", reviewed_at: r.reviewed_at,
+          ...pub(r), status: r.status, cut: r.cut, correction: r.correction || "", reviewed_at: r.reviewed_at, fit_manual: !!r.fit_manual,
           duplicate_of: r.duplicate_of || null, dup: r.duplicate_of ? dups[r.duplicate_of] || null : null, file_sha256: r.file_sha256 || "",
         })),
         more: rows.length > size, counts, code: cd ? { active: true, label: cd.label || "", created_at: cd.created_at } : { active: false },
@@ -352,6 +358,18 @@ export async function handle(req: Request, db: any, env: (k: string) => string |
       }
       if (body.title !== undefined) patch.title = cleanText(body.title, 160) || row.title;
       if (body.category !== undefined) { if (!CATS.includes(body.category)) return json({ error: "קטגוריה לא מוכרת" }, 400); patch.category = body.category; }
+      // W-87: התאמה ידנית למוצרים/קהל → fit_manual. fit_auto=true מחזיר לניחוש האוטומטי
+      if (body.fit_auto === true) patch.fit_manual = false;
+      else if (body.fits !== undefined || body.audience !== undefined) {
+        if (body.fits !== undefined) {
+          if (!Array.isArray(body.fits) || body.fits.some((f: unknown) => !PRODUCTS.includes(String(f)))) return json({ error: "מוצר לא מוכר" }, 400);
+          patch.fits = [...new Set(body.fits.map(String))];
+        }
+        if (body.audience !== undefined) { if (!AUDIENCES.includes(body.audience)) return json({ error: "קהל לא מוכר" }, 400); patch.audience = body.audience; }
+        patch.fit_manual = true;
+        if (patch.fits === undefined) patch.fits = Array.isArray(row.fits) ? row.fits : [];
+        if (patch.audience === undefined) patch.audience = row.audience || "all";
+      }
       if (body.correction !== undefined) patch.correction = cleanText(body.correction, 300) || null;
       if (body.contributor !== undefined) patch.contributor = cleanText(body.contributor, 40) || null;
       if (body.duplicate_of !== undefined) {
@@ -386,7 +404,7 @@ export async function handle(req: Request, db: any, env: (k: string) => string |
         throw new Error(error.message);
       }
       const [s] = await sign(db, [upd || { ...row, ...patch }], true);
-      return json({ ok: true, item: { ...pub(s), status: s.status, cut: s.cut, correction: s.correction || "", duplicate_of: s.duplicate_of || null } });
+      return json({ ok: true, item: { ...pub(s), status: s.status, cut: s.cut, correction: s.correction || "", fit_manual: !!s.fit_manual, duplicate_of: s.duplicate_of || null } });
     }
 
     // W-76: מנהל מוחק תיוג מעיצוב (כל ההצבעות עליו)

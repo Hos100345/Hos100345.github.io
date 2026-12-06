@@ -37,6 +37,7 @@ function makeState() {
     category: CATS[i % 5], contributor: i % 3 ? 'דנה' : '', created_at: new Date(Date.UTC(2026, 10, 25) - i * 86400e3).toISOString(),
     rating_avg: (i * 7) % 5 + (i % 2 ? .5 : 0), rating_count: i % 4 ? i : 0, width: 800, height: 800,
     url: BASE + IMGS[i % IMGS.length], thumb: BASE + IMGS[i % IMGS.length] + '?w=600',
+    fits: [CATS[i % 5] === 'אחר' ? 'תמונות' : CATS[i % 5]], audience: ['all', 'kids', 'adults'][i % 3], // W-87
   }));
   const pending = [
     { id: 'aaaaaaaa-0000-4000-8000-000000000001', title: 'כוס חדשה', category: 'כוסות', contributor: 'יוסי', status: 'pending', created_at: '2026-11-25T10:00:00Z', url: BASE + IMGS[0], thumb: BASE + IMGS[0], cut: BASE + IMGS[6], width: 1200, height: 900, rating_avg: 0, rating_count: 0, duplicate_of: null, dup: null, correction: '' },
@@ -54,7 +55,7 @@ async function stub(page, st) {
     const J = (o, s = 200) => rt.fulfill({ status: s, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(o) });
     if (b.action === 'list') {
       if (b.id) return J({ items: st.items.filter((x) => x.id === b.id), more: false });
-      let L = st.items.filter((x) => !b.category || x.category === b.category);
+      let L = st.items.filter((x) => (!b.category || x.category === b.category) && (!b.product || (x.fits || []).includes(b.product)) && (!b.audience || [b.audience, 'all'].includes(x.audience)));
       if (b.sort === 'top') L = [...L].sort((a, c) => c.rating_avg - a.rating_avg || c.rating_count - a.rating_count);
       const size = b.size || 24, p = b.page || 0;
       const cats = {}; st.items.forEach((x) => { cats[x.category] = (cats[x.category] || 0) + 1; });
@@ -122,8 +123,14 @@ await t('Pixel 7: רשת, סינון, מיון, טען עוד', async () => {
   await page.click('#moreBtn'); await page.waitForFunction(() => document.querySelectorAll('#grid .card').length === 30);
   await page.click('#chips .chip:has-text("מזוזות")');
   await page.waitForFunction(() => document.querySelectorAll('#grid .card').length === 6);
-  assert.equal(st.calls.at(-1).category, 'מזוזות');
+  assert.equal(st.calls.at(-1).product, 'מזוזות'); // W-87: הצ'יפים = מוצרים
   assert.equal(await page.locator('#chips .chip[aria-pressed="true"]').innerText().then((s) => s.includes('מזוזות')), true);
+  assert.match(page.url(), /\?p=/); // קישור לשיתוף
+  await page.click('#audSeg [data-aud="kids"]');
+  await page.waitForFunction(() => document.querySelectorAll('#grid .card').length === 4);
+  assert.equal(st.calls.at(-1).audience, 'kids'); assert.equal(st.calls.at(-1).product, 'מזוזות');
+  await page.click('#audSeg [data-aud=""]');
+  await page.waitForFunction(() => document.querySelectorAll('#grid .card').length === 6);
   await page.click('.seg button[data-sort="top"]');
   await page.waitForFunction(() => document.querySelector('.seg [data-sort="top"]').getAttribute('aria-pressed') === 'true');
   await page.waitForTimeout(200);
