@@ -5641,7 +5641,7 @@ const Sublim={id:'subl',label:'🎁 מתנה עם התמונה שלכם',
         isAdmin?el('p',{},'כבישה: '+it.time+' שניות ב-'+it.temp+'°C'+(it.note?' · '+it.note:'')):(it.note?el('p',{},it.note):null),el('p',{},'צבעים: '+it.color+(isAdmin?' · עלות: '+it.cost+' ₪ (לפני מע"מ)':'')),
         big&&isAdmin?el('p',{style:'color:#B42318'},'⚠ גדול מדף A3 — המדפסת שלך לא תדפיס את זה בדף אחד. הקובץ יוצא בגודל המוצר; צריך נייר גדול יותר או להקטין את העיצוב.'):null)),
     it.stand?standSec():null,
-    it.stand&&stPre()>=0?null:sec(it.stand?'📷 תמונה שלכם (לא חובה)':'🖼️ תמונות',true,filesInput(SB,'img','עד 3 תמונות',{max:SG_MAXIMG,edit:true,after:()=>setTimeout(rebuild,0)}),it.stand?null:ideasBtn('subl'),
+    it.stand&&stPre()>=0?null:sec(it.stand?'📷 תמונה שלכם (לא חובה)':'🖼️ תמונות',true,filesInput(SB,'img','עד 3 תמונות',{max:SG_MAXIMG,edit:true,after:()=>setTimeout(rebuild,0)}),ideasBtn('subl'),
       col(SB,'bg','צבע רקע'), /* S-214: כפתור "ברכה עם רקע מוכן" הוסר (בקשת הושעיה) — S-228: במקומו "💡 אין לכם רעיון?" */
       el('p',{class:'hint'},'לוחצים על תמונה על המוצר וגוררים. ⤡ בפינה — גודל, ↻ למעלה — סיבוב (גם באלכסון). בטלפון: שתי אצבעות מגדילות ומסובבות.'),...sgImgs().map(sgImgCard)),
     it.stand&&stPre()>=0?null:sgBrushSec(),
