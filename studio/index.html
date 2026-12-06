@@ -7674,7 +7674,7 @@ function drawPagebar(){pagebar.innerHTML='';if(snWhole()){pagebar.append(el('spa
 function buildTabs(){const t=document.getElementById('tabs');t.innerHTML='';document.body.classList.toggle('focus-min',!!FOCUS&&!isAdmin); // S-163/164: ללקוח במוצר יחיד — בסרגל העליון רק חזרה לחנות + שלחו לחבר (שקוף וצף בטלפון)
   // S-42: במצב מוצר יחיד יש בשורה גם קישור "כל הסטודיו" — קישור לא יכול לשבת בתוך tablist, אז שם השורה היא ניווט רגיל
   if(FOCUS)t.removeAttribute('role');else t.setAttribute('role','tablist');
-  PRODUCTS.filter(p=>(!p.adminOnly||isAdmin)&&(!PROD_OFF.has(p.id)||isAdmin)&&(!FOCUS||p===FOCUS||p===cur)).forEach(p=>t.append(el('button',{role:FOCUS?undefined:'tab',type:'button','aria-selected':FOCUS?undefined:String(p===cur),'aria-current':FOCUS&&p===cur?'page':undefined,title:PROD_OFF.has(p.id)?'כבוי — לקוחות לא רואים (manage.html ← מוצרים)':undefined,on:{click:()=>{cur=p;curPage=0;buildTabs();rebuild();window.scrollTo(0,0);}}},p.label+(PROD_OFF.has(p.id)?' 🚫':''))));
+  PRODUCTS.filter(p=>(!p.adminOnly||isAdmin)&&(!PROD_OFF.has(p.id)||(isAdmin&&FOCUS===p))&&(!FOCUS||p===FOCUS||p===cur)).forEach(p=>t.append(el('button',{role:FOCUS?undefined:'tab',type:'button','aria-selected':FOCUS?undefined:String(p===cur),'aria-current':FOCUS&&p===cur?'page':undefined,title:PROD_OFF.has(p.id)?'כבוי — לקוחות לא רואים (manage.html ← מוצרים)':undefined,on:{click:()=>{cur=p;curPage=0;buildTabs();rebuild();window.scrollTo(0,0);}}},p.label+(PROD_OFF.has(p.id)?' 🚫':''))));
   if(FOCUS)t.append(isAdmin?el('a',{class:'tab-all',href:'./'},'☰ כל הסטודיו'):MIKDASH?el('a',{class:'tab-all',href:'../mikdash/'},'→ חזרה לחנות המקדש'):el('a',{class:'tab-all',href:'../store/#print'},'→ חזרה לחנות'));}
 
 async function ensureFonts(){await Promise.all(cur.fonts().filter(Boolean).map(loadFont));if(cur.id==='cards'&&cuUsesIco())await loadCardIcons().catch(()=>{});if(cur.art)await Promise.all(cur.art().map(id=>cardArt(id).p));if(cur.ready)await cur.ready();await document.fonts.ready;} // cur.ready — למשל סולמות וחבלים: הרסטר של הלוח חייב להיות מוכן לפני PDF // גם ציורי קלפים — שלא ייצאו ריקים ב-PDF
@@ -8049,7 +8049,7 @@ let isAdmin=false;
 // מנהל רואה אותו עם 🚫. הרשימה האחרונה שמורה במכשיר (אותו מפתח כמו js/products-off.js באתר) ומתעדכנת מהשרת; תקלת רשת = לא מסתירים כלום חדש.
 let PROD_OFF=new Set((()=>{try{const a=JSON.parse(localStorage.getItem('site_products_off')||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}})());
 let _prodOffWarned=false;
-function prodOffGuard(){if(isAdmin||!PROD_OFF.has(cur.id))return false;
+function prodOffGuard(){if(!PROD_OFF.has(cur.id)||(isAdmin&&FOCUS===cur))return false; // 3/12: כבוי = לא מופיע גם למנהל; רק קישור ישיר (פתח ↗ בדף הניהול) פותח אותו למנהל
   const alt=PRODUCTS.find(p=>!p.adminOnly&&!PROD_OFF.has(p.id)&&p!==Ad)||Stickers;cur=alt;curPage=0;
   if(!_prodOffWarned){_prodOffWarned=true;setTimeout(()=>toast('המוצר הזה לא זמין כרגע'),300);}return true;}
 if(sb)withTimeout(sb.from('site_products').select('key').eq('enabled',false),8000,'products off').then(({data,error})=>{if(error||!data)return;
@@ -8377,7 +8377,7 @@ addEventListener('storage',e=>{if(e.key===CART_IDX&&!CART.busy)cartLoad().then((
 // ── מנהל ──
 let _pendTab=null;
 function setAdmin(on){isAdmin=on;document.body.classList.toggle('admin',on);document.getElementById('ver').innerHTML='';document.getElementById('ver').append(VERSION,on?el('span',{class:'adminbadge',style:'margin-inline-start:8px'},'מנהל'):'');
-  if(!on&&cur.adminOnly)cur=Stickers;if(on&&_pendTab){cur=_pendTab;_pendTab=null;}if(!on)prodOffGuard();buildTabs();rebuild();}
+  if(!on&&cur.adminOnly)cur=Stickers;if(on&&_pendTab){cur=_pendTab;_pendTab=null;}prodOffGuard();buildTabs();rebuild();}
 function openLogin(){document.getElementById('loginModal').hidden=false;document.getElementById('loginEmail').focus();}
 async function sendLogin(){const em=document.getElementById('loginEmail').value.trim(),msg=document.getElementById('loginMsg');if(!sb){msg.textContent='החיבור לשרת לא נטען';return;}
   const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.href.split('#')[0]}});
