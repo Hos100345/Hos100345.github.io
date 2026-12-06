@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <script src="../js/i18n.js?v=8" data-dicts="site,library"></script>
+  <script src="../js/i18n.js?v=9" data-dicts="site,library"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ספריית העיצובים | עיצובישי</title>
   <meta name="description" content="ספריית העיצובים של עיצובישי — כוסות, מזוזות, תמונות ומחזיקי מפתחות. מדרגים את מה שאוהבים ומוסיפים עיצובים משלכם.">
@@ -110,6 +110,13 @@
     .rate .avg{font-size:var(--fs-sm);color:var(--c-muted);width:100%}
     .v-acts{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
     /* W-76: תיוגים */
+    .v-fit{font-weight:600;color:var(--c-text);margin:0 0 var(--sp-3)}.v-fit:empty{display:none}
+    .fitbox{background:var(--c-surface-2,var(--c-primary-soft));border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-3)}
+    .fitbox .q{font-weight:800;color:var(--c-brand);display:block;margin-bottom:var(--sp-2)}
+    .fitbox .q small{font-weight:500;color:var(--c-muted)}
+    .fitbox .chips{margin-bottom:var(--sp-2)}
+    .fitbox .chip[aria-pressed="true"]::before{content:"✓ "}
+    #audSeg{flex-wrap:wrap}
     .tagbox{background:var(--c-surface-2,var(--c-primary-soft));border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-3)}
     .tagbox .q{font-weight:800;color:var(--c-brand);display:block;margin-bottom:var(--sp-2)}
     .tagbox .q small{font-weight:500;color:var(--c-muted)}
@@ -214,7 +221,12 @@
   <section id="tab-lib" aria-labelledby="libTitle">
     <h2 id="libTitle" class="sr-only">העיצובים</h2>
     <div class="tools">
-      <div class="chips" id="chips" role="group" aria-label="סינון לפי סוג"></div>
+      <div class="chips" id="chips" role="group" aria-label="סינון לפי מוצר"></div>
+      <div class="seg" id="audSeg" role="group" aria-label="למי">
+        <button type="button" data-aud="" aria-pressed="true">👪 לכולם</button>
+        <button type="button" data-aud="kids" aria-pressed="false">🧒 לילדים</button>
+        <button type="button" data-aud="adults" aria-pressed="false">🧑 למבוגרים</button>
+      </div>
       <div class="seg" role="group" aria-label="מיון">
         <button type="button" data-sort="new" aria-pressed="true">🆕 חדשים</button>
         <button type="button" data-sort="top" aria-pressed="false">❤️ הכי אהובים</button>
@@ -289,6 +301,8 @@
       <div class="stars" id="stars" role="group" aria-labelledby="rateQ"></div>
       <p class="avg" id="vAvg" role="status" aria-live="polite"></p>
     </div>
+    <p class="v-fit" id="vFit"></p>
+    <div id="vFitEdit"></div>
     <div id="vTagBox"></div>
     <div class="v-acts">
       <button type="button" class="ds-btn ds-btn--secondary sm" id="vShare" data-share>📤 שלחו לחבר</button>
@@ -392,6 +406,10 @@ var CFG=window.SUPABASE_CONFIG||{};
 var FN=window.DL_ENDPOINT||((CFG.url||'')+'/functions/v1/design-library');
 var CATS=['כוסות','בקבוקים','מזוזות','תמונות','מחזיקי מפתחות','מעמדי טלפון','חולצות','סינרים','מגנטים','פאזלים ומשחקים','מתנות לבית','רקעים','אחר'];
 var ICON={'כוסות':'☕','בקבוקים':'🍶','מזוזות':'📜','תמונות':'🖼️','מחזיקי מפתחות':'🔑','מעמדי טלפון':'📱','חולצות':'👕','סינרים':'🧑‍🍳','מגנטים':'🧲','פאזלים ומשחקים':'🧩','מתנות לבית':'🏠','רקעים':'🎨','אחר':'✨'};
+// W-87: ספרייה חכמה — לאילו מוצרים עיצוב מתאים ולאיזה קהל (השרת מנחש, מנהל מתקן). רקעים מתאימים לכל המוצרים
+var PRODUCTS=['כוסות','בקבוקים','מזוזות','תמונות','מחזיקי מפתחות','מעמדי טלפון','חולצות','סינרים','מגנטים','פאזלים ומשחקים','מתנות לבית','תיקים','ילקוטים וקלמרים','מטבח ותחתיות'];
+ICON['תיקים']='👜';ICON['ילקוטים וקלמרים']='🎒';ICON['מטבח ותחתיות']='🍳';
+var AUD={kids:'🧒 לילדים',adults:'🧑 למבוגרים',all:'👪 לכולם'};
 var MAX=10*1024*1024;
 var $=function(id){return document.getElementById(id);};
 var LS={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}},del:function(k){try{localStorage.removeItem(k);}catch(e){}}};
@@ -436,21 +454,61 @@ addEventListener('online',function(){netState();if(!LIB.items.length)loadLib(tru
 addEventListener('offline',netState);netState();
 
 // ════════ הספרייה ════════
-var LIB={cat:'',sort:'new',page:0,items:[],more:false,busy:false,cats:null,byId:{}};
+var LIB={cat:'',prod:'',aud:'',sort:'new',page:0,items:[],more:false,busy:false,cats:null,byId:{}};
 function drawChips(){
+  // W-87: הצ'יפים = מוצרים. "ספל" מראה כל מה שמתאים לספל (כולל רקעים). "רקעים" = רק רקעים
   var c=$('chips');c.textContent='';
-  [''].concat(CATS).forEach(function(cat){
-    var n=LIB.cats?(cat?LIB.cats[cat]||0:Object.keys(LIB.cats).reduce(function(a,k){return a+LIB.cats[k];},0)):null;
-    var b=el('button',{type:'button',class:'chip','aria-pressed':String(LIB.cat===cat)},[(cat?ICON[cat]+' '+cat:'הכול')+' ']);
-    if(n!=null)b.appendChild(el('small',{text:'('+n+')'}));
-    b.addEventListener('click',function(){if(LIB.cat===cat)return;LIB.cat=cat;drawChips();loadLib(true);});
+  var all=LIB.cats?Object.keys(LIB.cats).reduce(function(a,k){return a+LIB.cats[k];},0):null;
+  var opts=[['','']].concat(PRODUCTS.map(function(p){return ['p',p];})).concat([['c','רקעים']]);
+  opts.forEach(function(o){
+    var on=o[0]==='p'?LIB.prod===o[1]:o[0]==='c'?LIB.cat===o[1]:(!LIB.prod&&!LIB.cat);
+    var b=el('button',{type:'button',class:'chip','aria-pressed':String(on)},[(o[1]?ICON[o[1]]+' '+o[1]:'הכול')+' ']);
+    if(!o[0]&&all!=null)b.appendChild(el('small',{text:'('+all+')'}));
+    if(o[0]==='c'&&LIB.cats)b.appendChild(el('small',{text:'('+(LIB.cats[o[1]]||0)+')'}));
+    b.addEventListener('click',function(){if(on)return;LIB.prod=o[0]==='p'?o[1]:'';LIB.cat=o[0]==='c'?o[1]:'';drawChips();syncUrl();loadLib(true);});
     c.appendChild(b);
   });
 }
-document.querySelectorAll('.seg button').forEach(function(b){
+function drawAud(){document.querySelectorAll('#audSeg button').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.aud===LIB.aud));});}
+document.querySelectorAll('#audSeg button').forEach(function(b){
+  b.addEventListener('click',function(){if(LIB.aud===b.dataset.aud)return;LIB.aud=b.dataset.aud;drawAud();syncUrl();loadLib(true);});
+});
+// קישור שאפשר לשתף: ?p=מוצר&a=kids|adults (בלי פרטים אישיים)
+function syncUrl(){if(cur&&!$('dlgView').hidden)return;var u=new URLSearchParams();if(LIB.prod)u.set('p',LIB.prod);if(LIB.cat)u.set('c',LIB.cat);if(LIB.aud)u.set('a',LIB.aud);
+  try{history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''));}catch(e){}}
+function fitText(it){var f=(it.fits||[]).filter(function(p){return PRODUCTS.indexOf(p)>=0;});
+  if(!f.length)return '';
+  return (f.length>=PRODUCTS.length?'✅ מתאים לכל המוצרים':'✅ מתאים ל: '+f.map(function(p){return ICON[p]+' '+p;}).join(' · '))+' · '+(AUD[it.audience]||AUD.all);}
+// מנהל: לתקן לאילו מוצרים ולמי. נשמר בשרת (admin_review), "↺ אוטומטי" מחזיר לניחוש
+function fitEditor(it,onSaved){
+  var box=el('div',{class:'fitbox'}),uid='ft'+it.id.slice(0,8);
+  box.appendChild(el('span',{class:'q',id:uid+'q'},['🎯 מתאים ל… ',el('small',{text:it.fit_manual?'(תוקן ידנית)':'(ניחוש אוטומטי — לחצו לתיקון)'})]));
+  var pc=el('div',{class:'chips',role:'group','aria-labelledby':uid+'q'}),ac=el('div',{class:'chips',role:'group','aria-label':'למי'});
+  var msg=el('p',{class:'msg',role:'status','aria-live':'polite'});
+  box.appendChild(pc);box.appendChild(ac);
+  var auto=el('button',{type:'button',class:'ds-btn ds-btn--ghost sm',text:'↺ אוטומטי'});box.appendChild(auto);box.appendChild(msg);
+  function draw(){
+    pc.textContent='';ac.textContent='';var f=it.fits||[];
+    PRODUCTS.forEach(function(p){var on=f.indexOf(p)>=0;pc.appendChild(el('button',{type:'button',class:'chip','aria-pressed':String(on),onclick:function(){
+      save({fits:on?f.filter(function(x){return x!==p;}):f.concat([p])});}},[ICON[p]+' '+p]));});
+    ['kids','adults','all'].forEach(function(a){ac.appendChild(el('button',{type:'button',class:'chip','aria-pressed':String((it.audience||'all')===a),onclick:function(){save({audience:a});}},[AUD[a]]));});
+    auto.hidden=!it.fit_manual;box.querySelector('small').textContent=it.fit_manual?'(תוקן ידנית)':'(ניחוש אוטומטי — לחצו לתיקון)';
+  }
+  function save(patch){
+    say(msg,'שומר…');box.querySelectorAll('button').forEach(function(b){b.disabled=true;});
+    api(Object.assign({action:'admin_review',id:it.id},patch),{admin:true}).then(function(j){
+      var x=j.item||{};it.fits=x.fits||it.fits;it.audience=x.audience||it.audience;it.fit_manual=!!x.fit_manual;
+      if(LIB.byId[it.id]&&LIB.byId[it.id]!==it)Object.assign(LIB.byId[it.id],{fits:it.fits,audience:it.audience,fit_manual:it.fit_manual});
+      draw();say(msg,'✓ נשמר','ok');if(onSaved)onSaved();
+    },function(e){say(msg,'⚠️ '+e.message,'bad');}).finally(function(){box.querySelectorAll('button').forEach(function(b){b.disabled=false;});});
+  }
+  auto.addEventListener('click',function(){save({fit_auto:true});});
+  draw();return box;
+}
+document.querySelectorAll('.seg [data-sort]').forEach(function(b){
   b.addEventListener('click',function(){
     if(LIB.sort===b.dataset.sort)return;LIB.sort=b.dataset.sort;
-    document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+    document.querySelectorAll('.seg [data-sort]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
     loadLib(true);
   });
 });
@@ -474,7 +532,7 @@ function drawGrid(){
   if(!LIB.items.length){
     var e=el('li',{class:'empty'});
     e.appendChild(el('span',{class:'big','aria-hidden':'true',text:'🎨'}));
-    e.appendChild(el('p',{text:LIB.cat?'עוד אין עיצובים ב"'+LIB.cat+'". אולי שלכם יהיה הראשון?':'הספרייה עוד ריקה. היו הראשונים להוסיף עיצוב!'}));
+    e.appendChild(el('p',{text:(LIB.cat||LIB.prod)?'עוד אין עיצובים ב"'+(LIB.cat||LIB.prod)+'"'+(LIB.aud?' '+AUD[LIB.aud]:'')+'. אולי שלכם יהיה הראשון?':LIB.aud?'עוד אין עיצובים '+AUD[LIB.aud]+'.':'הספרייה עוד ריקה. היו הראשונים להוסיף עיצוב!'}));
     e.appendChild(el('button',{type:'button',class:'ds-btn ds-btn--primary',text:'➕ הוסיפו עיצוב',onclick:openUpload}));
     g.appendChild(e);
   }
@@ -485,7 +543,7 @@ function loadLib(reset){
   if(reset){LIB.page=0;LIB.items=[];LIB.more=false;skeleton();}
   var my=++libSeq;LIB.busy=true;$('grid').setAttribute('aria-busy','true');$('moreBtn').disabled=true;
   say($('libMsg'),reset?'טוען עיצובים…':'טוען עוד…');
-  return api({action:'list',sort:LIB.sort,category:LIB.cat||undefined,page:LIB.page,size:24}).then(function(j){
+  return api({action:'list',sort:LIB.sort,category:LIB.cat||undefined,product:LIB.prod||undefined,audience:LIB.aud||undefined,page:LIB.page,size:24}).then(function(j){
     if(my!==libSeq)return;
     (j.items||[]).forEach(function(it){LIB.byId[it.id]=it;});
     LIB.items=LIB.items.concat(j.items||[]);LIB.more=!!j.more;LIB.page++;
@@ -521,10 +579,11 @@ function openView(it){
   $('vShare').setAttribute('data-share-url','./?d='+it.id);
   $('vDesign').href='../studio/?p=ad&lib='+encodeURIComponent(it.id); // S-200: העיצוב נפתח בעורך הפרסומת כרקע
   $('vShare').setAttribute('data-share-text',(it.title||'עיצוב')+' — מספריית העיצובים של עיצובישי ⭐');
+  $('vFit').textContent=fitText(it);var fe=$('vFitEdit');fe.textContent='';if(isAdmin)fe.appendChild(fitEditor(it,function(){$('vFit').textContent=fitText(it);}));
   drawStars();var tb=$('vTagBox');tb.textContent='';tb.appendChild(tagBox(it,false));show($('dlgView'));
   try{history.replaceState(null,'','?d='+it.id);}catch(e){}
 }
-$('viewClose').addEventListener('click',function(){hide($('dlgView'));try{history.replaceState(null,'',location.pathname);}catch(e){}});
+$('viewClose').addEventListener('click',function(){hide($('dlgView'));cur=null;syncUrl();});
 $('dlgView').addEventListener('click',function(e){if(e.target===this)$('viewClose').click();});
 function rate(n){
   var it=cur,prev=votes[it.id]||0;if(prev===n)return;
@@ -873,6 +932,7 @@ function qCard(it){
     el('div',null,[el('label',{for:uid+'c',text:'קטגוריה'}),ca]),
     el('div',{style:'grid-column:1/-1'},[el('label',{for:uid+'n',text:'הערה / תיקון (פנימי)'}),co])
   ]));
+  c.appendChild(fitEditor(it)); // W-87
   c.appendChild(tagBox(it,true)); // W-76
   var msg=el('p',{class:'msg',role:'status','aria-live':'polite'});
   function edits(){return {title:ti.value,category:ca.value,correction:co.value};}
@@ -954,8 +1014,11 @@ $('copyTxt').addEventListener('click',function(){
 });
 
 // ════════ התחלה ════════
-drawChips();drawCats();
-var deep=(new URLSearchParams(location.search).get('d')||'');
+var QP=new URLSearchParams(location.search);
+if(PRODUCTS.indexOf(QP.get('p'))>=0)LIB.prod=QP.get('p');else if(CATS.indexOf(QP.get('c'))>=0)LIB.cat=QP.get('c');
+if(AUD[QP.get('a')]&&QP.get('a')!=='all')LIB.aud=QP.get('a');
+drawChips();drawAud();drawCats();
+var deep=(QP.get('d')||'');
 loadLib(true).then(function(){
   if(!/^[0-9a-f-]{36}$/i.test(deep))return;
   if(LIB.byId[deep])return openView(LIB.byId[deep]);

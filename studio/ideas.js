@@ -55,14 +55,23 @@ function libLoad(){if(LIBP&&Date.now()-LIBT<50*60e3)return LIBP;LIBT=Date.now();
 // שם העיצוב ללקוח: "כיתוב: X | תמונה: Y" → X (או Y כשאין כיתוב); בלי הסוגריים של הספרייה
 function niceTitle(s){s=String(s||'').trim();const m=s.match(/כיתוב:\s*([^|]+)/),p=s.match(/תמונה:\s*(.+)$/);
   if(m&&!/^בלי כיתוב/.test(m[1].trim()))s=m[1];else if(p)s=p[1];return s.replace(/\s*\([^)]*\)\s*$/,'').trim()||'עיצוב';}
-// איזה סוג עיצוב מתאים למוצר שעל המסך
-function prodCat(pid){if(pid==='mug')return 'כוסות';if(isShirt(pid))return 'חולצות';const it=subItem();
-  if(/מחזיק/.test(it.name))return 'מחזיקי מפתחות';if(it.stand)return 'מעמדי טלפון';if(/בקבוק|תרמוס/.test(it.name)&&!/פותחן/.test(it.name))return 'בקבוקים';if(/סינר/.test(it.name))return 'סינרים';if(/מגנט/.test(it.name))return 'מגנטים';if(/פאזל/.test(it.name))return 'פאזלים ומשחקים'; // W-86: קטגוריה לכל מוצר בספרייה
- if(it.cat==='mugs')return 'כוסות';if(it.cat==='photo'||it.cat==='wood')return 'תמונות';if(it.cat==='home')return 'מזוזות';return '';}
-function rank(items,q,pid){const pc=prodCat(pid);
+// איזה סוג עיצוב מתאים למוצר שעל המסך — W-87: אותם שמות כמו fits בספרייה (design_fit_products)
+function prodCat(pid){if(pid==='mug')return 'כוסות';if(isShirt(pid))return 'חולצות';const it=subItem(),n=it.name||'';
+  if(/מחזיק/.test(n))return 'מחזיקי מפתחות';if(/פותחן/.test(n))return 'מטבח ותחתיות';if(it.stand)return 'מעמדי טלפון';if(/בקבוק|תרמוס/.test(n))return 'בקבוקים';if(/סינר/.test(n))return 'סינרים';if(/מגנט/.test(n))return 'מגנטים';if(/פאזל/.test(n))return 'פאזלים ומשחקים';if(/מזוז/.test(n))return 'מזוזות'; // W-86
+  if(it.cat==='kids')return 'ילקוטים וקלמרים';if(it.cat==='bags')return 'תיקים';if(it.cat==='coasters'||it.cat==='openers'||/חיתוך|פלייסמנט|כפפ|ראנר|משקל/.test(n))return 'מטבח ותחתיות';
+  if(it.cat==='mugs')return 'כוסות';if(it.cat==='photo'||it.cat==='wood')return 'תמונות';if(it.cat==='home')return 'מתנות לבית';return '';}
+// למי המוצר: ילקוט/קלמר/סינר ילד = ילדים; מטבח/פותחן/סינר מבוגר = מבוגרים; השאר = כולם
+function prodAud(pid){if(pid==='mug'||isShirt(pid))return '';const n=subItem().name||'',pc=prodCat(pid);
+  if(/ילד|לגן|קלמר/.test(n)||pc==='ילקוטים וקלמרים'||pc==='פאזלים ומשחקים')return 'kids';
+  if(/מבוגר/.test(n)||pc==='מטבח ותחתיות')return 'adults';return '';}
+// W-87: מתאים למוצר (fits) קודם; קהל הפוך (עיצוב קפה על ילקוט) יורד לסוף, לא נעלם
+function rank(items,q,pid){const pc=prodCat(pid),pa=prodAud(pid);
   return items.map((it,i)=>{let s=0;const tags=it.tags||{};
     if(q.any){for(const k in tags)if(has(k,q.words))s+=30+Math.min(20,tags[k]|0);if(has(it.title,q.words))s+=20;}
-    const hit=s>0;if(pc&&it.category===pc)s+=5;s+=Math.min(4,(it.rating_avg||0)*(it.rating_count?1:0)*.8);
+    const hit=s>0,fits=Array.isArray(it.fits)?it.fits:[],au=it.audience||'all';
+    if(pc){if(it.category===pc)s+=8;else if(fits.includes(pc))s+=5;else s-=6;}
+    if(pa){if(au===pa)s+=4;else if(au!=='all')s-=12;}
+    s+=Math.min(4,(it.rating_avg||0)*(it.rating_count?1:0)*.8);
     return {it,s,hit,i};}).sort((a,b)=>b.s-a.s||a.i-b.i);}
 
 // ── מוסיפים למוצר ──
