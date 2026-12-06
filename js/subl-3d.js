@@ -73,6 +73,29 @@
     // S-242: מעמד טלפון מעץ (לייזר + סובלימציה). המודל = js/models/phone-stand-3mm.glb (מקבצי הלייזר; לתצוגה בלבד, לא שרטוט ייצור).
     // החזית (PRINT_FRONT) ממופה לקנבס ההדפסה עם 30 מ"מ שוליים מכל צד — art(w+60, h+60). הרגל בצבע אחיד (opt.foot), הקנטים בגוון עץ.
     'wood-stand': { kind: 'stand', name: 'מעמד טלפון מעץ', w: 82.5, h: 174.6, bleed: 30, glb: 'models/phone-stand-3mm.glb' },
+    // S-247: שאר הקטלוג (6/12) — מודלים מהבונים הקיימים, מידות מ-SUB_ITEMS / קטלוג זיקית 2026
+    '8585': { kind: 'panel', name: 'אבן בזלת 30×20', w: 280, h: 180, bw: 300, bh: 200, t: 10, shape: 'stone', mat: 'stone', base: '#F4F4F2', stand: 'clear', gloss: .5 },
+    '8360-1': { kind: 'panel', name: 'תמונה מעץ עם רגל ניקל 15×10', w: 150, h: 100, t: 15, mat: 'wood', edge: '#F3EEE2', stand: 'nickel', radius: .01 },
+    '6451': { kind: 'glass', name: 'זכוכית דקה 30×16 עם מעמד יהלום', w: 300, h: 160 },
+    '6443': { kind: 'glass', name: 'זכוכית 23×18 עם מסגרת מראה', w: 230, h: 180 },
+    '6422': { kind: 'panel', name: 'מגן קריסטל 10×15', w: 100, h: 150, bw: 110, bh: 160, t: 30, mat: 'crystal', radius: .02 },
+    '6101-R20': { kind: 'panel', name: 'עיגול מעץ מבריק 20', w: 198, h: 198, t: 6, shape: 'circle', mat: 'wood', edge: '#E8E2D6', ribbon: '#C9A227', printClip: ellipsePts(99, 99, 96) },
+    '6115-1': { kind: 'panel', name: 'לוח עץ אינסטגרם — תמונה 15×15', w: 150, h: 150, t: 5, mat: 'wood', edge: '#D9C3A0', radius: .01 },
+    '6115-2': { kind: 'panel', name: 'לוח עץ אינסטגרם — תמונה 15×15', w: 150, h: 150, t: 5, mat: 'wood', edge: '#D9C3A0', radius: .01 },
+    '8310-4': { kind: 'panel', name: 'מפתח ברכה — עיגול 11', w: 110, h: 110, bw: 116, bh: 116, t: 5, shape: 'circle', mat: 'wood', edge: '#1E1E1E', back: '#1E1E1E', printClip: ellipsePts(55, 55, 72) },
+    '8310-3': { kind: 'panel', name: 'מפתח ברכה — עיגול 11', w: 110, h: 110, bw: 116, bh: 116, t: 5, shape: 'circle', mat: 'wood', edge: '#1E1E1E', back: '#1E1E1E', printClip: ellipsePts(55, 55, 72) },
+    '8201': { kind: 'panel', name: 'שלט עץ דק לדלת', w: 200, h: 110, t: 3, mat: 'wood', edge: '#D9C3A0', radius: .12, hole: true },
+    '6111': { kind: 'panel', name: 'ספרה מעץ עם רגל ניקל', w: 210, h: 297, t: 15, mat: 'wood', edge: '#F3EEE2', stand: 'nickel', radius: .01 },
+    '9613': { kind: 'panel', name: 'דיסק און קי מעץ', w: 36, h: 36, bw: 37, bh: 70, t: 10, mat: 'wood', edge: '#C89D6C', radius: .25, cy: -12, printClip: ellipsePts(18, 18, 48) },
+    '9609': { kind: 'panel', name: 'סוללת גיבוי עם תמונה', w: 60, h: 105, bw: 63, bh: 109, t: 20, mat: 'rubber', edge: '#1A1A1A', back: '#1A1A1A', radius: .14, gloss: .3 },
+    '9802-4': { kind: 'panel', name: 'מלבן שלג עם תמונה', w: 150, h: 100, bw: 160, bh: 110, t: 40, mat: 'crystal', radius: .03 },
+    '8193': { kind: 'panel', name: 'מעמד אקריל לתמונה', w: 150, h: 80, bw: 160, bh: 100, t: 6, mat: 'glass', radius: .02, stand: 'clear' },
+    '7175-11': { kind: 'pouch', name: 'ציפה לכרית כיסא 40×40', bw: 400, bh: 400, w: 400, h: 400, fabric: 'linen', base: '#EFE8DA' },
+    '7362-5': { kind: 'pouch', name: 'אריזת מתנה פשתן 10×15', bw: 100, bh: 150, w: 100, h: 150, fabric: 'linen', base: '#E6D9C2' },
+    '7363-5': { kind: 'pouch', name: 'אריזת מתנה פשתן 15×20', bw: 150, bh: 200, w: 150, h: 200, fabric: 'linen', base: '#E6D9C2' },
+    '7307-4': { kind: 'tote', name: 'תיק שרוכים בד 40×33', w: 330, h: 400, gusset: 0, handle: 'short' },
+    '7331': { kind: 'pouch', name: 'קלמר דו־צדדי בד', bw: 230, bh: 145, w: 200, h: 125, fabric: 'canvas', base: '#F4EFE4', two: true },
+    '8714-2': { kind: 'mug', name: 'האג מאג טרמי פנינה', w: 200, h: 90, mh: 120, r: 40, top: 43, metal: true, lid: 'clear', hr: .24, body: '#F2ECF0' },
     // S-244: תיק גב לגן עם קלפה (זיקית 7309-1) — מידות מהקטלוג 24×36×10; לפי הצילום של הושעיה: תיק אדום, קלפה אדומה ועליה לוח לבן 19×23.5 להדפסה
     '7309-1': { kind: 'backpack', name: 'תיק גב לגן עם קלפה', w: 190, h: 235, bw: 240, bh: 360, d: 100, ftop: 62, base: '#C62A24', colors: { '7309-r': ['אדום', '#C62A24'], '7309-1': ['ורוד', '#D9849A'], '7309-m': ['פוקסיה', '#D63384'], '7309-2': ['כחול כהה', '#3A3F55'], '7309-3': ['אפור', '#8A8D93'] } },
     // S-244: קלמר 3 תאים (זיקית 7326-1) — לפי הצילום והקטלוג (21.5×14.5×7): גוף ירוק, קלפה שחורה ועליה לוח לבן 19.8×11.8, לולאת יד בצד
