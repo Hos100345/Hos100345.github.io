@@ -6,7 +6,7 @@
 //   או בלי הגבלת קצב (מנהל): DL_ADMIN_JWT=<access_token של hoshaya@gmail.com> node tools/library-import/import.mjs …
 //
 // CSV (UTF-8, שורת כותרת): file,title,category[,contributor][,cut]
-//   file — שם הקובץ בתוך התיקייה (jpg/png/webp, עד 10MB) · category — כוסות | מזוזות | תמונות | מחזיקי מפתחות | אחר
+//   file — שם הקובץ בתוך התיקייה (jpg/png/webp, עד 10MB) · category — כוסות | בקבוקים | מזוזות | תמונות | מחזיקי מפתחות | מעמדי טלפון | חולצות | סינרים | מגנטים | פאזלים ומשחקים | מתנות לבית | רקעים | אחר
 //   cut — רשות: קובץ PNG שקוף של האלמנט החתוך
 // ממשיך מאיפה שעצר: מה שכבר עלה נרשם ב-<רשימה.csv>.done.json. על 429 (מגבלת 30 לשעה לקוד) — מחכה 10 דקות ומנסה שוב.
 // משתנים נוספים: DL_ENDPOINT (ברירת מחדל: הפונקציה ב-Supabase של האתר), DL_CONTRIBUTOR (שם ברירת מחדל).
@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
-const CATS = ['כוסות', 'מזוזות', 'תמונות', 'מחזיקי מפתחות', 'אחר'];
+const CATS = ['כוסות', 'בקבוקים', 'מזוזות', 'תמונות', 'מחזיקי מפתחות', 'מעמדי טלפון', 'חולצות', 'סינרים', 'מגנטים', 'פאזלים ומשחקים', 'מתנות לבית', 'רקעים', 'אחר', 'קטלוג'];
 const MAX = 10 * 1024 * 1024;
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const DRY = process.argv.includes('--dry-run');

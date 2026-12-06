@@ -57,7 +57,8 @@ function niceTitle(s){s=String(s||'').trim();const m=s.match(/כיתוב:\s*([^|
   if(m&&!/^בלי כיתוב/.test(m[1].trim()))s=m[1];else if(p)s=p[1];return s.replace(/\s*\([^)]*\)\s*$/,'').trim()||'עיצוב';}
 // איזה סוג עיצוב מתאים למוצר שעל המסך
 function prodCat(pid){if(pid==='mug')return 'כוסות';if(isShirt(pid))return 'חולצות';const it=subItem();
-  if(/מחזיק/.test(it.name))return 'מחזיקי מפתחות';if(it.cat==='mugs')return 'כוסות';if(it.cat==='photo'||it.cat==='wood')return 'תמונות';if(it.cat==='home')return 'מזוזות';return '';}
+  if(/מחזיק/.test(it.name))return 'מחזיקי מפתחות';if(it.stand)return 'מעמדי טלפון';if(/בקבוק|תרמוס/.test(it.name)&&!/פותחן/.test(it.name))return 'בקבוקים';if(/סינר/.test(it.name))return 'סינרים';if(/מגנט/.test(it.name))return 'מגנטים';if(/פאזל/.test(it.name))return 'פאזלים ומשחקים'; // W-86: קטגוריה לכל מוצר בספרייה
+ if(it.cat==='mugs')return 'כוסות';if(it.cat==='photo'||it.cat==='wood')return 'תמונות';if(it.cat==='home')return 'מזוזות';return '';}
 function rank(items,q,pid){const pc=prodCat(pid);
   return items.map((it,i)=>{let s=0;const tags=it.tags||{};
     if(q.any){for(const k in tags)if(has(k,q.words))s+=30+Math.min(20,tags[k]|0);if(has(it.title,q.words))s+=20;}
