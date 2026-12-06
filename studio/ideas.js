@@ -134,19 +134,31 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
   const grid=list=>el('ul',{class:'idgrid'},...list.map(({it})=>el('li',{},el('button',{type:'button','data-id':it.id,'aria-label':niceTitle(it.title),on:{click:()=>preview(it)}},
     el('span',{class:'ph'},(()=>{const i=el('img',{src:it.thumb||it.url,alt:'',loading:'lazy',decoding:'async'});i.onerror=()=>{if(it.url&&i.src!==it.url)i.src=it.url;};return i;})()),
     el('span',{class:'tt'},niceTitle(it.title))))));
+  // S-243: ערכה מוכנה (בקבוק חלל) — אריח ראשון בבקבוקים, ועולה בחיפוש "חלל"/"כוכבים"/"טיל". הקוד של הערכה ב-index.html (studioKits)
+  const KITS=!isMug(pid)&&window.studioKits?window.studioKits.forItem():[];
+  const kitHits=q=>KITS.filter(K=>q.any?has(K.tags.join(' ')+' '+K.t,q.words):true);
+  function kitPreview(K){pvIt={id:'kit-'+K.id};pv.innerHTML='';
+    const go=el('button',{type:'button',class:'btn gold shbig',on:{click:()=>{if(window.studioKits.apply(K.id))close();}}},'✅ לשים על הבקבוק');
+    pv.append(el('div',{class:'idbig'},el('img',{src:K.thumb,alt:K.t})),el('p',{class:'idttl'},K.ic+' '+K.t),go,
+      el('button',{type:'button',class:'btn ghost',on:{click:back}},'→ חזרה לרעיונות'),
+      el('p',{class:'hint'},'מקום לתמונה, שורה לשם וקישוטי חלל מסודרים. תמונה ושם — לא חובה. אחר כך "🔀 פזרו מחדש" מזיז רק את הקישוטים.'));
+    const sc=pv.parentElement;pvY=sc.scrollTop;main.hidden=true;pv.hidden=false;sc.scrollTop=0;go.focus({preventScroll:true});}
+  const kitGrid=list=>el('ul',{class:'idgrid'},...list.map(K=>el('li',{},el('button',{type:'button','data-id':'kit-'+K.id,'aria-label':K.t,on:{click:()=>kitPreview(K)}},
+    el('span',{class:'ph'},el('img',{src:K.thumb,alt:'',loading:'lazy',decoding:'async'})),el('span',{class:'tt'},K.ic+' '+K.t)))));
+  function kitRow(q){const k=kitHits(q);if(!k.length)return[];return[el('p',{class:'idsum'},q.any?'✨ עיצוב מוכן שמתאים בדיוק':'🎁 עיצוב מוכן לבקבוק'),kitGrid(k)];}
   let seq=0;
   function paint(){const q=query(ST.who,ST.typed),my=++seq;body.innerHTML='';whoBox.hidden=ST.tab==='ai';
     if(ST.tab==='cap')return paintCaps(q);
     if(ST.tab==='ai')return paintAI();
-    body.append(el('p',{class:'hint'},'⏳ טוען עיצובים…'));
-    libLoad().then(items=>{if(my!==seq)return;body.innerHTML='';
+    body.append(...kitRow(q),el('p',{class:'hint'},'⏳ טוען עיצובים…'));
+    libLoad().then(items=>{if(my!==seq)return;body.innerHTML='';const kr=kitRow(q);body.append(...kr);
       if(!items.length){body.append(el('p',{class:'hint'},'עוד אין עיצובים בספרייה.'));return;}
       const R=rank(items,q,pid),hits=R.filter(x=>x.hit),rest=R.filter(x=>!x.hit);
-      if(q.any){body.append(el('p',{class:'idsum'},hits.length?'✨ '+hits.length+' עיצובים שמתאימים במיוחד':'לא מצאתי עיצוב מתויג למילה הזו — הנה כל העיצובים. אפשר גם לעבור ל"✍️ כיתובים".'));
+      if(q.any){body.append(el('p',{class:'idsum'},hits.length?'✨ '+hits.length+' עיצובים שמתאימים במיוחד':kr.length?'עוד עיצובים':'לא מצאתי עיצוב מתויג למילה הזו — הנה כל העיצובים. אפשר גם לעבור ל"✍️ כיתובים".'));
         if(hits.length){body.append(grid(hits),el('p',{class:'idsum'},'עוד עיצובים'));}}
       body.append(grid(q.any&&hits.length?rest:R));
       body.append(el('p',{class:'hint'},'העיצובים מספריית העיצובים שלנו. רוצים משהו אחר? כתבו לנו בהזמנה ונעצב בשבילכם.'));})
-    .catch(()=>{if(my!==seq)return;body.innerHTML='';body.append(el('p',{class:'hint'},'⚠ לא הצלחתי לטעון את העיצובים — בדקו את האינטרנט.'),
+    .catch(()=>{if(my!==seq)return;body.innerHTML='';body.append(...kitRow(q));body.append(el('p',{class:'hint'},'⚠ לא הצלחתי לטעון את העיצובים — בדקו את האינטרנט.'),
       el('button',{type:'button',class:'btn ghost',on:{click:paint}},'🔄 נסו שוב'));});}
   function paintCaps(q){const clean=t=>t.replace(/^\*/,''),item=t=>el('button',{type:'button',style:`font-family:"${font}",sans-serif`,on:{click:()=>{addCaption(pid,t,L);close();}}},t);
     if(!CAP.length){body.append(el('p',{class:'hint'},'⏳ טוען כיתובים…'));return;}
