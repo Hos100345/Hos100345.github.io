@@ -115,18 +115,25 @@ async function giftCall(body){const h={'Content-Type':'application/json',apikey:
   else if(AD_CODE)body=Object.assign({},body,{code:AD_CODE});
   const r=await withTimeout(fetch(SB_URL+'/functions/v1/gift-ideas',{method:'POST',headers:h,body:JSON.stringify(body)}),body.action==='image'?130000:60000,'timeout');
   const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(j.error||('שגיאה '+r.status));return j;}
-function addCaption(pid,t,L){t=String(t).slice(0,120);
-  if(isShirt(pid)){if(!SH.text){shSnap();SH.text=t;if(SHE)SHE.sel='text';}else{const n=(SH.ex||[]).length;shXAddText();if((SH.ex||[]).length===n)return;const E=SH.ex[n];if(E&&E.k==='text')E.text=t;}}
+// S-265: מחזיר [אובייקט,'font'] — כדי לפתוח מיד את בורר הפונטים עם הכיתוב הזה בכל הפונטים
+function addCaption(pid,t,L){t=String(t).slice(0,120);let fo=null;
+  if(isShirt(pid)){if(!SH.text){shSnap();SH.text=t;fo=SH;if(SHE)SHE.sel='text';}else{const n=(SH.ex||[]).length;shXAddText();if((SH.ex||[]).length===n)return null;const E=SH.ex[n];if(E&&E.k==='text'){E.text=t;fo=E;}}}
   else if(isMug(pid)){mgSnap();const T=mgTexts();L=L||T.find(o=>!o.text);
-    if(!L){const M=mugType();L=mgNewText(t);if(T.some(o=>Math.abs(o.y-L.y)<M.ph*.15))L.y=M.ph*.2;MG.layers.push(L);}else L.text=t;if(MGE)MGE.sel=L.id;}
+    if(!L){const M=mugType();L=mgNewText(t);if(T.some(o=>Math.abs(o.y-L.y)<M.ph*.15))L.y=M.ph*.2;MG.layers.push(L);}else L.text=t;fo=L;if(MGE)MGE.sel=L.id;}
   else{sgSnap();const T=sgTexts();L=L||T.find(o=>!o.text);
-    if(!L){const M=subItem();L=sgNewText(t);if(T.some(o=>Math.abs(o.y-L.y)<M.h*.15))L.y=M.h*.2;SB.layers.push(L);}else L.text=t;if(SGE)SGE.sel=L.id;}
-  rebuild();aiTrack('idea-caption',pid+' · '+t);toast('✓ הכיתוב נכנס — אפשר לשנות בו כל מילה בתיבת הכיתוב');}
+    if(!L){const M=subItem();L=sgNewText(t);if(T.some(o=>Math.abs(o.y-L.y)<M.h*.15))L.y=M.h*.2;SB.layers.push(L);}else L.text=t;fo=L;if(SGE)SGE.sel=L.id;}
+  rebuild();aiTrack('idea-caption',pid+' · '+t);return fo;}
+// כיתוב נבחר → החלון נסגר → נפתח "איזה פונט?" עם הכיתוב בכל הפונטים. לוחצים על אחד והוא על המוצר
+function pickCaption(pid,t,L,close){const fo=addCaption(pid,t,L);close();
+  if(fo&&typeof window.studioCapFont==='function')window.studioCapFont(fo,'font',String(t).slice(0,120));
+  else toast('✓ הכיתוב נכנס — אפשר לשנות בו כל מילה בתיבת הכיתוב');}
 
 // ── החלון ──
 const ST={who:'',typed:'',tab:'des',topic:null};
+// S-265 (בקשת הושעיה 7/12): שני כפתורים נפרדים — 'des' = 🖼️ עיצובים מוכנים בלבד · 'cap' = ✍️ רעיונות לכיתוב (+ 💬 ספרו לנו)
 function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal');if(old)old.remove();
-  if(opt.tab)ST.tab=opt.tab;const L=opt.layer||null,ret=document.activeElement,CAP=window.STUDIO_CAPTIONS||[];
+  const mode=opt.mode||(opt.tab==='cap'||opt.tab==='ai'?'cap':'des');
+  if(opt.tab)ST.tab=opt.tab;if(mode==='des')ST.tab='des';else if(ST.tab==='des')ST.tab='cap';const L=opt.layer||null,ret=document.activeElement,CAP=window.STUDIO_CAPTIONS||[];
   const font=fam(L?L.font:'Secular One');loadFont(font);
   const close=()=>{m.remove();document.removeEventListener('keydown',esc,true);if(ret&&ret.isConnected)ret.focus({preventScroll:true});};
   const esc=e=>{if(e.key==='Escape'&&!document.querySelector('.st-bar')){e.stopPropagation();if(!pv.hidden)back();else close();}};
@@ -141,7 +148,7 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
   // לשוניות
   const tabs=el('div',{class:'seg idtabs',role:'tablist'}),body=el('div',{class:'idbody','aria-live':'polite'});
   const tabBtn=(id,t)=>el('button',{type:'button',role:'tab','aria-selected':String(ST.tab===id),'aria-pressed':String(ST.tab===id),on:{click:()=>{ST.tab=id;tabs.querySelectorAll('button').forEach(b=>{const on=b.dataset.t===id;b.setAttribute('aria-selected',String(on));b.setAttribute('aria-pressed',String(on));});paint();}},'data-t':id},t);
-  tabs.append(tabBtn('des','🖼️ עיצובים'),tabBtn('cap','✍️ כיתובים'),aiOk()?tabBtn('ai','💬 ספרו לנו'):null);if(ST.tab==='ai'&&!aiOk())ST.tab='des';
+  if(mode==='cap')tabs.append(tabBtn('cap','✍️ כיתובים'),aiOk()?tabBtn('ai','💬 ספרו לנו'):null);else tabs.hidden=true;if(ST.tab==='ai'&&!aiOk())ST.tab='cap';
   // תצוגה גדולה של עיצוב
   const pv=el('div',{class:'idprev',hidden:''});let pvIt=null;
   let pvY=0;const back=()=>{pv.hidden=true;main.hidden=false;pv.parentElement.scrollTop=pvY;const b=pvIt&&body.querySelector(`[data-id="${pvIt.id}"]`);if(b)b.focus({preventScroll:true});};
@@ -175,13 +182,13 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
     libLoad().then(items=>{if(my!==seq)return;body.innerHTML='';const kr=kitRow(q);body.append(...kr);
       if(!items.length){body.append(el('p',{class:'hint'},'עוד אין עיצובים בספרייה.'));return;}
       const R=rank(items,q,pid),hits=R.filter(x=>x.hit),rest=R.filter(x=>!x.hit);
-      if(q.any){body.append(el('p',{class:'idsum'},hits.length?'✨ '+hits.length+' עיצובים שמתאימים במיוחד':kr.length?'עוד עיצובים':'לא מצאתי עיצוב מתויג למילה הזו — הנה כל העיצובים. אפשר גם לעבור ל"✍️ כיתובים".'));
+      if(q.any){body.append(el('p',{class:'idsum'},hits.length?'✨ '+hits.length+' עיצובים שמתאימים במיוחד':kr.length?'עוד עיצובים':'לא מצאתי עיצוב מתויג למילה הזו — הנה כל העיצובים.'));
         if(hits.length){body.append(grid(hits),el('p',{class:'idsum'},'עוד עיצובים'));}}
       body.append(grid(q.any&&hits.length?rest:R));
       body.append(el('p',{class:'hint'},'העיצובים מספריית העיצובים שלנו. רוצים משהו אחר? כתבו לנו בהזמנה ונעצב בשבילכם.'));})
     .catch(()=>{if(my!==seq)return;body.innerHTML='';body.append(...kitRow(q));body.append(el('p',{class:'hint'},'⚠ לא הצלחתי לטעון את העיצובים — בדקו את האינטרנט.'),
       el('button',{type:'button',class:'btn ghost',on:{click:paint}},'🔄 נסו שוב'));});}
-  function paintCaps(q){const clean=t=>t.replace(/^\*/,''),item=t=>el('button',{type:'button',style:`font-family:"${font}",sans-serif`,on:{click:()=>{addCaption(pid,t,L);close();}}},t);
+  function paintCaps(q){const clean=t=>t.replace(/^\*/,''),item=t=>el('button',{type:'button',style:`font-family:"${font}",sans-serif`,on:{click:()=>pickCaption(pid,t,L,close)}},t);
     if(!CAP.length){body.append(el('p',{class:'hint'},'⏳ טוען כיתובים…'));return;}
     if(q.any){const hit=[],near=[];
       CAP.forEach(c=>c.items.forEach(x=>{x=clean(x);if(hit.includes(x))return;if(has(x,q.words))hit.push(x);}));
@@ -196,7 +203,7 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
     const c=CAP.find(c=>c.id===ST.topic);if(c)list.append(...c.items.map(clean).map(item));
     body.append(tops,list);}
   // 💬 ספרו לנו — שיחה קצרה עם היועץ: עיצובים מהספרייה + כיתובים חדשים + תמונות חדשות
-  function paintAI(){const capItem=t=>el('button',{type:'button',style:`font-family:"${font}",sans-serif`,on:{click:()=>{addCaption(pid,t,L);close();}}},t);
+  function paintAI(){const capItem=t=>el('button',{type:'button',style:`font-family:"${font}",sans-serif`,on:{click:()=>pickCaption(pid,t,L,close)}},t);
     body.append(el('p',{class:'hint'},'ספרו לנו למי המתנה: מי זה, מה הוא או היא אוהבים, לאיזה אירוע. נמצא עיצובים מתאימים, נמציא כיתובים ונצייר תמונות חדשות (עד 3 ביום).'));
     AIST.hist.forEach(t=>body.append(el('p',{class:'idmsg'},t)));
     const R=AIST.res;
@@ -231,10 +238,10 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
       catch(e){toast('⚠ '+(e.message==='timeout'?'הציור לקח יותר מדי זמן — נסו שוב':e.message));b.disabled=false;b.textContent=t;}}}},t);return b;};
     show();return box;}
   const main=el('div',{class:'idmain'},
-    el('p',{class:'hint'},'בוחרים עיצוב מוכן או כיתוב — והוא נכנס למוצר. אחר כך אפשר לשנות הכול.'),
+    el('p',{class:'hint'},mode==='cap'?'לוחצים על כיתוב, ואז בוחרים פונט. אחר כך אפשר לשנות כל מילה.':'בוחרים עיצוב מוכן — והוא נכנס למוצר. אחר כך אפשר לשנות הכול.'),
     whoBox,tabs,body);
-  const m=el('div',{class:'fmodal',id:'ideaModal',style:'z-index:70',role:'dialog','aria-modal':'true','aria-label':'רעיונות מוכנים'},el('div',{class:'fsheet idsheet'},
-    el('div',{class:'fhead'},el('h2',{},'💡 רעיונות מוכנים'),el('span',{style:'flex:1'}),el('button',{type:'button','aria-label':'סגירה',on:{click:close}},'✕')),
+  const m=el('div',{class:'fmodal',id:'ideaModal',style:'z-index:70',role:'dialog','aria-modal':'true','aria-label':mode==='cap'?'רעיונות לכיתוב':'עיצובים מוכנים'},el('div',{class:'fsheet idsheet'},
+    el('div',{class:'fhead'},el('h2',{},mode==='cap'?'✍️ רעיונות לכיתוב':'🖼️ עיצובים מוכנים'),el('span',{style:'flex:1'}),el('button',{type:'button','aria-label':'סגירה',on:{click:close}},'✕')),
     el('div',{class:'obody'},main,pv)));
   m.addEventListener('click',e=>{if(e.target===m)close();});document.addEventListener('keydown',esc,true);
   document.body.append(m);drawWho();paint();
