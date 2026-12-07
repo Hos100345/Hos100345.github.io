@@ -56,12 +56,12 @@ function libLoad(){if(LIBP&&Date.now()-LIBT<50*60e3)return LIBP;LIBT=Date.now();
 function niceTitle(s){s=String(s||'').trim();const m=s.match(/כיתוב:\s*([^|]+)/),p=s.match(/תמונה:\s*(.+)$/);
   if(m&&!/^בלי כיתוב/.test(m[1].trim()))s=m[1];else if(p)s=p[1];return s.replace(/\s*\([^)]*\)\s*$/,'').trim()||'עיצוב';}
 // איזה סוג עיצוב מתאים למוצר שעל המסך — W-87: אותם שמות כמו fits בספרייה (design_fit_products)
-function prodCat(pid){if(pid==='mug')return 'כוסות';if(isShirt(pid))return 'חולצות';const it=subItem(),n=it.name||'';
+function prodCat(pid){if(pid==='kc')return 'מחזיקי מפתחות';if(pid==='mug')return 'כוסות';if(isShirt(pid))return 'חולצות';const it=subItem(),n=it.name||'';
   if(/מחזיק/.test(n))return 'מחזיקי מפתחות';if(/פותחן/.test(n))return 'מטבח ותחתיות';if(it.stand)return 'מעמדי טלפון';if(/בקבוק|תרמוס/.test(n))return 'בקבוקים';if(/סינר/.test(n))return 'סינרים';if(/מגנט/.test(n))return 'מגנטים';if(/פאזל/.test(n))return 'פאזלים ומשחקים';if(/מזוז/.test(n))return 'מזוזות'; // W-86
   if(it.cat==='kids')return 'ילקוטים וקלמרים';if(it.cat==='bags')return 'תיקים';if(it.cat==='coasters'||it.cat==='openers'||/חיתוך|פלייסמנט|כפפ|ראנר|משקל/.test(n))return 'מטבח ותחתיות';
   if(it.cat==='mugs')return 'כוסות';if(it.cat==='photo'||it.cat==='wood')return 'תמונות';if(it.cat==='home')return 'מתנות לבית';return '';}
 // למי המוצר: ילקוט/קלמר/סינר ילד = ילדים; מטבח/פותחן/סינר מבוגר = מבוגרים; השאר = כולם
-function prodAud(pid){if(pid==='mug'||isShirt(pid))return '';const n=subItem().name||'',pc=prodCat(pid);
+function prodAud(pid){if(pid==='mug'||pid==='kc'||isShirt(pid))return '';const n=subItem().name||'',pc=prodCat(pid);
   if(/ילד|לגן|קלמר/.test(n)||pc==='ילקוטים וקלמרים'||pc==='פאזלים ומשחקים')return 'kids';
   if(/מבוגר/.test(n)||pc==='מטבח ותחתיות')return 'adults';return '';}
 // W-87: מתאים למוצר (fits) קודם; קהל הפוך (עיצוב קפה על ילקוט) יורד לסוף, לא נעלם
@@ -78,7 +78,7 @@ function rank(items,q,pid){const pc=prodCat(pid),pa=prodAud(pid);
 const isMug=pid=>pid==='mug';
 // S-248: חולצה — התמונה הראשונה נכנסת כתמונה הראשית של הצד שעורכים (קדימה/גב); אם כבר יש — כתמונה נוספת (SH.ex)
 const isShirt=pid=>pid==='tshirt';
-const onTxt=pid=>isMug(pid)?'✅ לשים על הספל':isShirt(pid)?'✅ לשים על החולצה':'✅ לשים על המתנה';
+const onTxt=pid=>pid==='kc'?'✅ לשים על המחזיק':isMug(pid)?'✅ לשים על הספל':isShirt(pid)?'✅ לשים על החולצה':'✅ לשים על המתנה';
 async function addDesign(pid,it,btn){
   if(btn)btn.disabled=true;toastStay('⏳ מביא את העיצוב…');
   try{const r=await withTimeout(fetch(it.url),30000,'timeout');if(!r.ok)throw new Error('http '+r.status);
@@ -88,6 +88,7 @@ async function addDesign(pid,it,btn){
 // תמונה (blob) → שכבה שלמה במרכז המוצר, מתחת לכיתובים. משותף לעיצוב מהספרייה ולתמונה שנוצרה ב-AI
 async function addBlob(pid,b,name,extra){
   if(isShirt(pid))return addShirt(b,name,extra);
+  if(pid==='kc'){const ok=await window.kcAddImage(b,name);toastDone();if(ok)toast('✓ התמונה על המחזיק — אפשר להזיז, להגדיל ולהוסיף כיתוב');return ok;} // S-267
   const O=isMug(pid)?MG:SB,max=isMug(pid)?MG_MAXIMG:SG_MAXIMG,nm=isMug(pid)?'בספל':'במתנה';
   if((O.img||[]).length>=max){toastDone();toast(nm+' כבר יש '+max+' תמונות — מוחקים אחת ואז בוחרים שוב');return false;}
   const out=await readImages([new File([b],'design.'+(((b.type||'').split('/')[1])||'jpg'),{type:b.type||'image/jpeg'})],1,2400);
@@ -117,6 +118,7 @@ async function giftCall(body){const h={'Content-Type':'application/json',apikey:
   const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(j.error||('שגיאה '+r.status));return j;}
 // S-265: מחזיר [אובייקט,'font'] — כדי לפתוח מיד את בורר הפונטים עם הכיתוב הזה בכל הפונטים
 function addCaption(pid,t,L){t=String(t).slice(0,120);let fo=null;
+  if(pid==='kc'){fo=window.kcAddCaption(t);aiTrack('idea-caption',pid+' · '+t);return fo;} // S-267
   if(isShirt(pid)){if(!SH.text){shSnap();SH.text=t;fo=SH;if(SHE)SHE.sel='text';}else{const n=(SH.ex||[]).length;shXAddText();if((SH.ex||[]).length===n)return null;const E=SH.ex[n];if(E&&E.k==='text'){E.text=t;fo=E;}}}
   else if(isMug(pid)){mgSnap();const T=mgTexts();L=L||T.find(o=>!o.text);
     if(!L){const M=mugType();L=mgNewText(t);if(T.some(o=>Math.abs(o.y-L.y)<M.ph*.15))L.y=M.ph*.2;MG.layers.push(L);}else L.text=t;fo=L;if(MGE)MGE.sel=L.id;}
@@ -149,13 +151,14 @@ function ravQuery(D,typed){const n=norm(typed).replace(/[,.\-–/]+/g,' ').repla
   return{rabbis:[...hit],words,any:true};}
 // מתי רבנים הם אפשרות ראשית: תמונות, מעמדים, מחזיקי מפתחות, שלטים ומגנטים (הושעיה 6/12: "רבנים לא קשורים לספלים, יותר לתמונות או מחזיקי מפתחות").
 // בספל/בקבוק הלשונית מוסתרת — מגיעים לרבנים רק כשכותבים שם רב בחיפוש.
-const ravFit=pid=>{if(isMug(pid))return false;const it=subItem();return it.cat==='photo'||/מחזיק|מעמד|שלט|ספרה|מגנט|תמונ|קריסטל/.test(it.name||'');};
+const ravFit=pid=>{if(pid==='kc')return true;if(isMug(pid))return false;const it=subItem();return it.cat==='photo'||/מחזיק|מעמד|שלט|ספרה|מגנט|תמונ|קריסטל/.test(it.name||'');};
 // מוצר קטן (מחזיק מפתחות וכד׳) — מעדיפים ציטוט קצר
-const ravSmall=pid=>{if(isMug(pid))return false;const it=subItem();return /מחזיק/.test(it.name||'')||Math.min(it.w||999,it.h||999)<=70;};
+const ravSmall=pid=>{if(pid==='kc')return true;if(isMug(pid))return false;const it=subItem();return /מחזיק/.test(it.name||'')||Math.min(it.w||999,it.h||999)<=70;};
 const RAV_LONG=40;
 const ravQuoteHit=(q,words)=>words.length&&words.some(w=>strip(w).some(v=>v.length>=2&&(toks(q.topics).has(v)||toks(q.text).has(v))));
 // ציטוט → שכבות כיתוב: הציטוט (שורה אחת, או שתיים כשהוא ארוך) + חתימה קטנה מתחת. כל שכבה נערכת כרגיל אחר כך.
-function addQuote(pid,q,R){const mug=isMug(pid),W=mug?MUG_W:SGW(),H=mug?mugType().ph:subItem().h,New=mug?mgNewText:sgNewText,size=mug?mgSize:sgSize;
+function addQuote(pid,q,R){
+  if(pid==='kc'){const tr=q.kind==='primary_translation';window.kcAddCaption((tr?'':'״')+q.text+(tr?'':'״'));window.kcAddCaption('— '+R.sign);rebuild();aiTrack('idea-quote',pid+' · '+q.id);toast('✓ הציטוט נכנס עם שם הרב — אפשר להזיז ולשנות גודל');return;} // S-267const mug=isMug(pid),W=mug?MUG_W:SGW(),H=mug?mugType().ph:subItem().h,New=mug?mgNewText:sgNewText,size=mug?mgSize:sgSize;
   if(mug){mgEnsure();mgSnap();}else{sgEnsure();sgSnap();}const O=mug?MG:SB,tr=q.kind==='primary_translation';
   const txt=tr?q.text:'״'+q.text+'״',fit=(L,max)=>{L.fs=Math.min(L.fs,H*.12);const w=size(L)[0];if(w>W*max)L.fs*=W*max/w;return L.fs;};
   let lines=[txt];const one=New(txt);if(fit(one,.92)<H*.06&&txt.includes(' ')){const mid=txt.length/2;let b=-1,bd=1e9;for(let i=1;i<txt.length-1;i++)if(txt[i]===' '&&Math.abs(i-mid)<bd){bd=Math.abs(i-mid);b=i;}if(b>0)lines=[txt.slice(0,b),txt.slice(b+1)];}
@@ -203,7 +206,7 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
     el('span',{class:'ph'},(()=>{const i=el('img',{src:it.thumb||it.url,alt:'',loading:'lazy',decoding:'async'});i.onerror=()=>{if(it.url&&i.src!==it.url)i.src=it.url;};return i;})()),
     el('span',{class:'tt'},niceTitle(it.title))))));
   // S-243: ערכה מוכנה (בקבוק חלל) — אריח ראשון בבקבוקים, ועולה בחיפוש "חלל"/"כוכבים"/"טיל". הקוד של הערכה ב-index.html (studioKits)
-  const KITS=!isMug(pid)&&!isShirt(pid)&&window.studioKits?window.studioKits.forItem():[];
+  const KITS=pid!=='kc'&&!isMug(pid)&&!isShirt(pid)&&window.studioKits?window.studioKits.forItem():[];
   const kitHits=q=>KITS.filter(K=>q.any?has(K.tags.join(' ')+' '+K.t,q.words):true);
   function kitPreview(K){pvIt={id:'kit-'+K.id};pv.innerHTML='';
     const go=el('button',{type:'button',class:'btn gold shbig',on:{click:()=>{if(window.studioKits.apply(K.id))close();}}},'✅ לשים על הבקבוק');
@@ -266,7 +269,7 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
         return el('div',{class:'idquote'},el('p',{class:'idqt',style:`font-family:"${font}",sans-serif`},(tr?'':'״')+q.text+(tr?'':'״')),
           el('p',{class:'idqs'},'— '+R.sign+(tr?' · תרגום חופשי':'')),
           el('p',{class:'idqr'},'📖 ',el('a',{href:q.url,target:'_blank',rel:'noopener'},q.ref)),q.note?el('p',{class:'idqn'},q.note):null,
-          el('button',{type:'button',class:'btn gold',on:{click:()=>{addQuote(pid,q,R);close();}}},isMug(pid)?'✍️ לשים על הספל':'✍️ לשים על המתנה'));}
+          el('button',{type:'button',class:'btn gold',on:{click:()=>{addQuote(pid,q,R);close();}}},isMug(pid)?'✍️ לשים על הספל':pid==='kc'?'✍️ לשים על המחזיק':'✍️ לשים על המתנה'));}
       draw();})
     .catch(()=>{if(my!==seq)return;body.innerHTML='';body.append(el('p',{class:'hint'},'⚠ לא הצלחתי לטעון — בדקו את האינטרנט.'),el('button',{type:'button',class:'btn ghost',on:{click:paint}},'🔄 נסו שוב'));});}
   function paintCaps(q){const clean=t=>t.replace(/^\*/,''),item=t=>el('button',{type:'button',style:`font-family:"${font}",sans-serif`,on:{click:()=>pickCaption(pid,t,L,close)}},t);
@@ -299,7 +302,7 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
       'aria-label':'למי המתנה — ספרו במילים'});
     const go=el('button',{type:'button',class:'btn gold shbig',on:{click:send}},AIST.hist.length?'✨ עוד רעיונות':'✨ תמצאו לי רעיונות');
     async function send(){const t=ta.value.trim();if(!t){ta.focus();return;}if(AIST.busy)return;AIST.busy=true;go.disabled=true;go.textContent='⏳ חושב…';
-      try{const j=await giftCall({action:'suggest',text:t,history:AIST.hist,product:isMug(pid)?'ספל':isShirt(pid)?'חולצה':subItem().name});AIST.hist.push(t);AIST.res=j;AIST.gen={};aiTrack('idea-ai',pid+' · '+t);paint();body.parentElement&&(m.querySelector('.obody').scrollTop=0);}
+      try{const j=await giftCall({action:'suggest',text:t,history:AIST.hist,product:pid==='kc'?'מחזיק מפתחות מעץ':isMug(pid)?'ספל':isShirt(pid)?'חולצה':subItem().name});AIST.hist.push(t);AIST.res=j;AIST.gen={};aiTrack('idea-ai',pid+' · '+t);paint();body.parentElement&&(m.querySelector('.obody').scrollTop=0);}
       catch(e){toast('⚠ '+(e.message==='timeout'?'היועץ לא ענה בזמן — נסו שוב':e.message));go.disabled=false;go.textContent='✨ נסו שוב';}
       finally{AIST.busy=false;}}
     ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))send();});
