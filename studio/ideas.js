@@ -107,7 +107,7 @@ const ST={who:'',typed:'',tab:'des',topic:null,rav:'',rq:''};
 // ── S-241: 📜 רבנים וציטוטים (studio/rabbis.js, נטען בלחיצה) — חיפוש בלי AI: שם הרב/כינוי/נושא → דיוקנאות מאוירים + ציטוטים עם מקור ──
 let RAVP=null;
 function ravLoad(){if(window.STUDIO_RABBIS)return Promise.resolve(window.STUDIO_RABBIS);
-  if(!RAVP){RAVP=withTimeout(loadScript('rabbis.js?v=1'),15000,'timeout').then(()=>window.STUDIO_RABBIS||{rabbis:[],assets:[],quotes:[]});RAVP.catch(()=>{RAVP=null;});}return RAVP;}
+  if(!RAVP){RAVP=withTimeout(loadScript('rabbis.js?v=2'),15000,'timeout').then(()=>window.STUDIO_RABBIS||{rabbis:[],assets:[],quotes:[]});RAVP.catch(()=>{RAVP=null;});}return RAVP;}
 const RAV_STOP=new Set(['הרב','רב','רבי','ר','הרבי','הגאון','מרן','זצל','זצוקל','זיע','ציטוט','ציטוטים','רבנים','של','עם','על','את']);
 // הטקסט שהלקוח כתב → הרבנים שמתאימים ({rabbis}) + המילים שנשארו לחיפוש נושא ({words})
 function ravQuery(D,typed){const n=norm(typed).replace(/[,.\-–/]+/g,' ').replace(/\s+/g,' ').trim();if(!n)return{rabbis:[],words:[],any:false};
@@ -201,17 +201,17 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
         // רשימת כל הרבנים — כשלא נבחר ולא נמצא אף אחד
         const chips=el('div',{class:'idravs',role:'group','aria-label':'רבנים'},...D.rabbis.map(R=>{const na=D.assets.filter(a=>a.r===R.id&&a.src).length,nq=D.quotes.filter(q=>q.r===R.id).length;
           return el('button',{type:'button','aria-pressed':String(pick.includes(R.id)),on:{click:()=>{ST.rav=ST.rav===R.id?'':R.id;draw();out.scrollIntoView({block:'start',behavior:'smooth'});}}},
-            el('b',{},R.sign),el('small',{},[na?na+' דיוקנאות':'',nq?nq+(nq>1?' ציטוטים':' ציטוט'):''].filter(Boolean).join(' · ')||'בקרוב'));}));
+            el('b',{},R.sign),el('small',{},[na?na+' תמונות':'',nq?nq+(nq>1?' ציטוטים':' ציטוט'):''].filter(Boolean).join(' · ')||'בקרוב'));}));
         if(!pick.length){const qs=r.any?D.quotes.filter(q=>ravQuoteHit(q,r.words)):[];
           if(qs.length){out.append(el('p',{class:'idsum'},'✨ ציטוטים בנושא'),...qs.map(q=>quoteCard(q,D.rabbis.find(R=>R.id===q.r))));}
           else if(r.any)out.append(el('p',{class:'hint'},'לא מצאתי רב או נושא כזה. בחרו רב מהרשימה:'));
           out.append(el('p',{class:'idsum'},'📜 בחרו רב'),chips);return;}
         pick.forEach(id=>{const R=D.rabbis.find(x=>x.id===id);if(!R)return;
-          const art=D.assets.filter(a=>a.r===id&&a.src),ph=D.assets.filter(a=>a.r===id&&a.kind==='photo'),qs=D.quotes.filter(q=>q.r===id);
+          const art=D.assets.filter(a=>a.r===id&&a.src&&a.kind==='art'),ph=D.assets.filter(a=>a.r===id&&a.src&&a.kind==='photo'),qs=D.quotes.filter(q=>q.r===id);
           out.append(el('h3',{class:'idravh'},R.name));
           if(art.length)out.append(el('p',{class:'idsum'},'🖼️ איורים'),grid(art.map(a=>({it:{id:a.id,url:a.src,thumb:a.thumb,title:'איור · '+(a.title==='דיוקן מאויר'?'צבעוני':a.title)}}))));
-          else out.append(el('p',{class:'hint'},'עוד אין איור של '+R.sign+'. אפשר לבחור ציטוט ולהוסיף תמונה משלכם.'));
-          if(ph.length&&isAdmin)out.append(el('p',{class:'hint idravph'},'🔒 למנהל: '+ph.length+(ph.length>1?' תצלומים':' תצלום')+' של '+R.sign+' ('+ph.map(a=>a.file).join(', ')+') — לא מוצגים ללקוחות עד בדיקת הרשאה.'));
+          if(ph.length)out.append(el('p',{class:'idsum'},'📷 צילומים'),grid(ph.map(a=>({it:{id:a.id,url:a.src,thumb:a.thumb,title:'צילום · '+R.sign}}))));
+          if(!art.length&&!ph.length)out.append(el('p',{class:'hint'},'עוד אין תמונה של '+R.sign+'. אפשר לבחור ציטוט ולהוסיף תמונה משלכם.'));
           out.append(el('p',{class:'idsum'},qs.length?'✍️ ציטוטים עם מקור':'✍️ ציטוטים'));
           if(qs.length){const sm=ravSmall(pid),sh=sm?qs.filter(q=>q.text.length<=RAV_LONG):qs,lg=sm?qs.filter(q=>q.text.length>RAV_LONG):[];
             sh.sort((a,b)=>sm?a.text.length-b.text.length:0).forEach(q=>out.append(quoteCard(q,R)));

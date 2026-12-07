@@ -5810,7 +5810,7 @@ function capBtn(L,pid){return capHe()?el('button',{type:'button',class:'btn ghos
 // S-228: 💡 אין לכם רעיון? רעיונות מוכנים — עיצובים מספריית העיצובים + הכיתובים, לפי "למי המתנה". הקוד ב-studio/ideas.js, נטען בלחיצה (יחד עם captions.js).
 function ideasBtn(pid){return capHe()?el('button',{type:'button',class:'btn idbtn',on:{click:()=>ideasOpen(pid)}},'💡 אין לכם רעיון? רעיונות מוכנים'):null;}
 function ideasOpen(pid,opt){const go=()=>window.studioIdeas.open(pid,opt);if(window.studioIdeas&&window.STUDIO_CAPTIONS)return go();
-  toastStay('פותח…');withTimeout(Promise.all([window.STUDIO_CAPTIONS?0:loadScript('captions.js?v=1'),window.studioIdeas?0:loadScript('ideas.js?v=6')]),15000,'ideas').then(()=>{toastDone();go();}).catch(()=>{toastDone();toast('לא הצלחתי לפתוח — בדקו את החיבור לאינטרנט ונסו שוב');});}
+  toastStay('פותח…');withTimeout(Promise.all([window.STUDIO_CAPTIONS?0:loadScript('captions.js?v=1'),window.studioIdeas?0:loadScript('ideas.js?v=7')]),15000,'ideas').then(()=>{toastDone();go();}).catch(()=>{toastDone();toast('לא הצלחתי לפתוח — בדקו את החיבור לאינטרנט ונסו שוב');});}
 // S-224: ⚡ הרבה מוצרים מהר (מנהל) — הקוד ב-studio/bulk.js, נטען רק בלחיצה. מחליף רק את הספל/המתנה לרגע הציור, כמו sublBatch.
 function bulkOpen(pid){if(!isAdmin)return;const go=()=>window.bulkWin.open(pid);if(window.bulkWin)return go();
   toastStay('פותח…');withTimeout(loadScript('bulk.js?v=1'),15000,'bulk').then(()=>{toastDone();go();}).catch(()=>{toastDone();toast('לא הצלחתי לפתוח — בדקו את החיבור לאינטרנט ונסו שוב');});}
