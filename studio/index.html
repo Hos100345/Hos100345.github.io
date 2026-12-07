@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="../js/i18n.js?v=10" data-dicts="site,store,studio"></script>
+<script src="../js/i18n.js?v=11" data-dicts="site,store,studio"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>סטודיו משחקים ומדבקות מהתמונות שלכם — זיכרון, רביעיות, דומינו, פאזל | הושעיה</title>
 <meta name="description" content="מעצבים בעצמכם משחקים מודפסים מהתמונות שלכם: משחק זיכרון, רביעיות, דומינו, קלפים, פאזל וקוביות, ומדבקות שם. מורידים להדפסה או מזמינים מודפס וחתוך.">
@@ -453,6 +453,12 @@ h2.shh:focus{outline:none}h2.shh:focus-visible{outline:3px solid var(--gold);out
 .idqr{font-size:.85rem;color:var(--muted)}.idqr a{color:#1D4ED8;overflow-wrap:anywhere}.idqn{font-size:.78rem;color:var(--muted)}.idquote .btn{justify-self:start;margin-top:4px}
 .idbody{display:grid;gap:10px}.idsum{font-weight:700;color:var(--navy);font-size:.92rem}
 .idgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+/* S-265: 🎨 בחירת רקע */
+.bgbtn{display:flex;align-items:center;gap:10px;text-align:start}.bgbtn span{display:grid}.bgbtn small{font-weight:400;color:var(--muted,#5b6472)}
+.bgsw{width:56px;height:auto;border:1px solid var(--line);border-radius:6px;flex:none;background:#fff}
+.bggrid .ph{aspect-ratio:auto}.bggrid canvas{width:100%;height:auto;display:block;border-radius:6px}.bggrid.deco{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}.bggrid.deco .ph{aspect-ratio:1;background:#f3f4f6}
+.bgcols{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}.bgcols button{height:44px;border-radius:10px;border:1px solid #c9ced6;cursor:pointer}
+.bgcols button[aria-pressed="true"]{outline:3px solid #2563EB;outline-offset:2px}
 .idgrid button{width:100%;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:4px;cursor:pointer;display:flex;flex-direction:column;gap:4px;text-align:center}
 .idgrid button:hover,.idgrid button:focus-visible{border-color:var(--navy)}
 .idgrid .ph{display:block;aspect-ratio:1;background:#F4F6F8;border-radius:7px;overflow:hidden}.idgrid .ph img{width:100%;height:100%;object-fit:contain}
@@ -463,6 +469,7 @@ h2.shh:focus{outline:none}h2.shh:focus-visible{outline:3px solid var(--gold);out
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .ftile{border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:10px 8px 6px;cursor:pointer;display:flex;flex-direction:column;gap:4px;opacity:.45;text-align:center}
 .ftile.ready{opacity:1}
+#fontModal.capmode .fgrid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}#fontModal.capmode .ftile .fsample{white-space:normal;overflow:visible;text-overflow:clip;font-size:1.45rem;line-height:1.35} /* S-265: כיתוב שלם בכל פונט */
 .ftile .fsample{font-size:1.6rem;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ftile .fname{font-family:var(--ui);font-size:.72rem;color:var(--muted)}
 .ftile.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
@@ -606,7 +613,7 @@ body.focus-min .cart-top{gap:5px;padding:.4rem .8rem}body.focus-min .cart-top[hi
 <script>
 const NETS={"d4":{"faces":4,"sides":3,"pos":[[[1.2247,0.9659],[0.2588,1.2247],[0.5176,0.2588]],[[0,2.1907],[0.2588,1.2247],[0.9659,1.9319]],[[0.9659,1.9319],[0.2588,1.2247],[1.2247,0.9659]],[[1.2247,0.9659],[0.5176,0.2588],[1.4836,0]]],"tabs":[{"e":[[0.2588,1.2247],[0.5176,0.2588]],"f":0,"d":0.28,"t":0.25},{"e":[[0.9659,1.9319],[0,2.1907]],"f":1,"d":0.28,"t":0.25},{"e":[[1.2247,0.9659],[0.9659,1.9319]],"f":2,"d":0.28,"t":0.25}],"cuts":[[[0,2.1907],[0.2588,1.2247]],[[0.5176,0.2588],[1.4836,0]],[[1.4836,0],[1.2247,0.9659]]],"folds":[[[1.2247,0.9659],[0.2588,1.2247]],[[0.5176,0.2588],[1.2247,0.9659]],[[0.2588,1.2247],[0.9659,1.9319]]],"w":1.4836,"h":2.3964,"opp":[-1,-1,-1,-1],"maxEdge":104.3},"d6":{"faces":6,"sides":4,"pos":[[[1.1953,4.1008],[0.2557,3.7588],[0.5977,2.8191],[1.5374,3.1611]],[[0,1.5374],[0.342,0.5977],[1.2817,0.9397],[0.9397,1.8794]],[[1.2817,0.9397],[1.6237,0],[2.5634,0.342],[2.2214,1.2817]],[[1.5374,3.1611],[0.5977,2.8191],[0.9397,1.8794],[1.8794,2.2214]],[[2.8191,2.5634],[2.4771,3.5031],[1.5374,3.1611],[1.8794,2.2214]],[[0.9397,1.8794],[1.2817,0.9397],[2.2214,1.2817],[1.8794,2.2214]]],"tabs":[{"e":[[1.1953,4.1008],[0.2557,3.7588]],"f":0,"d":0.28,"t":0.25},{"e":[[0.2557,3.7588],[0.5977,2.8191]],"f":0,"d":0.28,"t":0.25},{"e":[[1.5374,3.1611],[1.1953,4.1008]],"f":0,"d":0.28,"t":0.25},{"e":[[0.342,0.5977],[1.2817,0.9397]],"f":1,"d":0.28,"t":0.25},{"e":[[0.9397,1.8794],[0,1.5374]],"f":1,"d":0.28,"t":0.25},{"e":[[2.5634,0.342],[2.2214,1.2817]],"f":2,"d":0.28,"t":0.25},{"e":[[1.8794,2.2214],[2.8191,2.5634]],"f":4,"d":0.28,"t":0.25}],"cuts":[[[1.6237,0],[2.5634,0.342]],[[0,1.5374],[0.342,0.5977]],[[2.4771,3.5031],[1.5374,3.1611]],[[1.2817,0.9397],[1.6237,0]],[[0.5977,2.8191],[0.9397,1.8794]],[[2.8191,2.5634],[2.4771,3.5031]],[[2.2214,1.2817],[1.8794,2.2214]]],"folds":[[[0.5977,2.8191],[1.5374,3.1611]],[[1.2817,0.9397],[0.9397,1.8794]],[[2.2214,1.2817],[1.2817,0.9397]],[[0.9397,1.8794],[1.8794,2.2214]],[[1.8794,2.2214],[1.5374,3.1611]]],"w":2.8191,"h":4.2784,"opp":[5,4,3,2,1,0],"maxEdge":58.4},"d8":{"faces":8,"sides":3,"pos":[[[0.684,1.172],[1.3268,1.9381],[0.342,2.1117]],[[0.342,2.1117],[1.3268,1.9381],[0.9848,2.8778]],[[1.6688,0.9984],[1.3268,1.9381],[0.684,1.172]],[[0.9848,2.8778],[1.3268,1.9381],[1.9696,2.7041]],[[0.0413,0.406],[1.0261,0.2323],[0.684,1.172]],[[0.9848,2.8778],[0,3.0514],[0.342,2.1117]],[[0.684,1.172],[1.0261,0.2323],[1.6688,0.9984]],[[1.6688,0.9984],[1.0261,0.2323],[2.0109,0.0587]]],"tabs":[{"e":[[0.342,2.1117],[0.684,1.172]],"f":0,"d":0.28,"t":0.25},{"e":[[1.6688,0.9984],[1.3268,1.9381]],"f":2,"d":0.28,"t":0.25},{"e":[[1.9696,2.7041],[0.9848,2.8778]],"f":3,"d":0.28,"t":0.25},{"e":[[0.0413,0.406],[1.0261,0.2323]],"f":4,"d":0.28,"t":0.25},{"e":[[0.9848,2.8778],[0,3.0514]],"f":5,"d":0.28,"t":0.25}],"cuts":[[[0.684,1.172],[0.0413,0.406]],[[1.3268,1.9381],[1.9696,2.7041]],[[2.0109,0.0587],[1.6688,0.9984]],[[0,3.0514],[0.342,2.1117]],[[1.0261,0.2323],[2.0109,0.0587]]],"folds":[[[0.684,1.172],[1.3268,1.9381]],[[1.3268,1.9381],[0.342,2.1117]],[[1.3268,1.9381],[0.9848,2.8778]],[[0.9848,2.8778],[0.342,2.1117]],[[0.684,1.172],[1.6688,0.9984]],[[1.0261,0.2323],[0.684,1.172]],[[1.0261,0.2323],[1.6688,0.9984]]],"w":2.0109,"h":3.2837,"opp":[7,6,5,4,3,2,1,0],"maxEdge":76.1},"d12":{"faces":12,"sides":5,"pos":[[[2.9967,3.8222],[3.0491,4.8209],[2.1155,5.1792],[1.4862,4.4021],[2.0308,3.5634]],[[3.1337,6.4367],[2.1678,6.1778],[2.1155,5.1792],[3.0491,4.8209],[3.6784,5.598]],[[0.5526,4.7604],[1.4862,4.4021],[2.1155,5.1792],[1.5708,6.0179],[0.6049,5.7591]],[[3.5414,2.9836],[2.9967,3.8222],[2.0308,3.5634],[1.9785,2.5648],[2.912,2.2064]],[[1.0125,2.306],[1.9785,2.5648],[2.0308,3.5634],[1.0972,3.9218],[0.4679,3.1446]],[[3.5414,2.9836],[4.5073,3.2424],[4.5596,4.241],[3.626,4.5994],[2.9967,3.8222]],[[3.7631,7.2138],[3.1337,6.4367],[3.6784,5.598],[4.6443,5.8568],[4.6966,6.8554]],[[4.4226,1.6266],[4.4749,2.6252],[3.5414,2.9836],[2.912,2.2064],[3.4567,1.3677]],[[1.3491,1.7876],[0.3832,1.5288],[0.3309,0.5302],[1.2645,0.1718],[1.8938,0.949]],[[0.6896,7.3749],[0.0603,6.5977],[0.6049,5.7591],[1.5708,6.0179],[1.6232,7.0165]],[[2.912,2.2064],[1.9785,2.5648],[1.3491,1.7876],[1.8938,0.949],[2.8597,1.2078]],[[3.4043,0.3691],[4.3379,0.0107],[4.9672,0.7879],[4.4226,1.6266],[3.4567,1.3677]]],"tabs":[{"e":[[2.9967,3.8222],[3.0491,4.8209]],"f":0,"d":0.22,"t":0.3},{"e":[[1.4862,4.4021],[2.0308,3.5634]],"f":0,"d":0.22,"t":0.3},{"e":[[3.1337,6.4367],[2.1678,6.1778]],"f":1,"d":0.28,"t":0.25},{"e":[[2.1678,6.1778],[2.1155,5.1792]],"f":1,"d":0.22,"t":0.3},{"e":[[3.0491,4.8209],[3.6784,5.598]],"f":1,"d":0.28,"t":0.25},{"e":[[0.5526,4.7604],[1.4862,4.4021]],"f":2,"d":0.28,"t":0.25},{"e":[[0.6049,5.7591],[0.5526,4.7604]],"f":2,"d":0.28,"t":0.25},{"e":[[1.0125,2.306],[1.9785,2.5648]],"f":4,"d":0.22,"t":0.3},{"e":[[0.4679,3.1446],[1.0125,2.306]],"f":4,"d":0.28,"t":0.25},{"e":[[3.5414,2.9836],[4.5073,3.2424]],"f":5,"d":0.22,"t":0.3},{"e":[[4.5073,3.2424],[4.5596,4.241]],"f":5,"d":0.28,"t":0.25},{"e":[[3.7631,7.2138],[3.1337,6.4367]],"f":6,"d":0.28,"t":0.25},{"e":[[4.6443,5.8568],[4.6966,6.8554]],"f":6,"d":0.28,"t":0.25},{"e":[[4.6966,6.8554],[3.7631,7.2138]],"f":6,"d":0.28,"t":0.25},{"e":[[2.912,2.2064],[3.4567,1.3677]],"f":7,"d":0.22,"t":0.3},{"e":[[0.3309,0.5302],[1.2645,0.1718]],"f":8,"d":0.28,"t":0.25},{"e":[[1.2645,0.1718],[1.8938,0.949]],"f":8,"d":0.28,"t":0.25},{"e":[[0.6896,7.3749],[0.0603,6.5977]],"f":9,"d":0.28,"t":0.25},{"e":[[1.8938,0.949],[2.8597,1.2078]],"f":10,"d":0.28,"t":0.25}],"cuts":[[[3.626,4.5994],[2.9967,3.8222]],[[2.0308,3.5634],[1.0972,3.9218]],[[1.5708,6.0179],[1.6232,7.0165]],[[2.1155,5.1792],[1.5708,6.0179]],[[4.5596,4.241],[3.626,4.5994]],[[1.0972,3.9218],[0.4679,3.1446]],[[0.3832,1.5288],[0.3309,0.5302]],[[1.9785,2.5648],[1.3491,1.7876]],[[1.3491,1.7876],[0.3832,1.5288]],[[4.4749,2.6252],[3.5414,2.9836]],[[3.6784,5.598],[4.6443,5.8568]],[[1.6232,7.0165],[0.6896,7.3749]],[[4.4226,1.6266],[4.4749,2.6252]],[[4.9672,0.7879],[4.4226,1.6266]],[[2.8597,1.2078],[2.912,2.2064]],[[0.0603,6.5977],[0.6049,5.7591]],[[3.4043,0.3691],[4.3379,0.0107]],[[4.3379,0.0107],[4.9672,0.7879]],[[3.4567,1.3677],[3.4043,0.3691]]],"folds":[[[3.0491,4.8209],[2.1155,5.1792]],[[2.1155,5.1792],[1.4862,4.4021]],[[2.0308,3.5634],[2.9967,3.8222]],[[3.6784,5.598],[3.1337,6.4367]],[[1.5708,6.0179],[0.6049,5.7591]],[[3.5414,2.9836],[2.9967,3.8222]],[[2.0308,3.5634],[1.9785,2.5648]],[[1.9785,2.5648],[2.912,2.2064]],[[2.912,2.2064],[3.5414,2.9836]],[[3.4567,1.3677],[4.4226,1.6266]],[[1.8938,0.949],[1.3491,1.7876]]],"w":4.9672,"h":7.3856,"opp":[11,10,7,9,6,8,4,2,5,3,1,0],"maxEdge":33.6},"d20":{"faces":20,"sides":3,"pos":[[[2.0234,2.2854],[1.0386,2.1117],[1.6814,1.3457]],[[1.6814,1.3457],[1.0386,2.1117],[0.6966,1.172]],[[1.3806,3.0514],[1.0386,2.1117],[2.0234,2.2854]],[[0.7378,3.8175],[0.3958,2.8778],[1.3806,3.0514]],[[0.6966,1.172],[1.0386,2.1117],[0.0538,1.9381]],[[2.0234,2.2854],[1.6814,1.3457],[2.6662,1.5193]],[[2.6662,1.5193],[1.6814,1.3457],[2.3242,0.5796]],[[1.3394,0.406],[1.6814,1.3457],[0.6966,1.172]],[[2.3654,3.2251],[2.0234,2.2854],[3.0082,2.459]],[[1.3806,3.0514],[2.0234,2.2854],[2.3654,3.2251]],[[2.6662,1.5193],[2.3242,0.5796],[3.309,0.7533]],[[0.3546,0.2323],[1.3394,0.406],[0.6966,1.172]],[[2.7075,4.1648],[3.0495,5.1044],[2.0647,4.9308]],[[2.7075,4.1648],[2.3654,3.2251],[3.3502,3.3987]],[[1.3806,3.0514],[2.3654,3.2251],[1.7226,3.9911]],[[1.7226,3.9911],[2.3654,3.2251],[2.7075,4.1648]],[[0.7378,3.8175],[1.3806,3.0514],[1.7226,3.9911]],[[1.0799,4.7571],[0.095,4.5835],[0.7378,3.8175]],[[1.0799,4.7571],[0.7378,3.8175],[1.7226,3.9911]],[[1.7226,3.9911],[2.7075,4.1648],[2.0647,4.9308]]],"tabs":[{"e":[[1.3806,3.0514],[1.0386,2.1117]],"f":2,"d":0.28,"t":0.25},{"e":[[0.7378,3.8175],[0.3958,2.8778]],"f":3,"d":0.28,"t":0.25},{"e":[[0.0538,1.9381],[0.6966,1.172]],"f":4,"d":0.28,"t":0.25},{"e":[[2.6662,1.5193],[2.0234,2.2854]],"f":5,"d":0.28,"t":0.25},{"e":[[1.6814,1.3457],[2.3242,0.5796]],"f":6,"d":0.28,"t":0.25},{"e":[[3.0082,2.459],[2.3654,3.2251]],"f":8,"d":0.28,"t":0.25},{"e":[[2.3242,0.5796],[3.309,0.7533]],"f":10,"d":0.28,"t":0.25},{"e":[[3.309,0.7533],[2.6662,1.5193]],"f":10,"d":0.28,"t":0.25},{"e":[[0.3546,0.2323],[1.3394,0.406]],"f":11,"d":0.28,"t":0.25},{"e":[[0.6966,1.172],[0.3546,0.2323]],"f":11,"d":0.28,"t":0.25},{"e":[[1.7226,3.9911],[1.0799,4.7571]],"f":18,"d":0.28,"t":0.25}],"cuts":[[[0.3958,2.8778],[1.3806,3.0514]],[[1.0386,2.1117],[0.0538,1.9381]],[[0.095,4.5835],[0.7378,3.8175]],[[2.0234,2.2854],[3.0082,2.459]],[[1.3394,0.406],[1.6814,1.3457]],[[2.3654,3.2251],[3.3502,3.3987]],[[2.7075,4.1648],[3.0495,5.1044]],[[3.3502,3.3987],[2.7075,4.1648]],[[3.0495,5.1044],[2.0647,4.9308]],[[1.0799,4.7571],[0.095,4.5835]],[[2.0647,4.9308],[1.7226,3.9911]]],"folds":[[[2.0234,2.2854],[1.0386,2.1117]],[[1.0386,2.1117],[1.6814,1.3457]],[[1.6814,1.3457],[2.0234,2.2854]],[[1.0386,2.1117],[0.6966,1.172]],[[0.6966,1.172],[1.6814,1.3457]],[[2.0234,2.2854],[1.3806,3.0514]],[[1.3806,3.0514],[0.7378,3.8175]],[[1.6814,1.3457],[2.6662,1.5193]],[[2.3242,0.5796],[2.6662,1.5193]],[[0.6966,1.172],[1.3394,0.406]],[[2.3654,3.2251],[2.0234,2.2854]],[[2.3654,3.2251],[1.3806,3.0514]],[[2.0647,4.9308],[2.7075,4.1648]],[[2.7075,4.1648],[2.3654,3.2251]],[[2.3654,3.2251],[1.7226,3.9911]],[[1.7226,3.9911],[1.3806,3.0514]],[[2.7075,4.1648],[1.7226,3.9911]],[[1.7226,3.9911],[0.7378,3.8175]],[[0.7378,3.8175],[1.0799,4.7571]]],"w":3.3628,"h":5.1044,"opp":[19,15,12,10,13,18,16,14,17,11,3,9,2,4,7,1,6,8,5,0],"maxEdge":49}};
 'use strict';
-const VERSION='studio-v2.55';
+const VERSION='studio-v2.56';
 // ═══════════ קבצים משותפים מהריפו (פונטים, עיצובי גב) ═══════════
 // נעוץ לקומיט ספציפי — שינוי בריפו לא ישבור את הקובץ הזה בלי שנעדכן כאן במכוון.
 const SHARED_COMMIT='f196a73a41a063231ba207a4296395f889aac265';
@@ -993,8 +1000,9 @@ function seg(o,k,opts,{rebuildOnChange=true,after}={}){return el('div',{class:'s
 // בורר פונטים בסגנון המדבקות: הכפתור מציג את הפונט הנוכחי, והחלון מציג את הטקסט של הלקוח בכל הפונטים.
 // טעינה עצלה לפי מה שנגלל למסך (IntersectionObserver), כמו ב-pencil-stickers.html.
 let _fontObs=null;
-function openFontGallery(o,k,previewFn){
+function openFontGallery(o,k,previewFn,title){
   const modal=document.getElementById('fontModal'),box=document.getElementById('fontList'),inp=document.getElementById('fontPreviewText');
+  modal.querySelector('h2').textContent=title||'כל הפונטים';modal.classList.toggle('capmode',!!title); /* S-265: מכיתוב מוכן — "איזה פונט?" */
   inp.value=(previewFn&&previewFn())||'אבגד';
   const cats=fontCats(),order=Object.keys(cats),cur=fam(o[k]);
   const paint=()=>{box.innerHTML='';if(_fontObs)_fontObs.disconnect();
@@ -1608,8 +1616,8 @@ function makeStates(){for(const k in WZ){WZ[k].step=0;WZ[k].init=0;} // S-161: �
   BG={grid:4,boards:10,size:'full',free:true,numbered:true,seed:7,images:[],names:'',mode:'both',demo:24,title:'בינגו',titleFont:'Secular One',font:'Secular One',color:'#2563EB',bg:'#F5F8FF',callers:true,callerSize:40};
   TG={img:[],mode:'blank',size:190,zoom:100,ox:0,oy:0,text:'',font:'Secular One',textColor:'#FFFFFF',mirror:false};
   SH={img:[],xi:[],ex:[],size:'L',sleeve:'short',iw:250,ix:null,iy:0,text:'',font:'Secular One',color:'#14294D',outline:'#FFFFFF',ts:30,tpx:.5,tpy:null,tfree:false,tx:null,ty:null,ih:null,eff:{},step:1,v:0,mirror:false,side:'front',alt:shSideDefaults(),order:[],osel:0};
-  MG={type:'8501',img:[],zoom:100,ox:0,oy:0,bg:'#FFFFFF',text:'',font:'Secular One',color:'#14294D',tpos:'bottom',tsize:22,outline:'none',qty:1,mirror:false,layers:null};
-  SB={cat:'mugs',item:'8724-3',variant:'',picked:false,img:[],zoom:100,ox:0,oy:0,bg:'#FFFFFF',text:'',font:'Secular One',color:'#14294D',tpos:'bottom',tsize:16,outline:'none',both:true,qty:1,mirror:false,wrap:false,wrapAdj:0,wrapH:0,layers:null,lw:0,lh:0,stp:-1,stbg:3,kit:''};
+  MG={type:'8501',img:[],zoom:100,ox:0,oy:0,bg:'#FFFFFF',bgt:'',text:'',font:'Secular One',color:'#14294D',tpos:'bottom',tsize:22,outline:'none',qty:1,mirror:false,layers:null};
+  SB={cat:'mugs',item:'8724-3',variant:'',picked:false,img:[],zoom:100,ox:0,oy:0,bg:'#FFFFFF',bgt:'',text:'',font:'Secular One',color:'#14294D',tpos:'bottom',tsize:16,outline:'none',both:true,qty:1,mirror:false,wrap:false,wrapAdj:0,wrapH:0,layers:null,lw:0,lh:0,stp:-1,stbg:3,kit:''};
   LD={images:[],names:'',mode:'blank',what:'all',perPlayer:4,colors:['#E53935','#43A047','#FDD835','#1E88E5'],mirror:false};
   PZ={img:[],style:'classic',pieces:24,split:false,text:'',font:'Secular One',textColor:'#FFFFFF',seed:7,blank:'diy',land:true,mirror:false,zoom:100,ox:0,oy:0,lines:true,flip:false};
   CD={type:'war',war:{w:63,h:88,r:3,red:'#C62828',black:'#16202E',bg:'#FFFFFF',jokers:true,fronts:true,style:'classic',faces:defFaces(),faceFont:'Secular One',font:'',pip:1,artSet:'fr',artTone:'none',pics:'',cu:customFrom('classic')},round:{d:71},rect:{w:63,h:88,r:3},
@@ -5400,7 +5408,7 @@ function loadScriptOnce(src){return new Promise((ok,no)=>{const s=document.creat
 function loadSubl3d(){return SB3.p||(SB3.p=loadThree().then(()=>window.PRINTFIT?0:loadScriptOnce('../js/print-fit.js?v=5')).then(()=>window.SUBL3D?0:new Promise((ok,no)=>{const s=document.createElement('script');s.src='../js/subl-3d.js?v=14';s.onload=ok;s.onerror=()=>{SB3.p=null;no(new Error('subl3d'));};document.head.append(s);})));}
 function sbArt(w,h,side){if(side==null)return null;const it=subItem();if(side==='back'&&!(it.two&&SB.both))return null;const B=it.bleed||0,pp=Math.min(12,1400/Math.max(it.w+2*B,it.h+2*B)),c=document.createElement('canvas');c.width=Math.round((it.w+2*B)*pp);c.height=Math.round((it.h+2*B)*pp);const x=c.getContext('2d');x.scale(pp,pp);x.translate(B,B);subArt(x,it,B);return c;} // S-242: bleed — קנבס עם השוליים (מעמד: ה-UV של החזית ממופה עליו)
 function sb3dShow(){const box=document.getElementById('sb3d');loadSubl3d().then(()=>{if(!SB3.st){SB3.st=SUBL3D.stage(box,{keep:true});let dn=null;box.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY};});box.addEventListener('pointerup',e=>{if(dn&&box.classList.contains('inset')&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6){sbView='3d';showStage();drawPagebar();}dn=null;});}sb3dUpdate();}).catch(()=>{if(stFallback())return;box.textContent='לא הצלחתי לטעון את התלת־ממד — בדקו חיבור ונסו שוב';});}
-function sb3dUpdate(){if(SB3.fb){stFallback();return;}if(!SB3.st)return;sgEnsure();const st=stOn()?stPre()+':'+(stPre()>=0&&ST_IMG[stPre()]&&ST_IMG[stPre()].ok?1:0)+':'+stBgN()+':'+(stBgN()>=0&&ST_IMG['b'+stBgN()]&&ST_IMG['b'+stBgN()].ok?1:0):'',sig=[SB.item,SB.variant,SB.bg,SB.both,JSON.stringify(SB.layers),(SB.img||[]).map(phId).join(','),st,DECO_N].join('|');if(sig===SB3.key)return;
+function sb3dUpdate(){if(SB3.fb){stFallback();return;}if(!SB3.st)return;sgEnsure();const st=stOn()?stPre()+':'+(stPre()>=0&&ST_IMG[stPre()]&&ST_IMG[stPre()].ok?1:0)+':'+stBgN()+':'+(stBgN()>=0&&ST_IMG['b'+stBgN()]&&ST_IMG['b'+stBgN()].ok?1:0):'',sig=[SB.item,SB.variant,SB.bg,SB.bgt,BG_N,SB.both,JSON.stringify(SB.layers),(SB.img||[]).map(phId).join(','),st,DECO_N].join('|');if(sig===SB3.key)return;
   const same=SB3.key&&SB3.key.split('|')[0]===SB.item;clearTimeout(SB3.t);SB3.t=setTimeout(()=>{const it=SB.item;(SUBL3D.prep?SUBL3D.prep(it):Promise.resolve()).then(()=>{if(it!==SB.item)return;SB3.key=sig;try{SB3.st.set(SB.item,sbArt,{color:SB.variant,foot:stOn()?stFoot():null,keepView:stOn()});}catch(e){console.error(e);stFallback();}SB3.fail=0;},e=>{console.error(e);SB3.key='';SB3.fail=(SB3.fail||0)+1;if(SB3.fail<4)setTimeout(sb3dUpdate,1500*SB3.fail);else stFallback();});},same?(stOn()&&st!==SB3.key.split('|')[6]?0:250):0);} /* S-242: מעמד — המודל נטען קודם (prep); החלפת עיצוב מיידית ובלי לאפס סיבוב */
 let _threeP=null;function loadThree(){if(window.THREE)return Promise.resolve();return _threeP||(_threeP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='../js/vendor/three-r128.min.js';s.onload=ok;s.onerror=()=>{_threeP=null;no(new Error('three'));};document.head.append(s);}));}
 const SH3={r:null,raf:0,ry:-.35,rx:.16,spin:true,kind:'',sig:''};
@@ -5773,13 +5781,13 @@ function stAdmin(){if(!isAdmin)return null;const box=el('div',{class:'stadm'});
   const draw2=()=>{const t=ST_ADM.sel.length*ST_ADM.n,a=box.querySelector('[data-st-dl]'),b=box.querySelector('[data-st-q]');if(a)a.textContent='⬇️ גליל · '+t;if(b)b.textContent='🖨️ לשרשרת · '+t;};
   draw();return box;}
 // הציור של צד אחד: רקע + השכבות (S-136)
-function subArt(ctx,it,B=0){if(it.stand&&stPre()>=0){ctx.fillStyle='#FFFFFF';ctx.fillRect(-B,-B,it.w+2*B,it.h+2*B);stDrawPreset(ctx,stPre());return;}sgEnsure();ctx.fillStyle=SB.bg||'#FFFFFF';ctx.fillRect(-B,-B,it.w+2*B,it.h+2*B);if(it.stand&&stBgOver(stBgN())){SB.layers.forEach(L=>{if(L.k!=='text')sgDrawLayer(ctx,L);});stDrawBg(ctx);SB.layers.forEach(L=>{if(L.k==='text')sgDrawLayer(ctx,L);});return;}
+function subArt(ctx,it,B=0){if(it.stand&&stPre()>=0){ctx.fillStyle='#FFFFFF';ctx.fillRect(-B,-B,it.w+2*B,it.h+2*B);stDrawPreset(ctx,stPre());return;}sgEnsure();ctx.fillStyle=SB.bg||'#FFFFFF';ctx.fillRect(-B,-B,it.w+2*B,it.h+2*B);if(SB.bgt&&!it.stand)bgPaint(ctx,SB.bgt,SB.bg,it.w,it.h,B,'subl');if(it.stand&&stBgOver(stBgN())){SB.layers.forEach(L=>{if(L.k!=='text')sgDrawLayer(ctx,L);});stDrawBg(ctx);SB.layers.forEach(L=>{if(L.k==='text')sgDrawLayer(ctx,L);});return;}
   if(it.stand)stDrawBg(ctx);if(it.wrap){[-it.w,0,it.w].forEach(dx=>{ctx.save();ctx.translate(dx,0);SB.layers.forEach(L=>sgDrawLayer(ctx,L));ctx.restore();});return;}SB.layers.forEach(L=>sgDrawLayer(ctx,L));}
 function subPieces(){const it=subItem(),sides=it.two&&SB.both?2:1,n=Math.max(1,Math.min(200,+SB.qty||1))*(it.pair?2:1)*sides,pts=subPts(it),out=[];
   if(it.bleed){const B=it.bleed;for(let i=0;i<n;i++)out.push({w:it.w+2*B,h:it.h+2*B,draw(ctx){ctx.save();ctx.translate(B,B);subArt(ctx,it,B);ctx.restore();}});return out;} // S-242: מעמד — 30 מ"מ שוליים לייצור
   for(let i=0;i<n;i++)out.push({w:it.w,h:it.h,draw(ctx){subArt(ctx,it,0);}});void pts;return out;} // מלבן מלא + בליד — גם במוצר עגול ההדפסה מכסה את כל השטח
 const Sublim={id:'subl',label:'🎁 מתנה עם התמונה שלכם',
-  ready(){const i=stPre(),g=stBgN();if(SB.layers&&SB.layers.some(L=>L.k==='deco'))return kitReady();return i>=0?stImg(i).p.catch(()=>{}):g>=0?stBgImg(g).p.catch(()=>{}):Promise.resolve();}, /* S-242: האיור של המעמד נטען לפני PDF/הזמנה */
+  ready(){const i=stPre(),g=stBgN();if(SB.layers&&SB.layers.some(L=>L.k==='deco'))return Promise.all([kitReady(),bgReady(SB,'subl')]);if(SB.bgt)return bgReady(SB,'subl');return i>=0?stImg(i).p.catch(()=>{}):g>=0?stBgImg(g).p.catch(()=>{}):Promise.resolve();}, /* S-242: האיור של המעמד נטען לפני PDF/הזמנה */
   intro:'בוחרים מוצר, מעלים תמונה, מוסיפים כיתוב — ושולחים הזמנה.',
   fonts:()=>{sgEnsure();return SB.layers.filter(L=>L.k==='text').map(L=>L.font);},
   build(){const it=subItem(),U=usable(),s=Math.min(1,U.w/it.w,(U.h-10)/it.h),pts=subPts(it),w=it.w*s,h=it.h*s;
@@ -5799,8 +5807,8 @@ const Sublim={id:'subl',label:'🎁 מתנה עם התמונה שלכם',
         isAdmin?el('p',{},'כבישה: '+it.time+' שניות ב-'+it.temp+'°C'+(it.note?' · '+it.note:'')):(it.note?el('p',{},it.note):null),el('p',{},'צבעים: '+it.color+(isAdmin?' · עלות: '+it.cost+' ₪ (לפני מע"מ)':'')),
         big&&isAdmin?el('p',{style:'color:#B42318'},'⚠ גדול מדף A3 — המדפסת שלך לא תדפיס את זה בדף אחד. הקובץ יוצא בגודל המוצר; צריך נייר גדול יותר או להקטין את העיצוב.'):null)),
     it.stand?standSec():null,
-    it.stand&&stPre()>=0?null:sec(it.stand?'📷 תמונה שלכם (לא חובה)':'🖼️ תמונות',true,filesInput(SB,'img','עד 3 תמונות',{max:SG_MAXIMG,edit:true,after:()=>setTimeout(rebuild,0)}),...(it.stand?[el('div',{class:'strow'},el('button',{type:'button',class:'btn idbtn',on:{click:standBgs}},'🖼️ רקעים מוכנים'),ideasBtn('subl'))]:[ideasBtn('subl'),kitSec()]),
-      col(SB,'bg','צבע רקע'), /* S-214: כפתור "ברכה עם רקע מוכן" הוסר (בקשת הושעיה) — S-228: במקומו "💡 אין לכם רעיון?" */
+    it.stand&&stPre()>=0?null:sec(it.stand?'📷 תמונה שלכם (לא חובה)':'🖼️ תמונות',true,filesInput(SB,'img','עד 3 תמונות',{max:SG_MAXIMG,edit:true,after:()=>setTimeout(rebuild,0)}),...(it.stand?[el('div',{class:'strow'},el('button',{type:'button',class:'btn idbtn',on:{click:standBgs}},'🖼️ רקעים מוכנים'),ideasBtn('subl'))]:[bgBtn(SB,'subl'),ideasBtn('subl'),capIdeasBtn('subl'),kitSec()]),
+      it.stand?col(SB,'bg','צבע רקע'):null, /* S-214: כפתור "ברכה עם רקע מוכן" הוסר (בקשת הושעיה) — S-228: במקומו "💡 אין לכם רעיון?" */
       el('p',{class:'hint'},'לוחצים על תמונה על המוצר וגוררים. ⤡ בפינה — גודל, ↻ למעלה — סיבוב (גם באלכסון). בטלפון: שתי אצבעות מגדילות ומסובבות.'),...sgImgs().map(sgImgCard)),
     it.stand&&stPre()>=0?null:sgBrushSec(),
     it.stand&&stPre()>=0?null:sec('✏️ כיתובים',true,...sgTexts().map(sgTextCard),el('button',{type:'button',class:'btn ghost',on:{click:sgAddText}},'➕ עוד כיתוב')),
@@ -5827,6 +5835,7 @@ const mgImgOf=L=>(MG.img||[]).find(f=>phId(f)===L.src);
 const _mgM=document.createElement('canvas').getContext('2d');
 const mgFont=L=>`800 ${L.fs}px "${fam(L.font)}", Rubik, sans-serif`;
 function mgSize(L){
+  if(L.k==='deco')return[L.w,L.w*(L.a||1)]; /* S-265: קישוט */
   if(L.k==='img'){const f=mgImgOf(L),im=f&&f.img,a=im?(natH(im)/natW(im)):1;return[L.w,L.w*a];}
   _mgM.font=mgFont(L);_mgM.direction='rtl';const t=L.text||'';return[Math.max(L.fs,_mgM.measureText(t).width)+L.fs*.3,L.fs*1.3];}
 function mgNewImg(f,i,first){const M=mugType(),im=f.img,a=im?natW(im)/natH(im):1;
@@ -5848,11 +5857,12 @@ function mgEnsure(){const M=mugType();
     let at=0;MG.layers.forEach((o,j)=>{if(o.k==='img')at=j+1;});MG.layers.splice(at,0,L);used.add(ids[i]);if(MGE)MGE.sel=L.id;});}
 function mgDrawLayer(ctx,L){const[w,h]=mgSize(L);ctx.save();ctx.translate(L.x,L.y);ctx.rotate((L.rot||0)*Math.PI/180);
   if(L.k==='img'){const f=mgImgOf(L);if(f&&f.img)ctx.drawImage(f.img,-w/2,-h/2,w,h);}
+  else if(L.k==='deco'){const d=decoImg(L.src);if(d&&d.ok&&!L.off)ctx.drawImage(d.im,-w/2,-h/2,w,h);}
   else if(L.text){ctx.font=mgFont(L);ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';
     if(L.outline&&L.outline!=='none'){ctx.lineJoin='round';ctx.lineWidth=L.fs*.18;ctx.strokeStyle=L.outline;ctx.strokeText(L.text,0,L.fs*.04);}
     ctx.fillStyle=L.color||'#14294D';ctx.fillText(L.text,0,L.fs*.04);}
   ctx.restore();}
-function mugArt(ctx,B=0){const M=mugType();mgEnsure();ctx.fillStyle=MG.bg||'#FFFFFF';ctx.fillRect(-B,-B,MUG_W+2*B,M.ph+2*B);MG.layers.forEach(L=>mgDrawLayer(ctx,L));}
+function mugArt(ctx,B=0){const M=mugType();mgEnsure();ctx.fillStyle=MG.bg||'#FFFFFF';ctx.fillRect(-B,-B,MUG_W+2*B,M.ph+2*B);if(MG.bgt)bgPaint(ctx,MG.bgt,MG.bg,MUG_W,M.ph,B,'mug');MG.layers.forEach(L=>mgDrawLayer(ctx,L));}
 const mgSel=()=>MGE&&MG.layers&&MG.layers.find(L=>L.id===MGE.sel)||null;
 function mgSnap(){MG_UNDO.push({L:JSON.stringify(MG.layers),img:(MG.img||[]).slice()});if(MG_UNDO.length>40)MG_UNDO.shift();}
 function mgUndo(){const u=MG_UNDO.pop();if(!u)return;const imgCh=u.img.length!==(MG.img||[]).length||u.img.some((f,i)=>f!==MG.img[i]);MG.layers=JSON.parse(u.L);MG.img=u.img;
@@ -5864,11 +5874,11 @@ function mgRemove(L){if(!L)return;mgSnap();MG.layers=MG.layers.filter(o=>o!==L);
 function mgDup(L){if(!L)return;if(L.k==='img'&&MG.layers.filter(o=>o.k==='img').length>=6)return;mgSnap();const n={...JSON.parse(JSON.stringify(L)),id:mgLid(),x:L.x+8,y:L.y+5};MG.layers.splice(MG.layers.indexOf(L)+1,0,n);MGE.sel=n.id;n.k==='text'?rebuild():mgCommit();}
 function mgFront(L){if(!L)return;mgSnap();MG.layers=MG.layers.filter(o=>o!==L).concat([L]);mgCommit();mgSay('הועבר למעלה — מעל השאר');}
 function mgRot(L,d){if(!L)return;mgSnap();L.rot=d==null?0:Math.round(((L.rot||0)+d)%360);mgCommit();mgSay('סיבוב '+Math.round(L.rot)+'°');}
-function mgScale(L,f){if(!L)return;mgSnap();if(L.k==='img')L.w=Math.max(8,Math.min(600,L.w*f));else L.fs=Math.max(3,Math.min(90,L.fs*f));mgCommit();}
+function mgScale(L,f){if(!L)return;mgSnap();if(L.k==='img'||L.k==='deco')L.w=Math.max(8,Math.min(600,L.w*f));else L.fs=Math.max(3,Math.min(90,L.fs*f));mgCommit();}
 function mgMove(L,dx,dy,ns){if(!L)return;if(!ns)mgSnap();L.x+=dx;L.y+=dy;mgCommit();}
 function mgCenter(L){if(!L)return;mgSnap();L.x=MUG_W/2;L.y=mugType().ph/2;mgCommit();mgSay('באמצע');}
 function mgSay(t){const n=document.getElementById('mgLive');if(n)n.textContent=t;}
-const mgName=L=>L.k==='img'?'תמונה '+((L.si|0)+1):'כיתוב "'+(L.text||'')+'"';
+const mgName=L=>L.k==='deco'?'קישוט':L.k==='img'?'תמונה '+((L.si|0)+1):'כיתוב "'+(L.text||'')+'"';
 function mgSelect(id){if(!MGE)return;MGE.sel=id;mgDraw();mgPanelSync();const L=mgSel();if(L)mgSay('נבחר: '+mgName(L));}
 function mgPanelSync(){const one=document.querySelectorAll('[data-mgl]').length===1;document.querySelectorAll('[data-mgl]').forEach(n=>{const on=one||!!MGE&&n.dataset.mgl===MGE.sel;n.classList.toggle('sel',on);const m=n.querySelector('.mgmore');if(m)m.hidden=!on;});}
 // ── העורך: הפס השטוח של הספל, גדול ונקי. אצבע על תמונה/כיתוב = עריכה; בכל מקום אחר = גלילה רגילה של הדף
@@ -5881,7 +5891,7 @@ function mgEditor(){const c=el('canvas',{class:'sheditor mged',id:'mg2d',tabinde
       if(L){e.preventDefault();if(!MGE.drag)mgSnap();MGE.drag=null;MGE.sel=L.id;MGE.pinch={L,d0:dist(e.touches[0],e.touches[1]),a0:ang(e.touches[0],e.touches[1]),w:L.w,fs:L.fs,rot:L.rot||0};mgPanelSync();}return;}
     const t=e.touches[0];if(!t)return;const[x,y]=toMm(t);if(mgHitHandle(x,y)||mgHitLayer(x,y))e.preventDefault();},{passive:false});
   c.addEventListener('touchmove',e=>{const P=MGE.pinch;if(!P||e.touches.length<2)return;e.preventDefault();const f=dist(e.touches[0],e.touches[1])/P.d0,L=P.L;
-    if(L.k==='img')L.w=Math.max(8,Math.min(600,P.w*f));else L.fs=Math.max(3,Math.min(90,P.fs*f));L.rot=mgSnapRot(P.rot+ang(e.touches[0],e.touches[1])-P.a0);mgCommit();},{passive:false});
+    if(L.k==='img'||L.k==='deco')L.w=Math.max(8,Math.min(600,P.w*f));else L.fs=Math.max(3,Math.min(90,P.fs*f));L.rot=mgSnapRot(P.rot+ang(e.touches[0],e.touches[1])-P.a0);mgCommit();},{passive:false});
   c.addEventListener('touchend',e=>{if(MGE.pinch&&e.touches.length<2){MGE.pinch=null;MGE.drag=null;MGE.guide=null;mgDraw();}});
   c.addEventListener('pointerdown',e=>{if(MGE.pinch)return;const[x,y]=toMm(e),hd=mgHitHandle(x,y);
     if(hd==='del'){e.preventDefault();mgRemove(mgSel());return;}
@@ -5892,7 +5902,7 @@ function mgEditor(){const c=el('canvas',{class:'sheditor mged',id:'mg2d',tabinde
     if(Math.hypot(x-D.x0,y-D.y0)*MGE.v.s>3)D.moved=true;if(!D.moved)return;
     if(D.mode==='move'){let nx=D.o.x+x-D.x0,ny=D.o.y+y-D.y0;const tol=6/MGE.v.s;MGE.guide={};
       if(Math.abs(nx-MUG_W/2)<tol){nx=MUG_W/2;MGE.guide.v=1;}if(Math.abs(ny-M.ph/2)<tol){ny=M.ph/2;MGE.guide.h=1;}L.x=nx;L.y=ny;}
-    else if(D.mode==='scale'){const r0=Math.hypot(D.x0-D.o.x,D.y0-D.o.y)||1,f=Math.hypot(x-L.x,y-L.y)/r0;if(L.k==='img')L.w=Math.max(8,Math.min(600,D.o.w*f));else L.fs=Math.max(3,Math.min(90,D.o.fs*f));}
+    else if(D.mode==='scale'){const r0=Math.hypot(D.x0-D.o.x,D.y0-D.o.y)||1,f=Math.hypot(x-L.x,y-L.y)/r0;if(L.k==='img'||L.k==='deco')L.w=Math.max(8,Math.min(600,D.o.w*f));else L.fs=Math.max(3,Math.min(90,D.o.fs*f));}
     else if(D.mode==='rot'){const a0=Math.atan2(D.y0-L.y,D.x0-L.x),a=Math.atan2(y-L.y,x-L.x);L.rot=mgSnapRot(D.o.rot+(a-a0)*180/Math.PI);MGE.guide={rot:1};}
     mgCommit();});
   const up=()=>{const D=MGE.drag;if(!D)return;MGE.drag=null;MGE.guide=null;
@@ -5900,12 +5910,12 @@ function mgEditor(){const c=el('canvas',{class:'sheditor mged',id:'mg2d',tabinde
     mgDraw();if(D.moved)mgSay(mgName(D.L)+(D.mode==='rot'?' · סיבוב '+Math.round(D.L.rot)+'°':''));};
   c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
   c.addEventListener('keydown',e=>{const L=mgSel(),s=e.shiftKey?5:1,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];
-    if('nNמ'.includes(e.key)&&MG.layers.length){const vis=MG.layers.filter(o=>o.k==='img'||o.text),i=vis.indexOf(L);const n=vis[(i+1)%vis.length];if(n)mgSelect(n.id);e.preventDefault();return;}
+    if('nNמ'.includes(e.key)&&MG.layers.length){const vis=MG.layers.filter(o=>o.k==='img'||o.k==='deco'||o.text),i=vis.indexOf(L);const n=vis[(i+1)%vis.length];if(n)mgSelect(n.id);e.preventDefault();return;}
     if('zZז'.includes(e.key)){mgUndo();e.preventDefault();return;}
     if(!L)return;if(m){mgMove(L,...m);e.preventDefault();}else if(e.key==='+'||e.key==='='){mgScale(L,1.05);e.preventDefault();}else if(e.key==='-'){mgScale(L,1/1.05);e.preventDefault();}
     else if(e.key===']'){mgRot(L,5);e.preventDefault();}else if(e.key==='['){mgRot(L,-5);e.preventDefault();}else if(e.key==='Delete'||e.key==='Backspace'){mgRemove(L);e.preventDefault();}
     else if(e.ctrlKey||e.metaKey||e.altKey)return;else if('dDג'.includes(e.key)){mgDup(L);e.preventDefault();}else if('fFכ'.includes(e.key)){mgFront(L);e.preventDefault();}else if('cCב'.includes(e.key)){mgCenter(L);e.preventDefault();}else if(e.key==='0'){mgRot(L,null);e.preventDefault();}else if(e.key==='Escape'){MGE.sel=null;mgDraw();mgPanelSync();}});
-  c.addEventListener('focus',()=>{if(!mgSel()){const n=MG.layers.find(o=>o.k==='img'||o.text);if(n)mgSelect(n.id);}});
+  c.addEventListener('focus',()=>{if(!mgSel()){const n=MG.layers.find(o=>o.k==='img'||o.k==='deco'||o.text);if(n)mgSelect(n.id);}});
   new ResizeObserver(()=>mgDraw()).observe(c);return c;}
 // סיבוב נצמד ל-0°, 45°, 90°… כשמתקרבים (4°) — כך קל לקבל "ישר" או "אלכסון" מדויק
 function mgSnapRot(r){r=((r%360)+540)%360-180;const q=Math.round(r/45)*45;return Math.abs(r-q)<4?q:Math.round(r);}
@@ -5929,8 +5939,8 @@ function mgDraw(){if(!MGE||!MGE.c||!document.body.contains(MGE.c)||MGE.c.hidden)
   x.fillStyle='#8A8170';x.font=`${12/s}px Rubik`;x.textAlign='center';x.textBaseline='top';x.direction='rtl';x.fillText(MUG_W*s<300?'👁 מקדימה':'👁 אמצע הספל — הצד שרואים',MUG_W/2,M.ph+10/s);
   x.textAlign='left';x.fillText('☕ ידית',0,M.ph+10/s);x.textAlign='right';x.fillText('ידית ☕',MUG_W,M.ph+10/s);
   const G=MGE.guide;if(G){x.strokeStyle='#E11D74';x.lineWidth=1/s;x.setLineDash([4/s,3/s]);x.beginPath();if(G.v){x.moveTo(MUG_W/2,0);x.lineTo(MUG_W/2,M.ph);}if(G.h){x.moveTo(0,M.ph/2);x.lineTo(MUG_W,M.ph/2);}x.stroke();x.setLineDash([]);}
-  if(!(MG.img||[]).length&&!MG.layers.some(o=>o.text)){x.fillStyle='#9AA5B1';x.font=`${15/s}px Rubik`;x.textAlign='center';x.textBaseline='middle';x.fillText('📷 כאן תופיע התמונה',MUG_W/2,M.ph/2);}
-  if(L0&&(L0.k==='img'||L0.text)){const[w,h]=mgSize(L0),Hd=mgHandles(L0);x.save();x.translate(L0.x,L0.y);x.rotate((L0.rot||0)*Math.PI/180);x.strokeStyle='#2563EB';x.lineWidth=2/s;x.strokeRect(-w/2,-h/2,w,h);x.restore();
+  if(!(MG.img||[]).length&&!MG.bgt&&!MG.layers.some(o=>o.text||o.k==='deco')){x.fillStyle='#9AA5B1';x.font=`${15/s}px Rubik`;x.textAlign='center';x.textBaseline='middle';x.fillText('📷 כאן תופיע התמונה',MUG_W/2,M.ph/2);}
+  if(L0&&(L0.k==='img'||L0.k==='deco'||L0.text)){const[w,h]=mgSize(L0),Hd=mgHandles(L0);x.save();x.translate(L0.x,L0.y);x.rotate((L0.rot||0)*Math.PI/180);x.strokeStyle='#2563EB';x.lineWidth=2/s;x.strokeRect(-w/2,-h/2,w,h);x.restore();
     x.strokeStyle='#2563EB';x.lineWidth=1.5/s;x.beginPath();x.moveTo(...Hd.top);x.lineTo(...Hd.rot);x.stroke();
     const dot=(p,r,fill,stroke,glyph)=>{x.fillStyle=fill;x.strokeStyle=stroke;x.lineWidth=2/s;x.beginPath();x.arc(p[0],p[1],r/s,0,7);x.fill();x.stroke();if(glyph){x.fillStyle=stroke;x.font=`700 ${18/s}px Rubik`;x.textAlign='center';x.textBaseline='middle';x.fillText(glyph,p[0],p[1]+.5/s);}};
     dot(Hd.scale,16,'#fff','#2563EB','⤡');dot(Hd.rot,16,'#fff','#2563EB','↻');dot(Hd.del,15,'#fff','#DC2626','×');
@@ -5964,9 +5974,110 @@ function mgAddText(){mgSnap();const M=mugType(),n=mgNewText('כיתוב');if(mgT
 const capHe=()=>!window.ITZ_I18N||ITZ_I18N.lang==='he';
 function capBtn(L,pid){return capHe()?el('button',{type:'button',class:'btn ghost capbtn',on:{click:()=>ideasOpen(pid,{tab:'cap',layer:L})}},'💡 רעיונות לכיתוב'):null;}
 // S-228: 💡 אין לכם רעיון? רעיונות מוכנים — עיצובים מספריית העיצובים + הכיתובים, לפי "למי המתנה". הקוד ב-studio/ideas.js, נטען בלחיצה (יחד עם captions.js).
-function ideasBtn(pid){return capHe()?el('button',{type:'button',class:'btn idbtn',on:{click:()=>ideasOpen(pid)}},'💡 אין לכם רעיון? רעיונות מוכנים'):null;}
+function ideasBtn(pid){return capHe()?el('button',{type:'button',class:'btn idbtn',on:{click:()=>ideasOpen(pid,{mode:'des'})}},'🖼️ עיצובים מוכנים'):null;}
+// S-265: ✍️ רעיונות לכיתוב — כפתור נפרד (בקשת הושעיה 7/12). בוחרים כיתוב → רואים אותו בכל הפונטים → לוחצים על אחד
+function capIdeasBtn(pid){return capHe()?el('button',{type:'button',class:'btn idbtn',on:{click:()=>ideasOpen(pid,{tab:'cap'})}},'✍️ רעיונות לכיתוב'):null;}
+window.studioCapFont=(o,k,t)=>openFontGallery(o,k,()=>t,'🔤 איזה פונט? לוחצים על הכי יפה');
 function ideasOpen(pid,opt){const go=()=>window.studioIdeas.open(pid,opt);if(window.studioIdeas&&window.STUDIO_CAPTIONS)return go();
-  toastStay('פותח…');withTimeout(Promise.all([window.STUDIO_CAPTIONS?0:loadScript('captions.js?v=1'),window.studioIdeas?0:loadScript('ideas.js?v=10')]),15000,'ideas').then(()=>{toastDone();go();}).catch(()=>{toastDone();toast('לא הצלחתי לפתוח — בדקו את החיבור לאינטרנט ונסו שוב');});}
+  toastStay('פותח…');withTimeout(Promise.all([window.STUDIO_CAPTIONS?0:loadScript('captions.js?v=1'),window.studioIdeas?0:loadScript('ideas.js?v=11')]),15000,'ideas').then(()=>{toastDone();go();}).catch(()=>{toastDone();toast('לא הצלחתי לפתוח — בדקו את החיבור לאינטרנט ונסו שוב');});}
+/* ═══ S-265: 🎨 בחירת רקע (בקשת הושעיה 7/12) — במקום "צבע רקע": צבע · טקסטורה · רקעים מוכנים · קישוטים.
+   O.bg = צבע הבסיס (כמו תמיד). O.bgt = '' | 't:<טקסטורה>' (מצוירת בקוד, נצבעת לפי O.bg) | 'i:<שם>' (רקע מוכן מדוט, studio/bgs/).
+   רקעים מוכנים: 3 גדלים — m1 (ספל 8501), m2 (ספל 8517), sq (ריבוע, מתנות). נמתחים "cover" — בלי עיוות, כולל שולי הגלישה.
+   קישוטים = שכבות k:'deco' (src='deco/<שם>' → studio/deco/<שם>.webp), לא נספרים בשלוש התמונות. הרשימה: studio/bgs/list.json. */
+var BGI={},BG_N=0,BG_LIST=null;
+const BG_SW=['#FFFFFF','#FFF8EC','#FFF1F4','#FDE2E4','#F9D5E5','#FADADD','#E8F4FF','#DCEBFF','#E3F7FA','#E6F4EA','#EAF7E0','#FFF4C2','#FFE8CC','#F3ECFF','#EDE7F6','#F5F5F5',
+  '#F94144','#F8961E','#F9C74F','#90BE6D','#43AA8B','#4D9DE0','#577590','#9B5DE5','#F15BB5','#14294D','#2E2E2E','#8B5E3C'];
+const BG_TEX=[['dots','נקודות'],['stripes','פסים'],['diag','פסים באלכסון'],['checks','משבצות'],['zigzag','זיגזג'],['hearts','לבבות'],['stars','כוכבים'],['wood','עץ'],['paper','נייר'],['water','צבעי מים'],['linen','בד']];
+const BG_TEXD={dots:{ink:'#F28CA8'},stripes:{ink:'#8EC5E8'},diag:{ink:'#F9C74F'},checks:{ink:'#E86A6A'},zigzag:{ink:'#43AA8B'},hearts:{ink:'#F15B8C'},stars:{ink:'#F2B630'},
+  wood:{base:'#DDB98C',ink:'#A9784A'},paper:{base:'#F6EEDD',ink:'#A8916B'},water:{ink:'#7FB3E0'},linen:{base:'#EFE7D8',ink:'#A8987A'}};
+const bgRgb=h=>{h=String(h||'#fff').replace('#','');if(h.length===3)h=h.replace(/./g,c=>c+c);const n=parseInt(h,16)||0;return[n>>16&255,n>>8&255,n&255];};
+const bgHex=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const bgLum=a=>(a[0]*.299+a[1]*.587+a[2]*.114)/255;
+function bgRand(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19;}
+  return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296;};}
+// איזה קובץ של רקע מוכן מתאים למוצר: ספל 8501/8517, או ריבוע (מתנות). מוצר רחב (ספל במתנות) — קובץ הספל
+const bgSet=(w,h,pid)=>pid==='mug'?(MG.type==='8517'?'m2':'m1'):(w/h>1.6?'m1':'sq');
+function bgImg(name,set){const src='bgs/'+set+'/'+name;let d=BGI[src];
+  if(!d){const im=new Image();d=BGI[src]={im,ok:false};d.p=withTimeout(new Promise(r=>{im.onload=()=>{d.ok=true;BG_N++;r();if(MGE)mgDraw();if(SGE)sgDraw();clearTimeout(bgImg._t);bgImg._t=setTimeout(rerender,60);};im.onerror=()=>{delete BGI[src];r();};}),20000,'bg').catch(()=>{});im.src=src+'.webp?v=1';}
+  return d;}
+function bgReady(O,pid){const P=[];if(/^i:/.test(O.bgt||'')){const [w,h]=pid==='mug'?[MUG_W,mugType().ph]:[subItem().w,subItem().h];P.push(bgImg(O.bgt.slice(2),bgSet(w,h,pid)).p);}
+  (O.layers||[]).forEach(L=>{if(L.k==='deco'){const d=decoImg(L.src);if(d)P.push(d.p);}});return withTimeout(Promise.all(P),20000,'bg').catch(()=>{});}
+// מצייר את הרקע במלבן 0..w × 0..h (מ"מ), כולל B מ"מ גלישה מכל צד
+function bgPaint(x,bgt,base,w,h,B,pid){bgt=String(bgt||'');B=B||0;const X0=-B,Y0=-B,W=w+2*B,H=h+2*B;
+  x.save();x.beginPath();x.rect(X0,Y0,W,H);x.clip();
+  if(bgt.startsWith('i:')){const d=bgImg(bgt.slice(2),bgSet(w,h,pid));if(d.ok){const im=d.im,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),dw=im.naturalWidth*s,dh=im.naturalHeight*s;x.drawImage(im,X0+(W-dw)/2,Y0+(H-dh)/2,dw,dh);}x.restore();return;}
+  const id=bgt.slice(2),D=BG_TEXD[id];if(!D){x.restore();return;}
+  let b=bgRgb(base),ink;const light=bgLum(b)>.94;
+  if(light){if(D.base)b=bgRgb(D.base);ink=bgRgb(D.ink);}else ink=bgLum(b)>.5?b.map(v=>v*.7):b.map(v=>v+(255-v)*.38);
+  const R=bgRand(id),I=bgHex(ink);x.fillStyle=bgHex(b);x.fillRect(X0,Y0,W,H);x.fillStyle=I;x.strokeStyle=I;
+  const loopXY=(s,f)=>{for(let j=Math.floor(Y0/s)-1;j*s<=Y0+H+s;j++)for(let i=Math.floor(X0/s)-1;i*s<=X0+W+s;i++)f(i,j);};
+  const heart=(cx,cy,r)=>{x.beginPath();x.moveTo(cx,cy+r*.9);x.bezierCurveTo(cx-r*1.5,cy-r*.1,cx-r*.7,cy-r*1.3,cx,cy-r*.45);x.bezierCurveTo(cx+r*.7,cy-r*1.3,cx+r*1.5,cy-r*.1,cx,cy+r*.9);x.fill();};
+  const star=(cx,cy,r,a)=>{x.beginPath();for(let i=0;i<10;i++){const q=i%2?r*.45:r,t=a+i*Math.PI/5;x.lineTo(cx+Math.cos(t)*q,cy+Math.sin(t)*q);}x.closePath();x.fill();};
+  if(id==='dots')loopXY(7,(i,j)=>{x.beginPath();x.arc(i*7+(j%2?3.5:0),j*7,1.3,0,7);x.fill();});
+  else if(id==='stripes'){x.globalAlpha=.55;for(let y=Math.floor(Y0/8)*8;y<Y0+H;y+=8)x.fillRect(X0,y,W,3.5);}
+  else if(id==='diag'){x.globalAlpha=.55;x.lineWidth=2.2;for(let t=X0-H-7;t<X0+W+7;t+=7){x.beginPath();x.moveTo(t,Y0+H);x.lineTo(t+H,Y0);x.stroke();}}
+  else if(id==='checks'){x.globalAlpha=.28;for(let y=Math.floor(Y0/12)*12;y<Y0+H;y+=12)x.fillRect(X0,y,W,6);for(let t=Math.floor(X0/12)*12;t<X0+W;t+=12)x.fillRect(t,Y0,6,H);}
+  else if(id==='zigzag'){x.lineWidth=1.2;x.lineJoin='round';for(let y=Math.floor(Y0/9)*9;y<Y0+H+9;y+=9){x.beginPath();let k=0;for(let t=Math.floor(X0/4.5)*4.5;t<=X0+W+4.5;t+=4.5,k++)x.lineTo(t,y+(k%2?2:-2));x.stroke();}}
+  else if(id==='hearts'){x.globalAlpha=.75;loopXY(13,(i,j)=>heart(i*13+(j%2?6.5:0),j*13,2.6));}
+  else if(id==='stars'){x.globalAlpha=.8;loopXY(14,(i,j)=>star(i*14+(j%2?7:0)+(R()-.5)*4,j*14+(R()-.5)*4,2.2,R()*7));}
+  else if(id==='wood'){x.lineCap='round';for(let y=Y0;y<Y0+H;y+=1.6+R()*1.8){const a=.15+R()*.35,p=R()*7,p2=R()*7,L=18+R()*24;x.globalAlpha=a;x.lineWidth=.35+R()*.7;x.beginPath();
+      for(let t=X0;t<=X0+W+2;t+=2)x.lineTo(t,y+Math.sin(t/L+p)*1.3+Math.sin(t/6.5+p2)*.3);x.stroke();}
+    for(let n=0;n<Math.max(1,W*H/9000);n++){const cx=X0+R()*W,cy=Y0+R()*H;x.globalAlpha=.35;x.lineWidth=.5;for(let r=1;r<5;r+=1.2){x.beginPath();x.ellipse(cx,cy,r*2.2,r*.8,0,0,7);x.stroke();}}}
+  else if(id==='paper'){for(let n=0;n<W*H/5;n++){x.globalAlpha=.05+R()*.14;const s=.2+R()*.45;x.fillRect(X0+R()*W,Y0+R()*H,s,s);}
+    x.lineWidth=.15;for(let n=0;n<W*H/300;n++){x.globalAlpha=.08+R()*.1;const cx=X0+R()*W,cy=Y0+R()*H,a=R()*7,l=2+R()*5;x.beginPath();x.moveTo(cx,cy);x.quadraticCurveTo(cx+Math.cos(a)*l*.6+R()-.5,cy+Math.sin(a)*l*.6+R()-.5,cx+Math.cos(a)*l,cy+Math.sin(a)*l);x.stroke();}}
+  else if(id==='water'){const n=Math.max(8,Math.round(W*H/700));for(let k=0;k<n;k++){const cx=X0+R()*W,cy=Y0+R()*H,r=12+R()*30,g=x.createRadialGradient(cx,cy,r*.1,cx,cy,r);
+      g.addColorStop(0,'rgba('+ink.map(Math.round).join(',')+',.26)');g.addColorStop(.7,'rgba('+ink.map(Math.round).join(',')+',.1)');g.addColorStop(1,'rgba('+ink.map(Math.round).join(',')+',0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();}}
+  else if(id==='linen'){x.lineWidth=.3;for(let t=X0;t<X0+W;t+=.9){x.globalAlpha=.04+R()*.12;x.beginPath();x.moveTo(t,Y0);x.lineTo(t,Y0+H);x.stroke();}for(let y=Y0;y<Y0+H;y+=.9){x.globalAlpha=.04+R()*.12;x.beginPath();x.moveTo(X0,y);x.lineTo(X0+W,y);x.stroke();}}
+  x.restore();}
+function bgName(O){const t=String(O.bgt||'');if(t.startsWith('t:')){const r=BG_TEX.find(q=>q[0]===t.slice(2));return r?r[1]:'';}
+  if(t.startsWith('i:')){const r=BG_LIST&&BG_LIST.bgs.find(q=>q.n===t.slice(2));return r?r.t:'רקע מוכן';}return 'צבע אחד';}
+function bgList(){if(BG_LIST)return Promise.resolve(BG_LIST);return withTimeout(fetch('bgs/list.json?v=1').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}),15000,'bglist').then(j=>BG_LIST=j);}
+function bgBtn(O,pid){const [w,h]=pid==='mug'?[MUG_W,mugType().ph]:[subItem().w,subItem().h],cw=56,ch=Math.max(18,Math.min(56,Math.round(cw*h/w)));
+  const c=el('canvas',{width:cw*2,height:ch*2,class:'bgsw','aria-hidden':'true'}),x=c.getContext('2d'),s=cw*2/w;x.scale(s,s);x.fillStyle=O.bg||'#FFFFFF';x.fillRect(0,0,w,ch*2/s);if(O.bgt)bgPaint(x,O.bgt,O.bg,w,ch*2/s,0,pid);
+  return el('button',{type:'button',class:'btn idbtn bgbtn',on:{click:()=>bgOpen(O,pid)}},c,el('span',{},el('b',{},'🎨 בחירת רקע'),el('small',{},bgName(O))));}
+function bgOpen(O,pid,tab){const old=document.getElementById('bgModal');if(old)old.remove();const ret=document.activeElement;
+  const dims=()=>pid==='mug'?[MUG_W,mugType().ph]:[subItem().w,subItem().h];const t0=String(O.bgt||'');
+  let T=tab||(t0.startsWith('i:')?'img':t0.startsWith('t:')?'tex':'col');
+  const close=()=>{m.remove();document.removeEventListener('keydown',esc,true);if(ret&&ret.isConnected)ret.focus({preventScroll:true});};
+  const esc=e=>{if(e.key==='Escape'){e.stopPropagation();close();}};
+  const set=(bgt,shut)=>{O.bgt=bgt;rebuild();if(shut){close();toast('✓ הרקע על המוצר');}else paint();};
+  const tile=(label,draw,sel,onPick,zw)=>{let [w,h]=dims();if(zw&&w>zw){h=h*zw/w;w=zw;}const tw=150,th=Math.max(44,Math.min(150,Math.round(tw*h/w))),c=el('canvas',{width:tw*2,height:th*2,'aria-hidden':'true'}),x=c.getContext('2d'),s=tw*2/w;x.scale(s,s);draw(x,w,th*2/s);
+    return el('li',{},el('button',{type:'button','aria-pressed':String(!!sel),'aria-label':label,on:{click:onPick}},el('span',{class:'ph'},c),el('span',{class:'tt'},label)));};
+  const tabs=el('div',{class:'seg idtabs',role:'tablist'}),body=el('div',{class:'idbody','aria-live':'polite'});
+  const TABS=[['col','🎨 צבע'],['tex','🧵 טקסטורה'],['img','🖼️ רקעים מוכנים'],['deco','⭐ קישוטים']];
+  TABS.forEach(([id,t])=>tabs.append(el('button',{type:'button',role:'tab','data-t':id,on:{click:()=>{T=id;paint();}}},t)));
+  let seq=0;
+  function paint(){const my=++seq;body.innerHTML='';tabs.querySelectorAll('button').forEach(b=>{const on=b.dataset.t===T;b.setAttribute('aria-selected',String(on));b.setAttribute('aria-pressed',String(on));});
+    const cur=String(O.bgt||'');
+    if(T==='col'){const sw=el('div',{class:'bgcols',role:'group','aria-label':'צבעים'},...BG_SW.map(c=>el('button',{type:'button',style:'background:'+c,'aria-label':c,'aria-pressed':String(!/^i:/.test(cur)&&String(O.bg).toUpperCase()===c),on:{click:()=>{O.bg=c;if(/^i:/.test(cur))O.bgt='';rebuild();paint();}}})));
+      const pick=el('input',{type:'color',value:/^#[0-9a-f]{6}$/i.test(O.bg||'')?O.bg:'#FFFFFF','aria-label':'צבע אחר',on:{input:e=>{O.bg=e.target.value;if(/^i:/.test(O.bgt||''))O.bgt='';rebuild();}}});
+      body.append(el('p',{class:'hint'},'לוחצים על צבע. אחר כך אפשר לבחור טקסטורה — היא תהיה בצבע הזה.'),sw,row('🎨 צבע אחר',pick),
+        el('div',{class:'inline'},el('button',{type:'button','aria-pressed':String(!cur),class:'btn ghost',on:{click:()=>set('',false)}},'⬜ צבע אחד, בלי טקסטורה'),el('button',{type:'button',class:'btn ghost',on:{click:()=>{T='tex';paint();}}},'🧵 לטקסטורות ←')));return;}
+    if(T==='tex'){body.append(el('p',{class:'hint'},'הטקסטורה בצבע שבחרתם בלשונית "צבע". על רקע לבן — בצבעים שמחים.'),
+        el('ul',{class:'idgrid bggrid'},tile('צבע אחד',(x,w,h)=>{x.fillStyle=O.bg||'#fff';x.fillRect(0,0,w,h);},!cur,()=>set('',true),80),
+          ...BG_TEX.map(([id,he])=>tile(he,(x,w,h)=>{x.fillStyle=O.bg||'#fff';x.fillRect(0,0,w,h);bgPaint(x,'t:'+id,O.bg,w,h,0,pid);},cur==='t:'+id,()=>set('t:'+id,true),80))));return;}
+    if(T==='img'||T==='deco'){body.append(el('p',{class:'hint'},'⏳ טוען…'));
+      bgList().then(L=>{if(my!==seq)return;body.innerHTML='';
+        if(T==='img'){const [w,h]=dims(),set_=bgSet(w,h,pid);
+          body.append(el('p',{class:'hint'},'רקע שלם עם מקום באמצע לתמונה ולכיתוב שלכם.'),el('ul',{class:'idgrid bggrid'},...L.bgs.map(b=>{
+            const li=tile(b.t+(b.p?' · פסטל':''),()=>{},cur==='i:'+b.n,()=>{toastStay('⏳ מביא את הרקע…');bgImg(b.n,set_).p.then(()=>{toastDone();set('i:'+b.n,true);});}),cv=li.querySelector('canvas');
+            const th=new Image();th.onload=()=>{const x=cv.getContext('2d'),s=Math.max(cv.width/th.width,cv.height/th.height);x.drawImage(th,(cv.width-th.width*s)/2,(cv.height-th.height*s)/2,th.width*s,th.height*s);};th.src='bgs/t/'+b.n+'.webp?v=1';return li;})));
+          if(capHe())body.append(el('button',{type:'button',class:'btn ghost',on:{click:()=>{close();ideasOpen(pid,{mode:'des'});}}},'🖼️ עוד עיצובים מוכנים מהספרייה'));}
+        else{body.append(el('p',{class:'hint'},'לוחצים על קישוט והוא עולה על המוצר. אפשר להזיז, להגדיל ולסובב, ולהוסיף כמה שרוצים.'),
+          el('ul',{class:'idgrid bggrid deco'},...L.deco.map(d=>el('li',{},el('button',{type:'button','aria-label':capHe()?d.t:'קישוט',on:{click:()=>{close();bgAddDeco(pid,d);}}},el('span',{class:'ph'},el('img',{src:'deco/'+d.n+'.webp?v=1',alt:'',loading:'lazy',decoding:'async'})),capHe()?el('span',{class:'tt'},d.t):null)))));}})
+      .catch(()=>{if(my!==seq)return;body.innerHTML='';body.append(el('p',{class:'hint'},'⚠ לא הצלחתי לטעון — בדקו את האינטרנט.'),el('button',{type:'button',class:'btn ghost',on:{click:paint}},'🔄 נסו שוב'));});}}
+  const m=el('div',{class:'fmodal',id:'bgModal',style:'z-index:70',role:'dialog','aria-modal':'true','aria-label':'בחירת רקע'},el('div',{class:'fsheet idsheet'},
+    el('div',{class:'fhead'},el('h2',{},'🎨 בחירת רקע'),el('span',{style:'flex:1'}),el('button',{type:'button','aria-label':'סגירה',on:{click:close}},'✕')),
+    el('div',{class:'obody'},tabs,body,el('button',{type:'button',class:'btn gold',on:{click:close}},'✓ סיום'))));
+  m.addEventListener('click',e=>{if(e.target===m)close();});document.addEventListener('keydown',esc,true);document.body.append(m);paint();
+  const s=tabs.querySelector('[aria-selected="true"]');if(s)s.focus({preventScroll:true});}
+// קישוט → שכבה k:'deco' בצד, מעל הרקע ומתחת לכיתובים
+function bgAddDeco(pid,d){const src='deco/'+d.n,D=decoImg(src);
+  if(pid==='mug'){mgEnsure();mgSnap();const M=mugType(),w=M.ph*.32,n=MG.layers.filter(L=>L.k==='deco').length,L={id:mgLid(),k:'deco',src,w,a:d.a||1,x:MUG_W*[.2,.8,.35,.65,.5][n%5],y:M.ph*.4,rot:0};
+    const ti=MG.layers.findIndex(q=>q.k==='text');MG.layers.splice(ti<0?MG.layers.length:ti,0,L);if(MGE)MGE.sel=L.id;}
+  else{sgEnsure();sgSnap();const M=subItem(),W=SGW(),w=Math.min(W,M.h)*.3,n=SB.layers.filter(L=>L.k==='deco').length,L={id:sgLid(),k:'deco',src,w,a:d.a||1,x:W*[.25,.75,.35,.65,.5][n%5],y:M.h*.35,rot:0};
+    const ti=SB.layers.findIndex(q=>q.k==='text');SB.layers.splice(ti<0?SB.layers.length:ti,0,L);if(SGE)SGE.sel=L.id;}
+  (D?D.p:Promise.resolve()).then(()=>{rebuild();toast(capHe()?'✓ '+d.t+' על המוצר — אפשר להזיז ולהגדיל':'✓ הקישוט על המוצר — אפשר להזיז ולהגדיל');});}
 // S-224: ⚡ הרבה מוצרים מהר (מנהל) — הקוד ב-studio/bulk.js, נטען רק בלחיצה. מחליף רק את הספל/המתנה לרגע הציור, כמו sublBatch.
 function bulkOpen(pid){if(!isAdmin)return;const go=()=>window.bulkWin.open(pid);if(window.bulkWin)return go();
   toastStay('פותח…');withTimeout(loadScript('bulk.js?v=2'),15000,'bulk').then(()=>{toastDone();go();}).catch(()=>{toastDone();toast('לא הצלחתי לפתוח — בדקו את החיבור לאינטרנט ונסו שוב');});}
@@ -5975,6 +6086,7 @@ const bulkSec=pid=>isAdmin?sec('🔒 ⚡ הרבה '+(pid==='mug'?'ספלים':'�
 const Mug={id:'mug',wz:true,label:'☕ ספל',
   intro:'ספל לבן עם התמונה והכיתוב שלכם — רואים אותו בתלת־ממד ומזמינים. ההדפסה בסובלימציה: לא יורדת בשטיפה.',
   fonts:()=>{mgEnsure();return MG.layers.filter(L=>L.k==='text').map(L=>L.font);},
+  ready(){return bgReady(MG,'mug');}, /* S-265: רקע מוכן וקישוטים נטענים לפני PDF/הזמנה */
   build(){const M=mugType(),U=usable(),s=Math.min(1,U.w/MUG_W),w=MUG_W*s,h=M.ph*s;
     const item={w,h,draw(ctx){ctx.save();ctx.scale(s,s);ctx.save();ctx.beginPath();ctx.rect(0,0,MUG_W,M.ph);ctx.clip();mugArt(ctx);ctx.restore();ctx.strokeStyle='#9AA5B1';ctx.lineWidth=.5/s;ctx.setLineDash([3/s,2/s]);ctx.strokeRect(0,0,MUG_W,M.ph);ctx.restore();}};
     return{pages:[{kind:'front',label:'פס ההדפסה',cut:false,placed:[{X:U.x+(U.w-w)/2,Y:U.y+30,rot:0,item}]}],summary:M.label+' · '+(MG.qty|0||1)+' '+((MG.qty|0)>1?'ספלים':'ספל')};},
@@ -5984,7 +6096,7 @@ const Mug={id:'mug',wz:true,label:'☕ ספל',
       {ic:'☕',t:'הספל',h:'איזה ספל?',auto:true,secs:()=>[
         sec('☕ איזה ספל',true,seg(MG,'type',Object.entries(MUGS).map(([k,v])=>[k,v.label])),el('p',{class:'hint'},'ספל קרמיקה לבן 300 מ"ל. ההדפסה עוטפת את הספל — 20 ס"מ, כמעט מסביב.')),bulkSec('mug')]},
       {ic:'🖼️',t:'תמונה',h:'מעלים תמונה',secs:()=>[
-        sec('🖼️ תמונות',true,filesInput(MG,'img','עד 3 תמונות',{max:MG_MAXIMG,edit:true}),ideasBtn('mug'),col(MG,'bg','צבע רקע'),
+        sec('🖼️ תמונות',true,filesInput(MG,'img','עד 3 תמונות',{max:MG_MAXIMG,edit:true}),bgBtn(MG,'mug'),ideasBtn('mug'),capIdeasBtn('mug'),
           el('p',{class:'hint'},'לוחצים על תמונה על הספל וגוררים. ⤡ בפינה — גודל, ↻ למעלה — סיבוב. בטלפון: שתי אצבעות מגדילות ומסובבות.'))]},
       {ic:'✏️',t:'כיתוב',h:'מוסיפים כיתוב (לא חובה)',secs:()=>[
         sec('✏️ כיתובים',true,...mgTexts().map(mgTextCard),el('button',{type:'button',class:'btn ghost',on:{click:mgAddText}},'➕ עוד כיתוב'))]},
@@ -6076,8 +6188,8 @@ function kitOn(){return !!(SB&&SB.kit&&KITS[SB.kit]&&kitFits());}
 function kitSlot(M){return{x:SGW()*.5,y:M.h*.42,w:Math.min(SGW()*.36,M.h*.66),h:M.h*.62};}
 function kitName(M){return{x:SGW()*.5,y:M.h*.86,fs:M.h*.1};}
 var DECO={},DECO_N=0;
-function decoImg(src){if(!/^(space|kits)\/[a-z0-9-]+$/.test(String(src||'')))return null;let d=DECO[src];
-  if(!d){const im=new Image();d=DECO[src]={im,ok:false};d.p=new Promise(r=>{im.onload=()=>{d.ok=true;DECO_N++;r();if(SGE)sgDraw();clearTimeout(_sgT);_sgT=setTimeout(rerender,60);};im.onerror=()=>{delete DECO[src];r();};});im.src=src+'.webp?v=1';}return d;}
+function decoImg(src){if(!/^(space|kits|deco)\/[a-z0-9-]+$/.test(String(src||'')))return null;let d=DECO[src];
+  if(!d){const im=new Image();d=DECO[src]={im,ok:false};d.p=new Promise(r=>{im.onload=()=>{d.ok=true;DECO_N++;r();if(SGE)sgDraw();if(MGE)mgDraw();clearTimeout(_sgT);_sgT=setTimeout(rerender,60);};im.onerror=()=>{delete DECO[src];r();};});im.src=src+'.webp?v=1';}return d;}
 function kitReady(){const P=(SB.layers||[]).filter(L=>L.k==='deco').map(L=>{const d=decoImg(L.src);return d?d.p:0;});return withTimeout(Promise.all(P),20000,'deco').catch(()=>{});}
 // מלבן שתופס שכבה מסובבת
 function kitBox(L,g){const[w,h]=sgSize(L),a=(L.rot||0)*Math.PI/180,c=Math.abs(Math.cos(a)),n=Math.abs(Math.sin(a)),W=w*c+h*n,H=w*n+h*c;g=g||0;return[L.x-W/2-g,L.y-H/2-g,L.x+W/2+g,L.y+H/2+g];}
@@ -6102,7 +6214,7 @@ function kitScatter(){const M=subItem(),W=SGW(),H=M.h,m=H*.02,boxes=kitKeep(),fr
     L.off=0;L.x=best.x;L.y=best.y;L.rot=best.rot;boxes.push(best.b);});}
 var KIT_UNDO=[];
 function kitApply(id){const K=KITS[id];if(!K||!kitFits())return false;sgEnsure();sgSnap();const M=subItem();
-  SB.layers=SB.layers.filter(L=>L.k!=='deco');SB.kit=id;SB.bg=K.bg;
+  SB.layers=SB.layers.filter(L=>L.k!=='deco');SB.kit=id;SB.bg=K.bg;SB.bgt='';
   let T=SB.layers.find(L=>L.k==='text');if(!T){T=sgNewText('');SB.layers.push(T);}
   if(!String(T.text||'').trim()){const N=kitName(M);Object.assign(T,{text:'',x:N.x,y:N.y,fs:N.fs,font:'Secular One',color:'#253457',outline:'#FFFFFF',rot:0});} /* שם שכבר נכתב — לא זז */
   SB.layers.unshift(...K.deco.map(([src,f,a])=>{decoImg(src);return{id:sgLid(),k:'deco',src,w:M.h*f,a,x:SGW()/2,y:M.h/2,rot:0};}));
@@ -6201,7 +6313,7 @@ function sgDraw(){if(!SGE||!SGE.c||!document.body.contains(SGE.c)||SGE.c.hidden)
   x.textAlign='left';x.fillText('☕ ידית',0,M.h+10/s);x.textAlign='right';x.fillText('ידית ☕',SGW(),M.h+10/s);}
   if(M.stand)stGuides(x,s);
   const G=SGE.guide;if(G){x.strokeStyle='#E11D74';x.lineWidth=1/s;x.setLineDash([4/s,3/s]);x.beginPath();if(G.v){x.moveTo(SGW()/2,0);x.lineTo(SGW()/2,M.h);}if(G.h){x.moveTo(0,M.h/2);x.lineTo(SGW(),M.h/2);}x.stroke();x.setLineDash([]);}
-  if(kitOn())kitGuides(x,s,M);else if(stPre()<0&&(!M.stand||stBgN()<0)&&!(SB.img||[]).length&&!SB.layers.some(o=>o.text)){x.fillStyle='#9AA5B1';x.font=`${15/s}px Rubik`;x.textAlign='center';x.textBaseline='middle';x.fillText(M.stand?'📷 התמונה':'📷 כאן תופיע התמונה',SGW()/2,M.h/2);}
+  if(kitOn())kitGuides(x,s,M);else if(stPre()<0&&(!M.stand||stBgN()<0)&&!(SB.bgt&&!M.stand)&&!(SB.img||[]).length&&!SB.layers.some(o=>o.text||o.k==='deco')){x.fillStyle='#9AA5B1';x.font=`${15/s}px Rubik`;x.textAlign='center';x.textBaseline='middle';x.fillText(M.stand?'📷 התמונה':'📷 כאן תופיע התמונה',SGW()/2,M.h/2);}
   if(L0&&(L0.k==='img'||L0.k==='deco'||L0.text)){const[w,h]=sgSize(L0),Hd=sgHandles(L0);x.save();x.translate(L0.x,L0.y);x.rotate((L0.rot||0)*Math.PI/180);x.strokeStyle='#2563EB';x.lineWidth=2/s;x.strokeRect(-w/2,-h/2,w,h);x.restore();
     x.strokeStyle='#2563EB';x.lineWidth=1.5/s;x.beginPath();x.moveTo(...Hd.top);x.lineTo(...Hd.rot);x.stroke();
     const dot=(p,r,fill,stroke,glyph)=>{x.fillStyle=fill;x.strokeStyle=stroke;x.lineWidth=2/s;x.beginPath();x.arc(p[0],p[1],r/s,0,7);x.fill();x.stroke();if(glyph){x.fillStyle=stroke;x.font=`700 ${18/s}px Rubik`;x.textAlign='center';x.textBaseline='middle';x.fillText(glyph,p[0],p[1]+.5/s);}};
@@ -7766,7 +7878,7 @@ function mug3dUpdate(){const T=THREE,M=mugType(),key=MG.type;
     const R=M.h*.29,arc=Math.PI*1.3,hd=new T.Mesh(new T.TorusGeometry(R,5.5,20,48,arc),white);hd.rotation.z=-arc/2;hd.position.set(M.r+R*.42,2,0);MG3.grp.add(hd); // הידית בצד +x; ההדפסה ממורכזת בצד הנגדי
     mug3dSize();}
   mgEnsure();let nf=0;document.fonts.forEach(f=>{if(f.status==='loaded')nf++;});
-  const sig=[key,MG.bg,JSON.stringify(MG.layers),(MG.img||[]).map(phId).join(','),nf].join('|'),now=performance.now();
+  const sig=[key,MG.bg,MG.bgt,BG_N,DECO_N,JSON.stringify(MG.layers),(MG.img||[]).map(phId).join(','),nf].join('|'),now=performance.now();
   if(sig!==MG3.sig&&now-(MG3.tt||0)<90){clearTimeout(MG3.pt);MG3.pt=setTimeout(()=>{if(MG3.r)mug3dUpdate();},100);}
   else if(sig!==MG3.sig){MG3.sig=sig;MG3.tt=now;const t=new T.CanvasTexture(mugTexture());t.encoding=T.sRGBEncoding;t.anisotropy=4;MG3.side.map&&MG3.side.map.dispose();MG3.side.map=t;MG3.side.needsUpdate=true;}
   if(!MG3.raf){const tick=()=>{if(MG3.box.hidden||!document.body.contains(MG3.box)){MG3.raf=0;return;}if(MG3.spin&&!document.hidden)MG3.ry+=.008;MG3.grp.rotation.set(MG3.rx,MG3.ry,0);MG3.r.render(MG3.sc,MG3.cam);MG3.raf=requestAnimationFrame(tick);};MG3.raf=requestAnimationFrame(tick);}}
