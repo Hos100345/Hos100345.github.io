@@ -122,7 +122,7 @@ function addCaption(pid,t,L){t=String(t).slice(0,120);let fo=null;
   if(isShirt(pid)){if(!SH.text){shSnap();SH.text=t;fo=SH;if(SHE)SHE.sel='text';}else{const n=(SH.ex||[]).length;shXAddText();if((SH.ex||[]).length===n)return null;const E=SH.ex[n];if(E&&E.k==='text'){E.text=t;fo=E;}}}
   else if(isMug(pid)){mgSnap();const T=mgTexts();L=L||T.find(o=>!o.text);
     if(!L){const M=mugType();L=mgNewText(t);if(T.some(o=>Math.abs(o.y-L.y)<M.ph*.15))L.y=M.ph*.2;MG.layers.push(L);}else L.text=t;fo=L;if(MGE)MGE.sel=L.id;}
-  else{sgSnap();const T=sgTexts();L=L||T.find(o=>!o.text);
+  else{if(typeof sgBrushStop==='function')sgBrushStop();sgSnap();const T=sgTexts();L=L||T.find(o=>!o.text);
     if(!L){const M=subItem();L=sgNewText(t);if(T.some(o=>Math.abs(o.y-L.y)<M.h*.15))L.y=M.h*.2;SB.layers.push(L);}else L.text=t;fo=L;if(SGE)SGE.sel=L.id;}
   rebuild();aiTrack('idea-caption',pid+' · '+t);return fo;}
 // כיתוב נבחר → החלון נסגר → נפתח "איזה פונט?" עם הכיתוב בכל הפונטים. לוחצים על אחד והוא על המוצר
