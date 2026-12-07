@@ -1193,6 +1193,7 @@ ITZ_I18N.add('fr', {
   "גלילה שמאלה": "Défiler vers la gauche",
   "גלילה ימינה": "Défiler vers la droite",
   /* ── S-265: 🎨 בחירת רקע ── */
+  "🖼️ רקעים": "🖼️ Fonds",
   "🎨 בחירת רקע": "🎨 Choisir un fond",
   "בחירת רקע": "Choisir un fond",
   "צבע אחד": "Une couleur",
