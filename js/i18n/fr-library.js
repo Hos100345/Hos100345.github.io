@@ -107,5 +107,25 @@ ITZ_I18N.add('fr', {
   "שליחת קישור": "Envoyer le lien",
   "הקוד מהמייל": "Le code reçu par e-mail",
   "לא הצלחנו לטעון את העיצובים. אין חיבור לשרת — בדקו את האינטרנט ונסו שוב": "Impossible de charger les designs. Pas de connexion au serveur — vérifiez votre internet et réessayez",
-  "🔄 נסו שוב": "🔄 Réessayer"
+  "🔄 נסו שוב": "🔄 Réessayer",
+  /* העלאת כמה תמונות בבת אחת */
+  "📷 בחרו תמונות<0>אפשר כמה תמונות בבת אחת · מהגלריה או מהמצלמה</0>": "📷 Choisir des images<0>Vous pouvez en choisir plusieurs à la fois · depuis la galerie ou l’appareil photo</0>",
+  "➕ עוד תמונות": "➕ Plus d’images",
+  "🔄 לבחור מחדש": "🔄 Recommencer",
+  "נבחרה תמונה אחת": "1 image choisie",
+  "נבחרו {0} תמונות": "{0} images choisies",
+  "שם לעיצובים (רשות — אחרת לפי שם הקובץ)": "Nom des designs (facultatif — sinon le nom du fichier)",
+  "אפשר עד {0} תמונות בכל פעם. השאר — בפעם הבאה.": "Jusqu’à {0} images à la fois. Le reste — la prochaine fois.",
+  "בחרו על מה העיצובים (כוסות, מזוזות…)": "Choisissez le sujet des designs (tasses, mezouzot…)",
+  "סמנו שאתם מאשרים לשתף את העיצובים": "Cochez la case pour confirmer que vous pouvez partager ces designs",
+  "שולח {0} מתוך {1}… נא לא לסגור את החלון": "Envoi {0} sur {1}… merci de ne pas fermer la fenêtre",
+  "נשלחו {0} עיצובים! תודה": "{0} designs envoyés ! Merci",
+  "עיצוב אחד כבר נשלח קודם — הושעיה יבדוק.": "Un design avait déjà été envoyé — Hoshaya vérifiera.",
+  "{0} עיצובים כבר נשלחו קודם — הושעיה יבדוק.": "{0} designs avaient déjà été envoyés — Hoshaya vérifiera.",
+  "נשלחו {0} מתוך {1}. ⚠️ {2}": "{0} envoyés sur {1}. ⚠️ {2}",
+  "נשלחו {0} מתוך {1}. התמונות באדום לא נשלחו — לחצו שוב \"שליחה לאישור\", או הורידו אותן ב-✕.": "{0} envoyés sur {1}. Les images en rouge n’ont pas été envoyées — appuyez à nouveau sur « Envoyer pour approbation », ou retirez-les avec ✕.",
+  "להוריד את תמונה {0}": "Retirer l’image {0}",
+  "תמונה {0}": "Image {0}",
+  "תמונה {0} — נשלחה": "Image {0} — envoyée",
+  "תמונה {0} — לא נשלחה": "Image {0} — non envoyée"
 });

@@ -107,5 +107,25 @@ ITZ_I18N.add('en', {
   'שליחת קישור': 'Send link',
   'הקוד מהמייל': 'The code from the email',
   "לא הצלחנו לטעון את העיצובים. אין חיבור לשרת — בדקו את האינטרנט ונסו שוב": "We couldn’t load the designs. No connection to the server — check your internet and try again",
-  "🔄 נסו שוב": "🔄 Try again"
+  "🔄 נסו שוב": "🔄 Try again",
+  /* העלאת כמה תמונות בבת אחת */
+  "📷 בחרו תמונות<0>אפשר כמה תמונות בבת אחת · מהגלריה או מהמצלמה</0>": "📷 Choose images<0>You can pick several at once · from your gallery or camera</0>",
+  "➕ עוד תמונות": "➕ More images",
+  "🔄 לבחור מחדש": "🔄 Start over",
+  "נבחרה תמונה אחת": "1 image selected",
+  "נבחרו {0} תמונות": "{0} images selected",
+  "שם לעיצובים (רשות — אחרת לפי שם הקובץ)": "Name for the designs (optional — otherwise the file name)",
+  "אפשר עד {0} תמונות בכל פעם. השאר — בפעם הבאה.": "Up to {0} images at a time. The rest — next time.",
+  "בחרו על מה העיצובים (כוסות, מזוזות…)": "Choose what the designs are for (mugs, mezuzahs…)",
+  "סמנו שאתם מאשרים לשתף את העיצובים": "Tick the box to confirm you may share these designs",
+  "שולח {0} מתוך {1}… נא לא לסגור את החלון": "Sending {0} of {1}… please keep this window open",
+  "נשלחו {0} עיצובים! תודה": "{0} designs sent! Thank you",
+  "עיצוב אחד כבר נשלח קודם — הושעיה יבדוק.": "One design was already sent before — Hoshaya will check.",
+  "{0} עיצובים כבר נשלחו קודם — הושעיה יבדוק.": "{0} designs were already sent before — Hoshaya will check.",
+  "נשלחו {0} מתוך {1}. ⚠️ {2}": "Sent {0} of {1}. ⚠️ {2}",
+  "נשלחו {0} מתוך {1}. התמונות באדום לא נשלחו — לחצו שוב \"שליחה לאישור\", או הורידו אותן ב-✕.": "Sent {0} of {1}. The images in red weren’t sent — tap \"Send for approval\" again, or remove them with ✕.",
+  "להוריד את תמונה {0}": "Remove image {0}",
+  "תמונה {0}": "Image {0}",
+  "תמונה {0} — נשלחה": "Image {0} — sent",
+  "תמונה {0} — לא נשלחה": "Image {0} — not sent"
 });
