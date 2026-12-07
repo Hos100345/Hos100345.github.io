@@ -1,6 +1,7 @@
 /* Itzuvishi — English dictionary: the store (store/index.html, js/zikit-products.js, js/showcase-3d.js).
  * Glossary: see the top of js/i18n/en-site.js. Specific patterns come first (the first match wins). */
 ITZ_I18N.add('en', {
+  'הדמיה': 'Illustration',
   /* patterns */
   'מ-{0} ₪ במקום {1} ₪': 'from {0} ₪ (was {1} ₪)',
   '{0} ₪ במקום {1} ₪': '{0} ₪ (was {1} ₪)',
@@ -141,6 +142,9 @@ ITZ_I18N.add('en', {
   'ספל לבן עם הדפסת בלונים צבעוניים והכיתוב סבתא': 'A white mug with a colorful balloon print and the word Grandma',
   '🆕 ספל עם התמונה שלכם': '🆕 A mug with your photo',
   'תמונה וכיתוב מסביב לספל — רואים בתלת־ממד ומזמינים': 'A photo and text all around the mug — see it in 3D and order',
+  'מעמד טלפון מעץ עם הדפסה צבעונית': 'A wooden phone stand with a colorful print',
+  '🆕 מעמד טלפון מעץ': '🆕 A wooden phone stand',
+  'עם שם, תמונה ורקע לבחירה — רואים בתלת־ממד ומזמינים': 'With a name, a photo and a background of your choice — see it in 3D and order',
   'חמישה מחזיקי מפתחות מעץ עם הדפסה: לבבות עם תמונת ילדה, השם נועה ופרחים, מלבן עם תמונת משפחה ועיגול עם השם איתי': 'Five printed wooden keychains: hearts with a girl’s photo, the name Noa and flowers, a rectangle with a family photo and a circle with the name Itai',
   '🆕 מחזיק מפתחות עם העיצוב שלכם': '🆕 A keychain with your design',
   'מחזיק עץ בצורת לב, מלבן או עיגול — שם או תמונה, ומזמינים': 'A wooden keychain shaped as a heart, rectangle or circle — a name or a photo, and order',
@@ -277,6 +281,8 @@ ITZ_I18N.add('en', {
   'מתנות לחנוכה עם התמונות שלכם': 'Hanukkah gifts with your photos',
   '20% הנחה': '20% off',
   'על כל המשחקים והמתנות · עד יום שני, 14.12, כדי שהמתנה תגיע בזמן לחג': 'On all games and gifts · until Monday, 14.12, so your gift arrives in time for the holiday',
+  'על כל המשחקים והמתנות · עד יום שני, 14.12': 'On all games and gifts · until Monday, 14.12',
+  'צריכים את המתנה לפני סוף החג? בדקו איתנו זמינות לאיסוף.': 'Need the gift before the end of the holiday? Check pickup availability with us.',
   'ההנחה כבר בתוך המחיר — לא צריך קוד.': 'The discount is already in the price — no code needed.',
   '🎁 לבחור מתנה': '🎁 Choose a gift'
 });

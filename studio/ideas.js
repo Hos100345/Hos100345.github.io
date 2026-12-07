@@ -55,17 +55,30 @@ function libLoad(){if(LIBP&&Date.now()-LIBT<50*60e3)return LIBP;LIBT=Date.now();
 // שם העיצוב ללקוח: "כיתוב: X | תמונה: Y" → X (או Y כשאין כיתוב); בלי הסוגריים של הספרייה
 function niceTitle(s){s=String(s||'').trim();const m=s.match(/כיתוב:\s*([^|]+)/),p=s.match(/תמונה:\s*(.+)$/);
   if(m&&!/^בלי כיתוב/.test(m[1].trim()))s=m[1];else if(p)s=p[1];return s.replace(/\s*\([^)]*\)\s*$/,'').trim()||'עיצוב';}
-// איזה סוג עיצוב מתאים למוצר שעל המסך
-function prodCat(pid){if(pid==='mug')return 'כוסות';const it=subItem();
-  if(/מחזיק/.test(it.name))return 'מחזיקי מפתחות';if(it.cat==='mugs')return 'כוסות';if(it.cat==='photo'||it.cat==='wood')return 'תמונות';if(it.cat==='home')return 'מזוזות';return '';}
-function rank(items,q,pid){const pc=prodCat(pid);
+// איזה סוג עיצוב מתאים למוצר שעל המסך — W-87: אותם שמות כמו fits בספרייה (design_fit_products)
+function prodCat(pid){if(pid==='mug')return 'כוסות';if(isShirt(pid))return 'חולצות';const it=subItem(),n=it.name||'';
+  if(/מחזיק/.test(n))return 'מחזיקי מפתחות';if(/פותחן/.test(n))return 'מטבח ותחתיות';if(it.stand)return 'מעמדי טלפון';if(/בקבוק|תרמוס/.test(n))return 'בקבוקים';if(/סינר/.test(n))return 'סינרים';if(/מגנט/.test(n))return 'מגנטים';if(/פאזל/.test(n))return 'פאזלים ומשחקים';if(/מזוז/.test(n))return 'מזוזות'; // W-86
+  if(it.cat==='kids')return 'ילקוטים וקלמרים';if(it.cat==='bags')return 'תיקים';if(it.cat==='coasters'||it.cat==='openers'||/חיתוך|פלייסמנט|כפפ|ראנר|משקל/.test(n))return 'מטבח ותחתיות';
+  if(it.cat==='mugs')return 'כוסות';if(it.cat==='photo'||it.cat==='wood')return 'תמונות';if(it.cat==='home')return 'מתנות לבית';return '';}
+// למי המוצר: ילקוט/קלמר/סינר ילד = ילדים; מטבח/פותחן/סינר מבוגר = מבוגרים; השאר = כולם
+function prodAud(pid){if(pid==='mug'||isShirt(pid))return '';const n=subItem().name||'',pc=prodCat(pid);
+  if(/ילד|לגן|קלמר/.test(n)||pc==='ילקוטים וקלמרים'||pc==='פאזלים ומשחקים')return 'kids';
+  if(/מבוגר/.test(n)||pc==='מטבח ותחתיות')return 'adults';return '';}
+// W-87: מתאים למוצר (fits) קודם; קהל הפוך (עיצוב קפה על ילקוט) יורד לסוף, לא נעלם
+function rank(items,q,pid){const pc=prodCat(pid),pa=prodAud(pid);
   return items.map((it,i)=>{let s=0;const tags=it.tags||{};
     if(q.any){for(const k in tags)if(has(k,q.words))s+=30+Math.min(20,tags[k]|0);if(has(it.title,q.words))s+=20;}
-    const hit=s>0;if(pc&&it.category===pc)s+=5;s+=Math.min(4,(it.rating_avg||0)*(it.rating_count?1:0)*.8);
+    const hit=s>0,fits=Array.isArray(it.fits)?it.fits:[],au=it.audience||'all';
+    if(pc){if(it.category===pc)s+=8;else if(fits.includes(pc))s+=5;else s-=6;}
+    if(pa){if(au===pa)s+=4;else if(au!=='all')s-=12;}
+    s+=Math.min(4,(it.rating_avg||0)*(it.rating_count?1:0)*.8);
     return {it,s,hit,i};}).sort((a,b)=>b.s-a.s||a.i-b.i);}
 
 // ── מוסיפים למוצר ──
 const isMug=pid=>pid==='mug';
+// S-248: חולצה — התמונה הראשונה נכנסת כתמונה הראשית של הצד שעורכים (קדימה/גב); אם כבר יש — כתמונה נוספת (SH.ex)
+const isShirt=pid=>pid==='tshirt';
+const onTxt=pid=>isMug(pid)?'✅ לשים על הספל':isShirt(pid)?'✅ לשים על החולצה':'✅ לשים על המתנה';
 async function addDesign(pid,it,btn){
   if(btn)btn.disabled=true;toastStay('⏳ מביא את העיצוב…');
   try{const r=await withTimeout(fetch(it.url),30000,'timeout');if(!r.ok)throw new Error('http '+r.status);
@@ -74,6 +87,7 @@ async function addDesign(pid,it,btn){
   finally{if(btn)btn.disabled=false;}}
 // תמונה (blob) → שכבה שלמה במרכז המוצר, מתחת לכיתובים. משותף לעיצוב מהספרייה ולתמונה שנוצרה ב-AI
 async function addBlob(pid,b,name,extra){
+  if(isShirt(pid))return addShirt(b,name,extra);
   const O=isMug(pid)?MG:SB,max=isMug(pid)?MG_MAXIMG:SG_MAXIMG,nm=isMug(pid)?'בספל':'במתנה';
   if((O.img||[]).length>=max){toastDone();toast(nm+' כבר יש '+max+' תמונות — מוחקים אחת ואז בוחרים שוב');return false;}
   const out=await readImages([new File([b],'design.'+(((b.type||'').split('/')[1])||'jpg'),{type:b.type||'image/jpeg'})],1,2400);
@@ -87,6 +101,12 @@ async function addBlob(pid,b,name,extra){
       const ti=SB.layers.findIndex(q=>q.k==='text'&&q!==L);if(ti>=0&&SB.layers.indexOf(L)>ti){SB.layers=SB.layers.filter(o=>o!==L);SB.layers.splice(ti,0,L);} // מתחת לכיתובים
       if(SGE)SGE.sel=L.id;}}
   toastDone();rebuild();toast('✓ התמונה '+(isMug(pid)?'על הספל':'על המתנה')+' — אפשר להזיז, להגדיל ולהוסיף כיתוב');return true;}
+async function addShirt(b,name,extra){
+  const file=new File([b],'design.'+(((b.type||'').split('/')[1])||'jpg'),{type:b.type||'image/jpeg'}),sd=SH.side||'front';
+  if(!SH.img[0]){const out=await readImages([file],1,4000);if(!out.length){toastDone();return false;}const f=Object.assign(out[0],{name},extra||{});
+    withSide(sd,()=>{shSnap();SH.img=[f];SH.eff={};SH.ih=null;SH.ix=SH.iy=null;});}
+  else{if((SH.ex||[]).filter(E=>E.k==='img').length>=SH_XMAX){toastDone();toast('על החולצה כבר יש הרבה תמונות — מוחקים אחת ואז בוחרים שוב');return false;}await shXAddImgs([file]);}
+  toastDone();rebuild();toast('✓ התמונה על החולצה — אפשר להזיז, להגדיל ולהוסיף כיתוב');return true;}
 // ── S-229: 💬 יועץ מתנות (שלב 2) — Edge Function gift-ideas. פתוח לכל הלקוחות (הושעיה 1/12); ההגבלות בשרת: 3 ציורים ביום ללקוח ──
 const aiOk=()=>true;
 const AIST={hist:[],res:null,gen:{},busy:false};
@@ -96,7 +116,8 @@ async function giftCall(body){const h={'Content-Type':'application/json',apikey:
   const r=await withTimeout(fetch(SB_URL+'/functions/v1/gift-ideas',{method:'POST',headers:h,body:JSON.stringify(body)}),body.action==='image'?130000:60000,'timeout');
   const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(j.error||('שגיאה '+r.status));return j;}
 function addCaption(pid,t,L){t=String(t).slice(0,120);
-  if(isMug(pid)){mgSnap();const T=mgTexts();L=L||T.find(o=>!o.text);
+  if(isShirt(pid)){if(!SH.text){shSnap();SH.text=t;if(SHE)SHE.sel='text';}else{const n=(SH.ex||[]).length;shXAddText();if((SH.ex||[]).length===n)return;const E=SH.ex[n];if(E&&E.k==='text')E.text=t;}}
+  else if(isMug(pid)){mgSnap();const T=mgTexts();L=L||T.find(o=>!o.text);
     if(!L){const M=mugType();L=mgNewText(t);if(T.some(o=>Math.abs(o.y-L.y)<M.ph*.15))L.y=M.ph*.2;MG.layers.push(L);}else L.text=t;if(MGE)MGE.sel=L.id;}
   else{sgSnap();const T=sgTexts();L=L||T.find(o=>!o.text);
     if(!L){const M=subItem();L=sgNewText(t);if(T.some(o=>Math.abs(o.y-L.y)<M.h*.15))L.y=M.h*.2;SB.layers.push(L);}else L.text=t;if(SGE)SGE.sel=L.id;}
@@ -162,7 +183,7 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
   const pv=el('div',{class:'idprev',hidden:''});let pvIt=null;
   let pvY=0;const back=()=>{pv.hidden=true;main.hidden=false;pv.parentElement.scrollTop=pvY;const b=pvIt&&body.querySelector(`[data-id="${pvIt.id}"]`);if(b)b.focus({preventScroll:true});};
   function preview(it){pvIt=it;pv.innerHTML='';const im=el('img',{src:it.url||it.thumb,alt:niceTitle(it.title)});im.onerror=()=>{if(im.src!==it.thumb)im.src=it.thumb;};
-    const go=el('button',{type:'button',class:'btn gold shbig',on:{click:async()=>{if(await addDesign(pid,it,go))close();}}},isMug(pid)?'✅ לשים על הספל':'✅ לשים על המתנה');
+    const go=el('button',{type:'button',class:'btn gold shbig',on:{click:async()=>{if(await addDesign(pid,it,go))close();}}},onTxt(pid));
     pv.append(el('div',{class:'idbig'},im),el('p',{class:'idttl'},niceTitle(it.title)),go,
       el('button',{type:'button',class:'btn ghost',on:{click:back}},'→ חזרה לרעיונות'),
       el('p',{class:'hint'},'אחרי שהעיצוב על המוצר אפשר להזיז, להגדיל, להוסיף תמונה שלכם או לשנות את הכיתוב.'));
@@ -171,21 +192,33 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
   const grid=list=>el('ul',{class:'idgrid'},...list.map(({it})=>el('li',{},el('button',{type:'button','data-id':it.id,'aria-label':niceTitle(it.title),on:{click:()=>preview(it)}},
     el('span',{class:'ph'},(()=>{const i=el('img',{src:it.thumb||it.url,alt:'',loading:'lazy',decoding:'async'});i.onerror=()=>{if(it.url&&i.src!==it.url)i.src=it.url;};return i;})()),
     el('span',{class:'tt'},niceTitle(it.title))))));
+  // S-243: ערכה מוכנה (בקבוק חלל) — אריח ראשון בבקבוקים, ועולה בחיפוש "חלל"/"כוכבים"/"טיל". הקוד של הערכה ב-index.html (studioKits)
+  const KITS=!isMug(pid)&&!isShirt(pid)&&window.studioKits?window.studioKits.forItem():[];
+  const kitHits=q=>KITS.filter(K=>q.any?has(K.tags.join(' ')+' '+K.t,q.words):true);
+  function kitPreview(K){pvIt={id:'kit-'+K.id};pv.innerHTML='';
+    const go=el('button',{type:'button',class:'btn gold shbig',on:{click:()=>{if(window.studioKits.apply(K.id))close();}}},'✅ לשים על הבקבוק');
+    pv.append(el('div',{class:'idbig'},el('img',{src:K.thumb,alt:K.t})),el('p',{class:'idttl'},K.ic+' '+K.t),go,
+      el('button',{type:'button',class:'btn ghost',on:{click:back}},'→ חזרה לרעיונות'),
+      el('p',{class:'hint'},'מקום לתמונה, שורה לשם וקישוטי חלל מסודרים. תמונה ושם — לא חובה. אחר כך "🔀 פזרו מחדש" מזיז רק את הקישוטים.'));
+    const sc=pv.parentElement;pvY=sc.scrollTop;main.hidden=true;pv.hidden=false;sc.scrollTop=0;go.focus({preventScroll:true});}
+  const kitGrid=list=>el('ul',{class:'idgrid'},...list.map(K=>el('li',{},el('button',{type:'button','data-id':'kit-'+K.id,'aria-label':K.t,on:{click:()=>kitPreview(K)}},
+    el('span',{class:'ph'},el('img',{src:K.thumb,alt:'',loading:'lazy',decoding:'async'})),el('span',{class:'tt'},K.ic+' '+K.t)))));
+  function kitRow(q){const k=kitHits(q);if(!k.length)return[];return[el('p',{class:'idsum'},q.any?(k.length>1?'✨ עיצובים מוכנים שמתאימים':'✨ עיצוב מוכן שמתאים בדיוק'):'🎁 עיצובים מוכנים לבקבוק'),kitGrid(k)];}
   let seq=0;
   function paint(){const q=query(ST.who,ST.typed),my=++seq;body.innerHTML='';whoBox.hidden=ST.tab==='ai'||ST.tab==='rav';ravBox.innerHTML='';
     if(ST.tab==='rav')return paintRav();
     if(ST.typed.trim())ravHint(my);
     if(ST.tab==='cap')return paintCaps(q);
     if(ST.tab==='ai')return paintAI();
-    body.append(el('p',{class:'hint'},'⏳ טוען עיצובים…'));
-    libLoad().then(items=>{if(my!==seq)return;body.innerHTML='';
+    body.append(...kitRow(q),el('p',{class:'hint'},'⏳ טוען עיצובים…'));
+    libLoad().then(items=>{if(my!==seq)return;body.innerHTML='';const kr=kitRow(q);body.append(...kr);
       if(!items.length){body.append(el('p',{class:'hint'},'עוד אין עיצובים בספרייה.'));return;}
       const R=rank(items,q,pid),hits=R.filter(x=>x.hit),rest=R.filter(x=>!x.hit);
-      if(q.any){body.append(el('p',{class:'idsum'},hits.length?'✨ '+hits.length+' עיצובים שמתאימים במיוחד':'לא מצאתי עיצוב מתויג למילה הזו — הנה כל העיצובים. אפשר גם לעבור ל"✍️ כיתובים".'));
+      if(q.any){body.append(el('p',{class:'idsum'},hits.length?'✨ '+hits.length+' עיצובים שמתאימים במיוחד':kr.length?'עוד עיצובים':'לא מצאתי עיצוב מתויג למילה הזו — הנה כל העיצובים. אפשר גם לעבור ל"✍️ כיתובים".'));
         if(hits.length){body.append(grid(hits),el('p',{class:'idsum'},'עוד עיצובים'));}}
       body.append(grid(q.any&&hits.length?rest:R));
       body.append(el('p',{class:'hint'},'העיצובים מספריית העיצובים שלנו. רוצים משהו אחר? כתבו לנו בהזמנה ונעצב בשבילכם.'));})
-    .catch(()=>{if(my!==seq)return;body.innerHTML='';body.append(el('p',{class:'hint'},'⚠ לא הצלחתי לטעון את העיצובים — בדקו את האינטרנט.'),
+    .catch(()=>{if(my!==seq)return;body.innerHTML='';body.append(...kitRow(q));body.append(el('p',{class:'hint'},'⚠ לא הצלחתי לטעון את העיצובים — בדקו את האינטרנט.'),
       el('button',{type:'button',class:'btn ghost',on:{click:paint}},'🔄 נסו שוב'));});}
   // מי שכתב שם של רב בחיפוש "למי המתנה" — כפתור שמעביר ללשונית הרבנים עם אותו חיפוש
   function ravHint(my){ravLoad().then(D=>{if(my!==seq)return;const r=ravQuery(D,ST.typed);if(!r.rabbis.length)return;
@@ -256,7 +289,7 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
       'aria-label':'למי המתנה — ספרו במילים'});
     const go=el('button',{type:'button',class:'btn gold shbig',on:{click:send}},AIST.hist.length?'✨ עוד רעיונות':'✨ תמצאו לי רעיונות');
     async function send(){const t=ta.value.trim();if(!t){ta.focus();return;}if(AIST.busy)return;AIST.busy=true;go.disabled=true;go.textContent='⏳ חושב…';
-      try{const j=await giftCall({action:'suggest',text:t,history:AIST.hist,product:isMug(pid)?'ספל':subItem().name});AIST.hist.push(t);AIST.res=j;AIST.gen={};aiTrack('idea-ai',pid+' · '+t);paint();body.parentElement&&(m.querySelector('.obody').scrollTop=0);}
+      try{const j=await giftCall({action:'suggest',text:t,history:AIST.hist,product:isMug(pid)?'ספל':isShirt(pid)?'חולצה':subItem().name});AIST.hist.push(t);AIST.res=j;AIST.gen={};aiTrack('idea-ai',pid+' · '+t);paint();body.parentElement&&(m.querySelector('.obody').scrollTop=0);}
       catch(e){toast('⚠ '+(e.message==='timeout'?'היועץ לא ענה בזמן — נסו שוב':e.message));go.disabled=false;go.textContent='✨ נסו שוב';}
       finally{AIST.busy=false;}}
     ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))send();});
@@ -267,7 +300,7 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
   function genCard(g,k){const box=el('div',{class:'idgen'},el('p',{},g.he));
     const show=()=>{const url=AIST.gen[k];box.querySelectorAll('.idbig,.idgenb').forEach(n=>n.remove());
       if(url){const put=el('button',{type:'button',class:'btn gold',on:{click:async()=>{put.disabled=true;toastStay('⏳ שם את התמונה…');
-          try{const b=await (await fetch(url)).blob();if(await addBlob(pid,b,g.he.slice(0,40),{aiSrc:[g.prompt]}))close();}catch(e){toastDone();toast('⚠ לא הצלחתי לשים את התמונה');}finally{put.disabled=false;}}}},isMug(pid)?'✅ לשים על הספל':'✅ לשים על המתנה');
+          try{const b=await (await fetch(url)).blob();if(await addBlob(pid,b,g.he.slice(0,40),{aiSrc:[g.prompt]}))close();}catch(e){toastDone();toast('⚠ לא הצלחתי לשים את התמונה');}finally{put.disabled=false;}}}},onTxt(pid));
         box.append(el('div',{class:'idbig'},el('img',{src:url,alt:g.he})),el('div',{class:'inline idgenb'},put,mk('🔄 תמונה אחרת')));}
       else box.append(el('div',{class:'inline idgenb'},mk('🎨 תציירו לי')));};
     const mk=t=>{const b=el('button',{type:'button',class:'btn ghost',on:{click:async()=>{b.disabled=true;b.textContent='⏳ מצייר… (עד דקה)';

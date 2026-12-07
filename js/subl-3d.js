@@ -45,9 +45,9 @@
     '8503-1': { kind: 'mug', name: 'ספל פלא שחור סאטן', w: 190, h: 80, mh: 98, r: 40, top: 40, body: '#1C1C1E', inner: '#111', handle: '#1C1C1E', matte: true },
     '8510': { kind: 'mug', name: 'ספל עם כפית', w: 200, h: 95, mh: 98, r: 40, top: 40, spoon: '#2B5FD9', colors: { '8510-1': ['כחול', '#2B5FD9', { spoon: '#2B5FD9' }], '8510-2': ['תכלת', '#5BC0EB', { spoon: '#5BC0EB' }], '8510-3': ['אדום', '#E03131', { spoon: '#E03131' }], '8510-4': ['ורוד', '#F06595', { spoon: '#F06595' }] } },
     '8714-1': { kind: 'mug', name: 'האג מאג טרמי', w: 200, h: 90, mh: 120, r: 40, top: 43, metal: true, lid: 'clear', hr: .24 },
-    '8714-3': { kind: 'vessel', style: 'goblet', name: 'גביע יין נירוסטה', w: 200, h: 70, r: 30, top: 36, bh: 100, stem: 70, metal: true },
+    '8714-3': { kind: 'vessel', style: 'goblet', colors: { '8714-3': ['לבן', '#FDFDFB'], '8714-4': ['כסף', '#C9CDD3'] }, name: 'גביע יין נירוסטה', w: 200, h: 70, r: 30, top: 36, bh: 100, stem: 70, metal: true },
     '8715-1': { kind: 'vessel', style: 'mega', name: 'מגה מאג טרמי עם קשית', w: 220, h: 210, r: 42, top: 46, bh: 215, metal: true },
-    '8706-1': { kind: 'mug', name: 'ספל טרמי נירוסטה', w: 200, h: 90, mh: 164, r: 38, top: 42, metal: true, inner: '#D9DCDF', handle: '#1A1A1A', hr: .2, hy: 8 },
+    '8706-1': { kind: 'mug', name: 'ספל טרמי נירוסטה', colors: { '8706-1': ['לבן', '#FDFDFB'], '8706-2': ['כסף', '#C9CDD3', { body: '#C9CDD3' }] }, w: 200, h: 90, mh: 164, r: 38, top: 42, metal: true, inner: '#D9DCDF', handle: '#1A1A1A', hr: .2, hy: 8 },
     '8703-2': { kind: 'vessel', style: 'bottle', name: 'בקבוק אלומיניום 600 מ״ל', w: 200, h: 110, r: 36, bh: 170, neck: 14, metal: true },
     '8703-1': { kind: 'vessel', style: 'bottle-straw', name: 'בקבוק עם קשית', w: 200, h: 110, r: 36, bh: 165, neck: 22, metal: true },
     '8582': { kind: 'panel', name: 'אבן בזלת 12×22', w: 100, h: 200, bw: 120, bh: 220, t: 10, shape: 'stone', mat: 'stone', base: '#F4F4F2', stand: 'clear', gloss: .5 },
@@ -73,6 +73,33 @@
     // S-242: מעמד טלפון מעץ (לייזר + סובלימציה). המודל = js/models/phone-stand-3mm.glb (מקבצי הלייזר; לתצוגה בלבד, לא שרטוט ייצור).
     // החזית (PRINT_FRONT) ממופה לקנבס ההדפסה עם 30 מ"מ שוליים מכל צד — art(w+60, h+60). הרגל בצבע אחיד (opt.foot), הקנטים בגוון עץ.
     'wood-stand': { kind: 'stand', name: 'מעמד טלפון מעץ', w: 82.5, h: 174.6, bleed: 30, glb: 'models/phone-stand-3mm.glb' },
+    // S-247: שאר הקטלוג (6/12) — מודלים מהבונים הקיימים, מידות מ-SUB_ITEMS / קטלוג זיקית 2026
+    '8585': { kind: 'panel', name: 'אבן בזלת 30×20', w: 280, h: 180, bw: 300, bh: 200, t: 10, shape: 'stone', mat: 'stone', base: '#F4F4F2', stand: 'clear', gloss: .5 },
+    '8360-1': { kind: 'panel', name: 'תמונה מעץ עם רגל ניקל 15×10', w: 150, h: 100, t: 15, mat: 'wood', edge: '#C9A37A', stand: 'nickel', radius: .01 },
+    '6451': { kind: 'glass', name: 'זכוכית דקה 30×16 עם מעמד יהלום', w: 300, h: 160 },
+    '6443': { kind: 'glass', name: 'זכוכית 23×18 עם מסגרת מראה', w: 230, h: 180 },
+    '6422': { kind: 'panel', name: 'מגן קריסטל 10×15', w: 100, h: 150, bw: 110, bh: 160, t: 30, mat: 'crystal', radius: .02 },
+    '6101-R20': { kind: 'panel', name: 'עיגול מעץ מבריק 20', w: 198, h: 198, t: 6, shape: 'circle', mat: 'wood', edge: '#B98D5E', ribbon: '#C9A227', printClip: ellipsePts(99, 99, 96) },
+    '6115-1': { kind: 'panel', name: 'לוח עץ אינסטגרם — תמונה 15×15', w: 150, h: 150, t: 5, mat: 'wood', edge: '#C29467', radius: .01 },
+    '6115-2': { kind: 'panel', name: 'לוח עץ אינסטגרם — תמונה 15×15', w: 150, h: 150, t: 5, mat: 'wood', edge: '#C29467', radius: .01 },
+    '8310-4': { kind: 'panel', name: 'מפתח ברכה — עיגול 11', w: 110, h: 110, bw: 116, bh: 116, t: 5, shape: 'circle', mat: 'wood', edge: '#1E1E1E', back: '#1E1E1E', printClip: ellipsePts(55, 55, 72) },
+    '8310-3': { kind: 'panel', name: 'מפתח ברכה — עיגול 11', w: 110, h: 110, bw: 116, bh: 116, t: 5, shape: 'circle', mat: 'wood', edge: '#1E1E1E', back: '#1E1E1E', printClip: ellipsePts(55, 55, 72) },
+    '8201': { kind: 'panel', name: 'שלט עץ דק לדלת', w: 200, h: 110, t: 3, mat: 'wood', edge: '#C29467', radius: .12, hole: true },
+    '6111': { kind: 'panel', name: 'ספרה מעץ עם רגל ניקל', w: 210, h: 297, t: 15, mat: 'wood', edge: '#C9A37A', stand: 'nickel', radius: .01 },
+    '9613': { kind: 'panel', name: 'דיסק און קי מעץ', w: 36, h: 36, bw: 37, bh: 70, t: 10, mat: 'wood', edge: '#C89D6C', radius: .25, cy: -12, printClip: ellipsePts(18, 18, 48) },
+    '9609': { kind: 'panel', name: 'סוללת גיבוי עם תמונה', w: 60, h: 105, bw: 63, bh: 109, t: 20, mat: 'rubber', edge: '#1A1A1A', back: '#1A1A1A', radius: .14, gloss: .3 },
+    '9802-4': { kind: 'panel', name: 'מלבן שלג עם תמונה', w: 150, h: 100, bw: 160, bh: 110, t: 40, mat: 'crystal', radius: .03 },
+    '8193': { kind: 'panel', name: 'מעמד אקריל לתמונה', w: 150, h: 80, bw: 160, bh: 100, t: 6, mat: 'glass', radius: .02, stand: 'clear' },
+    '7175-11': { kind: 'pouch', name: 'ציפה לכרית כיסא 40×40', bw: 400, bh: 400, w: 400, h: 400, fabric: 'linen', base: '#EFE8DA' },
+    '7362-5': { kind: 'pouch', name: 'אריזת מתנה פשתן 10×15', bw: 100, bh: 150, w: 100, h: 150, fabric: 'linen', base: '#E6D9C2' },
+    '7363-5': { kind: 'pouch', name: 'אריזת מתנה פשתן 15×20', bw: 150, bh: 200, w: 150, h: 200, fabric: 'linen', base: '#E6D9C2' },
+    '7307-4': { kind: 'tote', name: 'תיק שרוכים בד 40×33', w: 330, h: 400, gusset: 0, handle: 'short' },
+    '7331': { kind: 'pouch', name: 'קלמר דו־צדדי בד', bw: 230, bh: 145, w: 200, h: 125, fabric: 'canvas', base: '#F4EFE4', two: true },
+    '8714-2': { kind: 'mug', name: 'האג מאג טרמי פנינה', w: 200, h: 90, mh: 120, r: 40, top: 43, metal: true, lid: 'clear', hr: .24, body: '#F4F1EC' },
+    // S-244: תיק גב לגן עם קלפה (זיקית 7309-1) — מידות מהקטלוג 24×36×10; לפי הצילום של הושעיה: תיק אדום, קלפה אדומה ועליה לוח לבן 19×23.5 להדפסה
+    '7309-1': { kind: 'backpack', name: 'תיק גב לגן עם קלפה', w: 190, h: 235, bw: 240, bh: 360, d: 100, ftop: 62, base: '#C62A24', colors: { '7309-r': ['אדום', '#C62A24'], '7309-1': ['ורוד', '#D9849A'], '7309-m': ['פוקסיה', '#D63384'], '7309-2': ['כחול כהה', '#3A3F55'], '7309-3': ['אפור', '#8A8D93'] } },
+    // S-244: קלמר 3 תאים (זיקית 7326-1) — לפי הצילום והקטלוג (21.5×14.5×7): גוף ירוק, קלפה שחורה ועליה לוח לבן 19.8×11.8, לולאת יד בצד
+    '7326-1': { kind: 'backpack', name: 'קלמר 3 תאים עם קלפה', w: 198, h: 118, bw: 215, bh: 145, d: 70, bv: 9, rr: 12, ftop: 20, fw: 211, base: '#6BD84A', flap: '#26282B', loop: true, colors: { '7326-5': ['ירוק', '#6BD84A'], '7326-1': ['כחול', '#2F6FD6'], '7326-2': ['ורוד', '#F06AA6'], '7326-3': ['אדום', '#D6332B'], '7326-6': ['ג׳ינס', '#5A7397'] } },
   };
   const SRC = (document.currentScript && document.currentScript.src) || W.location.href;
   const LEATHER = { white: ['לבן', '#F7F5F0'], pink: ['ורוד עתיק', '#D9A3A8'], turq: ['טורקיז', '#4FB3B0'], tan: ['חום בהיר', '#C49A6C'] };
@@ -118,6 +145,17 @@
     }
     x.putImageData(id, 0, 0);
     return (_weave[kind] = c);
+  }
+  /* S-248: סיבי עץ לקנטים ולגב של מוצרי עץ (במקום צבע אחיד ובהיר) */
+  const _wood = {};
+  function woodTex(col) {
+    if (_wood[col]) return _wood[col];
+    const c = cv(512, 512), x = c.getContext('2d'), TH = T(), b = new TH.Color(col);
+    x.fillStyle = col; x.fillRect(0, 0, 512, 512);
+    for (let y = 0; y < 512; y++) { const n = noise(3, y * .07) * .5 + noise(9, y * .45) * .25 + Math.sin(y * .23 + noise(1, y * .02) * 6) * .25; const k = .82 + n * .22;
+      x.fillStyle = `rgb(${Math.round(b.r * 255 * k)},${Math.round(b.g * 255 * k)},${Math.round(b.b * 255 * k)})`; x.fillRect(0, y, 512, 1); }
+    for (let i = 0; i < 40; i++) { const y = hash(i, 3) * 512; x.fillStyle = `rgba(70,40,15,${.08 + hash(i, 7) * .12})`; x.fillRect(0, y, 512, 1 + hash(i, 1) * 2); }
+    const t = tex(c); t.wrapS = t.wrapT = TH.RepeatWrapping; t.repeat.set(1, 3); return (_wood[col] = t);
   }
   function bumpTex(kind, repMm, w, h) { const t = new (T().CanvasTexture)(weave(kind)); t.wrapS = t.wrapT = T().RepeatWrapping; t.repeat.set(w / repMm, h / repMm); return t; }
   /* "צביעה" של ההדפסה על הבד: ההדפסה, מעליה האריג במצב multiply — כך התמונה נראית בתוך הבד ולא מודבקת עליו */
@@ -410,7 +448,7 @@
   }
 
   function buildOpener(it, art, opt) {
-    const TH = T(), G = new TH.Group(), col = (LEATHER[opt.leather] || LEATHER.white)[1];
+    const TH = T(), G = new TH.Group(), col = (opt.color && /-3$/.test(opt.color) ? LEATHER.turq : LEATHER[opt.leather] || LEATHER.white)[1]; // S-246: 8672-3/8671-3/8678-3 = טורקיז (קטלוג)
     const steel = new TH.MeshStandardMaterial({ color: 0xD4D6D9, metalness: 1, roughness: .22 });
     const leatherSide = new TH.MeshPhysicalMaterial({ color: col, roughness: .55, bumpMap: bumpTex('leather', 20, 100, 100), bumpScale: .5, clearcoat: .3 });
     const face = (pw, ph, P) => capFace(P, null, new TH.MeshPhysicalMaterial({ map: tex(faceCanvas(pw, ph, col, art(it.w, it.h, 'front'), it.w, it.h, 'leather', { weave: .18, pp: 16 })), roughness: .5, clearcoat: .35, bumpMap: bumpTex('leather', 20, pw, ph), bumpScale: .4 }), 0);
@@ -459,8 +497,8 @@
   function buildGlass(it, art) {
     const TH = T(), G = new TH.Group(), w = it.w, h = it.h, t = 4;
     const P = roundRectPts(w, h, 2, 2);
-    const glass = new TH.MeshPhysicalMaterial({ color: 0xBFE0D8, roughness: .04, metalness: 0, transparent: true, opacity: .5, clearcoat: 1, clearcoatRoughness: .02, reflectivity: .9 });
-    G.add(slab(P, t, glass, { bevel: 1.2 }));
+    const glass = new TH.MeshPhysicalMaterial({ color: 0x9FCFC4, roughness: .04, metalness: 0, transparent: true, opacity: .62, clearcoat: 1, clearcoatRoughness: .02, reflectivity: .9 });
+    const gs = slab(P, t, glass, { bevel: 1.2 }); gs.material = [new TH.MeshPhysicalMaterial({ color: 0xE8F4F0, roughness: .02, transparent: true, opacity: .18, clearcoat: 1, clearcoatRoughness: .02 }), new TH.MeshPhysicalMaterial({ color: 0x5FA594, roughness: .1, transparent: true, opacity: .9, clearcoat: 1 })]; G.add(gs); // S-248: קנט ירקרק כמו זכוכית אמיתית, החזית שקופה כמעט לגמרי
     const pr = faceCanvas(w, h, '#FFFFFF', art(w, h, 'front'), w, h, null, { pp: 8 });
     G.add(capFace(P, null, new TH.MeshStandardMaterial({ map: tex(pr), roughness: .35 }), -t / 2 + .3)); // ההדפסה על גב הזכוכית, נראית דרכה
     // מעמד יהלום: אבן שקופה משוננת עם חריץ
@@ -508,7 +546,7 @@
   function buildPanel(it, art) {
     const TH = T(), G = new TH.Group(), w = it.bw || it.w, h = it.bh || it.h, t = it.t || 6, mat = it.mat || 'wood';
     const P = it.shape === 'heart' ? heartPts(w, h) : it.shape === 'stone' ? stonePts(w, h) : it.shape === 'circle' ? ellipsePts(w / 2, h / 2, 96) : roundRectPts(w, h, Math.min(w, h) * (it.radius != null ? it.radius : .04), 8);
-    const base = it.base || '#FFFFFF', edge = it.edge || base;
+    const base = it.base || (mat === 'wood' ? '#F8F5EF' : '#FFFFFF'), edge = it.edge || base;
     const front = faceCanvas(w, h, base, art(it.w, it.h, 'front'), it.w, it.h, it.fabric || null, { pp: ppFor(w, h, 1600), cx: it.cx || 0, cy: it.cy || 0, clip: it.printClip === 'heart' ? heartPts(it.w, it.h) : (it.printClip || null), after: it.after ? x => it.after(x, w, h) : null });
     const gloss = it.gloss == null ? .25 : it.gloss;
     if (mat === 'glass' || mat === 'crystal') {
@@ -516,11 +554,11 @@
       G.add(slab(P, t, glass, { bevel: mat === 'crystal' ? 3 : 1.2 }));
       G.add(capFace(P, null, new TH.MeshStandardMaterial({ map: tex(front), roughness: .35 }), mat === 'crystal' ? -t / 2 + 2 : -t / 2 + .3)); // ההדפסה מאחור, נראית דרך הזכוכית
     } else {
-      const side = PHYS(TH, mat === 'stone' ? { color: 0x15161A, roughness: .95, flatShading: true } : mat === 'leather' ? { color: edge, roughness: .75, bumpMap: bumpTex('leather', 8, w, h), bumpScale: .4 } : mat === 'rubber' ? { color: edge, roughness: .95 } : { color: edge, roughness: .6 });
+      const side = PHYS(TH, mat === 'stone' ? { color: 0x15161A, roughness: .95, flatShading: true } : mat === 'leather' ? { color: edge, roughness: .75, bumpMap: bumpTex('leather', 8, w, h), bumpScale: .4 } : mat === 'rubber' ? { color: edge, roughness: .95 } : mat === 'wood' ? { color: 0xffffff, map: woodTex(edge), roughness: .7 } : { color: edge, roughness: .6 });
       const bv = mat === 'stone' ? 2.5 : it.bevel || 0; G.add(slab(P, t, side, { bevel: bv }));
       const faceMat = mat === 'leather' ? PHYS(TH, { map: tex(front), roughness: .55, bumpMap: bumpTex('leather', 8, w, h), bumpScale: .25 }) : mat === 'fabric' ? PHYS(TH, { map: tex(front), roughness: .95, bumpMap: bumpTex(it.fabric || 'canvas', 5, w, h), bumpScale: .35 }) : PHYS(TH, { map: tex(front), roughness: gloss, clearcoat: mat === 'wood' ? .9 : 0, clearcoatRoughness: .15 });
       G.add(capFace(mat === 'stone' ? P.map(([x, y]) => [x * .93, y * .93]) : P, null, faceMat, t / 2 + bv + .05));   // באבן: הפן הלבן קטן מהאבן, השוליים השבורים נשארים שחורים
-      G.add(capFace(P, null, PHYS(TH, { color: it.back || edge, roughness: .8 }), -t / 2 - bv - .05, true));
+      G.add(capFace(P, null, mat === 'wood' && !it.back ? PHYS(TH, { color: 0xffffff, map: woodTex(edge), roughness: .75 }) : PHYS(TH, { color: it.back || edge, roughness: .8 }), -t / 2 - bv - .05, true));
     }
     if (it.stand === 'nickel') nickelFoot(TH, G, w, h, t);
     if (it.stand === 'easel') easel(TH, G, w, h, t, edge);
@@ -541,9 +579,10 @@
     const m = PHYS(TH, Object.assign({ map: tex(c), roughness: .22, metalness: o.metal || 0, clearcoat: .9, clearcoatRoughness: .12 }, o.matOpt || {}));
     return new TH.Mesh(new TH.CylinderGeometry(top, r, hh, 96, 1, true), m);
   }
-  function buildVessel(it, art) {
-    const TH = T(), G = new TH.Group(), white = PHYS(TH, { color: 0xFDFDFB, roughness: .22, metalness: it.metal ? .3 : 0, clearcoat: .9, clearcoatRoughness: .12 }), dark = PHYS(TH, { color: 0x1F2124, roughness: .5 }), steel = PHYS(TH, { color: 0xC9CDD3, roughness: .25, metalness: .9 });
-    const body = printedBody(TH, it, art, { r: it.r, top: it.top || it.r, h: it.bh, metal: it.metal ? .3 : 0 }); G.add(body);
+  function buildVessel(it, art, opt) {
+    const vc = it.colors && opt && opt.color && it.colors[opt.color] ? it.colors[opt.color][1] : '#FDFDFB'; // S-246: לבן / כסף לפי המק"ט
+    const TH = T(), G = new TH.Group(), white = PHYS(TH, { color: vc, roughness: .22, metalness: it.metal ? .3 : 0, clearcoat: .9, clearcoatRoughness: .12 }), dark = PHYS(TH, { color: 0x1F2124, roughness: .5 }), steel = PHYS(TH, { color: 0xC9CDD3, roughness: .25, metalness: .9 });
+    const body = printedBody(TH, it, art, { r: it.r, top: it.top || it.r, h: it.bh, metal: it.metal ? .3 : 0, color: vc }); G.add(body);
     const bot = new TH.Mesh(new TH.CircleGeometry(it.r, 64), white); bot.rotation.x = PI / 2; bot.position.y = -it.bh / 2; G.add(bot);
     const topY = it.bh / 2;
     if (it.style === 'bottle' || it.style === 'bottle-straw') {
@@ -677,7 +716,59 @@
     return { group: G, spin: 'sway', tilt: 0 };
   }
 
-  const BUILD = { stand: buildStand, pouch: buildPouch, tote: buildTote, diecut: buildDiecut, mitt: buildMitt, mat: buildFlat, coaster: buildFlat, mug: buildMug, opener: buildOpener, shade: buildShade, glass: buildGlass, photo: buildPhoto, panel: buildPanel, vessel: buildVessel, tin: buildTin, cuff: buildCuff, brush: buildBrush, apron: buildApron, doormat: buildDoormat };
+  /* ───────── S-244: תיק גב לגן — גוף מרופד, קלפה מלמעלה עם לוח לבן להדפסה, ידית, כתפיות וכיסי רשת בצדדים ───────── */
+  function buildBackpack(it, art, opt) {
+    const TH = T(), G = new TH.Group(), W0 = it.bw, H0 = it.bh, D = it.d, bv = it.bv || 14, rr = it.rr || 34, base = (it.colors && opt.color && it.colors[opt.color]) ? it.colors[opt.color][1] : it.base;
+    const red = new TH.Color(base), dark = red.clone().multiplyScalar(.78);
+    const plain = faceCanvas(W0, H0, base, null, 1, 1, 'canvas', { pp: 3, weave: .45 }), bodyMap = tex(plain);
+    const body = PHYS(TH, { map: bodyMap, roughness: .82, bumpMap: bumpTex('canvas', 4, W0, H0), bumpScale: .45, sheen: new TH.Color(.25, .2, .2) });
+    G.add(slab(roundRectPts(W0 - 2 * bv, H0 - 2 * bv, rr, 10), D - 2 * bv, body, { bevel: bv }));
+    // פספול לבן בתפר העליון (כמו בצילום)
+    const pipe = PHYS(TH, { color: 0xF2F0EC, roughness: .8 });
+    [D / 2 - bv, -D / 2 + bv].forEach(z => G.add(tube(resample(roundRectPts(W0 + 1, H0 + 1, rr + bv, 10), 160).filter(([, y]) => y < -H0 * .2), 1.4, pipe, false, z)));
+    // הקלפה: יורדת מלמעלה על החזית. רוחב כמעט כל התיק; הלוח הלבן בגודל ההדפסה בתחתית הקלפה
+    const fl = it.flap || base, fw = it.fw || W0 - 16, fh = it.h + (it.ftop || 42), wy = fh - it.h - 6, wx = (fw - it.w) / 2;
+    const pr = art(it.w, it.h, 'front');
+    const fc = faceCanvas(fw, fh, fl, null, 1, 1, 'canvas', { pp: ppFor(fw, fh, 1600), weave: .4, after: x => {
+      x.save(); x.beginPath(); x.roundRect ? x.roundRect(wx, wy, it.w, it.h, 9) : x.rect(wx, wy, it.w, it.h); x.clip();
+      x.fillStyle = '#FBFBF9'; x.fillRect(wx, wy, it.w, it.h); if (pr) x.drawImage(pr, wx, wy, it.w, it.h); x.restore();
+      x.strokeStyle = 'rgba(255,255,255,.9)'; x.lineWidth = .7; x.setLineDash([2.6, 1.8]);
+      x.beginPath(); x.roundRect ? x.roundRect(wx + 3, wy + 3, it.w - 6, it.h - 6, 7) : x.rect(wx + 3, wy + 3, it.w - 6, it.h - 6); x.stroke();
+      x.strokeStyle = 'rgba(0,0,0,.22)'; x.setLineDash([]); x.lineWidth = 1.2; x.beginPath(); x.roundRect ? x.roundRect(wx, wy, it.w, it.h, 9) : x.rect(wx, wy, it.w, it.h); x.stroke();
+    } });
+    const flapG = new TH.PlaneGeometry(fw, fh, 50, 50), A = flapG.attributes.position;
+    for (let i = 0; i < A.count; i++) { const X = A.getX(i), Y = A.getY(i), u = X / (fw / 2), v = (fh / 2 - Y) / fh; A.setZ(i, 5 * (1 - u * u) * Math.sin(PI * Math.min(1, v * .9 + .1)) + .6 * noise(X * .03, Y * .03)); }
+    flapG.computeVertexNormals();
+    const flapM = PHYS(TH, { map: tex(fc), roughness: .8, bumpMap: bumpTex('canvas', 4, fw, fh), bumpScale: .3, side: TH.DoubleSide });
+    const flap = new TH.Mesh(flapG, flapM); flap.position.set(0, H0 / 2 - 6 - fh / 2, D / 2 + 2.5); G.add(flap);
+    // קיפול הקלפה מעל השפה העליונה
+    const fold = new TH.Mesh(new TH.CylinderGeometry(9, 9, fw, 24, 1, true, 0, PI / 2), PHYS(TH, { color: fl, roughness: .82, side: TH.DoubleSide }));
+    fold.rotation.z = PI / 2; fold.position.set(0, H0 / 2 - 6, D / 2 - 6.5); G.add(fold);
+    // עובי הקלפה — שפה כהה מתחת
+    const lip = new TH.Mesh(new TH.BoxGeometry(fw, 2.5, 3), PHYS(TH, { color: new TH.Color(fl).multiplyScalar(.78), roughness: .85 })); lip.position.set(0, H0 / 2 - 6 - fh, D / 2 + 1.5); G.add(lip);
+    const strapM = new TH.MeshStandardMaterial({ color: it.loop ? red : dark, roughness: 1, side: TH.DoubleSide, bumpMap: bumpTex('canvas', 3, 30, 400), bumpScale: .3 });
+    if (it.loop) { // לולאת יד בצד (קלמר)
+      const lp = new TH.CatmullRomCurve3([new TH.Vector3(-W0 / 2 + 8, H0 / 2 - 4, 6), new TH.Vector3(-W0 / 2 - 4, H0 / 2 + 40, 4), new TH.Vector3(-W0 / 2 - 14, H0 / 2 + 70, 0), new TH.Vector3(-W0 / 2 - 22, H0 / 2 + 40, -4), new TH.Vector3(-W0 / 2 - 2, H0 / 2 - 4, -6)]);
+      G.add(new TH.Mesh(ribbon(lp, 14, 50), strapM));
+      return { group: G, spin: 'full' };
+    }
+    // ידית עליונה
+    const hp = []; for (let i = 0; i <= 24; i++) { const a = i / 24 * PI; hp.push(new TH.Vector3(-34 * Math.cos(a), H0 / 2 + 46 * Math.sin(a) - 2, -D * .22)); }
+    const handle = new TH.Mesh(ribbon(new TH.CatmullRomCurve3(hp), 22, 60), strapM); handle.rotation.x = -.1; G.add(handle);
+    // כתפיות בגב
+    [-1, 1].forEach(s => {
+      const c = new TH.CatmullRomCurve3([new TH.Vector3(s * 30, H0 / 2 - 22, -D / 2 - 2), new TH.Vector3(s * 40, H0 * .2, -D / 2 - 26), new TH.Vector3(s * 52, -H0 * .15, -D / 2 - 30), new TH.Vector3(s * 78, -H0 / 2 + 30, -D / 2 - 6)]);
+      const m = new TH.Mesh(ribbon(c, 40, 60), strapM); G.add(m);
+      const buckle = new TH.Mesh(new TH.BoxGeometry(26, 14, 4), PHYS(TH, { color: dark, roughness: .5 })); buckle.position.set(s * 76, -H0 / 2 + 34, -D / 2 - 7); G.add(buckle);
+    });
+    // כיסי רשת בצדדים
+    const mesh = faceCanvas(D * .8, H0 * .38, base, null, 1, 1, 'mesh', { pp: 6, weave: .8 });
+    [-1, 1].forEach(s => { const g = new TH.CylinderGeometry(D * .42, D * .38, H0 * .38, 24, 1, true, 0, PI); const m = new TH.Mesh(g, PHYS(TH, { map: tex(mesh), roughness: .9, side: TH.DoubleSide, color: 0xE8D8D8 }));
+      m.scale.set(.32, 1, 1); m.rotation.y = s > 0 ? 0 : PI; m.position.set(s * (W0 / 2 - 2), -H0 * .22, 0); G.add(m); });
+    return { group: G, spin: 'full' };
+  }
+
+  const BUILD = { backpack: buildBackpack, stand: buildStand, pouch: buildPouch, tote: buildTote, diecut: buildDiecut, mitt: buildMitt, mat: buildFlat, coaster: buildFlat, mug: buildMug, opener: buildOpener, shade: buildShade, glass: buildGlass, photo: buildPhoto, panel: buildPanel, vessel: buildVessel, tin: buildTin, cuff: buildCuff, brush: buildBrush, apron: buildApron, doormat: buildDoormat };
 
   function build(id, art, opt = {}) {
     const it = ITEMS[id]; if (!it) throw new Error('subl-3d: unknown ' + id);

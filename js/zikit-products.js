@@ -8,6 +8,10 @@
   'use strict';
   var SB_URL = 'https://sccivxenkyzxolpraexf.supabase.co', SB_KEY = 'sb_publishable_Ctloh48bIY2Lxm_YmTiSGA_1ADr5FDz';
   var IMG = '../images/games/zikit/';
+  /* W-88 (משימה 07): תמונות כרטיס חדשות לפי קטלוג זיקית (הדמיות, לא צילומי ספק) — ברשת בלבד. החלון (הדמיית ההדפסה) נשאר עם IMG,
+   * כי מפות ההדפסה מכוילות לתמונה הישנה. z-8360-1 עלה לתיקייה אבל לא מוצג — ממתין לאישור כיוון 15×10 ומיקום הרגל. */
+  var CARD_IMG = '../images/games/zikit-cards/', CARD = { 'z-6443': 1, 'glass': 1, 'z-6451': 1, 'board': 1, 'z-6115-1': 1, 'tin': 1, 'clock': 1 };
+  function cardSrc(k) { return (CARD[k] ? CARD_IMG : IMG) + k + '.webp'; }
   var P = window.PRINTFIT.P, render = window.PRINTFIT.render;
   // תמונות הדגמה אמיתיות מ-ChatGPT (עם הדפסה מלאה) — רק למוצרים שההדפסה עוטפת אותם באמת
   var PRINT_PHOTO = { 'enamel': 1, 'mug-neon': 1, 'mug-magic': 1, 'hugmug': 1, 'wine': 1, 'megamug': 1, 'thermo': 1, 'bottle': 1, 'bottle-straw': 1 };
@@ -94,7 +98,7 @@
   /* ── רשת המוצרים מתחת לבמה ── */
   function grid(el) {
     var ks = keys();
-    el.innerHTML = ks.map(function (k) { return '<button type="button" class="zk-card" data-key="' + k + '"><img src="' + IMG + k + '.webp" alt="" loading="lazy" width="300" height="300"><span class="zk-cn">' + P[k].name + '</span><span class="zk-cp" data-pk="' + k + '"></span></button>'; }).join('');
+    el.innerHTML = ks.map(function (k) { return '<button type="button" class="zk-card" data-key="' + k + '"><img' + (CARD[k] ? ' class="zk-photo"' : '') + ' src="' + cardSrc(k) + '" alt="" loading="lazy" width="300" height="300">' + (CARD[k] ? '<span class="zk-demo">הדמיה</span>' : '') + '<span class="zk-cn">' + P[k].name + '</span><span class="zk-cp" data-pk="' + k + '"></span></button>'; }).join('');
     el.addEventListener('click', function (e) { var b = e.target.closest('[data-key]'); if (b) open(b.dataset.key); });
     var fill = function () { el.querySelectorAll('[data-pk]').forEach(function (s) { var v = price(s.dataset.pk); if (v) s.innerHTML = priceHTML(v); else s.textContent = ''; }); };
     pricesReady.then(fill);

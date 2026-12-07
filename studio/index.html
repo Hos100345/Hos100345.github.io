@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="../js/i18n.js?v=6" data-dicts="site,store,studio"></script>
+<script src="../js/i18n.js?v=10" data-dicts="site,store,studio"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>סטודיו משחקים ומדבקות מהתמונות שלכם — זיכרון, רביעיות, דומינו, פאזל | הושעיה</title>
 <meta name="description" content="מעצבים בעצמכם משחקים מודפסים מהתמונות שלכם: משחק זיכרון, רביעיות, דומינו, קלפים, פאזל וקוביות, ומדבקות שם. מורידים להדפסה או מזמינים מודפס וחתוך.">
@@ -25,7 +25,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="../js/mikdash-library.js?v=6"></script>
-<script src="snakes.js?v=7"></script>
+<script src="snakes.js?v=8"></script>
 <script src="../js/studio-tour.js?v=3" defer></script>
 <style>
 :root{
@@ -46,12 +46,14 @@ header.top{background:var(--navy);color:#fff;padding:10px 14px 0;position:relati
 .brand h1{font-family:var(--display);font-weight:400;font-size:1.35rem;margin:0;letter-spacing:.2px}
 .brand h1 b{color:var(--gold);font-weight:400}
 .brand .ver{font-size:.75rem;color:#AFC0DA}
+.adm-top{border:2px solid #FCD34D;background:#FEF3C7;color:#7C2D12;border-radius:999px;padding:.3rem .8rem;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;min-height:36px;margin-inline-start:8px}.adm-top[hidden]{display:none}
 .lang-top{color:#fff;margin-inline-start:.4rem;display:inline-flex}.lang-top .itz-lang{background:#0A2A5C;border-color:rgba(255,255,255,.4)}
 .share-top{margin-inline-start:auto;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:999px;padding:.3rem .8rem;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;min-height:36px}
 nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
 nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs button{flex:0 0 auto;border:0;background:transparent;color:#C9D5E8;padding:10px 14px 11px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:500;font-size:.95rem}
 nav.tabs button[aria-selected="true"],nav.tabs button[aria-current="page"]{background:var(--panel);color:var(--navy);font-weight:700}
+nav.tabs a.tab-lib{flex:0 0 auto;color:#C9D5E8;padding:10px 14px 11px;text-decoration:none;font-weight:500;font-size:.95rem;white-space:nowrap}nav.tabs a.tab-lib:hover{color:#fff}nav.tabs a.tab-lib:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 nav.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 body.focus-min header.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px}
 body.focus-min .brand{display:contents}body.focus-min .brand h1,body.focus-min .ver{display:none}
@@ -269,10 +271,32 @@ body:has(.fmodal:not([hidden])) .st-tab{display:none}
 .price s.was,.saleline s.was{color:#6B7280;font-weight:400;margin-inline-end:6px}.price .off{color:#15803D}
 .stgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0}.sttile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-weight:700;cursor:pointer;min-height:44px}.sttile img{display:block;width:100%;height:auto;aspect-ratio:150/317;max-height:150px;object-fit:contain;border-radius:6px;background:#f8f4eb}.sttile[aria-pressed=true]{border:3px solid #236951;background:#e8f2e9}.stname{display:flex;flex-direction:column;gap:4px;font-weight:700;margin:6px 0}.stname input{font:inherit;font-weight:400;padding:10px;border:1.5px solid var(--line);border-radius:10px;min-height:44px}
 .stbg{grid-template-columns:repeat(4,minmax(0,1fr))}.stbg .sttile img{aspect-ratio:150/230;object-fit:cover}.stbg .sttile span:last-child{font-size:11px;line-height:1.2}.stnone{display:flex;align-items:center;justify-content:center;aspect-ratio:150/230;background:#F4F6F8;border-radius:6px;font-weight:700}
+@media(max-width:899px){ /* בקשת הושעיה 6/12: במעמד בטלפון — בלי גלילה בכלל. התלת־ממד כבר ליד העורך, אז בלי פס התצוגות; בלי הסברים ארוכים; כרטיס הכיתוב בשתי עמודות */
+ body.wz.stnd .pagebar{display:none}
+ body.wz.stnd .controls .sec .body>div>label.hint,body.wz.stnd .controls .sec .body>div>p.hint,body.wz.stnd .controls .sec .body>p.hint{display:none}
+ body.wz.stnd .shbig{min-height:46px;margin:2px 0}
+ .strow{display:flex;gap:6px}.strow>.btn{flex:1;min-width:0;font-size:.85rem;padding:6px 4px;margin:0}
+ body.wz.stnd .mgmore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}
+ body.wz.stnd .mgmore>.row:has(.fontbtn),body.wz.stnd .mgmore>.inline{grid-column:1/-1}
+ body.wz.stnd .mgmore .fname,body.wz.stnd .mgmore>.seg{display:none}
+ body.wz.stnd .mgmore .btn,body.wz.stnd .mgmore .fontbtn{min-height:40px;margin:0}
+ body.wz.stnd .mgmore>.inline{display:flex;gap:6px}body.wz.stnd .mgmore>.inline>.btn{flex:1}
+ body.wz.stnd .mgmore>.row:has(.fontbtn){order:2}body.wz.stnd .mgmore>.inline{order:3}
+ body.wz.stnd .mgmore .fontbtn{min-height:42px;max-height:46px;overflow:hidden}
+ body.wz.stnd .mgmore .btn{font-size:.85rem;padding:4px 6px;min-width:0}body.wz.stnd .mgmore>*{min-width:0}body.wz.stnd .mgmore .row{gap:4px;grid-template-columns:auto minmax(0,1fr)}body.wz.stnd .mgmore .row>*{min-width:0}
+ body.wz.stnd .mgtext{padding:.35rem .5rem;margin:.25rem 0}
+ body.wz.stnd .mgmore input[type=color]{width:100%;max-width:100%;min-width:0}body.wz.stnd .mgmore{gap:4px}
+ body.wz.stnd .controls{padding-bottom:60px}
+ body.wz.stnd .controls .sec .body>.btn.ghost{min-height:40px;margin:2px 0}
+}
+@media(max-width:899px) and (max-height:720px){body.wz.stnd.stnd .preview{flex-basis:38%}}
+@media(max-width:899px) and (max-height:700px){body.wz.stnd.stnd .preview{flex-basis:33%}}
+.stadm{margin-top:10px;padding:8px;border:1.5px dashed #B45309;border-radius:12px;background:#FFFBEB;display:flex;flex-direction:column;gap:6px}.stmini{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0}.stmini .sttile{padding:2px;min-height:0}.stmini .sttile img{max-height:46px}.stmini .sttile span{font-size:11px;line-height:1}.stadm .inline{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.stadm .btn{min-height:40px;padding:6px 10px;font-size:.9rem}.stcopies input{width:4em;font:inherit;padding:4px;margin-inline-start:4px}
 .stsel{display:flex;align-items:center;gap:8px;font-weight:700;margin:8px 0 2px}.stsw{width:22px;height:22px;border-radius:50%;border:1px solid #0004;display:inline-block;flex:none} /* S-242 */
 .subvars{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}.subvars button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--c);cursor:pointer;box-shadow:inset 0 0 0 2px #fff}.subvars button[aria-pressed="true"]{border-color:var(--navy);box-shadow:inset 0 0 0 2px #fff,0 0 0 2px var(--navy)}
 .sublist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:8px 0}.sublist button{text-align:start;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px;font:inherit;cursor:pointer;min-height:56px}.sublist button[aria-pressed=true]{border-color:var(--gold);background:var(--c-accent-soft)}.sublist b{display:block;font-size:.88rem}.sublist small{display:block;color:#4B5563;font-size:.75rem;margin-top:2px}
 .subinfo{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:8px 12px;font-size:.88rem}.subinfo p{margin:3px 0}
+.shtools .shdel{grid-column:1/-1;color:#B42318}.seg .shdel{color:#B42318}
 .shtools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.shtools button{min-height:56px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:1rem;cursor:pointer}
 .shpad{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0}.shpad button{min-height:48px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:1.15rem;cursor:pointer}.shpad button:disabled{opacity:.4}
 .swatches{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.swatches button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);cursor:pointer}.swatches button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:2px}.swmore{display:inline-flex;align-items:center;gap:4px;font-size:1.3rem}.swmore input{width:40px;height:40px;padding:0;border:none}
@@ -520,7 +544,12 @@ body.focus-min .cart-top{gap:5px;padding:.4rem .8rem}body.focus-min .cart-top[hi
 .ocard-chk{display:grid;gap:4px;font-size:.75rem;border-inline-start:1px solid var(--line);padding-inline-start:6px}.ocard-chk label{display:flex;gap:4px;align-items:center;white-space:nowrap;min-height:28px;cursor:pointer}
 .pvmodal .fsheet{max-width:900px;max-height:94vh}.pvmodal .obody{overflow-x:hidden}.pvbox{display:grid;gap:8px;min-width:0}.pvfig{margin:0;display:grid;gap:4px}
 .pvpage,.pvimg{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;box-shadow:0 2px 8px rgba(20,41,77,.12)}
-.pjrow .pjeye{min-width:40px}.pjform{border:1px dashed var(--line);border-radius:10px;padding:8px;margin:6px 0 10px}.pjform>summary{cursor:pointer;font-weight:700;color:var(--navy)}.pjform[open]{display:grid;gap:8px}.pjform select{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:6px}
+.pjrow .pjeye{min-width:40px}.pjrow.held{background:#FFF8E6}.pjtip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#FFF8E6;border:1px solid #F2D58A;border-radius:10px;padding:8px 10px;margin:6px 0}
+.sublpaper{display:grid;gap:6px;margin:6px 0}.sublpaper input[type=number]{min-height:40px}.polinfo{background:#F4F7FB;border-radius:10px;padding:6px 10px;margin:6px 0}.polinfo p{margin:2px 0}.pjpaper{border:1px solid var(--line);border-radius:10px;padding:8px;margin:0 0 8px}.pjsum{font-size:1.05rem;margin:0 0 6px}.pjsave{color:#15803D;font-weight:700}.pjmat{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.pjmat h3{margin:0 0 6px;font-size:1rem}
+.pjgrid{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}.pjroll{border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.15);background:#fff;max-width:100%}.pjlist{flex:1;min-width:230px;display:grid;gap:6px}
+.pjitem{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px}.pjitem.off{opacity:.6;border-style:dashed}.pjinfo{display:grid;flex:1;min-width:0}.pjinfo b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pjseg button{min-height:40px;font-size:.85rem}.pjthumb{border:1px solid #E2E8F0;border-radius:4px;flex:none}.pjcnt{display:flex;gap:4px;align-items:center}.pjcnt .btn{min-width:40px;min-height:40px;padding:0}.pjacts{position:sticky;bottom:0;background:#fff;padding:8px 0;margin-top:8px}
+@media (max-width:600px){.pjacts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pjacts .btn{font-size:.85rem;padding:8px 6px}.pjacts .btn.gold{grid-column:1/-1}.pjroll{max-height:42vh;width:auto!important}}.pjform{border:1px dashed var(--line);border-radius:10px;padding:8px;margin:6px 0 10px}.pjform>summary{cursor:pointer;font-weight:700;color:var(--navy)}.pjform[open]{display:grid;gap:8px}.pjform select{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:6px}
 .ocart{border:2px solid var(--c-primary);border-radius:14px;padding:8px;margin:8px 0;display:grid;gap:6px}.ocart-h{font-weight:800;color:var(--navy)}
 .pzpcs button{display:flex;flex-direction:column;align-items:center;line-height:1.15}.pzpcs button small{font-size:.66rem;font-weight:500;opacity:.8}
 /* S-220: חצי גלילה לסרגלים אופקיים במחשב (עכבר לא גולל הצידה) */
@@ -534,7 +563,7 @@ body.focus-min .cart-top{gap:5px;padding:.4rem .8rem}body.focus-min .cart-top[hi
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>סטודיו <b>הדפסה וחיתוך</b></h1><span class="ver" id="ver"></span><button type="button" class="share-top" data-share data-share-keep="p,item,what" data-share-text="סטודיו משחקים ומדבקות מהתמונות שלכם ✂️">📤 שלחו לחבר</button><span class="lang-top" data-lang-picker></span><button type="button" class="cart-top" id="cartTop" hidden aria-label="הסל">🛒<span class="cart-n" aria-hidden="true">0</span></button></div>
+  <div class="brand"><h1>סטודיו <b>הדפסה וחיתוך</b></h1><span class="ver" id="ver"></span><button type="button" class="adm-top" id="admTop" hidden>🔑 כניסה למנהל</button><button type="button" class="share-top" data-share data-share-keep="p,item,what" data-share-text="סטודיו משחקים ומדבקות מהתמונות שלכם ✂️">📤 שלחו לחבר</button><span class="lang-top" data-lang-picker></span><button type="button" class="cart-top" id="cartTop" hidden aria-label="הסל">🛒<span class="cart-n" aria-hidden="true">0</span></button></div>
   <nav class="tabs" role="tablist" id="tabs"></nav>
 </header>
 <main>
@@ -577,7 +606,7 @@ body.focus-min .cart-top{gap:5px;padding:.4rem .8rem}body.focus-min .cart-top[hi
 <script>
 const NETS={"d4":{"faces":4,"sides":3,"pos":[[[1.2247,0.9659],[0.2588,1.2247],[0.5176,0.2588]],[[0,2.1907],[0.2588,1.2247],[0.9659,1.9319]],[[0.9659,1.9319],[0.2588,1.2247],[1.2247,0.9659]],[[1.2247,0.9659],[0.5176,0.2588],[1.4836,0]]],"tabs":[{"e":[[0.2588,1.2247],[0.5176,0.2588]],"f":0,"d":0.28,"t":0.25},{"e":[[0.9659,1.9319],[0,2.1907]],"f":1,"d":0.28,"t":0.25},{"e":[[1.2247,0.9659],[0.9659,1.9319]],"f":2,"d":0.28,"t":0.25}],"cuts":[[[0,2.1907],[0.2588,1.2247]],[[0.5176,0.2588],[1.4836,0]],[[1.4836,0],[1.2247,0.9659]]],"folds":[[[1.2247,0.9659],[0.2588,1.2247]],[[0.5176,0.2588],[1.2247,0.9659]],[[0.2588,1.2247],[0.9659,1.9319]]],"w":1.4836,"h":2.3964,"opp":[-1,-1,-1,-1],"maxEdge":104.3},"d6":{"faces":6,"sides":4,"pos":[[[1.1953,4.1008],[0.2557,3.7588],[0.5977,2.8191],[1.5374,3.1611]],[[0,1.5374],[0.342,0.5977],[1.2817,0.9397],[0.9397,1.8794]],[[1.2817,0.9397],[1.6237,0],[2.5634,0.342],[2.2214,1.2817]],[[1.5374,3.1611],[0.5977,2.8191],[0.9397,1.8794],[1.8794,2.2214]],[[2.8191,2.5634],[2.4771,3.5031],[1.5374,3.1611],[1.8794,2.2214]],[[0.9397,1.8794],[1.2817,0.9397],[2.2214,1.2817],[1.8794,2.2214]]],"tabs":[{"e":[[1.1953,4.1008],[0.2557,3.7588]],"f":0,"d":0.28,"t":0.25},{"e":[[0.2557,3.7588],[0.5977,2.8191]],"f":0,"d":0.28,"t":0.25},{"e":[[1.5374,3.1611],[1.1953,4.1008]],"f":0,"d":0.28,"t":0.25},{"e":[[0.342,0.5977],[1.2817,0.9397]],"f":1,"d":0.28,"t":0.25},{"e":[[0.9397,1.8794],[0,1.5374]],"f":1,"d":0.28,"t":0.25},{"e":[[2.5634,0.342],[2.2214,1.2817]],"f":2,"d":0.28,"t":0.25},{"e":[[1.8794,2.2214],[2.8191,2.5634]],"f":4,"d":0.28,"t":0.25}],"cuts":[[[1.6237,0],[2.5634,0.342]],[[0,1.5374],[0.342,0.5977]],[[2.4771,3.5031],[1.5374,3.1611]],[[1.2817,0.9397],[1.6237,0]],[[0.5977,2.8191],[0.9397,1.8794]],[[2.8191,2.5634],[2.4771,3.5031]],[[2.2214,1.2817],[1.8794,2.2214]]],"folds":[[[0.5977,2.8191],[1.5374,3.1611]],[[1.2817,0.9397],[0.9397,1.8794]],[[2.2214,1.2817],[1.2817,0.9397]],[[0.9397,1.8794],[1.8794,2.2214]],[[1.8794,2.2214],[1.5374,3.1611]]],"w":2.8191,"h":4.2784,"opp":[5,4,3,2,1,0],"maxEdge":58.4},"d8":{"faces":8,"sides":3,"pos":[[[0.684,1.172],[1.3268,1.9381],[0.342,2.1117]],[[0.342,2.1117],[1.3268,1.9381],[0.9848,2.8778]],[[1.6688,0.9984],[1.3268,1.9381],[0.684,1.172]],[[0.9848,2.8778],[1.3268,1.9381],[1.9696,2.7041]],[[0.0413,0.406],[1.0261,0.2323],[0.684,1.172]],[[0.9848,2.8778],[0,3.0514],[0.342,2.1117]],[[0.684,1.172],[1.0261,0.2323],[1.6688,0.9984]],[[1.6688,0.9984],[1.0261,0.2323],[2.0109,0.0587]]],"tabs":[{"e":[[0.342,2.1117],[0.684,1.172]],"f":0,"d":0.28,"t":0.25},{"e":[[1.6688,0.9984],[1.3268,1.9381]],"f":2,"d":0.28,"t":0.25},{"e":[[1.9696,2.7041],[0.9848,2.8778]],"f":3,"d":0.28,"t":0.25},{"e":[[0.0413,0.406],[1.0261,0.2323]],"f":4,"d":0.28,"t":0.25},{"e":[[0.9848,2.8778],[0,3.0514]],"f":5,"d":0.28,"t":0.25}],"cuts":[[[0.684,1.172],[0.0413,0.406]],[[1.3268,1.9381],[1.9696,2.7041]],[[2.0109,0.0587],[1.6688,0.9984]],[[0,3.0514],[0.342,2.1117]],[[1.0261,0.2323],[2.0109,0.0587]]],"folds":[[[0.684,1.172],[1.3268,1.9381]],[[1.3268,1.9381],[0.342,2.1117]],[[1.3268,1.9381],[0.9848,2.8778]],[[0.9848,2.8778],[0.342,2.1117]],[[0.684,1.172],[1.6688,0.9984]],[[1.0261,0.2323],[0.684,1.172]],[[1.0261,0.2323],[1.6688,0.9984]]],"w":2.0109,"h":3.2837,"opp":[7,6,5,4,3,2,1,0],"maxEdge":76.1},"d12":{"faces":12,"sides":5,"pos":[[[2.9967,3.8222],[3.0491,4.8209],[2.1155,5.1792],[1.4862,4.4021],[2.0308,3.5634]],[[3.1337,6.4367],[2.1678,6.1778],[2.1155,5.1792],[3.0491,4.8209],[3.6784,5.598]],[[0.5526,4.7604],[1.4862,4.4021],[2.1155,5.1792],[1.5708,6.0179],[0.6049,5.7591]],[[3.5414,2.9836],[2.9967,3.8222],[2.0308,3.5634],[1.9785,2.5648],[2.912,2.2064]],[[1.0125,2.306],[1.9785,2.5648],[2.0308,3.5634],[1.0972,3.9218],[0.4679,3.1446]],[[3.5414,2.9836],[4.5073,3.2424],[4.5596,4.241],[3.626,4.5994],[2.9967,3.8222]],[[3.7631,7.2138],[3.1337,6.4367],[3.6784,5.598],[4.6443,5.8568],[4.6966,6.8554]],[[4.4226,1.6266],[4.4749,2.6252],[3.5414,2.9836],[2.912,2.2064],[3.4567,1.3677]],[[1.3491,1.7876],[0.3832,1.5288],[0.3309,0.5302],[1.2645,0.1718],[1.8938,0.949]],[[0.6896,7.3749],[0.0603,6.5977],[0.6049,5.7591],[1.5708,6.0179],[1.6232,7.0165]],[[2.912,2.2064],[1.9785,2.5648],[1.3491,1.7876],[1.8938,0.949],[2.8597,1.2078]],[[3.4043,0.3691],[4.3379,0.0107],[4.9672,0.7879],[4.4226,1.6266],[3.4567,1.3677]]],"tabs":[{"e":[[2.9967,3.8222],[3.0491,4.8209]],"f":0,"d":0.22,"t":0.3},{"e":[[1.4862,4.4021],[2.0308,3.5634]],"f":0,"d":0.22,"t":0.3},{"e":[[3.1337,6.4367],[2.1678,6.1778]],"f":1,"d":0.28,"t":0.25},{"e":[[2.1678,6.1778],[2.1155,5.1792]],"f":1,"d":0.22,"t":0.3},{"e":[[3.0491,4.8209],[3.6784,5.598]],"f":1,"d":0.28,"t":0.25},{"e":[[0.5526,4.7604],[1.4862,4.4021]],"f":2,"d":0.28,"t":0.25},{"e":[[0.6049,5.7591],[0.5526,4.7604]],"f":2,"d":0.28,"t":0.25},{"e":[[1.0125,2.306],[1.9785,2.5648]],"f":4,"d":0.22,"t":0.3},{"e":[[0.4679,3.1446],[1.0125,2.306]],"f":4,"d":0.28,"t":0.25},{"e":[[3.5414,2.9836],[4.5073,3.2424]],"f":5,"d":0.22,"t":0.3},{"e":[[4.5073,3.2424],[4.5596,4.241]],"f":5,"d":0.28,"t":0.25},{"e":[[3.7631,7.2138],[3.1337,6.4367]],"f":6,"d":0.28,"t":0.25},{"e":[[4.6443,5.8568],[4.6966,6.8554]],"f":6,"d":0.28,"t":0.25},{"e":[[4.6966,6.8554],[3.7631,7.2138]],"f":6,"d":0.28,"t":0.25},{"e":[[2.912,2.2064],[3.4567,1.3677]],"f":7,"d":0.22,"t":0.3},{"e":[[0.3309,0.5302],[1.2645,0.1718]],"f":8,"d":0.28,"t":0.25},{"e":[[1.2645,0.1718],[1.8938,0.949]],"f":8,"d":0.28,"t":0.25},{"e":[[0.6896,7.3749],[0.0603,6.5977]],"f":9,"d":0.28,"t":0.25},{"e":[[1.8938,0.949],[2.8597,1.2078]],"f":10,"d":0.28,"t":0.25}],"cuts":[[[3.626,4.5994],[2.9967,3.8222]],[[2.0308,3.5634],[1.0972,3.9218]],[[1.5708,6.0179],[1.6232,7.0165]],[[2.1155,5.1792],[1.5708,6.0179]],[[4.5596,4.241],[3.626,4.5994]],[[1.0972,3.9218],[0.4679,3.1446]],[[0.3832,1.5288],[0.3309,0.5302]],[[1.9785,2.5648],[1.3491,1.7876]],[[1.3491,1.7876],[0.3832,1.5288]],[[4.4749,2.6252],[3.5414,2.9836]],[[3.6784,5.598],[4.6443,5.8568]],[[1.6232,7.0165],[0.6896,7.3749]],[[4.4226,1.6266],[4.4749,2.6252]],[[4.9672,0.7879],[4.4226,1.6266]],[[2.8597,1.2078],[2.912,2.2064]],[[0.0603,6.5977],[0.6049,5.7591]],[[3.4043,0.3691],[4.3379,0.0107]],[[4.3379,0.0107],[4.9672,0.7879]],[[3.4567,1.3677],[3.4043,0.3691]]],"folds":[[[3.0491,4.8209],[2.1155,5.1792]],[[2.1155,5.1792],[1.4862,4.4021]],[[2.0308,3.5634],[2.9967,3.8222]],[[3.6784,5.598],[3.1337,6.4367]],[[1.5708,6.0179],[0.6049,5.7591]],[[3.5414,2.9836],[2.9967,3.8222]],[[2.0308,3.5634],[1.9785,2.5648]],[[1.9785,2.5648],[2.912,2.2064]],[[2.912,2.2064],[3.5414,2.9836]],[[3.4567,1.3677],[4.4226,1.6266]],[[1.8938,0.949],[1.3491,1.7876]]],"w":4.9672,"h":7.3856,"opp":[11,10,7,9,6,8,4,2,5,3,1,0],"maxEdge":33.6},"d20":{"faces":20,"sides":3,"pos":[[[2.0234,2.2854],[1.0386,2.1117],[1.6814,1.3457]],[[1.6814,1.3457],[1.0386,2.1117],[0.6966,1.172]],[[1.3806,3.0514],[1.0386,2.1117],[2.0234,2.2854]],[[0.7378,3.8175],[0.3958,2.8778],[1.3806,3.0514]],[[0.6966,1.172],[1.0386,2.1117],[0.0538,1.9381]],[[2.0234,2.2854],[1.6814,1.3457],[2.6662,1.5193]],[[2.6662,1.5193],[1.6814,1.3457],[2.3242,0.5796]],[[1.3394,0.406],[1.6814,1.3457],[0.6966,1.172]],[[2.3654,3.2251],[2.0234,2.2854],[3.0082,2.459]],[[1.3806,3.0514],[2.0234,2.2854],[2.3654,3.2251]],[[2.6662,1.5193],[2.3242,0.5796],[3.309,0.7533]],[[0.3546,0.2323],[1.3394,0.406],[0.6966,1.172]],[[2.7075,4.1648],[3.0495,5.1044],[2.0647,4.9308]],[[2.7075,4.1648],[2.3654,3.2251],[3.3502,3.3987]],[[1.3806,3.0514],[2.3654,3.2251],[1.7226,3.9911]],[[1.7226,3.9911],[2.3654,3.2251],[2.7075,4.1648]],[[0.7378,3.8175],[1.3806,3.0514],[1.7226,3.9911]],[[1.0799,4.7571],[0.095,4.5835],[0.7378,3.8175]],[[1.0799,4.7571],[0.7378,3.8175],[1.7226,3.9911]],[[1.7226,3.9911],[2.7075,4.1648],[2.0647,4.9308]]],"tabs":[{"e":[[1.3806,3.0514],[1.0386,2.1117]],"f":2,"d":0.28,"t":0.25},{"e":[[0.7378,3.8175],[0.3958,2.8778]],"f":3,"d":0.28,"t":0.25},{"e":[[0.0538,1.9381],[0.6966,1.172]],"f":4,"d":0.28,"t":0.25},{"e":[[2.6662,1.5193],[2.0234,2.2854]],"f":5,"d":0.28,"t":0.25},{"e":[[1.6814,1.3457],[2.3242,0.5796]],"f":6,"d":0.28,"t":0.25},{"e":[[3.0082,2.459],[2.3654,3.2251]],"f":8,"d":0.28,"t":0.25},{"e":[[2.3242,0.5796],[3.309,0.7533]],"f":10,"d":0.28,"t":0.25},{"e":[[3.309,0.7533],[2.6662,1.5193]],"f":10,"d":0.28,"t":0.25},{"e":[[0.3546,0.2323],[1.3394,0.406]],"f":11,"d":0.28,"t":0.25},{"e":[[0.6966,1.172],[0.3546,0.2323]],"f":11,"d":0.28,"t":0.25},{"e":[[1.7226,3.9911],[1.0799,4.7571]],"f":18,"d":0.28,"t":0.25}],"cuts":[[[0.3958,2.8778],[1.3806,3.0514]],[[1.0386,2.1117],[0.0538,1.9381]],[[0.095,4.5835],[0.7378,3.8175]],[[2.0234,2.2854],[3.0082,2.459]],[[1.3394,0.406],[1.6814,1.3457]],[[2.3654,3.2251],[3.3502,3.3987]],[[2.7075,4.1648],[3.0495,5.1044]],[[3.3502,3.3987],[2.7075,4.1648]],[[3.0495,5.1044],[2.0647,4.9308]],[[1.0799,4.7571],[0.095,4.5835]],[[2.0647,4.9308],[1.7226,3.9911]]],"folds":[[[2.0234,2.2854],[1.0386,2.1117]],[[1.0386,2.1117],[1.6814,1.3457]],[[1.6814,1.3457],[2.0234,2.2854]],[[1.0386,2.1117],[0.6966,1.172]],[[0.6966,1.172],[1.6814,1.3457]],[[2.0234,2.2854],[1.3806,3.0514]],[[1.3806,3.0514],[0.7378,3.8175]],[[1.6814,1.3457],[2.6662,1.5193]],[[2.3242,0.5796],[2.6662,1.5193]],[[0.6966,1.172],[1.3394,0.406]],[[2.3654,3.2251],[2.0234,2.2854]],[[2.3654,3.2251],[1.3806,3.0514]],[[2.0647,4.9308],[2.7075,4.1648]],[[2.7075,4.1648],[2.3654,3.2251]],[[2.3654,3.2251],[1.7226,3.9911]],[[1.7226,3.9911],[1.3806,3.0514]],[[2.7075,4.1648],[1.7226,3.9911]],[[1.7226,3.9911],[0.7378,3.8175]],[[0.7378,3.8175],[1.0799,4.7571]]],"w":3.3628,"h":5.1044,"opp":[19,15,12,10,13,18,16,14,17,11,3,9,2,4,7,1,6,8,5,0],"maxEdge":49}};
 'use strict';
-const VERSION='studio-v2.29';
+const VERSION='studio-v2.55';
 // ═══════════ קבצים משותפים מהריפו (פונטים, עיצובי גב) ═══════════
 // נעוץ לקומיט ספציפי — שינוי בריפו לא ישבור את הקובץ הזה בלי שנעדכן כאן במכוון.
 const SHARED_COMMIT='f196a73a41a063231ba207a4296395f889aac265';
@@ -1577,12 +1606,12 @@ function makeStates(){for(const k in WZ){WZ[k].step=0;WZ[k].init=0;} // S-161: �
   PH={images:[],sel:0,edits:{},out:{fmt:'jpg',q:92,size:0,cm:10,kb:0},peek:false};
   BL=blDefaults();
   BG={grid:4,boards:10,size:'full',free:true,numbered:true,seed:7,images:[],names:'',mode:'both',demo:24,title:'בינגו',titleFont:'Secular One',font:'Secular One',color:'#2563EB',bg:'#F5F8FF',callers:true,callerSize:40};
-  TG={img:[],mode:'blank',size:190,zoom:100,ox:0,oy:0,text:'',font:'Secular One',textColor:'#FFFFFF',mirror:true};
+  TG={img:[],mode:'blank',size:190,zoom:100,ox:0,oy:0,text:'',font:'Secular One',textColor:'#FFFFFF',mirror:false};
   SH={img:[],xi:[],ex:[],size:'L',sleeve:'short',iw:250,ix:null,iy:0,text:'',font:'Secular One',color:'#14294D',outline:'#FFFFFF',ts:30,tpx:.5,tpy:null,tfree:false,tx:null,ty:null,ih:null,eff:{},step:1,v:0,mirror:false,side:'front',alt:shSideDefaults(),order:[],osel:0};
-  MG={type:'8501',img:[],zoom:100,ox:0,oy:0,bg:'#FFFFFF',text:'',font:'Secular One',color:'#14294D',tpos:'bottom',tsize:22,outline:'none',qty:1,mirror:true,layers:null};
-  SB={cat:'mugs',item:'8724-3',variant:'',picked:false,img:[],zoom:100,ox:0,oy:0,bg:'#FFFFFF',text:'',font:'Secular One',color:'#14294D',tpos:'bottom',tsize:16,outline:'none',both:true,qty:1,mirror:true,layers:null,lw:0,lh:0,stp:-1,stbg:3};
-  LD={images:[],names:'',mode:'blank',what:'all',perPlayer:4,colors:['#E53935','#43A047','#FDD835','#1E88E5'],mirror:true};
-  PZ={img:[],style:'classic',pieces:24,split:false,text:'',font:'Secular One',textColor:'#FFFFFF',seed:7,blank:'diy',land:true,mirror:true,zoom:100,ox:0,oy:0,lines:true,flip:false};
+  MG={type:'8501',img:[],zoom:100,ox:0,oy:0,bg:'#FFFFFF',text:'',font:'Secular One',color:'#14294D',tpos:'bottom',tsize:22,outline:'none',qty:1,mirror:false,layers:null};
+  SB={cat:'mugs',item:'8724-3',variant:'',picked:false,img:[],zoom:100,ox:0,oy:0,bg:'#FFFFFF',text:'',font:'Secular One',color:'#14294D',tpos:'bottom',tsize:16,outline:'none',both:true,qty:1,mirror:false,wrap:false,wrapAdj:0,wrapH:0,layers:null,lw:0,lh:0,stp:-1,stbg:3,kit:''};
+  LD={images:[],names:'',mode:'blank',what:'all',perPlayer:4,colors:['#E53935','#43A047','#FDD835','#1E88E5'],mirror:false};
+  PZ={img:[],style:'classic',pieces:24,split:false,text:'',font:'Secular One',textColor:'#FFFFFF',seed:7,blank:'diy',land:true,mirror:false,zoom:100,ox:0,oy:0,lines:true,flip:false};
   CD={type:'war',war:{w:63,h:88,r:3,red:'#C62828',black:'#16202E',bg:'#FFFFFF',jokers:true,fronts:true,style:'classic',faces:defFaces(),faceFont:'Secular One',font:'',pip:1,artSet:'fr',artTone:'none',pics:'',cu:customFrom('classic')},round:{d:71},rect:{w:63,h:88,r:3},
       images:[],names:'',count:12,font:'Secular One',capColor:'#FFFFFF',capOutline:'#14294D',front:defDeco({frame:{id:'single',color:'#C6A135',w:1.2}}),back:Object.assign(presetDeco('classic'),{layers:[],photo:[]}),backs:true};
   MM={size:50,shape:'rounded',r:4,images:[],names:'',mode:'same',front:defDeco({frame:{id:'single',color:'#14294D',w:.8}}),back:presetDeco('kids'),font:'Secular One',color:'#14294D',demo:12,backs:true,fit:'whole'};
@@ -2952,18 +2981,19 @@ function dmlSec(){return el('div',{class:'rules'}, // S-238: קודם חותכי
       el('button',{type:'button',class:'btn',on:{click:()=>dmlDownload('cut')}},'⬇️ קובץ לוח ריק'),
       el('button',{type:'button',class:'btn',on:{click:()=>dmlDownload('tiles')}},'⬇️ קובץ חיתוך האבנים (הלוח בכחול, לא נחתך)'))));}
 // דף סובלימציה כללי (A4): כל פריט עם בליד, רווח ביניהם לחיתוך הנייר, והדף כולו הפוך במראה. משותף לכל מוצר מוכן.
-async function sublimationSheetsPDF(items,name,{B=2,gap=6,margin=8,mirror=true,auto=false}={}){if(!window.jspdf){toast('ספריית ה-PDF לא נטענה — צריך חיבור לאינטרנט');return;}
+async function sublimationSheetsPDF(items,name,{B=2,gap=6,margin=8,mirror=true,auto=false,pad=0,wrap={}}={}){const ext=pad+(wrap.marks||wrap.label?SUBL_MARK:0); // S-264: אותה עטיפה כמו בגלילif(!window.jspdf){toast('ספריית ה-PDF לא נטענה — צריך חיבור לאינטרנט');return;}
   // S-90 auto: הדף הכי קטן שהפריט נכנס בו — A4, A3 (לאורך או לרוחב), ואם גם A3 קטן מדי — דף בגודל הפריט
-  let PW=A4.w,PH=A4.h,fmt='a4',fname='A4';if(auto){const mw=Math.max(...items.map(i=>i.w))+2*B+2*margin,mh=Math.max(...items.map(i=>i.h))+2*B+2*margin;
+  let PW=A4.w,PH=A4.h,fmt='a4',fname='A4';if(auto){const mw=Math.max(...items.map(i=>i.w))+2*B+2*ext+2*margin,mh=Math.max(...items.map(i=>i.h))+2*B+2*ext+2*margin;
     const C=[[210,297,'a4','A4'],[297,210,'a4','A4'],[297,420,'a3','A3'],[420,297,'a3','A3']].find(c=>mw<=c[0]&&mh<=c[1]);if(C){[PW,PH,fmt,fname]=C;}else{PW=Math.ceil(mw);PH=Math.ceil(mh);fmt=[PW,PH];fname=PW+'×'+PH+' מ"מ (גדול מ-A3)';}}
   const ori=PW>PH?'l':'p';await ensureFonts();const pdf=new jspdf.jsPDF({unit:'mm',format:fmt,orientation:ori,compress:true});let x=margin,y=margin,rowH=0,first=true,pages=1;
-  for(let i=0;i<items.length;i++){const it=items[i],w=it.w+2*B,h=it.h+2*B;
+  for(let i=0;i<items.length;i++){const it=items[i],w=it.w+2*B+2*ext,h=it.h+2*B+2*ext;
     if(x>margin&&x+w>PW-margin){x=margin;y+=rowH+gap;rowH=0;}
     if(!first&&y+h>PH-margin){pdf.addPage(fmt,ori);pages++;x=margin;y=margin;rowH=0;}first=false;
     const r=pieceCanvas(it,B);let c=r.c;if(mirror){const q=document.createElement('canvas');q.width=c.width;q.height=c.height;const z=q.getContext('2d');z.translate(q.width,0);z.scale(-1,1);z.drawImage(c,0,0);c.width=c.height=0;c=q;}
+    if(ext){const r2=sublCutWrap({c,w:it.w+2*B,h:it.h+2*B},pad,wrap);if(r2.c!==c){c.width=c.height=0;c=r2.c;}}
     pdf.addImage(c.toDataURL('image/jpeg',.95),'JPEG',mirror?PW-x-w:x,y,w,h,'s'+i,'NONE');c.width=c.height=0;
     x+=w+gap;rowH=Math.max(rowH,h);if(i%6===5)await new Promise(r=>setTimeout(r,0));}
-  download(pdf.output('blob'),name+(mirror?'-mirror':'')+'.pdf');toast('קובץ לסובלימציה מוכן: '+items.length+' פריטים · '+pages+' דפי '+fname+' · בליד '+B+' מ"מ'+(mirror?' · הפוך במראה':'')+' — להדפיס בגודל 100%');}
+  download(pdf.output('blob'),name+(mirror?'-mirror':'')+'.pdf');toast('קובץ לסובלימציה מוכן: '+items.length+' פריטים · '+pages+' דפי '+fname+' · בליד '+B+' מ"מ'+(pad?' + '+pad+' מ"מ לבן עד קו החיתוך':'')+(mirror?' · הפוך במראה':'')+' — להדפיס בגודל 100%');}
 function dominoTiles(n,s){const items=[];
   for(let i=0;i<n;i++)for(let j=i;j<n;j++){const pts=shapePts('rounded',s,2*s,DM.r);
     items.push({w:s,h:2*s,pts,draw(ctx){const P=pathOf(pts);ctx.save();ctx.fillStyle=DM.bg;ctx.fill(P);ctx.clip(P);
@@ -3079,7 +3109,7 @@ const Tangram={id:'tangram',label:'טנגרם',
       blank?prodPhoto('photo-tangram','טנגרם עץ עם תמונה, בקופסה שקופה, וחלקים מפורקים'):null,
       el('p',{class:'hint'},blank?'העץ כבר חתוך ל-7 חלקים. הקווים האדומים המקווקווים מראים איפה החלקים — רק בתצוגה, לא בהדפסה.':'מדפיסים על קרטון/מגנט וחותכים בפלוטר לאורך הקווים.'),
       blank?null:num(TG,'size','גודל הריבוע (מ"מ)',{min:80,max:190,step:5}),
-      blank&&isAdmin?[tog(TG,'mirror','הפוך במראה (לנייר סובלימציה)'),el('button',{type:'button',class:'btn gold',on:{click:()=>sublimationSinglePDF((c,B)=>tgArt(c,200,B),200,200,'tangram-8811',TG.mirror)}},'⬇️ קובץ לסובלימציה (20×20)'),pjQBtn()]:null),
+      blank&&isAdmin?[el('button',{type:'button',class:'btn gold',on:{click:()=>sublimationSinglePDF((c,B)=>tgArt(c,200,B),200,200,'tangram-8811',false)}},'⬇️ קובץ לסובלימציה (20×20)'),pjQBtn()]:null),
     sec('תמונה',true,filesInput(TG,'img','תמונה (בלי תמונה — טנגרם צבעוני קלאסי)',{max:1,edit:true}),
       TG.img.length?[rng(TG,'zoom','זום',100,250,1),rng(TG,'ox','הזזה לרוחב',-100,100,1),rng(TG,'oy','הזזה לגובה',-100,100,1)]:null,
       txt(TG,'text','כיתוב','הטנגרם של נועה'),TG.text?[fontSel(TG,'font','פונט',()=>TG.text),col(TG,'textColor','צבע כיתוב')]:null),
@@ -3148,7 +3178,7 @@ const Ludo={id:'ludo',label:'לודו',
       LD.what==='pieces'?[el('p',{class:'hint'},'חיילים עם הפנים שלכם — ללודו שכבר יש בבית, או לכל משחק לוח אחר. חייל לכל תמונה.'),num(LD,'perPlayer','כמה חיילים מכל תמונה',{min:1,max:8,after:()=>rebuild()})]:null,
       seg(LD,'mode',[['blank','🪵 מוכן לסובלימציה (זיקית 8805)'],['diy','✂️ אני גוזר']]),
       el('p',{class:'hint'},blank?'לוח בשני חלקים של 13×26.5 ס"מ ו-16 חיילים של 3×5 ס"מ, מוכנים לסובלימציה.':'מדפיסים על קרטון: הלוח בשני דפים שמחברים, והחיילים נחתכים.'),
-      blank&&isAdmin?[tog(LD,'mirror','הפוך במראה (לנייר סובלימציה)'),el('button',{type:'button',class:'btn gold',on:{click:()=>{const{halves,pieces}=ldItems();sublimationSheetsPDF([...pieces,...halves],'ludo-8805-'+(LD.what||'all'),{mirror:LD.mirror});}}},'⬇️ קובץ לסובלימציה'),pjQBtn()]:null),
+      blank&&isAdmin?[el('button',{type:'button',class:'btn gold',on:{click:()=>{const{halves,pieces}=ldItems();sublimationSheetsPDF([...pieces,...halves],'ludo-8805-'+(LD.what||'all'),{mirror:false});}}},'⬇️ קובץ לסובלימציה'),pjQBtn()]:null),
     sec('שחקנים',true,filesInput(LD,'images','תמונה לכל שחקן — עד 4 (לפי הסדר: אדום, ירוק, צהוב, כחול)',{max:4,edit:true}),
       area(LD,'names','שמות — שורה לכל שחקן','סבא\nסבתא\nנועה\nאורי',4),
       ...[0,1,2,3].map(i=>row('צבע שחקן '+(i+1),el('input',{type:'color',value:LD.colors[i],on:{input:e=>{LD.colors[i]=e.target.value;rerender();}}})))),
@@ -3261,13 +3291,48 @@ const PZ_BLANKS=[
   {id:'9313-252',g:'קרטון',t:'קרטון A3 36×28 · 252 חלקים',w:360,h:280,shape:'rect',grid:[18,14]},
   {id:'9312-3',g:'קרטון',t:'קרטון A4 עם מסגרת 23.5×19.5 · 63 חלקים',w:235,h:195,shape:'rect',grid:[9,7]},
   {id:'9321-2',g:'עץ A4',t:'עץ מלבן 28×19 · 20 חלקים',w:280,h:190,shape:'rect',grid:[5,4]},
-  {id:'9321-1',g:'עץ A4',t:'עץ לב 18.5×18 · 19 חלקים',w:185,h:180,shape:'heart',grid:[5,5],approx:true},
-  {id:'9321-3',g:'עץ A4',t:'עץ חמסה 17×22 · 20 חלקים',w:170,h:220,shape:'hamsa',grid:[4,5],approx:true},
-  {id:'9321-4',g:'עץ A4',t:'עץ עיגול ⌀20 · 16 חלקים',w:200,h:200,shape:'circle',grid:[4,4],approx:true},
-  {id:'9321-5',g:'עץ A4',t:'עץ כדורגל ⌀20 · 16 חלקים',w:200,h:200,shape:'circle',grid:[4,4],approx:true},
+  {id:'9321-1',g:'עץ A4',t:'עץ לב 18.5×18 · 19 חלקים',w:185,h:180,shape:'heart',grid:[5,5],approx:true,frame:9},
+  {id:'9321-3',g:'עץ A4',t:'עץ חמסה 17×22 · 20 חלקים',w:170,h:220,shape:'hamsa',grid:[4,5],approx:true,frame:9},
+  {id:'9321-4',g:'עץ A4',t:'עץ עיגול ⌀20 · 16 חלקים',w:200,h:200,shape:'circle',grid:[4,4],approx:true,frame:13},
+  {id:'9321-5',g:'עץ A4',t:'עץ כדורגל ⌀20 · 16 חלקים',w:200,h:200,shape:'circle',grid:[4,4],approx:true,frame:9,soccer:true},
   {id:'9331-2',g:'עץ A3',t:'עץ A3 מלבן 37×28 · 30 חלקים',w:370,h:280,shape:'rect',grid:[6,5]},
-  {id:'9331-1',g:'עץ A3',t:'עץ A3 לב 28.5×27.5 · 19 חלקים',w:285,h:275,shape:'heart',grid:[5,5],approx:true}];
-const PZ_BLEED=5; // S-145: חצי ס"מ מכל צד — קל להניח את הלוח על ההדפסה במכבש
+  {id:'9331-1',g:'עץ A3',t:'עץ A3 לב 28.5×27.5 · 19 חלקים',w:285,h:275,shape:'heart',grid:[5,5],approx:true,frame:14}];
+const PZ_BLEED=2.5; // S-249: 2.5 מ"מ מכל צד = ההדפסה גדולה מהתצוגה בחצי ס"מ בסך הכול (היה 5 מכל צד = ס"מ שלם — חלק מההדפסה ברח מהמוצר)
+// S-264 (משימה 08): מדיניות הדפסה לפי מק"ט, אחת לכל המסלולים (קובץ יחיד, גליל, תור). lim = שטח מוגבל, 0 גלישה · edge = עד הקצה: גלישת צבע + נייר לבן עד קו החיתוך ·
+// unv = לא אומת: נשאר בדיוק מה שהיה (2.5 מ"מ) עד מדידה. לא מרחיבים אוטומטית. ink/paper במ"מ לכל צד. src = מאיפה המידה.
+const PRINT_POLICY={
+  '8703-1':{m:'lim',src:'200×110 כמו בקוד · בקטלוג רק גובה 145, בלי רוחב · לא נבדק על המכבש — לא להגדיל'},
+  '8703-2':{m:'lim',src:'כמו 8703-1 · לא נבדק על המכבש'},
+  '7309-1':{m:'lim',src:'קטלוג: קלפה 19×23.5 · אומת מול הקטלוג',ok:1},
+  'apron-p':{m:'lim',src:'כיס בלבד 18×25.5'},
+  '6443':{m:'lim',src:'קטלוג 23×18 · מסגרת מראה — לא לגלוש עליה'},
+  '7331':{m:'unv',src:'המידות זהות ל-7331-1 בקטלוג (125×200 לצד) — לא אומת שזה אותו דגם, נשאר כמו שהיה'},
+  '8360-1':{m:'edge',ink:5,paper:5,src:'קטלוג: "שטח הדפסה מלא" · הכרעת הושעיה 7/12: 5 צבע + 5 לבן',ok:1},
+  '8360-4':{m:'edge',ink:5,paper:5,src:'קטלוג: "שטח הדפסה מלא" · הכרעת הושעיה 7/12',ok:1},
+  '8381':{m:'edge',ink:5,paper:5,src:'קטלוג: "שטח הדפסה מלא" (מגנט עץ 10×15) · הכרעת הושעיה 7/12',ok:1},
+  '6115-1':{m:'unv',src:'9 תאים — אין מידה לתא בקטלוג, צריך מדידה ותבנית'},
+  '6458':{m:'unv',src:'קטלוג: "מלא" אבל זכוכית עם פינות מעוגלות — ההכרעה רק ללוחות תמונה'},
+};
+const POL_NAME={lim:'שטח מוגבל',edge:'עד הקצה',unv:'לא אומת',exc:'חריג'};
+function printPolicy(it){const P=PRINT_POLICY[it.id];
+  if(it.stand||it.bleed!=null)return{m:'exc',bleed:it.bleed||0,pad:0,src:'מעמד טלפון: 30 מ"מ בקוד · בערכת הגליל של דוט 10 — טרם חובר'};
+  if(P&&P.m==='lim')return{m:'lim',bleed:0,pad:0,src:P.src,ok:!!P.ok};
+  if(P&&P.m==='edge')return{m:'edge',bleed:P.ink,pad:P.paper,src:P.src,ok:!!P.ok};
+  if(it.cat==='mugs'||it.mug||it.wrap)return{m:'lim',bleed:0,pad:0,src:'ספלים ובקבוקים: בדיוק כמו התצוגה (כלל 6/12) · אין תבנית עטיפה מאומתת — בלי X'};
+  return{m:'unv',bleed:PZ_BLEED,pad:0,src:P?P.src:'עוד לא נמדד — נשאר '+PZ_BLEED+' מ"מ כמו קודם'};}
+const sublBleedOf=it=>printPolicy(it).bleed; // S-249 → S-264: לפי המדיניות
+const SUBL_MARK=7; // מ"מ מחוץ לקו החיתוך לאיקסים / לזיהוי — צד הפסולת
+// S-264: עוטף פריט מוכן {c,w,h} (צבע + גלישה) בנייר לבן עד קו החיתוך (pad), ומחוץ לו איקסים על המשך קווי החיתוך ו/או מק"ט.
+// האיקסים סימטריים — לא משנה אם הפריט הפוך. הכיתוב הפוך במראה בקובץ: המדפסת הופכת את כל הדף, ועל הנייר הוא נקרא ישר.
+function sublCutWrap(p,pad,{marks=false,label=''}={}){const mr=marks||label?SUBL_MARK:0,e=pad+mr;if(!e)return p;
+  const pp=p.c.width/p.w,W=p.w+2*e,H=p.h+2*e,c=document.createElement('canvas');c.width=Math.round(W*pp);c.height=Math.round(H*pp);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(p.c,e*pp,e*pp,p.w*pp,p.h*pp);x.scale(pp,pp);
+  const x0=mr,y0=mr,x1=W-mr,y1=H-mr,d=mr*.6,a=1.4;x.strokeStyle='#000';x.lineWidth=.25;
+  if(marks){const X=(cx,cy)=>{x.moveTo(cx-a,cy-a);x.lineTo(cx+a,cy+a);x.moveTo(cx+a,cy-a);x.lineTo(cx-a,cy+a);};x.beginPath();
+    [[x0,y0],[x1,y0],[x0,y1],[x1,y1]].forEach(([cx,cy])=>{X(cx+(cx===x0?-d:d),cy);X(cx,cy+(cy===y0?-d:d));});x.stroke();}
+  if(label){x.save();x.fillStyle='#000';x.font='600 2.4px Arial, sans-serif';x.textAlign='center';x.textBaseline='middle';x.translate(W/2,y1+mr*.55);x.scale(-1,1);x.fillText(label,0,0);x.restore();}
+  return{...p,c,w:W,h:H,cut:{pad,marks}};}
+const sublWrapOpts=(it,pol)=>({marks:!!(SUBL.marks&&pol.m==='edge'&&pol.ok),label:SUBL.ids&&pol.m!=='lim'&&pol.m!=='exc'?it.id:''}); // שטח מוגבל (ספל/בקבוק/תיק) וחריג — בלי כיתוב: אין מקום בטוח מחוץ לחלק שנלחץ
 // S-66: קווי החלקים בתצוגה (לא בקובץ ההדפסה) — כדי שהלקוח ימקם את התמונה כך שפנים לא ייחתכו באמצע.
 // רשת C×R לפי מספר החלקים בקטלוג, עם "לשונית" בכל צלע פנימית. בצורות עץ (לב/חמסה/עיגול) החיתוך האמיתי אחר — קירוב.
 function pzPieceLines(ctx,W,H,C,R){const pw=W/C,ph=H/R,sgn=(a,b)=>((a*7+b*13)%2?1:-1);
@@ -3283,13 +3348,31 @@ function pzRealLines(ctx,id,W,H,flip){const r=PZ_REAL[id];if(!r)return false;con
   if(land)ctx.scale(W/r.w,H/r.h);else ctx.transform(0,-H/r.w,W/r.h,0,0,H);
   ctx.lineWidth=lw/((land?W:H)/r.w);ctx.stroke(P);ctx.restore();return true;}
 // S-144: קובץ סובלימציה על הנייר שבמדפסת (EPSON SC-F500: דפי A4/A3 או גליל 61 ס"מ) — כמה שיותר בדף, כמה שפחות נייר.
-const SUBL_PAPER={r35:['גליל 35 ס"מ',350,0],roll:['גליל 61 ס"מ',610,0],a3:['דף A3',297,420],a4:['דף A4',210,297]}; // S-145: הגליל הצר של הושעיה 350 מ"מ; גובה 0 = גליל
+const SUBL_PAPER={r30:['גליל 30 ס"מ',300,0],r35:['גליל 35 ס"מ',350,0],roll:['גליל 61 ס"מ',610,0],custom:['רוחב מותאם',300,0],a3:['דף A3',297,420],a4:['דף A4',210,297]}; // S-145: הגליל הצר של הושעיה 350 מ"מ; גובה 0 = גליל. S-264: + 30 ס"מ ו"רוחב מותאם" (SUBL.customW) — הרוחב האמיתי במדפסת עוד לא אומת, ברירת המחדל נשארת 35
 const CART={busy:false,edit:null,items:[],view:'',undo:null,undoT:0,coupon:''}; // S-188: סל קניות (המימוש ליד submitOrder)
-const SUBL={paper:'r35',copies:1,order:'',mirror:false,busy:false,gap:30};try{const g=parseFloat(localStorage.getItem('studio_subl_gap'));if(g>=0)SUBL.gap=g;}catch(e){}
-const sublGap=()=>Math.max(0,Math.min(100,+SUBL.gap||0)); // S-209: לבן בין תמונה לתמונה (מ"מ) — 30 = 3 ס"מ להדבקה נוחה על המוצרtry{SUBL.paper=localStorage.getItem('studio_subl_paper')||'r35';SUBL.mirror=localStorage.getItem('studio_subl_mirror')==='1';}catch(e){}if(!SUBL_PAPER[SUBL.paper])SUBL.paper='r35'; // mirror כבוי: ה-F500 הופכת במראה לבד בהגדרות ההדפסה
+const SUBL={paper:'r35',copies:1,order:'',mirror:false,busy:false,gap:30,customW:300,sideM:3,roll:'r35',marks:false,ids:false};try{const g=parseFloat(localStorage.getItem('studio_subl_gap'));if(g>=0)SUBL.gap=g;}catch(e){}
+try{const L=k=>localStorage.getItem(k),cw=parseFloat(L('studio_subl_cw')),m=parseFloat(L('studio_subl_m'));if(cw>=100)SUBL.customW=cw;if(m>=0)SUBL.sideM=m;SUBL.roll=L('studio_subl_roll')||'r35';SUBL.marks=L('studio_subl_marks')==='1';SUBL.ids=L('studio_subl_ids')==='1';}catch(e){}
+const sublGap=()=>Math.max(0,Math.min(100,+SUBL.gap||0)); // S-209: לבן בין תמונה לתמונה (מ"מ) — 30 = 3 ס"מ להדבקה נוחה על המוצר
+try{SUBL.paper=localStorage.getItem('studio_subl_paper')||'r35';SUBL.mirror=false;/* S-253: אין כפתור מראה — המדפסת הופכת לבד */}catch(e){}if(!SUBL_PAPER[SUBL.paper])SUBL.paper='r35'; // mirror כבוי: ה-F500 הופכת במראה לבד בהגדרות ההדפסה. S-264: ה-try הזה ישב בתוך הערה בסוף השורה הקודמת — הבחירה השמורה לא נטענה מעולם
+// S-264 (משימה 08): רוחב הגליל. "רוחב מותאם" במ"מ, שוליים בצד (מה שהדרייבר לא מדפיס) בנפרד, והגליל שנבחר משמש בתצוגה, בהורדה ובתור — בלי מעבר שקט ל-35.
+const sublM=()=>Math.max(0,Math.min(30,+SUBL.sideM||0));
+function sublPaperSync(){const w=Math.max(100,Math.min(1600,+SUBL.customW||300));SUBL_PAPER.custom[1]=w;SUBL_PAPER.custom[0]='גליל '+(w/10)+' ס"מ (מותאם)';}sublPaperSync();
+const sublIsRoll=k=>!!SUBL_PAPER[k]&&!SUBL_PAPER[k][2];if(!sublIsRoll(SUBL.roll))SUBL.roll='r35';if(sublIsRoll(SUBL.paper))SUBL.roll=SUBL.paper;
+const sublRollKey=()=>sublIsRoll(SUBL.paper)?SUBL.paper:SUBL.roll; // נבחר דף? הגליל האחרון שנבחר (מוצג בבדיקה לפני הדפסה)
+function sublPaperSave(){try{localStorage.setItem('studio_subl_paper',SUBL.paper);if(sublIsRoll(SUBL.paper)){SUBL.roll=SUBL.paper;localStorage.setItem('studio_subl_roll',SUBL.paper);}localStorage.setItem('studio_subl_cw',String(SUBL.customW));localStorage.setItem('studio_subl_m',String(SUBL.sideM));localStorage.setItem('studio_subl_marks',SUBL.marks?'1':'0');localStorage.setItem('studio_subl_ids',SUBL.ids?'1':'0');}catch(e){}}
+// בורר הנייר (מנהל): גליל/דף, רוחב מותאם, שוליים בצד, סימני חיתוך. onChange — מי שצריך לצייר מחדש (חלון הבדיקה)
+function sublPaperSec(onChange,{rollsOnly=false}={}){const box=el('div',{class:'sublpaper'}),go=()=>{sublPaperSync();sublPaperSave();draw();onChange?onChange():rebuild();};
+  const draw=()=>{const keys=Object.keys(SUBL_PAPER).filter(k=>!rollsOnly||sublIsRoll(k)),curK=rollsOnly?sublRollKey():SUBL.paper,sw=SUBL_PAPER[curK][1];box.innerHTML='';
+    const inp=(k,label,min,max)=>el('label',{class:'inline'},label,el('input',{type:'number',min,max,step:1,value:SUBL[k],inputmode:'decimal',style:'width:5.5em',on:{change:e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){SUBL[k]=Math.min(max,Math.max(min,v));go();}}}}));
+    const ck=(k,label)=>{const i=el('input',{type:'checkbox',on:{change:e=>{SUBL[k]=e.target.checked;go();}}});i.checked=!!SUBL[k];return el('label',{class:'inline'},i,label);};
+    box.append(el('div',{class:'seg'},keys.map(k=>el('button',{type:'button','aria-pressed':String(curK===k),on:{click:()=>{SUBL.paper=k;go();}}},SUBL_PAPER[k][0]))),
+      curK==='custom'?inp('customW','רוחב הגליל (מ"מ): ',100,1600):null,
+      sublIsRoll(curK)?el('div',{class:'inline'},inp('sideM','שוליים בכל צד (מ"מ): ',0,30),el('span',{class:'hint'},' רוחב שימושי: '+(sw-2*sublM())+' מ"מ · ההדפסה ב-100%, בלי הקטנה')):null,
+      ck('marks','✂️ סימני חיתוך (X) — רק במוצרים עם תבנית מאושרת'),ck('ids','🏷️ זיהוי פריטים — מק"ט קטן מחוץ לקו החיתוך'));};
+  draw();return box;}
 const sublHGap=()=>Math.min(sublGap(),10); // S-236: לרוחב הגליל הרווח מתכווץ עד 1 ס"מ אם בזכותו נכנסת עוד תמונה בשורה (3 ספלים בגליל 35 במקום 2). לאורך הגליל — הרווח המלא
 const sublSpread=(aw,ws,GAP)=>{const n=ws.length,spare=aw-ws.reduce((a,w)=>a+w,0),g=n>1?Math.min(GAP,spare/(n-1)):0;let x=0;return ws.map(w=>{const o=x;x+=w+g;return o;});}; // מיקומי x בשורה: רווח שווה, הכי גדול שאפשר עד GAP
-function sublLayout(iw,ih,n,paper){const GAP=sublGap(),M=3,sw=SUBL_PAPER[paper][1],sh=SUBL_PAPER[paper][2],fit=(a,w)=>Math.max(0,Math.floor((a+GAP)/(w+GAP))); // פריט iw×ih מ"מ (כולל בליד), n עותקים
+function sublLayout(iw,ih,n,paper){const GAP=sublGap(),M=sublM(),sw=SUBL_PAPER[paper][1],sh=SUBL_PAPER[paper][2],fit=(a,w)=>Math.max(0,Math.floor((a+GAP)/(w+GAP))); // פריט iw×ih מ"מ (כולל בליד), n עותקים
   if(!sh){const aw=sw-2*M,HG=sublHGap(),fitH=(a,w)=>Math.max(0,Math.floor((a+HG)/(w+HG))),A=fitH(aw,iw),B=fitH(aw,ih),lenA=A?Math.ceil(n/A)*(ih+GAP)-GAP:Infinity,lenB=B?Math.ceil(n/B)*(iw+GAP)-GAP:Infinity,rot=lenB<lenA,c=rot?B:A,w=rot?ih:iw,h=rot?iw:ih,len=Math.min(lenA,lenB); // הכיוון שצורך פחות אורך גליל
     if(!isFinite(len))return null;const xs=sublSpread(aw,Array(Math.min(c,n)).fill(w),GAP);return{per:c,pages:[{pw:sw,ph:len+2*M,slots:Array.from({length:n},(_,i)=>({x:M+xs[i%c],y:M+Math.floor(i/c)*(h+GAP),w,h,rot}))}]};}
   let best=null;for(const[pw,ph]of[[sw,sh],[sh,sw]])for(const rot of[false,true]){const w=rot?ih:iw,h=rot?iw:ih,c=fit(pw-2*M,w),r=fit(ph-2*M,h);if(c*r>0&&(!best||c*r>best.per))best={pw,ph,per:c*r,c,w,h,rot};}
@@ -3307,7 +3390,7 @@ function sublRollJPG(pw,ph,slots,name,keep){const cv=sublRollCanvas(pw,ph,slots)
     const jb=new Blob([u],{type:'image/jpeg'});if(keep){res(jb);return;}download(jb,name);res(true);},'image/jpeg',.95));}
 // S-146: כמה פריטים בגדלים שונים על גליל אחד — אריזה בשורות לרוחב הגליל, סיבוב 90° מותר. מנסים "שוכב קודם" ו"עומד קודם" ולוקחים את הקצר.
 // items=[{w,h,...}] במ"מ ← {parts:[{ph,slots}],skipped,len}; חלק חדש כשהאורך עובר את גבול גודל התמונה (כ-140 ס"מ בגליל 35, כ-80 בגליל 61).
-function sublPack(items,sw){const GAP=sublGap(),HG=sublHGap(),M=3,aw=sw-2*M,PP=300/25.4,MAXL=Math.min(1500,7e7/(sw*PP)/PP-10),E=.01; // MAXL: האורך הכי גדול שנכנס בתמונה אחת ברוחב הזה (גבול sublRollJPG)
+function sublPack(items,sw){const GAP=sublGap(),HG=sublHGap(),M=sublM(),aw=sw-2*M,PP=300/25.4,MAXL=Math.min(1500,7e7/(sw*PP)/PP-10),E=.01; // MAXL: האורך הכי גדול שנכנס בתמונה אחת ברוחב הזה (גבול sublRollJPG)
   const its=items.map(o=>({o,L:Math.max(o.w,o.h),S:Math.min(o.w,o.h)})),ok=its.filter(t=>t.S<=aw+E).sort((a,b)=>b.S-a.S||b.L-a.L),skipped=its.filter(t=>t.S>aw+E).map(t=>t.o);
   const run=stand=>{const sh=[];for(const t of ok){const lie=t.L<=aw+E?[t.L,t.S]:null,st=[t.S,t.L],opts=(stand?[st,lie]:[lie,st]).filter(Boolean);let done=false;
       for(const r of sh){for(const[w,h]of opts)if(h<=r.h+E&&r.x+w<=aw+E){r.it.push({t,x:r.x,w,h});r.x+=w+HG;done=true;break;}if(done)break;}
@@ -3328,8 +3411,31 @@ function pzBlank(){if(PZ.blank==='9313-60')PZ.blank='9313-80'; // S-67: בקטל
   return PZ.blank==='diy'?null:PZ_BLANKS.find(b=>b.id===PZ.blank)||null;}
 function pzBlankDims(b){const sym=b.shape!=='rect';const land=sym?b.w>=b.h:PZ.land;const W=land?Math.max(b.w,b.h):Math.min(b.w,b.h),H=land?Math.min(b.w,b.h):Math.max(b.w,b.h);
   return b.shape==='rect'?{W,H}:{W:b.w,H:b.h};}
-function pzOutline(b,W,H){if(b.shape==='heart')return shapePts('heart',W,H);if(b.shape==='circle')return shapePts('circle',W,H);
-  if(b.shape==='hamsa')return shapePts('rounded',W,H,Math.min(W,H)*.25);return shapePts('rect',W,H);}
+// S-258: הצורה האמיתית של לוחות העץ — לפי צילומים של הושעיה (06/12/2026). מנורמל 0..1, סימטרי. c = פינות חדות (לא מחליקים)
+const PZ_SHAPES={
+  heart:{c:[0,17],p:[[0.5,0.091],[0.427,0.045],[0.371,0.016],[0.294,0.0],[0.21,0.003],[0.133,0.029],[0.07,0.074],[0.028,0.139],[0.003,0.217],[0.0,0.294],[0.01,0.372],[0.042,0.456],[0.091,0.54],[0.161,0.631],[0.245,0.722],[0.336,0.812],[0.427,0.903],[0.5,1.0],[0.573,0.903],[0.664,0.812],[0.755,0.722],[0.839,0.631],[0.909,0.54],[0.958,0.456],[0.99,0.372],[1.0,0.294],[0.997,0.217],[0.972,0.139],[0.93,0.074],[0.867,0.029],[0.79,0.003],[0.706,0.0],[0.629,0.016],[0.573,0.045]]},
+  hamsa:{c:[],p:[[0.5,0.0],[0.417,0.003],[0.381,0.015],[0.356,0.035],[0.345,0.061],[0.344,0.096],[0.302,0.102],[0.245,0.106],[0.212,0.114],[0.187,0.132],[0.176,0.155],[0.173,0.184],[0.173,0.289],[0.173,0.395],[0.162,0.409],[0.137,0.424],[0.079,0.45],[0.036,0.477],[0.011,0.506],[0.0,0.535],[0.007,0.564],[0.036,0.594],[0.079,0.623],[0.101,0.652],[0.112,0.699],[0.122,0.757],[0.137,0.816],[0.158,0.874],[0.194,0.927],[0.245,0.962],[0.302,0.982],[0.388,0.994],[0.5,1.0],[0.612,0.994],[0.698,0.982],[0.755,0.962],[0.806,0.927],[0.842,0.874],[0.863,0.816],[0.878,0.757],[0.888,0.699],[0.899,0.652],[0.921,0.623],[0.964,0.594],[0.993,0.564],[1.0,0.535],[0.989,0.506],[0.964,0.477],[0.921,0.45],[0.863,0.424],[0.838,0.409],[0.827,0.395],[0.827,0.289],[0.827,0.184],[0.824,0.155],[0.813,0.132],[0.788,0.114],[0.755,0.106],[0.698,0.102],[0.656,0.096],[0.655,0.061],[0.644,0.035],[0.619,0.015],[0.583,0.003]]}};
+function pzSmooth(P,corners,k=6){const n=P.length,out=[],cs=new Set(corners); // קטמול-רום סגור; בפינה — קו ישר אליה
+  for(let i=0;i<n;i++){const p0=P[(i-1+n)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n];
+    for(let j=0;j<k;j++){const t=j/k;if(cs.has(i)||cs.has((i+1)%n)){out.push([p1[0]+(p2[0]-p1[0])*t,p1[1]+(p2[1]-p1[1])*t]);continue;}
+      const t2=t*t,t3=t2*t,f=(a,b,c,d)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t2+(3*b-a-3*c+d)*t3);out.push([f(p0[0],p1[0],p2[0],p3[0]),f(p0[1],p1[1],p2[1],p3[1])]);}}
+  return out;}
+function pzOutline(b,W,H){const S=PZ_SHAPES[b.shape];if(S){S._s=S._s||pzSmooth(S.p,S.c);return S._s.map(q=>[q[0]*W,q[1]*H]);}
+  if(b.shape==='circle')return shapePts('circle',W,H);return shapePts('rect',W,H);}
+// S-258: הקו הפנימי שחרוט בלוח (מסגרת ברוחב b.frame מ"מ) — הזזה פנימה של קו המתאר לאורך הנורמל
+function pzInset(pts,d){const n=pts.length;let a=0;for(let i=0;i<n;i++){const p=pts[i],q=pts[(i+1)%n];a+=p[0]*q[1]-q[0]*p[1];}const sg=a>0?1:-1;
+  return pts.map((p,i)=>{const A=pts[(i-1+n)%n],B=pts[(i+1)%n];let tx=B[0]-A[0],ty=B[1]-A[1];const L=Math.hypot(tx,ty)||1;tx/=L;ty/=L;return[p[0]-ty*d*sg,p[1]+tx*d*sg];});}
+// S-258: כדורגל — הקווים של כדור (איקוסהדרון קטום) במבט מלפנים, מחומש במרכז, כמו בלוח האמיתי 9321-5
+function pzSoccerLines(ctx,cx,cy,R){const f=(1+Math.sqrt(5))/2,V=[],ev=(a)=>[a,[a[1],a[2],a[0]],[a[2],a[0],a[1]]];
+  for(const[a,b,c]of[[0,1,3*f],[1,2+f,2*f],[f,2,f*f*f]])for(const sa of[1,-1])for(const sb of[1,-1])for(const sc of[1,-1])ev([a*sa,b*sb,c*sc]).forEach(v=>{if(!V.some(w=>Math.hypot(w[0]-v[0],w[1]-v[1],w[2]-v[2])<1e-6))V.push(v);});
+  const r0=Math.hypot(...V[0]),ax=[0,1,f],al=Math.hypot(...ax),z=ax.map(t=>t/al),xx=[1,0,0],y=[z[1]*xx[2]-z[2]*xx[1],z[2]*xx[0]-z[0]*xx[2],z[0]*xx[1]-z[1]*xx[0]],dot=(u,w)=>u[0]*w[0]+u[1]*w[1]+u[2]*w[2];
+  const P=V.map(v=>[dot(v,xx)/r0,dot(v,y)/r0,dot(v,z)/r0]);R*=1.1;ctx.beginPath(); // מחומש עם קודקוד למעלה; השכבה החיצונית נעלמת מתחת למסגרת, כמו בלוח
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(V[i][0]-V[j][0],V[i][1]-V[j][1],V[i][2]-V[j][2]);if(Math.abs(d-2)>1e-3||P[i][2]<-.2&&P[j][2]<-.2)continue;
+    if(P[i][2]<0&&P[j][2]<0)continue;ctx.moveTo(cx+P[i][0]*R,cy+P[i][1]*R);ctx.lineTo(cx+P[j][0]*R,cy+P[j][1]*R);}
+  ctx.stroke();}
+// S-258: קווי החיתוך בתצוגה ללוח עם מסגרת: קו המסגרת + חלקים בתוכה (כדורגל = משושים ומחומשים). לב: הקטנה (הזזה לאורך הנורמל נשברת בחוד)
+function pzFrameLines(ctx,b,W,H,pts,gc,gr){const fr=b.frame||0,inn=!fr?pts:b.shape==='heart'?pts.map(q=>[fr+q[0]*(W-2*fr)/W,fr*.9+q[1]*(H-fr*2.7)/H]):pzInset(pts,fr);ctx.stroke(pathOf(inn));ctx.save();ctx.clip(pathOf(inn));
+  if(b.soccer){const R=Math.min(W,H)/2-fr;pzSoccerLines(ctx,W/2,H/2,R);}else{ctx.translate(fr,fr);pzPieceLines(ctx,W-2*fr,H-2*fr,gc,gr);}ctx.restore();}
 // התמונה בשטח (x,y,w,h) עם זום ומיקום: ox/oy באחוזים מההזזה האפשרית
 function pzDrawImg(ctx,img,x,y,w,h){const z=Math.max(1,PZ.zoom/100),s=Math.max(w/img.width,h/img.height)*z,dw=img.width*s,dh=img.height*s;
   const mx=(dw-w)/2,my=(dh-h)/2;ctx.drawImage(img,x-mx+mx*(+PZ.ox||0)/100,y-my+my*(+PZ.oy||0)/100,dw,dh);}
@@ -3344,6 +3450,7 @@ function pzBlankBuild(b,img){const{W,H}=pzBlankDims(b),U=usable(),rot=(W>U.w||H>
       ctx.save();ctx.scale(s,s);ctx.clip(pathOf(pts));ctx.lineCap='round';ctx.lineJoin='round';
       const ln=f=>{ctx.strokeStyle=PZ_CUT.halo;ctx.lineWidth=PZ_CUT.hw/s;f();ctx.strokeStyle=PZ_CUT.line;ctx.lineWidth=PZ_CUT.lw/s;f();}; // S-192: קו בולט — כהה עם הילה בהירה, נראה על תמונה כהה ובהירה
       if(PZ_REAL[b.id])ln(()=>pzRealLines(ctx,b.id,W,H,PZ.flip)); // S-143: החיתוך האמיתי של הלוח
+      else if(b.frame)ln(()=>pzFrameLines(ctx,b,W,H,pts,gc,gr)); // S-258
       else ln(()=>pzPieceLines(ctx,W,H,gc,gr));
       ctx.restore();}
     if(!PZ_REAL[b.id]){ctx.save();ctx.strokeStyle='rgba(226,59,46,.9)';ctx.setLineDash([2,1.4]);ctx.lineWidth=.35;ctx.stroke(pathOf(it.pts));ctx.restore();}}}; // בלוח עם חיתוך אמיתי אין קו אדום — הקצה הוא קצה הלוח
@@ -3374,14 +3481,18 @@ function sublPiecesNow(){const id=cur.id,flip=c=>{if(!SUBL.mirror)return c;const
   if(id==='domino')return blankKey('domino')?(dmlUse()?[dmlSublPiece()]:mk([...dominoBlankTiles(),dominoLid()],B)):null; // S-232: לייזר — לוח שלם אחד במקום 28 אבנים + מכסה
   if(id==='tangram')return TG.mode==='blank'?[art(200,200,x=>tgArt(x,200,B))]:null;
   if(id==='ludo'){if(LD.mode!=='blank')return null;const{halves,pieces}=ldItems();return mk([...pieces,...halves],B);}
-  if(id==='subl'){const it=subItem(),Bs=it.bleed||PZ_BLEED,one=art(it.w,it.h,x=>subArt(x,it,Bs),Bs);return subPieces().map(()=>one);} // S-242: מעמד = 30 מ"מ שוליים
-  if(id==='mug'){const M=mugType(),one=art(MUG_W,M.ph,x=>mugArt(x,B));return mugPieces().map(()=>one);}
+  if(id==='subl'){const it=subItem(),pol=printPolicy(it),Bs=pol.bleed,one=sublCutWrap(art(it.w,it.h,x=>subArt(x,it,Bs),Bs),pol.pad,sublWrapOpts(it,pol));return subPieces().map(()=>one);} // S-242: מעמד = 30 מ"מ שוליים · S-264: עד הקצה = + נייר לבן וסימני חיתוך
+  if(id==='mug'){const M=mugType(),one=art(MUG_W,M.ph,x=>mugArt(x,0),0);return mugPieces().map(()=>one);}
+  if(id==='tshirt'){shOrderInit();const out=[],seen={},s0=SH.size,l0=SH.sleeve; // S-251: חולצה → פריט לכל חולצה ולכל צד מודפס (קדימה/גב), בגודל ההדפסה האמיתי. בלי תוספת: ההדפסה יושבת על הבד, לא נחתכת
+    try{SH.order.forEach(r=>{SH.size=r.size;SH.sleeve=r.sleeve;['front','back'].filter(shSideUsed).forEach(sd=>withSide(sd,()=>{const L=shLayers(shImg(4000)),k=sd+'|'+r.size;
+      const one=seen[k]||(seen[k]=art(L.bb.w,L.bb.h,x=>{x.translate(-L.bb.x0,-L.bb.y0);shDrawArea(x,L);},0));for(let q=0;q<Math.max(1,r.qty|0);q++)out.push(one);}));});}
+    finally{SH.size=s0;SH.sleeve=l0;}return out.length?out:null;}
   return null;}
 function sublOrderOk(o){const st=o.design&&o.design.state;if(!st||!(o.files||[]).includes('design.zip'))return false; // הזמנה שאפשר להכניס לגליל הסובלימציה
-  return o.product==='puzzle'?!!st.blank&&st.blank!=='diy':o.product==='domino'?st.blank==='8801'&&st.variant!=='tri':o.product==='tangram'||o.product==='ludo'?st.mode==='blank':o.product==='subl'||o.product==='mug';}
+  return o.product==='puzzle'?!!st.blank&&st.blank!=='diy':o.product==='domino'?st.blank==='8801'&&st.variant!=='tri':o.product==='tangram'||o.product==='ludo'?st.mode==='blank':o.product==='subl'||o.product==='mug'||o.product==='tshirt';}
 function sublBusy(on,msg){SUBL.busy=on;let d=document.getElementById('sublBusy');if(on){if(!d){d=el('div',{id:'sublBusy',role:'status',style:'position:fixed;inset:0;z-index:9999;background:rgba(20,41,77,.55);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:700;text-align:center;padding:24px'});document.body.append(d);}d.textContent=msg||'מכין קובץ…';}else if(d)d.remove();}
-async function sublBatch(orders,opt={}){if(!orders.length||SUBL.busy)return;const mir0=SUBL.mirror;if(opt.queue)SUBL.mirror=false; /* S-209: לתור — בלי מראה (הדרייבר הופך לפי המדפסת של החומר). S-218: היה כאן // באמצע שורה שביטל את בדיקת ה-ZIP */if(!window.JSZip){toast('ספריית ה-ZIP לא נטענה — צריך חיבור לאינטרנט');return;}
-  const items=[],fail=[],keep={roots:stateRoots(),SN,cur,G:JSON.parse(JSON.stringify(G))},back=()=>{({ST,KC,CD,MM,QT,DM,DC,PZ,PH,BL,BG,TG,LD,SH,SB,MG,TV,AD}=keep.roots);SN=keep.SN;cur=keep.cur;Object.assign(G,JSON.parse(JSON.stringify(keep.G)));};
+async function sublBatch(orders,opt={}){if((!orders.length&&!(opt.items&&opt.items.length))||SUBL.busy)return;const mir0=SUBL.mirror;if(opt.queue)SUBL.mirror=false; /* S-209: לתור — בלי מראה (הדרייבר הופך לפי המדפסת של החומר). S-218: היה כאן // באמצע שורה שביטל את בדיקת ה-ZIP */if(orders.length&&!window.JSZip){toast('ספריית ה-ZIP לא נטענה — צריך חיבור לאינטרנט');return;}
+  const items=[...(opt.items||[])],fail=[],keep={roots:stateRoots(),SN,cur,G:JSON.parse(JSON.stringify(G))},back=()=>{({ST,KC,CD,MM,QT,DM,DC,PZ,PH,BL,BG,TG,LD,SH,SB,MG,TV,AD}=keep.roots);SN=keep.SN;cur=keep.cur;Object.assign(G,JSON.parse(JSON.stringify(keep.G)));};
   sublBusy(true,'מכין קובץ אחד לגליל מ-'+orders.length+(orders.length===1?' הזמנה':' הזמנות')+'…');
   try{for(const o of orders){try{const{data:blob,error:e}=await withTimeout(sb.storage.from('studio-orders').download(o.id+'/design.zip'),60000,'timeout');if(e||!blob)throw new Error('zip');
         const z=await JSZip.loadAsync(blob),d=JSON.parse(await z.file('design.json').async('string'));if(d.app!=='hoshaya-studio'||!d.state)throw new Error('design');
@@ -3396,7 +3507,7 @@ async function sublBatch(orders,opt={}){if(!orders.length||SUBL.busy)return;cons
   if(!items.length){toast('לא הצלחתי להכין אף הזמנה'+(fail.length?' ('+fail.join(', ')+')':''));return;}
   if(opt.queue)return pjQueueRolls(items,fail);
   /* S-218: הורדה ידנית — גליל לכל חומר (כמו בתור), והקבצים בחלון: לחיצה = קובץ אחד. קודם כמה קבצים ירדו ברצף והדפדפן חסם את השאר, ולכן "עבד רק אחרי כמה לחיצות" */
-  const paper=!SUBL_PAPER[SUBL.paper][2]?SUBL.paper:'r35',sw=SUBL_PAPER[paper][1],files=[],codesAll=[...new Set(items.map(i=>i.code))];let nItems=0;
+  const paper=sublRollKey(),sw=SUBL_PAPER[paper][1],files=[],codesAll=[...new Set(items.map(i=>i.code))];let nItems=0;
   sublBusy(true,'מכין את הקבצים…');
   try{const byMat={};items.forEach(it=>{(byMat[it.mat||'other']=byMat[it.mat||'other']||[]).push(it);});
     for(const mat of Object.keys(byMat)){const its=byMat[mat],P=sublPack(its,sw),codes=[...new Set(its.map(i=>i.code))],nm=(codes.length<=3?codes.join('+'):codes[0]+'+'+(codes.length-1));
@@ -3423,7 +3534,7 @@ function pzBlankPicker(list,o={}){const wrap=el('div',{class:'shapes pzpick'});
     const btn=el('button',{type:'button','aria-pressed':String(o.on?o.on(b):on),on:{click:()=>{if(o.pick)return o.pick(b);PZ.blank=b.id;v3Page=true;rebuild();}}},c,o.label?o.label(b,pr):el('span',{},b.t+(pr?' · '+saleP(pr)+' ₪':'')));
     const x=c.getContext('2d'),W=b.w,H=b.h,s=Math.min(150/W,100/H);x.translate((160-W*s)/2,(110-H*s)/2);x.scale(s,s);
     const P=pathOf(pzOutline(b,W,H));x.fillStyle=(o.on?o.on(b):on)?'#F3E8C4':(b.g.startsWith('עץ')?'#EAD9BC':'#EEF3F6');x.fill(P);
-    if(b.grid){x.save();x.clip(P);const[gc,gr]=[Math.max(...b.grid),Math.min(...b.grid)];x.strokeStyle='rgba(20,41,77,.45)';x.lineWidth=1/s;if(PZ_REAL[b.id])pzRealLines(x,b.id,W,H,false);else pzPieceLines(x,W,H,W>=H?gc:gr,W>=H?gr:gc);x.restore();}
+    if(b.grid){x.save();x.clip(P);const[gc,gr]=[Math.max(...b.grid),Math.min(...b.grid)];x.strokeStyle='rgba(20,41,77,.45)';x.lineWidth=1/s;if(PZ_REAL[b.id])pzRealLines(x,b.id,W,H,false);else if(b.frame)pzFrameLines(x,b,W,H,pzOutline(b,W,H),W>=H?gc:gr,W>=H?gr:gc);else pzPieceLines(x,W,H,W>=H?gc:gr,W>=H?gr:gc);x.restore();}
     x.strokeStyle='#14294D';x.lineWidth=1.4/s;x.stroke(P);wrap.append(btn);});
   return wrap;}
 // S-70: צילום המחשה של המוצר המוכן (תמונות של הושעיה)
@@ -3439,12 +3550,12 @@ function pzBlankPanel(){const b=pzBlank(),groups=[...new Set(PZ_BLANKS.map(x=>x.
       PZ_REAL[b.id]?el('p',{class:'hint'},'הקווים בתצוגה הם החיתוך האמיתי של הלוח: מסגרת של 1 ס"מ מסביב, ובתוכה 20 החלקים. התמונה מודפסת על כל הלוח, כולל המסגרת.'):null,
       PZ_REAL[b.id]?tog(PZ,'flip','הפוך את כיוון הלוח (180°) — אם הלוח מונח הפוך אצלי'):null,
       rng(PZ,'zoom','זום',100,250,1),rng(PZ,'ox','הזזה לרוחב',-100,100,1),rng(PZ,'oy','הזזה לגובה',-100,100,1),
-      el('p',{class:'hint'},(PZ_REAL[b.id]?'קצה התמונה = קצה הלוח':'הקו האדום המקווקו = קצה המוצר')+(b.shape==='hamsa'?' (בחמסה — קירוב; הצורה המדויקת לפי המוצר)':'')+'. בהדפסה נוסף בליד '+PZ_BLEED+' מ"מ מכל צד.'),
+      el('p',{class:'hint'},(PZ_REAL[b.id]?'קצה התמונה = קצה הלוח':'הקו האדום המקווקו = קצה המוצר')+'. בהדפסה נוסף בליד '+PZ_BLEED+' מ"מ מכל צד.'),
       isAdmin?pzBlankAdmin(b):null].flat():null);}
 function pzBlankAdmin(b){return(()=>{const{W,H}=pzBlankDims(b),L=sublLayout(W+2*PZ_BLEED,H+2*PZ_BLEED,1,SUBL.paper); // S-144
-        return[tog(SUBL,'mirror','הפוך במראה — רק אם המדפסת לא הופכת לבד (ה-F500 הופכת לבד בהגדרות ההדפסה)'),
+        return[
         el('p',{class:'hint'},'🖨️ הנייר שבמדפסת הסובלימציה:'),
-        seg(SUBL,'paper',Object.keys(SUBL_PAPER).map(k=>[k,SUBL_PAPER[k][0]]),{after:v=>{try{localStorage.setItem('studio_subl_paper',v);}catch(e){}}}),
+        sublPaperSec(),
         el('p',{class:'hint'},!L?'הפאזל הזה לא נכנס בנייר הזה — בחרו נייר גדול יותר.':!SUBL_PAPER[SUBL.paper][2]?(L.per>1?'לרוחב הגליל נכנסים '+L.per+' פאזלים כאלה. ':'')+'פאזל אחד צורך '+(L.pages[0].ph/10).toFixed(1)+' ס"מ מאורך הגליל. יוצא קובץ JPG לפוטושופ; גודל נייר מותאם במדפסת: '+L.pages[0].pw+' על '+L.pages[0].ph+' מ"מ.':L.per>1?'בדף אחד נכנסים '+L.per+' פאזלים כאלה. לפאזל בודד עדיף נייר קטן יותר.':'פאזל אחד בדף, בגודל אמיתי.'),
         num(SUBL,'copies','כמה פאזלים כאלה להדפיס',{min:1,max:12}),
         el('button',{type:'button',class:'btn gold',on:{click:()=>pzSublimationPDF()}},'🖨️ קובץ לסובלימציה'+(SUBL.order?' · '+SUBL.order:' ('+b.id+')')),pjQBtn(),el('button',{type:'button',class:'btn ghost',on:{click:()=>pzCustomerSend(null)}},'🧩 תמונה ללקוח (עם קווי החיתוך)')];})();}
@@ -3538,7 +3649,7 @@ const Puzzle={id:'puzzle',label:'פאזל',
         b.shape==='rect'?seg(PZ,'land',[[true,'לרוחב'],[false,'לאורך']]):null,
         PZ_REAL[b.id]?tog(PZ,'flip','הפוך את כיוון הלוח (180°) — אם הלוח מונח הפוך אצלי'):null,
         rng(PZ,'zoom','זום',100,250,1),rng(PZ,'ox','הזזה לרוחב',-100,100,1),rng(PZ,'oy','הזזה לגובה',-100,100,1),
-        el('p',{class:'hint'},(PZ_REAL[b.id]?'קצה התמונה = קצה הלוח':'הקו האדום המקווקו = קצה המוצר')+(b.shape==='hamsa'?' (בחמסה — קירוב; הצורה המדויקת לפי המוצר)':'')+'. מכסים פנים חשובים כך שלא ייחתכו באמצע חלק.'))]
+        el('p',{class:'hint'},(PZ_REAL[b.id]?'קצה התמונה = קצה הלוח':'הקו האדום המקווקו = קצה המוצר')+'. מכסים פנים חשובים כך שלא ייחתכו באמצע חלק.'))]
       :[sec('כמה חלקים?',true,
         el('div',{class:'seg pzpcs'},PIECE_OPTS.filter(n=>PZ.style!=='strips'||n<=20).concat(PZ.style==='strips'?[4,5,8,10]:[]).sort((a,c)=>a-c).map(n=>el('button',{type:'button','aria-pressed':String(PZ.pieces===n),on:{click:()=>{PZ.pieces=n;rebuild();}}},el('b',{},String(n)),el('small',{},lvl(n))))),
         el('p',{class:'hint'},'צורת החלקים:'),seg(PZ,'style',PUZZLE_STYLES),
@@ -5036,8 +5147,8 @@ function shDrawArea(x,L){L=L||shLayers();
     x.restore();});}
 // ── ביטול (↺): צילום של הפריסה לפני כל פעולה ──
 const SH_KEYS=['iw','ih','ix','iy','ts','tpx','tpy','tfree','tx','ty'],SH_UNDO=[];
-function shSnap(){(SH.xi||[]).forEach(f=>SHX_FILES.set(phId(f),f));const s=JSON.stringify(SH_KEYS.map(k=>SH[k]).concat([SH.text,SH.font,SH.color,SH.outline,JSON.stringify(SH.eff||{}),JSON.stringify(SH.ex||[])]));if(SH_UNDO[SH_UNDO.length-1]!==s){SH_UNDO.push(s);if(SH_UNDO.length>40)SH_UNDO.shift();}}
-function shUndo(){const s=SH_UNDO.pop();if(!s){shSay('אין מה לבטל');return;}const a=JSON.parse(s);SH_KEYS.forEach((k,i)=>SH[k]=a[i]);[SH.text,SH.font,SH.color,SH.outline]=a.slice(SH_KEYS.length,SH_KEYS.length+4);SH.eff=JSON.parse(a[SH_KEYS.length+4]);SH.ex=JSON.parse(a[SH_KEYS.length+5]||'[]');{const need=new Set(SH.ex.filter(E=>E.k==='img').map(E=>E.src));SH.xi=(SH.xi||[]).filter(f=>need.has(phId(f)));need.forEach(id=>{if(!SH.xi.some(f=>phId(f)===id)&&SHX_FILES.has(id))SH.xi.push(SHX_FILES.get(id));});}if(SHE&&String(SHE.sel).startsWith('x:')&&!shXSel())SHE.sel='img';rebuild();}
+function shSnap(){(SH.xi||[]).forEach(f=>SHX_FILES.set(phId(f),f));(SH.img||[]).forEach(f=>SHX_FILES.set(phId(f),f));const s=JSON.stringify(SH_KEYS.map(k=>SH[k]).concat([SH.text,SH.font,SH.color,SH.outline,JSON.stringify(SH.eff||{}),JSON.stringify(SH.ex||[]),(SH.img||[]).map(phId).join('|')]));if(SH_UNDO[SH_UNDO.length-1]!==s){SH_UNDO.push(s);if(SH_UNDO.length>40)SH_UNDO.shift();}}
+function shUndo(){const s=SH_UNDO.pop();if(!s){shSay('אין מה לבטל');return;}const a=JSON.parse(s);SH_KEYS.forEach((k,i)=>SH[k]=a[i]);[SH.text,SH.font,SH.color,SH.outline]=a.slice(SH_KEYS.length,SH_KEYS.length+4);SH.eff=JSON.parse(a[SH_KEYS.length+4]);SH.ex=JSON.parse(a[SH_KEYS.length+5]||'[]');{const need=new Set(SH.ex.filter(E=>E.k==='img').map(E=>E.src));SH.xi=(SH.xi||[]).filter(f=>need.has(phId(f)));need.forEach(id=>{if(!SH.xi.some(f=>phId(f)===id)&&SHX_FILES.has(id))SH.xi.push(SHX_FILES.get(id));});}{const im=a[SH_KEYS.length+6];if(im!=null){const want=im?im.split('|'):[];if(want.join('|')!==SH.img.map(phId).join('|')&&want.every(id=>SHX_FILES.has(id))){SH.img=want.map(id=>SHX_FILES.get(id));_shImC={k:'',c:null};}}} /* S-251: גם התמונה הראשית חוזרת */if(SHE&&String(SHE.sel).startsWith('x:')&&!shXSel())SHE.sel='img';rebuild();}
 function shSay(m,bad){const e=document.getElementById('shWarn');if(bad&&navigator.vibrate)try{navigator.vibrate(20);}catch(x){}
   if(e){e.textContent=m;e.hidden=false;clearTimeout(shSay._t);shSay._t=setTimeout(()=>e.hidden=true,3500);}else toast(m);}
 // שומר את המיקומים אחרי שינוי (עם ההגבלות) ומודיע כשהגענו לגבול
@@ -5051,10 +5162,10 @@ async function shirtSubPDF(){if(!window.jspdf){toast('ספריית ה-PDF לא �
   if(!['front','back'].some(shSideUsed)){toast('קודם מעלים תמונה או כותבים כיתוב');return;}
   await ensureFonts();const pw=297,ph=420,pp=300/25.4,pdf=new jspdf.jsPDF({unit:'mm',format:'a3',orientation:'p',compress:true}),pages=shOrderPages(),s0=SH.size;
   try{pages.forEach((pg,i)=>{SH.size=pg.sizes[0];withSide(pg.side,()=>{const hi=shImg(4000),L=shLayers(hi),c=document.createElement('canvas');c.width=Math.round(pw*pp);c.height=Math.round(ph*pp);
-    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);if(SH.mirror){x.translate(c.width,0);x.scale(-1,1);}
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
     x.scale(pp,pp);x.translate(pw/2-(L.bb.x0+L.bb.x1)/2,ph/2-(L.bb.y0+L.bb.y1)/2);shDrawArea(x,L);
     if(i)pdf.addPage('a3','p');pdf.addImage(c.toDataURL('image/jpeg',.95),'JPEG',0,0,pw,ph);c.width=c.height=0;});});}finally{SH.size=s0;}
-  download(pdf.output('blob'),`tshirt-order-A3-${pages.length}p${SH.mirror?'-mirror':''}.pdf`);
+  download(pdf.output('blob'),`tshirt-order-A3-${pages.length}p.pdf`);
   toast('קובץ A3 מוכן: '+pages.length+' '+(pages.length===1?'דף':'דפים')+' — הסדר שלהם כתוב בדף העבודה. להדפיס ב-100%.');}
 // דף עבודה (A4): ציור החולצה מלפנים, ההדפסה במקום, קווי מידה בס"מ, מידה ושרוול — מה שהמנהל צריך כדי לכבוש בדיוק
 function shWorkCanvas(pxPerMm=8){return withSide(SH._ws||SH.side||'front',()=>shWorkCanvas1(pxPerMm));}
@@ -5101,11 +5212,12 @@ function shHit(L,px,py,sl){const H=14*(sl||1),near=(a,b)=>Math.hypot(px-a,py-b)<
   /* S-140: ידית הגודל של הכיתוב מחוץ לתיבה; נגיעה בתוך הכיתוב = הזזה, גם כשהוא קטן על המסך */
   if(L.t&&SHE.sel==='text'){const o=12*(sl||1),mx=Math.max(L.t.w/2+4,20*(sl||0)),my=Math.max(L.t.h/2+4,20*(sl||0)),ins=Math.abs(px-L.t.x)<=L.t.w/2&&Math.abs(py-L.t.y)<=L.t.h/2;
     if(!ins&&near(L.t.x+L.t.w/2+o,L.t.y+L.t.h/2+o))return['text','size'];if(Math.abs(px-L.t.x)<=mx&&Math.abs(py-L.t.y)<=my)return['text','move'];}
-  if(SHE.sel==='img'&&L.frame){if(near(L.ix+L.iw,L.iy+L.ih))return['img','size'];if(near(L.ix+L.iw,L.iy+L.ih/2))return['img','w'];if(near(L.ix+L.iw/2,L.iy+L.ih))return['img','h'];}
+  if(SHE.sel==='img'&&L.frame){if(L.has&&near(L.ix,L.iy))return['img','del'];if(near(L.ix+L.iw,L.iy+L.ih))return['img','size'];if(near(L.ix+L.iw,L.iy+L.ih/2))return['img','w'];if(near(L.ix+L.iw/2,L.iy+L.ih))return['img','h'];}
   if(L.t&&px>L.t.x-L.t.w/2-4&&px<L.t.x+L.t.w/2+4&&py>L.t.y-L.t.h/2-4&&py<L.t.y+L.t.h/2+4)return['text','move'];
   if(L.frame&&px>L.ix&&px<L.ix+L.iw&&py>L.iy&&py<L.iy+L.ih)return['img','move'];return null;}
 function shDragStart(px,py,allowSize,sl){if(!SHE)SHE={c:null,sel:'img',drag:null};const L=shLayers(),h=shHit(L,px,py,sl);if(!h||(!allowSize&&h[1]!=='move'))return false;
   if(h[0].startsWith('x:')){const q=L.ex.find(o=>'x:'+o.E.id===h[0]);if(h[1]==='del'){SHE.sel=h[0];shXRemove(q.E);return false;}shSnap();SHE.sel=h[0];SHE.drag={what:'x',mode:h[1],px,py,E:q.E,x:q.x,y:q.y,w:q.E.w,fs:q.E.fs,rot:q.E.rot||0};shSelUi();return true;}
+  if(h[0]==='img'&&h[1]==='del'){shImgRemove();return false;} /* S-251: × על התמונה הראשית */
   shSnap();SHE.sel=h[0];
   SHE.drag={what:h[0],mode:h[1],px,py,ix:L.ix,iy:L.iy,iw:L.iw,ih:L.ih,free:L.free,tx:L.t&&L.t.x,ty:L.t&&L.t.y,ts:L.t&&L.t.ts,cy:L.t?L.t.y-L.t.h/2:0};shSelUi();return true;}
 function shDragMove(px,py){const d=SHE&&SHE.drag;if(!d)return;const dx=px-d.px,dy=py-d.py;let ww=0,wh=0;
@@ -5151,7 +5263,7 @@ function shEditor(){const c=el('canvas',{class:'sheditor',tabindex:'0',role:'app
   c.addEventListener('keydown',e=>{const s=e.shiftKey?10:2,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];
     if(m){shNudge(...m);e.preventDefault();}else if(e.key==='+'||e.key==='='){shScale(1.05);e.preventDefault();}else if(e.key==='-'){shScale(1/1.05);e.preventDefault();}
     else if('tTא'.includes(e.key)&&SH.text){SHE.sel=SHE.sel==='text'?'img':'text';shSelUi();e.preventDefault();}else if('zZז'.includes(e.key)){shUndo();e.preventDefault();}
-    else if(shXSel()&&(e.key==='Delete'||e.key==='Backspace')){shXRemove(shXSel());e.preventDefault();}else if(shXSel()&&e.key===']'){shXRot(shXSel(),5);e.preventDefault();}else if(shXSel()&&e.key==='['){shXRot(shXSel(),-5);e.preventDefault();}
+    else if(shXSel()&&(e.key==='Delete'||e.key==='Backspace')){shXRemove(shXSel());e.preventDefault();}else if(SHE.sel==='img'&&SH.img.length&&(e.key==='Delete'||e.key==='Backspace')){shImgRemove();e.preventDefault();}else if(shXSel()&&e.key===']'){shXRot(shXSel(),5);e.preventDefault();}else if(shXSel()&&e.key==='['){shXRot(shXSel(),-5);e.preventDefault();}
     else if('nNמ'.includes(e.key)&&!e.ctrlKey&&!e.metaKey){const ids=['img'].concat(SH.text?['text']:[],shExValid().map(E=>'x:'+E.id)),i=ids.indexOf(SHE.sel);SHE.sel=ids[(i+1)%ids.length];shSelUi();shDrawEditor();e.preventDefault();}
     else if(shXSel()&&e.key==='0'){shXRot(shXSel(),null);e.preventDefault();}});
   new ResizeObserver(()=>shDrawEditor()).observe(c);return c;}
@@ -5167,7 +5279,8 @@ function shDrawEditor(){if(!SHE||!SHE.c||!document.body.contains(SHE.c)||SHE.c.h
   const se=shSel();if(L.frame){x.strokeStyle=se==='img'?'#2563EB':'#9AA5B1';x.lineWidth=(se==='img'?2:1.3)/sc;x.setLineDash(se==='img'?[]:[6/sc,4/sc]);x.strokeRect(L.ix,L.iy,L.iw,L.ih);x.setLineDash([]);} // המסגרת
   if(!L.has&&!L.t&&L.frame){x.fillStyle='#9AA5B1';x.font=`${14/sc}px Rubik`;x.textAlign='center';x.direction='rtl';x.fillText('כאן תהיה ההדפסה',L.ix+L.iw/2,L.iy+L.ih/2);}
   const dot=(px,py,r)=>{x.fillStyle='#fff';x.strokeStyle='#2563EB';x.lineWidth=2/sc;x.beginPath();x.arc(px,py,r/sc,0,7);x.fill();x.stroke();};
-  if(se==='img'&&L.frame){dot(L.ix+L.iw,L.iy+L.ih,9);dot(L.ix+L.iw,L.iy+L.ih/2,7);dot(L.ix+L.iw/2,L.iy+L.ih,7);}
+  if(se==='img'&&L.frame){dot(L.ix+L.iw,L.iy+L.ih,9);dot(L.ix+L.iw,L.iy+L.ih/2,7);dot(L.ix+L.iw/2,L.iy+L.ih,7);
+    if(L.has){const r=11/sc;x.fillStyle='#fff';x.strokeStyle='#DC2626';x.lineWidth=2/sc;x.beginPath();x.arc(L.ix,L.iy,r,0,7);x.fill();x.stroke();x.fillStyle='#DC2626';x.font=`700 ${13/sc}px Rubik`;x.textAlign='center';x.textBaseline='middle';x.fillText('×',L.ix,L.iy+.5/sc);}} // S-251: × אדום = להוריד את התמונה
   if(se==='text'&&L.t){x.strokeStyle='#2563EB';x.lineWidth=2/sc;x.strokeRect(L.t.x-L.t.w/2,L.t.y-L.t.h/2,L.t.w,L.t.h);dot(L.t.x+L.t.w/2+12/sc,L.t.y+L.t.h/2+12/sc,9);}
   {const X=shXSel(),q=X&&L.ex.find(o=>o.E===X);if(q){const Hd=shXHandles(q,1/sc);x.save();x.translate(q.x,q.y);x.rotate((X.rot||0)*Math.PI/180);x.strokeStyle='#2563EB';x.lineWidth=2/sc;x.strokeRect(-q.w/2,-q.h/2,q.w,q.h);x.restore();
     x.strokeStyle='#2563EB';x.lineWidth=1.5/sc;x.beginPath();x.moveTo(...Hd.top);x.lineTo(...Hd.rot);x.stroke();
@@ -5187,6 +5300,8 @@ function shXSec(sw){const ex=SH.ex||[],inp=el('input',{type:'file',accept:'image
     ...ex.map((E,i)=>shXCard(E,ex.filter(o=>o.k===E.k).indexOf(E),sw)),
     el('p',{class:'hint'},ex.length?'לוחצים על תוספת על החולצה וגוררים. ⤡ בפינה — גודל, ↻ למעלה — סיבוב (גם באלכסון), × — מחיקה. הכול יחד נשאר בגודל של דף A3 — מה שלא נכנס נעצר בגבול.':'אפשר להוסיף עד '+SH_XMAX+' תמונות נוספות ועוד כיתובים — כל אחד זז, גדל ומסתובב לבד. הכול יחד נשאר בגודל של דף A3.'));}
 // ── צעד 1: עריכת התמונה ──
+// S-251: להוריד את התמונה הראשית מהצד שעורכים (למשל: תמונה רק קדימה, הגב ריק). ↺ מחזיר אותה
+function shImgRemove(){if(!SH.img.length)return;shSnap();SH.img=[];SH.eff={};SH.ih=null;SH.ix=SH.iy=null;_shImC={k:'',c:null};if(SHE)SHE.sel=SH.text?'text':'img';rebuild();shSay(SH.side==='back'?'התמונה ירדה מהגב':'התמונה ירדה מהחולצה');}
 function shSetImg(out){if(out&&out[0]){shSnap();SH.img=[out[0]];_shImC={k:'',c:null};rebuild();}}
 function shEffRow(k,label,min,max){return row(label,el('input',{type:'range',min,max,step:1,value:(SH.eff||{})[k]||0,on:{pointerdown:shSnap,input:e=>{SH.eff=Object.assign({},SH.eff,{[k]:+e.target.value});rerender();}}}));}
 // S-156: טוען את כל הפונטים של החולצה (שני הצדדים + כיתובים נוספים) ורק אז מצייר מחדש — גם בפתיחת הזמנה במנהל. SH3.fv נכנס לחתימת התלת־ממד כדי שהמרקם ייבנה שוב עם הפונט האמיתי
@@ -5207,10 +5322,10 @@ const Tshirt={id:'tshirt',wz:true,label:'👕 חולצה',
     const f=SH.img[0];
     if(st===1){const inp=el('input',{type:'file',accept:'image/*',hidden:'',on:{change:async e=>{const t=e.target,sd=SH.side||'front',a=await readImages(t.files,1,4000);t.value='';if(a[0]){withSide(sd,()=>{SH.img=[a[0]];SH.eff={};SH.ih=null;});SH_UNDO.length=0;rebuild();}}}});
       return[bar,shSideTabs(),el('h2',{class:'shh'},SH.side==='back'?'🖼️ תמונה לגב החולצה':'🖼️ בוחרים תמונה ומסדרים אותה'),inp,
-        el('button',{type:'button',class:'btn gold shbig',on:{click:()=>inp.click()}},f?'📷 להחליף תמונה':'📷 לבחור תמונה'),
+        el('button',{type:'button',class:'btn gold shbig',on:{click:()=>inp.click()}},f?'📷 להחליף תמונה':'📷 לבחור תמונה'),ideasBtn('tshirt'),
         f?[el('div',{class:'shtools'},
             B('✂️ חיתוך וצורה',()=>openImageEditor(f,shSetImg),'',''),B('🪄 הסרת רקע',()=>{openImageEditor(f,shSetImg);openAI(f,'bg');},'',''),
-            B('↻ סיבוב',()=>{shSnap();SH.eff=Object.assign({},SH.eff,{rot:(((SH.eff||{}).rot||0)+1)&3});rerender();},'',''),B('⇋ היפוך',()=>{shSnap();SH.eff=Object.assign({},SH.eff,{fh:!(SH.eff||{}).fh});rerender();},'','')),
+            B('↻ סיבוב',()=>{shSnap();SH.eff=Object.assign({},SH.eff,{rot:(((SH.eff||{}).rot||0)+1)&3});rerender();},'',''),B('⇋ היפוך',()=>{shSnap();SH.eff=Object.assign({},SH.eff,{fh:!(SH.eff||{}).fh});rerender();},'',''),B('🗑️ להוריד את התמונה',shImgRemove,SH.side==='back'?'להוריד את התמונה מהגב':'להוריד את התמונה','shdel')),
           sec('☀️ אור וצבע',false,shEffRow('bri','בהירות',-100,100),shEffRow('con','ניגודיות',-100,100),shEffRow('sat','צבעוניות',-100,100),
             el('div',{class:'seg'},SH_FILTERS.map(([v,t])=>el('button',{type:'button','aria-pressed':String(((SH.eff||{}).filter||'none')===v),on:{click:()=>{shSnap();SH.eff=Object.assign({},SH.eff,{filter:v});rebuild();}}},t))),
             B('↺ לחזור למקור',()=>{shSnap();SH.eff={};rebuild();},'','btn ghost'))]:null,
@@ -5226,12 +5341,12 @@ const Tshirt={id:'tshirt',wz:true,label:'👕 חולצה',
         el('div',{class:'shpad',role:'group','aria-label':'הזזה וגודל'},B('▲',()=>shNudge(0,-5),'למעלה'),B('▼',()=>shNudge(0,5),'למטה'),B('▶',()=>shNudge(5,0),'ימינה'),B('◀',()=>shNudge(-5,0),'שמאלה'),
           B('➕',()=>shScale(1.08),'להגדיל'),B('➖',()=>shScale(1/1.08),'להקטין'),el('button',{type:'button',id:'shUndo','aria-label':'ביטול',on:{click:shUndo}},'↺')),
         el('div',{class:'seg'},B('⇔ לאמצע',shCenterX),B('⬆ הכי גדול',()=>{shSnap();SH.ih=null;SH.iw=SH_MAX.w;SH.ix=null;SH.iy=null;shCommit();}),
-          B('♥ סמל בצד הלב',()=>{shSnap();const K=shKind();SH.ih=null;SH.iw=95*K.k;SH.ix=105*K.k-SH.iw/2;SH.iy=(SH_NECK.front+45)*K.k;if(SH.text)SH.ts=Math.min(SH.ts,14);shCommit();}),B('↺ לחזור לאמצע',()=>{shSnap();SH.ix=SH.iy=null;shCommit();})),
+          B('♥ סמל בצד הלב',()=>{shSnap();const K=shKind();SH.ih=null;SH.iw=95*K.k;SH.ix=105*K.k-SH.iw/2;SH.iy=(SH_NECK.front+45)*K.k;if(SH.text)SH.ts=Math.min(SH.ts,14);shCommit();}),B('↺ לחזור לאמצע',()=>{shSnap();SH.ix=SH.iy=null;shCommit();}),SH.img.length?B('🗑️ להוריד את התמונה',shImgRemove,SH.side==='back'?'להוריד את התמונה מהגב':'להוריד את התמונה','shdel'):null),
         el('p',{class:'hint',id:'shInfo'})];}
     if(st===3){const sw=['#14294D','#000000','#FFFFFF','#E11D48','#2563EB','#16A34A','#F59E0B','#7C3AED','#DB2777'];
       return[bar,shSideTabs(),el('h2',{class:'shh'},'✏️ כיתוב (לא חובה)'),
         sec('✏️ כיתוב על החולצה',true,
-          row('מה לכתוב',el('input',{type:'text',id:'shText',value:SH.text||'',placeholder:'למשל: נועה בת 5',on:{focus:shSnap,input:e=>{const had=!!SH.text;SH.text=e.target.value;if(!had&&SH.text&&SHE)SHE.sel='text';rerender();},change:()=>rebuild()}})),
+          row('מה לכתוב',el('input',{type:'text',id:'shText',value:SH.text||'',placeholder:'למשל: נועה בת 5',on:{focus:shSnap,input:e=>{const had=!!SH.text;SH.text=e.target.value;if(!had&&SH.text&&SHE)SHE.sel='text';rerender();},change:()=>rebuild()}})),capBtn(null,'tshirt'),
           el('p',{class:'hint'},'איפה הכיתוב:'),seg(SH,'tfree',[[false,'🖼️ על התמונה'],[true,'👕 בכל מקום על החולצה']],{after:()=>{shSnap();SH.tx=SH.ty=null;if(SHE)SHE.sel='text';}}),
           el('p',{class:'hint'},SH.tfree?'גוררים את הכיתוב לכל מקום על החולצה — מעל התמונה, מתחתיה או בצד.':'הכיתוב יושב על התמונה וזז איתה. בוחרים "🔤 הכיתוב" למעלה כדי להזיז אותו לבד.'),
           fontSel(SH,'font','🔤 פונט — לוחצים ובוחרים',()=>SH.text||'הכיתוב שלכם'),
@@ -5255,8 +5370,8 @@ const Tshirt={id:'tshirt',wz:true,label:'👕 חולצה',
       el('button',{type:'button',class:'btn ghost shbig',on:{click:()=>{const l=O[O.length-1]||{size:'L',sleeve:'short'};O.push({size:l.size,sleeve:l.sleeve,qty:1});shOrderPick(O.length-1);}}},'➕ עוד חולצה (מידה אחרת)'),
       el('div',{class:'shsum',role:'status'},el('b',{},'סיכום: '+tot+' '+(tot===1?'חולצה':'חולצות')),el('ul',{},Object.entries(groups).map(([k,n])=>el('li',{},n+' × '+k)))),
       el('p',{class:'hint'},'חולצות לבנות מבד פוליאסטר נעים — ההדפסה נכנסת לתוך הבד ולא יורדת בכביסה.'),
-      isAdmin?sec('🔒 למנהל — קבצים',true,el('p',{class:'hint',id:'shInfo'}),tog(SH,'mirror','הפוך במראה — רק אם המדפסת לא הופכת לבד (ה-F500 הופכת לבד בהגדרות ההדפסה)'),
-        el('button',{type:'button',class:'btn gold',on:{click:shirtSubPDF}},'⬇️ קבצי A3 להדפסה (לכל המידות)'),el('button',{type:'button',class:'btn ghost',on:{click:shirtWorkPDF}},'📋 דף עבודה — סיכום ההזמנה וציור החולצה')):null];}
+      isAdmin?sec('🔒 למנהל — קבצים',true,el('p',{class:'hint',id:'shInfo'}),
+        el('button',{type:'button',class:'btn gold',on:{click:shirtSubPDF}},'⬇️ קבצי A3 להדפסה (לכל המידות)'),el('button',{type:'button',class:'btn ghost',on:{click:shirtWorkPDF}},'📋 דף עבודה — סיכום ההזמנה וציור החולצה'),pjQBtn()):null];}
 };
 let shView='3d'; // מה בתצוגה הגדולה: '3d' (צעדים 1 ו-3) או '2d' — העורך השטוח, ואז התלת־ממד קטן בפינה ומתעדכן חי (S-82)
 function shOrderInit(){if(!Array.isArray(SH.order)||!SH.order.length)SH.order=[{size:SH.size||'L',sleeve:SH.sleeve||'short',qty:1}];if(!(SH.osel>=0&&SH.osel<SH.order.length))SH.osel=0;}
@@ -5279,14 +5394,14 @@ function shGo(n){if(!WZ.tshirt)WZ.tshirt={n:4,onGo:shStepSet};wzGo('tshirt',n-1)
 function shBarBtn(){const st=SH.step||1;if(st<4)shGo(st+1);else shConfirm();} // הכפתור הקבוע למטה = הצעד הבא
 // ── התלת־ממד של החולצה ──
 // ── S-121: מתנות מזיקית בתלת־ממד (js/subl-3d.js) — המוצר עצמו, בגודל אמיתי, עם העיצוב של הלקוח. מוצר בלי מודל = הדף השטוח כמו קודם
-const SUBL3D_IDS=new Set(["7318-4", "7331-3", "7331-2", "7318-7", "7324-1", "7324-2", "7324-4", "7324-5", "7622", "7410-13", "7410-16", "7410-14", "7410-11", "7410-23", "7410-22", "7410-24", "7410-25", "7410-32", "7410-33", "8501", "8517", "8672", "8671", "8678", "7611", "6442","8724-3","8514","8503-1","8510","8714-1","8714-3","8715-1","8706-1","8703-2","8703-1","8582","8589","8360-4","6452","6458","6424","8022-3","6101-H20","8707-3","9172-1","8670-1","8381","8609","9608","7603","apron-p","7602","7410-17","7413","wood-stand"]); /* S-131: המתנות מזיקית עם תמונה נקייה — js/print-fit.js */let sbView='edit';const sbV=()=>sbView==='3d'&&!sb3dOk()?'edit':sbView;const SB3={st:null,key:'',t:0,p:null};
+const SUBL3D_IDS=new Set(["7318-4", "7331-3", "7331-2", "7318-7", "7324-1", "7324-2", "7324-4", "7324-5", "7622", "7410-13", "7410-16", "7410-14", "7410-11", "7410-23", "7410-22", "7410-24", "7410-25", "7410-32", "7410-33", "8501", "8517", "8672", "8671", "8678", "7611", "6442","8724-3","8514","8503-1","8510","8714-1","8714-3","8715-1","8706-1","8703-2","8703-1","8582","8589","8360-4","6452","6458","6424","8022-3","6101-H20","8707-3","9172-1","8670-1","8381","8609","9608","7603","apron-p","7602","7410-17","7413","wood-stand","7309-1","7326-1","8585","8360-1","6451","6443","6422","6101-R20","6115-1","6115-2","8310-4","8310-3","8201","6111","9613","9609","9802-4","8193","7175-11","7362-5","7363-5","7307-4","7331","8714-2"]); /* S-131: המתנות מזיקית עם תמונה נקייה — js/print-fit.js */let sbView='edit';const sbV=()=>sbView==='3d'&&!sb3dOk()?'edit':sbView;const SB3={st:null,key:'',t:0,p:null};
 const sb3dOk=()=>SUBL3D_IDS.has(SB.item);
 function loadScriptOnce(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error(src));document.head.append(s);});}
-function loadSubl3d(){return SB3.p||(SB3.p=loadThree().then(()=>window.PRINTFIT?0:loadScriptOnce('../js/print-fit.js?v=2')).then(()=>window.SUBL3D?0:new Promise((ok,no)=>{const s=document.createElement('script');s.src='../js/subl-3d.js?v=10';s.onload=ok;s.onerror=()=>{SB3.p=null;no(new Error('subl3d'));};document.head.append(s);})));}
+function loadSubl3d(){return SB3.p||(SB3.p=loadThree().then(()=>window.PRINTFIT?0:loadScriptOnce('../js/print-fit.js?v=5')).then(()=>window.SUBL3D?0:new Promise((ok,no)=>{const s=document.createElement('script');s.src='../js/subl-3d.js?v=14';s.onload=ok;s.onerror=()=>{SB3.p=null;no(new Error('subl3d'));};document.head.append(s);})));}
 function sbArt(w,h,side){if(side==null)return null;const it=subItem();if(side==='back'&&!(it.two&&SB.both))return null;const B=it.bleed||0,pp=Math.min(12,1400/Math.max(it.w+2*B,it.h+2*B)),c=document.createElement('canvas');c.width=Math.round((it.w+2*B)*pp);c.height=Math.round((it.h+2*B)*pp);const x=c.getContext('2d');x.scale(pp,pp);x.translate(B,B);subArt(x,it,B);return c;} // S-242: bleed — קנבס עם השוליים (מעמד: ה-UV של החזית ממופה עליו)
-function sb3dShow(){const box=document.getElementById('sb3d');loadSubl3d().then(()=>{if(!SB3.st){SB3.st=SUBL3D.stage(box,{keep:true});let dn=null;box.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY};});box.addEventListener('pointerup',e=>{if(dn&&box.classList.contains('inset')&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6){sbView='3d';showStage();drawPagebar();}dn=null;});}sb3dUpdate();}).catch(()=>{box.textContent='לא הצלחתי לטעון את התלת־ממד — בדקו חיבור ונסו שוב';});}
-function sb3dUpdate(){if(!SB3.st)return;sgEnsure();const st=stOn()?stPre()+':'+(stPre()>=0&&ST_IMG[stPre()]&&ST_IMG[stPre()].ok?1:0)+':'+stBgN()+':'+(stBgN()>=0&&ST_IMG['b'+stBgN()]&&ST_IMG['b'+stBgN()].ok?1:0):'',sig=[SB.item,SB.variant,SB.bg,SB.both,JSON.stringify(SB.layers),(SB.img||[]).map(phId).join(','),st].join('|');if(sig===SB3.key)return;
-  const same=SB3.key&&SB3.key.split('|')[0]===SB.item;clearTimeout(SB3.t);SB3.t=setTimeout(()=>{const it=SB.item;(SUBL3D.prep?SUBL3D.prep(it):Promise.resolve()).then(()=>{if(it!==SB.item)return;SB3.key=sig;try{SB3.st.set(SB.item,sbArt,{color:SB.variant,foot:stOn()?stFoot():null,keepView:stOn()});}catch(e){console.error(e);}},e=>{console.error(e);SB3.key='';});},same?(stOn()&&st!==SB3.key.split('|')[6]?0:250):0);} /* S-242: מעמד — המודל נטען קודם (prep); החלפת עיצוב מיידית ובלי לאפס סיבוב */
+function sb3dShow(){const box=document.getElementById('sb3d');loadSubl3d().then(()=>{if(!SB3.st){SB3.st=SUBL3D.stage(box,{keep:true});let dn=null;box.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY};});box.addEventListener('pointerup',e=>{if(dn&&box.classList.contains('inset')&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6){sbView='3d';showStage();drawPagebar();}dn=null;});}sb3dUpdate();}).catch(()=>{if(stFallback())return;box.textContent='לא הצלחתי לטעון את התלת־ממד — בדקו חיבור ונסו שוב';});}
+function sb3dUpdate(){if(SB3.fb){stFallback();return;}if(!SB3.st)return;sgEnsure();const st=stOn()?stPre()+':'+(stPre()>=0&&ST_IMG[stPre()]&&ST_IMG[stPre()].ok?1:0)+':'+stBgN()+':'+(stBgN()>=0&&ST_IMG['b'+stBgN()]&&ST_IMG['b'+stBgN()].ok?1:0):'',sig=[SB.item,SB.variant,SB.bg,SB.both,JSON.stringify(SB.layers),(SB.img||[]).map(phId).join(','),st,DECO_N].join('|');if(sig===SB3.key)return;
+  const same=SB3.key&&SB3.key.split('|')[0]===SB.item;clearTimeout(SB3.t);SB3.t=setTimeout(()=>{const it=SB.item;(SUBL3D.prep?SUBL3D.prep(it):Promise.resolve()).then(()=>{if(it!==SB.item)return;SB3.key=sig;try{SB3.st.set(SB.item,sbArt,{color:SB.variant,foot:stOn()?stFoot():null,keepView:stOn()});}catch(e){console.error(e);stFallback();}SB3.fail=0;},e=>{console.error(e);SB3.key='';SB3.fail=(SB3.fail||0)+1;if(SB3.fail<4)setTimeout(sb3dUpdate,1500*SB3.fail);else stFallback();});},same?(stOn()&&st!==SB3.key.split('|')[6]?0:250):0);} /* S-242: מעמד — המודל נטען קודם (prep); החלפת עיצוב מיידית ובלי לאפס סיבוב */
 let _threeP=null;function loadThree(){if(window.THREE)return Promise.resolve();return _threeP||(_threeP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='../js/vendor/three-r128.min.js';s.onload=ok;s.onerror=()=>{_threeP=null;no(new Error('three'));};document.head.append(s);}));}
 const SH3={r:null,raf:0,ry:-.35,rx:.16,spin:true,kind:'',sig:''};
 function shPip(p,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
@@ -5485,11 +5600,11 @@ const SUB_ITEMS=[
   {id:'8510',cat:'mugs',name:'ספל לבן עם כפית',variants:[['8510-1','כחול','#2B5FD9'],['8510-2','תכלת','#5BC0EB'],['8510-3','אדום','#E03131'],['8510-4','ורוד','#F06595']],w:200,h:95,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'7',size:'300 מ"ל',color:'לבן',note:'צבע הכפית לפי המלאי'},
   {id:'8714-1',cat:'mugs',name:'האג מאג טרמי (לבן)',w:200,h:90,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'19',size:'גובה 12 · קוטר 8',color:'לבן',note:''},
   {id:'8714-2',cat:'mugs',name:'האג מאג טרמי — פנינה נוצצים',w:200,h:90,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'24',size:'גובה 12 · קוטר 8',color:'פנינה',note:''},
-  {id:'8714-3',cat:'mugs',name:'גביע יין נירוסטה לבן',w:200,h:70,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'39',size:'קוטר 8.5',color:'לבן',note:''},
+  {id:'8714-3',cat:'mugs',name:'גביע יין נירוסטה',variants:[['8714-3','לבן','#FDFDFB'],['8714-4','כסף','#C9CDD3']],w:200,h:70,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'39',size:'קוטר 8.5',color:'לבן',note:''},
   {id:'8715-1',cat:'mugs',name:'מגה מאג טרמי עם קשית 600 מ"ל',w:220,h:210,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'29',size:'600 מ"ל',color:'לבן',note:'גובה ההדפסה לפי המכבש'},
-  {id:'8706-1',cat:'mugs',name:'ספל נירוסטה טרמי לבן 400 מ"ל',w:200,h:90,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'19',size:'גובה 16.4 · קוטר 8.2',color:'לבן',note:''},
-  {id:'8703-2',cat:'mugs',name:'בקבוק אלומיניום 600 מ"ל (פקק + שאקל)',w:200,h:110,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'9',size:'קוטר 7.2',color:'לבן',note:''},
-  {id:'8703-1',cat:'mugs',name:'בקבוק אלומיניום 600 מ"ל עם קשית',w:200,h:110,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'13',size:'קוטר 7.2',color:'לבן',note:''},
+  {id:'8706-1',cat:'mugs',name:'ספל נירוסטה טרמי 400 מ"ל',variants:[['8706-1','לבן','#FDFDFB'],['8706-2','כסף','#C9CDD3']],w:200,h:90,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'19',size:'גובה 16.4 · קוטר 8.2',color:'לבן',note:''},
+  {id:'8703-2',dia:72,cat:'mugs',name:'בקבוק אלומיניום 600 מ"ל (פקק + שאקל)',w:200,h:110,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'9',size:'קוטר 7.2',color:'לבן',note:''},
+  {id:'8703-1',dia:72,cat:'mugs',name:'בקבוק אלומיניום 600 מ"ל עם קשית',w:200,h:110,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'13',size:'קוטר 7.2',color:'לבן',note:''},
   {id:'8589',cat:'photo',name:'אבן בזלת לב 20×20',w:200,h:200,shape:'heart',two:false,time:300,temp:200,cost:'19',size:'20×20',color:'שחור',note:'שטח ההדפסה לפי האבן'},
   {id:'8582',cat:'photo',name:'אבן בזלת 22×12',w:100,h:200,shape:'rounded',two:false,time:300,temp:200,cost:'12',size:'22×12',color:'שחור',note:'שטח ההדפסה לפי האבן'},
   {id:'8585',cat:'photo',name:'אבן בזלת 30×20',w:280,h:180,shape:'rounded',two:false,time:300,temp:200,cost:'19',size:'30×20',color:'שחור',note:''},
@@ -5530,14 +5645,14 @@ const SUB_ITEMS=[
   {id:'7363-5',cat:'home',name:'אריזת מתנה פשתן 15×20',w:150,h:200,shape:'rect',two:false,time:60,temp:200,cost:'2.25',size:'15×20',color:'פשתן בז\'',note:''},
   {id:'7315-9',cat:'bags',name:'תיק קניות קנווס עם תחתית',w:240,h:500,shape:'rect',two:true,time:45,temp:200,cost:'24',size:'40×52',color:'אופוויט',note:'גדול מדף A3'},
   {id:'7307-4',cat:'bags',name:'תיק שרוכים בד 40×33',w:330,h:400,shape:'rect',two:true,time:45,temp:200,cost:'7',size:'40×33',color:'לבן',note:''},
-  {id:'7309-1',cat:'kids',name:'תיק גב לגן עם קלפה',w:190,h:235,shape:'rounded',two:false,time:45,temp:200,cost:'20',size:'הדפסה 19×23.5',color:'מגוון',note:''},
+  {id:'7309-1',cat:'kids',name:'תיק גב לגן עם קלפה',variants:[['7309-r','אדום','#C62A24'],['7309-1','ורוד','#D9849A'],['7309-m','פוקסיה','#D63384'],['7309-2','כחול כהה','#3A3F55'],['7309-3','אפור','#8A8D93']],w:190,h:235,shape:'rounded',two:false,time:45,temp:200,cost:'20',size:'הדפסה 19×23.5',color:'אדום / ורוד / פוקסיה / כחול כהה / אפור',note:''},
   {id:'7300-2',cat:'bags',name:'כיסוי למזוודה M',w:530,h:730,shape:'rounded',two:true,time:45,temp:200,cost:'29',size:'53×73',color:'לבן',note:'גדול מדף A3'},
-  {id:'7326-1',cat:'kids',name:'קלמר 3 תאים',w:198,h:118,shape:'rounded',two:false,time:45,temp:200,cost:'10',size:'21.5×14.5×7',color:'כחול / ורוד / אדום / ירוק',note:''},
+  {id:'7326-1',cat:'kids',name:'קלמר 3 תאים עם קלפה',variants:[['7326-5','ירוק','#6BD84A'],['7326-1','כחול','#2F6FD6'],['7326-2','ורוד','#F06AA6'],['7326-3','אדום','#D6332B'],['7326-6','ג׳ינס','#5A7397']],w:198,h:118,shape:'rounded',two:false,time:45,temp:200,cost:'10',size:'21.5×14.5×7',color:'ירוק / כחול / ורוד / אדום / ג׳ינס',note:''},
   {id:'7331',cat:'kids',name:'קלמר דו־צדדי בד',w:200,h:125,shape:'rounded',two:true,time:60,temp:200,cost:'9',size:'23×14.5',color:'אופוויט',note:''},
   {id:'7318-4',cat:'bags',name:'תיק איפור בד קנבס',w:220,h:170,shape:'rounded',two:true,time:45,temp:200,cost:'9 (מעל 30: 8 · מעל 100: 7.5)',size:'25×17.5',color:'אופוויט',note:'לחץ חזק'},
   {id:'7331-3',cat:'bags',name:'תיק איפור פשתן עם רצועה',w:200,h:135,shape:'rounded',two:true,time:60,temp:200,cost:'9 (מעל 200: 8.5)',size:'23×16.5',color:'אופוויט',note:'לחץ חזק'},
   {id:'7331-2',cat:'bags',name:'תיק איפור בד נוצצים',w:200,h:120,shape:'rounded',two:true,time:60,temp:200,cost:'10',size:'23×16',color:'לבן',note:'לחץ חזק'},
-  {id:'7318-7',cat:'bags',name:'נרתיק גליטר (כסף 7318-7 · ורוד 7318-8 · שמפניה 7318-9)',w:235,h:170,shape:'rounded',two:true,time:60,temp:200,cost:'9',size:'23.5×17',color:'כסף / ורוד / שמפניה',note:'הדפסה מלאה'},
+  {id:'7318-7',cat:'bags',name:'נרתיק גליטר',variants:[['7318-7','כסף','#C9CDD3'],['7318-8','ורוד','#E9B8C6'],['7318-9','שמפניה','#E3CFA8']],w:235,h:170,shape:'rounded',two:true,time:60,temp:200,cost:'9',size:'23.5×17',color:'כסף / ורוד / שמפניה',note:'הדפסה מלאה'},
   {id:'7324-1',cat:'bags',name:'תיק אלבד לבן 40×33×8',w:400,h:330,shape:'rect',two:false,time:45,temp:200,cost:'4 (מעל 50: 3.5 · מעל 200: 3)',size:'40×33×8',color:'לבן',note:'לחץ חזק · נמכר בכפולות של 10'},
   {id:'7324-2',cat:'bags',name:'תיק אלבד לבן 40×33×8 (ידיות ארוכות)',w:400,h:330,shape:'rect',two:false,time:45,temp:200,cost:'4.5 (מעל 50: 4 · מעל 200: 3.5)',size:'40×33×8',color:'לבן',note:'לחץ חזק · נמכר בכפולות של 10'},
   {id:'7324-4',cat:'bags',name:'תיק אלבד לבן 40×33 (שטוח)',w:400,h:330,shape:'rect',two:false,time:45,temp:200,cost:'3.2 (מעל 50: 2.6 · מעל 200: 2.2)',size:'40×33',color:'לבן',note:'לחץ חזק · נמכר בכפולות של 10'},
@@ -5555,15 +5670,22 @@ const SUB_ITEMS=[
   {id:'7410-33',cat:'coasters',name:'תחתית פשתן עבה דו־צדדית — מרובעת',w:106,h:106,shape:'rect',two:true,time:45,temp:200,cost:'1.8 (בכפולות של 10)',size:'10.6×10.6',color:'לבן',note:'לחץ חזק · בד פשתן עבה'},
   {id:'8517',cat:'mugs',name:'ספל לבן איכותי — עיצוב חדש (300 מ"ל)',w:200,h:80,shape:'rect',two:false,mug:true,time:30,temp:200,cost:'4.5 (מעל 180: 3.6 · מעל 1,800: 3.3)',size:'גובה 9.5 · קוטר 8',color:'לבן',note:'מכבש ST-210 כפול: 30 שנ\' · עטיפת פרו: 180–240 שנ\' · בכפולות של 36'},
   {id:'8501',cat:'mugs',name:'ספל לבן איכותי (300 מ"ל)',w:200,h:95,shape:'rect',two:false,mug:true,time:30,temp:200,cost:'4 (מעל 180: 3.2 · מעל 1,800: 2.8)',size:'גובה 9.8 · קוטר 8',color:'לבן',note:'מכבש ST-210 כפול: 30 שנ\' · עטיפת פרו: 180–240 שנ\' · בכפולות של 36'},
-  {id:'8672',cat:'openers',name:'פותחן בקבוקים מוארך בציפוי עור',w:100,h:40,shape:'rounded',two:true,time:60,temp:200,cost:'8',size:'18×4',color:'לבן / ורוד עתיק / טורקיז / חום בהיר',note:''},
-  {id:'8671',cat:'openers',name:'פותחן מחזיק מפתחות בציפוי עור',w:30,h:30,shape:'rounded',two:true,time:60,temp:200,cost:'6',size:'5.1×3',color:'לבן / ורוד עתיק / טורקיז / חום בהיר',note:''},
-  {id:'8678',cat:'openers',name:'פותחן מלבני בציפוי עור',w:55,h:55,shape:'rounded',two:true,time:60,temp:200,cost:'8',size:'9.5×5.5',color:'לבן / טורקיז / חום בהיר',note:''},
+  {id:'8672',cat:'openers',name:'פותחן בקבוקים מוארך בציפוי עור',variants:[['8672-1','לבן','#F7F5F0'],['8672-3','טורקיז','#4FB3B0']],w:100,h:40,shape:'rounded',two:true,time:60,temp:200,cost:'8',size:'18×4',color:'לבן / טורקיז',note:''},
+  {id:'8671',cat:'openers',name:'פותחן מחזיק מפתחות בציפוי עור',variants:[['8671-1','לבן','#F7F5F0'],['8671-3','טורקיז','#4FB3B0']],w:30,h:30,shape:'rounded',two:true,time:60,temp:200,cost:'6',size:'5.1×3',color:'לבן / טורקיז',note:''},
+  {id:'8678',cat:'openers',name:'פותחן מלבני בציפוי עור',variants:[['8678-1','לבן','#F7F5F0'],['8678-3','טורקיז','#4FB3B0']],w:55,h:55,shape:'rounded',two:true,time:60,temp:200,cost:'8',size:'9.5×5.5',color:'לבן / טורקיז',note:''},
   {id:'7611',cat:'other',name:'וילון צד לרכב — זוג',w:430,h:365,shape:'oval',two:false,pair:true,time:30,temp:200,cost:'3 לזוג',size:'43×36.5',color:'לבן',note:'כולל מדבקות ואקום'},
   /* S-242: מעמד טלפון מעץ — מוצר שלנו (לייזר + סובלימציה), לא מזיקית. מחיר ועובי למכירה ממתינים לאישור הושעיה — אין שורה ב-BLANK_PRICE = הצעת מחיר */
   {id:'wood-stand',cat:'wood',name:'מעמד טלפון מעץ בעיצוב אישי',w:82.5,h:174.6,shape:'stand',stand:true,bleed:30,two:false,time:60,temp:200,cost:'',size:'8.25×17.46',color:'עץ',note:'עץ 3 מ"מ'},
   {id:'6442',cat:'other',name:'זכוכית דקה 13×18 עם מעמד יהלום',w:180,h:130,shape:'rect',two:false,time:240,temp:180,cost:'9',size:'13×18',color:'לבן',note:'⚠ הדפסה ללא מראה',noMirror:true}];
 function subVariant(){const it=subItem();if(!it||!it.variants)return null;return it.variants.find(v=>v[0]===SB.variant)||it.variants[0];}
-function subItem(){return SUB_ITEMS.find(i=>i.id===SB.item)||SUB_ITEMS[0];}
+function subItem(){const it=SUB_ITEMS.find(i=>i.id===SB.item)||SUB_ITEMS[0];return SB.wrap&&it.dia?wrapOf(it):it;}
+// S-253: 🔄 בקבוק מסביב (ניסוי, מנהל): רוחב = היקף הבקבוק (π×קוטר) + תיקון ידני במ"מ, גובה לבחירה. מה שיוצא מקצה אחד נכנס מהקצה השני — כך התפר נפגש באותה תמונה.
+const wrapW=it=>Math.round(Math.PI*it.dia+(+SB.wrapAdj||0));
+function wrapOf(it){return Object.assign({},it,{w:wrapW(it),h:Math.max(40,Math.min(250,+SB.wrapH||it.h)),wrap:true});}
+function wrapSec(it){const base=SUB_ITEMS.find(i=>i.id===it.id)||it;if(!SB.wrapH)SB.wrapH=base.h;
+  return el('div',{class:'pjadd'},tog(SB,'wrap','🔄 ניסוי: להדפיס מסביב לכל הבקבוק',{rebuildOnChange:true}),
+    SB.wrap?el('div',{},el('p',{class:'hint'},'היקף הבקבוק: '+(Math.PI*base.dia).toFixed(1)+' מ"מ (קוטר '+base.dia/10+' ס"מ). הקובץ: '+wrapW(base)+'×'+(+SB.wrapH)+' מ"מ, בלי תוספת. התפר = הקצה הימני והשמאלי (קו אדום). מה שיוצא מצד אחד ממשיך בצד השני.'),
+      num(SB,'wrapAdj','תיקון רוחב (מ"מ, מינוס = קצר יותר)',{min:-6,max:6,step:.5}),num(SB,'wrapH','גובה ההדפסה (מ"מ)',{min:40,max:250,step:1})):null);}
 function subPts(it){const r=it.shape==='rounded'?Math.min(it.w,it.h)*.06:0;
   if(it.shape==='stand')return standPts(it.w,it.h);
   if(it.shape==='heart'){const w=it.w,h=it.h,P=[];for(let i=0;i<=60;i++){const t=i/60*Math.PI*2,x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);P.push([w/2+x/17*w/2,h/2-y/17*h/2]);}return P;}
@@ -5582,10 +5704,24 @@ function stLoad(key,src){let o=ST_IMG[key];if(o)return o;const im=new Image();o=
     .then(im=>{if(cur===Sublim){sgDraw();sb3dUpdate();}return im;},e=>{delete ST_IMG[key];throw e;});return o;}
 const stImg=i=>stLoad(i,'stand/d'+STAND_DESIGNS[i][0]+'.jpg');
 /* רקעים לעיצוב אישי — ST-01..ST-12 מהדרייב (480×736, publication_status: needs_review). מכסים את כל הלוח כולל 30 מ"מ שוליים, בלי מתיחה. */
-const ST_BG=['ירושלים וענפי זית','דוכיפות ופריחת שקד','זריחה בים המלח','זר זית פתוח','לב מפרחים','בלוני חגיגה','מסע בחלל','אקליפטוס ועיפרון','שער אבן בזריחה','רימונים על קלף','פריחת שקד וזהב','מגן דוד בכחול וזהב'];
-const stBgN=()=>{const v=SB.stbg==null?3:+SB.stbg;return stOn()&&v>=0&&v<ST_BG.length?v:-1;},stBgImg=i=>stLoad('b'+i,'stand/st'+String(i+1).padStart(2,'0')+'.jpg');
-function stDrawBg(ctx){const i=stBgN();if(i<0)return;const o=stBgImg(i);if(!o.ok)return;const it=subItem(),B=it.bleed||30,W=it.w+2*B,H=it.h+2*B,a=o.im.naturalWidth/o.im.naturalHeight,s=Math.max(W,H*a)/W,w=W*s,h=w/a;
+const ST_BG=['ירושלים וענפי זית','דוכיפות ופריחת שקד','זריחה בים המלח','זר זית פתוח','לב מפרחים','בלוני חגיגה','מסע בחלל','אקליפטוס ועיפרון','שער אבן בזריחה','רימונים על קלף','פריחת שקד וזהב','מגן דוד בכחול וזהב','אבן ירושלמית','נייר שמנת','מסגרת כיתה – סרגל','לוח כיתה ירוק','חמנייה וספר','מטוסי נייר ועפרונות']; /* S-259: 13–14 = BG-01/BG-02 מהדרייב (2700×3600). 15–18 = TE-01..04 — מסגרות עם חלון שקוף לתמונת כיתה: PNG שמצויר מעל התמונה ומתחת לכיתוב */
+const stBgOver=i=>i>=14,ST_OVER_BG=['#F4EADA','#8FB39C','#FEF3D2','#F0E0EE']; /* צבע הלוח מתחת למסגרת — כמו שולי המסגרת */
+const stBgN=()=>{const v=SB.stbg==null?3:+SB.stbg;return stOn()&&v>=0&&v<ST_BG.length?v:-1;},stBgImg=i=>stLoad('b'+i,'stand/st'+String(i+1).padStart(2,'0')+(stBgOver(i)?'.png':'.jpg'));
+function stDrawBg(ctx){const i=stBgN();if(i<0)return;const o=stBgImg(i);if(!o.ok)return;const it=subItem(),B=it.bleed||30;
+  if(stBgOver(i)){const a=o.im.naturalWidth/o.im.naturalHeight,w=it.w+6,h=w/a;ctx.drawImage(o.im,-3,Math.max(-3,(it.h-h)*.22),w,h);return;} /* מסגרת: כל הרוחב של הלוח נראה (לא נחתך בשוליים), החלון למעלה והשם מתחת */
+  const W=it.w+2*B,H=it.h+2*B,a=o.im.naturalWidth/o.im.naturalHeight,s=Math.max(W,H*a)/W,w=W*s,h=w/a;
   ctx.drawImage(o.im,-B+(W-w)/2,-B+(H-h)/2,w,h);}
+/* תיבת תיאום 02 (6/12): כשהתלת־ממד לא נטען (אין WebGL / המודל לא ירד) — מיד הדמיה קבועה של המעמד: החזית כמו בעיצוב והרגל בגוון שלה. מתעדכנת בכל החלפת עיצוב */
+function stFallback(){const box=document.getElementById('sb3d');if(!box||!stOn())return false;SB3.fb=true;
+  let c=box.querySelector('canvas.stfb');if(!c){box.replaceChildren();c=el('canvas',{class:'stfb',role:'img'});c.style.cssText='width:100%;height:100%;display:block';box.append(c);}
+  const r=box.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),W=Math.max(120,r.width||200),H=Math.max(120,r.height||220);c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);
+  const it=subItem(),x=c.getContext('2d');x.scale(dpr,dpr);const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#F7F3EC');g.addColorStop(1,'#E6DCCB');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const s=Math.min(H*.8/it.h,W*.6/it.w),bw=it.w*s,bh=it.h*s,ox=(W-bw)/2,oy=(H-bh)/2-H*.03,foot=stFoot(),fy=oy+147.9*s,fw=58.5*s*1.35,fh=Math.max(6,10*s);
+  x.fillStyle='rgba(60,40,10,.18)';x.beginPath();x.ellipse(W/2,oy+bh+4,bw*.75,Math.max(4,bh*.04),0,0,Math.PI*2);x.fill();
+  x.save();x.translate(ox,oy);x.scale(s,s);const P=standPts(it.w,it.h),path=new Path2D();P.forEach((p,i)=>i?path.lineTo(p[0],p[1]):path.moveTo(p[0],p[1]));path.closePath();
+  x.fillStyle='#A8754C';x.translate(1.6,1.2);x.fill(path);x.translate(-1.6,-1.2);x.save();x.clip(path);subArt(x,it);x.restore();x.restore();
+  x.fillStyle=foot;x.strokeStyle='#A8754C';x.lineWidth=1.5;x.beginPath();if(x.roundRect)x.roundRect(W/2-fw/2,fy-fh/2,fw,fh,fh/3);else x.rect(W/2-fw/2,fy-fh/2,fw,fh);x.fill();x.stroke();
+  c.setAttribute('aria-label','הדמיה של המעמד · '+(stPre()>=0?'עיצוב '+STAND_DESIGNS[stPre()][0]:'עיצוב אישי'));return true;}
 function standPts(w,h){const P=[],r=4,n=8,arc=(cx,cy,a0)=>{for(let i=0;i<=n;i++){const a=a0+i/n*Math.PI/2;P.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);}};
   arc(r,r,Math.PI);arc(w-r,r,-Math.PI/2);arc(w-r,h-r,0);
   const R=8,m=16;for(let i=0;i<=m;i++){const a=i/m*Math.PI;P.push([w/2+R*Math.cos(a),h-R*Math.sin(a)]);} /* מגרעת חצי־עגולה במרכז התחתית */
@@ -5601,7 +5737,7 @@ function stGuides(x,s){const it=subItem(),sy=147.9,sw=58.5,sh=2.7;x.save();x.str
   x.beginPath();x.arc(it.w/2,it.h,8+3,Math.PI,0);x.stroke();x.setLineDash([]);
   x.fillStyle='#B42318';x.font=`600 ${Math.min(11/s,4)}px Rubik`;x.textAlign='center';x.textBaseline='bottom';x.direction='rtl';x.fillText('חריץ לרגל',12+sw/2,sy-sh/2-1);x.restore();}
 function stPick(i){SB.stp=i;if(i>=0){stImg(i);if(SGE)SGE.sel=null;}rebuild();}
-function stBgPick(i){SB.stp=-1;SB.stbg=i;if(i>=0)stBgImg(i);rebuild();}
+function stBgPick(i){SB.stp=-1;SB.stbg=i;if(i>=0)stBgImg(i);if(stBgOver(i)){SB.bg=ST_OVER_BG[i-14];sgEnsure();const it=subItem(),w=it.w+6,h=w/.66,y0=Math.max(-3,(it.h-h)*.22),L=(SB.layers||[]).find(o=>o.k==='img');if(L)Object.assign(L,{x:it.w/2,y:y0+h*.46,w:w*.84,rot:0});}rebuild();} /* התמונה נכנסת לחלון של המסגרת */
 const stName=()=>{sgEnsure();return SB.layers.find(L=>L.k==='text');};
 /* 💡 רעיונות מוכנים של המעמד — ששת העיצובים המקוריים. בוחרים → החלון נסגר והעיצוב מופיע מיד על המעמד בתלת־ממד */
 function stModal(title,hint,body){const back=document.activeElement;let m;const close=()=>{m.remove();document.removeEventListener('keydown',esc);if(back&&back.focus)back.focus();},esc=e=>{if(e.key==='Escape')close();};
@@ -5620,44 +5756,64 @@ function standSec(){const p=stPre(),bg=stBgN(),N=p<0?stName():null;
       el('button',{type:'button',class:'btn ghost',on:{click:standIdeas}},'💡 עיצוב אחר'),el('button',{type:'button',class:'btn ghost',on:{click:()=>stPick(-1)}},'✏️ לעצב בעצמי')),
     el('p',{class:'hint'},'הגוונים במסך הם המחשה. הצבע על העץ עשוי להיות מעט שונה.'));
   return sec('🎨 המעמד שלכם',true,
-    el('button',{type:'button',class:'btn idbtn',on:{click:standIdeas}},'💡 אין לכם רעיון? לחצו כאן'));}
+    el('button',{type:'button',class:'btn idbtn',on:{click:standIdeas}},'💡 אין לכם רעיון? לחצו כאן'),stAdmin());}
+/* S-242 (מנהל): העיצובים המוכנים → כמה מעמדים בבת אחת → גליל אחד (הורדה) או לשרשרת ההדפסה. אותו צינור כמו הזמנות (sublBatch/pjQueueRolls) */
+const ST_ADM={sel:[0,1,2,3,4,5],n:1};
+async function stAllRoll(queue){if(!isAdmin||SUBL.busy)return;const sel=ST_ADM.sel.slice().sort(),n=Math.max(1,Math.min(20,ST_ADM.n|0||1));if(!sel.length){toast('בוחרים לפחות עיצוב אחד');return;}
+  if(queue&&!confirm('לשלוח '+sel.length*n+' מעמדים לשרשרת ההדפסה?\nאם "להדפיס באמת" דלוק — המחשב ידפיס מיד.'))return;
+  const keep={stp:SB.stp,qty:SB.qty},mir0=SUBL.mirror,items=[];if(queue)SUBL.mirror=false;sublBusy(true,'מכין '+sel.length*n+' מעמדים…');
+  try{await ensureFonts();const mat=pjMatNow();for(const i of sel){await stImg(i).p;SB.stp=i;SB.qty=1;const r=sublPiecesNow();if(!r||!r[0])throw new Error('stand '+i);for(let k=0;k<n;k++)items.push({...r[0],code:'✋ מעמד '+STAND_DESIGNS[i][0],oid:null,mat});}}
+  catch(e){console.error(e);toast('לא הצלחתי להכין את העיצובים — בדקו חיבור ונסו שוב');return;}
+  finally{SB.stp=keep.stp;SB.qty=keep.qty;SUBL.mirror=mir0;sublBusy(false);}
+  if(queue)return pjQueueRolls(items,[]);return sublBatch([],{items});}
+function stAdmin(){if(!isAdmin)return null;const box=el('div',{class:'stadm'});
+  const draw=()=>{box.replaceChildren(el('b',{},'🔒 מנהל · כמה מעמדים בבת אחת'),
+    el('div',{class:'stgrid stmini',role:'group','aria-label':'עיצובים לגליל'},STAND_DESIGNS.map((d,i)=>el('button',{type:'button',class:'sttile','aria-pressed':String(ST_ADM.sel.includes(i)),'aria-label':'עיצוב '+d[0],on:{click:()=>{ST_ADM.sel=ST_ADM.sel.includes(i)?ST_ADM.sel.filter(x=>x!==i):[...ST_ADM.sel,i];draw();}}},el('img',{src:'stand/t'+d[0]+'.jpg',alt:'',loading:'lazy',width:150,height:317}),el('span',{},d[0])))),
+    el('div',{class:'inline'},el('label',{class:'stcopies'},'מכל אחד',el('input',{type:'number',min:1,max:20,value:ST_ADM.n,inputmode:'numeric',on:{input:e=>{ST_ADM.n=Math.max(1,Math.min(20,+e.target.value||1));draw2();}}})),el('button',{type:'button',class:'btn gold','data-st-dl':'',on:{click:()=>stAllRoll(false)}},''),el('button',{type:'button',class:'btn','data-st-q':'',on:{click:()=>stAllRoll(true)}},'')));draw2();};
+  const draw2=()=>{const t=ST_ADM.sel.length*ST_ADM.n,a=box.querySelector('[data-st-dl]'),b=box.querySelector('[data-st-q]');if(a)a.textContent='⬇️ גליל · '+t;if(b)b.textContent='🖨️ לשרשרת · '+t;};
+  draw();return box;}
 // הציור של צד אחד: רקע + השכבות (S-136)
-function subArt(ctx,it,B=0){if(it.stand&&stPre()>=0){ctx.fillStyle='#FFFFFF';ctx.fillRect(-B,-B,it.w+2*B,it.h+2*B);stDrawPreset(ctx,stPre());return;}sgEnsure();ctx.fillStyle=SB.bg||'#FFFFFF';ctx.fillRect(-B,-B,it.w+2*B,it.h+2*B);if(it.stand)stDrawBg(ctx);SB.layers.forEach(L=>sgDrawLayer(ctx,L));}
+function subArt(ctx,it,B=0){if(it.stand&&stPre()>=0){ctx.fillStyle='#FFFFFF';ctx.fillRect(-B,-B,it.w+2*B,it.h+2*B);stDrawPreset(ctx,stPre());return;}sgEnsure();ctx.fillStyle=SB.bg||'#FFFFFF';ctx.fillRect(-B,-B,it.w+2*B,it.h+2*B);if(it.stand&&stBgOver(stBgN())){SB.layers.forEach(L=>{if(L.k!=='text')sgDrawLayer(ctx,L);});stDrawBg(ctx);SB.layers.forEach(L=>{if(L.k==='text')sgDrawLayer(ctx,L);});return;}
+  if(it.stand)stDrawBg(ctx);if(it.wrap){[-it.w,0,it.w].forEach(dx=>{ctx.save();ctx.translate(dx,0);SB.layers.forEach(L=>sgDrawLayer(ctx,L));ctx.restore();});return;}SB.layers.forEach(L=>sgDrawLayer(ctx,L));}
 function subPieces(){const it=subItem(),sides=it.two&&SB.both?2:1,n=Math.max(1,Math.min(200,+SB.qty||1))*(it.pair?2:1)*sides,pts=subPts(it),out=[];
   if(it.bleed){const B=it.bleed;for(let i=0;i<n;i++)out.push({w:it.w+2*B,h:it.h+2*B,draw(ctx){ctx.save();ctx.translate(B,B);subArt(ctx,it,B);ctx.restore();}});return out;} // S-242: מעמד — 30 מ"מ שוליים לייצור
   for(let i=0;i<n;i++)out.push({w:it.w,h:it.h,draw(ctx){subArt(ctx,it,0);}});void pts;return out;} // מלבן מלא + בליד — גם במוצר עגול ההדפסה מכסה את כל השטח
 const Sublim={id:'subl',label:'🎁 מתנה עם התמונה שלכם',
-  ready(){const i=stPre(),g=stBgN();return i>=0?stImg(i).p.catch(()=>{}):g>=0?stBgImg(g).p.catch(()=>{}):Promise.resolve();}, /* S-242: האיור של המעמד נטען לפני PDF/הזמנה */
+  ready(){const i=stPre(),g=stBgN();if(SB.layers&&SB.layers.some(L=>L.k==='deco'))return kitReady();return i>=0?stImg(i).p.catch(()=>{}):g>=0?stBgImg(g).p.catch(()=>{}):Promise.resolve();}, /* S-242: האיור של המעמד נטען לפני PDF/הזמנה */
   intro:'בוחרים מוצר, מעלים תמונה, מוסיפים כיתוב — ושולחים הזמנה.',
   fonts:()=>{sgEnsure();return SB.layers.filter(L=>L.k==='text').map(L=>L.font);},
   build(){const it=subItem(),U=usable(),s=Math.min(1,U.w/it.w,(U.h-10)/it.h),pts=subPts(it),w=it.w*s,h=it.h*s;
     const item={w,h,pts:it.mug?null:pts.map(p=>[p[0]*s,p[1]*s]),draw(ctx){ctx.save();ctx.scale(s,s);ctx.save();ctx.clip(pathOf(it.mug?shapePts('rect',it.w,it.h):pts));subArt(ctx,it);ctx.restore();
-      ctx.strokeStyle='#9AA5B1';ctx.lineWidth=.5/s;ctx.setLineDash([3/s,2/s]);if(it.mug){ctx.strokeRect(0,0,it.w,it.h);ctx.beginPath();ctx.moveTo(it.w/2,0);ctx.lineTo(it.w/2,it.h);ctx.stroke();}else ctx.stroke(pathOf(pts));ctx.restore();}};
+      ctx.strokeStyle='#9AA5B1';ctx.lineWidth=.5/s;ctx.setLineDash([3/s,2/s]);if(it.wrap){ctx.setLineDash([]);ctx.strokeStyle='#DC2626';ctx.lineWidth=1.2/s;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,it.h);ctx.moveTo(it.w,0);ctx.lineTo(it.w,it.h);ctx.stroke();}else if(it.mug){ctx.strokeRect(0,0,it.w,it.h);ctx.beginPath();ctx.moveTo(it.w/2,0);ctx.lineTo(it.w/2,it.h);ctx.stroke();}else ctx.stroke(pathOf(pts));ctx.restore();}};
     const page={kind:'front',label:it.name.split(' (')[0],cut:false,placed:[{X:U.x+(U.w-w)/2,Y:U.y+(U.h-h)/2,rot:0,item}]};
     return{pages:[page],summary:it.stand?it.name+' · '+(stPre()>=0?'עיצוב '+STAND_DESIGNS[stPre()][0]:'עיצוב אישי')+' · לוח ⁦8.25×17.46⁩ ס"מ':'זיקית '+(subVariant()?subVariant()[0]+' ('+subVariant()[1]+')':it.id)+' · הדפסה ⁦'+(it.w/10)+'×'+(it.h/10)+'⁩ ס"מ'+(s<1?' · התצוגה מוקטנת':'')+(it.mug?' · הקו באמצע = מול הידית':'')};},
   panel(){const it=subItem(),list=SUB_ITEMS.filter(i=>i.cat===SB.cat),big=!((it.w+20<=297&&it.h+20<=420)||(it.w+20<=420&&it.h+20<=297));
-    return[bulkSec('subl'),
+    return[it.stand?null:bulkSec('subl'), /* S-242: במעמד — כלי המנהל לכמה מעמדים בבת אחת יושב בשלב הראשון (stAdmin), בלי גלילה */
     /* S-214: הגיעו ממוצר מסוים בחנות — אין שלב "איזה מוצר": השורה הקצרה (שם, צבע, מחיר) נצמדת לשלב התמונה, והאשף מתחיל ישר בהעלאת תמונה */
     (SB.picked?(t,o,...k)=>el('div',{class:'subpick'},...k):sec)('🗂️ איזה מוצר',true,...(SB.picked?[/* S-214: בלי "מוצר אחר" — מוצר אחר = "חזרה לחנות" (בקשת הושעיה) */]:[   // S-133: הגיעו מדף המוצר — רואים רק אותו
       el('div',{class:'seg','data-wz-filter':''},SUB_CATS.map(([v,t])=>el('button',{type:'button','aria-pressed':String(SB.cat===v),on:{click:()=>{SB.cat=v;const f=SUB_ITEMS.find(i=>i.cat===v);if(f){SB.item=f.id;SB.variant='';}rebuild();}}},t))),
-      el('div',{class:'sublist'},list.map(i=>el('button',{type:'button','aria-pressed':String(SB.item===i.id),on:{click:()=>{SB.item=i.id;SB.variant='';SB.mirror=!i.noMirror;rebuild();}}},el('b',{},i.name),el('small',{},i.id+' · '+i.size+' ס"מ'+(BLANK_PRICE['subl-'+i.id]>0?' · '+saleP(BLANK_PRICE['subl-'+i.id])+' ₪':'')))))]),
+      el('div',{class:'sublist'},list.map(i=>el('button',{type:'button','aria-pressed':String(SB.item===i.id),on:{click:()=>{SB.item=i.id;SB.variant='';SB.mirror=false;SB.wrap=false;rebuild();}}},el('b',{},i.name),el('small',{},i.id+' · '+i.size+' ס"מ'+(BLANK_PRICE['subl-'+i.id]>0?' · '+saleP(BLANK_PRICE['subl-'+i.id])+' ₪':'')))))]),
       el('div',{class:'subinfo'},el('p',{},el('b',{},it.name),' — מק"ט '+it.id),
         it.variants?el('div',{class:'subvars'},el('span',{},'צבע: '),...it.variants.map(v=>el('button',{type:'button',title:v[1],'aria-label':v[1],'aria-pressed':String((SB.variant||it.variants[0][0])===v[0]),style:'--c:'+v[2],on:{click:()=>{SB.variant=v[0];rebuild();}}})),el('b',{},(subVariant()||it.variants[0])[1])):null,BLANK_PRICE['subl-'+it.id]>0?el('p',{class:'saleline'},el('b',{},...saleKids(BLANK_PRICE['subl-'+it.id])),' ליחידה'+(it.pair?' (זוג)':'')+(SALE.pct>0?' · 🕎 '+SALE.title+' −'+SALE.pct+'%':'')):null,
         el('p',{},'שטח הדפסה: ⁦'+(it.w/10)+'×'+(it.h/10)+'⁩ ס"מ'+(it.two?' · דו־צדדי':'')+(it.mug?' · עוטף את הספל':'')+(it.pair?' · זוג':'')),
         isAdmin?el('p',{},'כבישה: '+it.time+' שניות ב-'+it.temp+'°C'+(it.note?' · '+it.note:'')):(it.note?el('p',{},it.note):null),el('p',{},'צבעים: '+it.color+(isAdmin?' · עלות: '+it.cost+' ₪ (לפני מע"מ)':'')),
         big&&isAdmin?el('p',{style:'color:#B42318'},'⚠ גדול מדף A3 — המדפסת שלך לא תדפיס את זה בדף אחד. הקובץ יוצא בגודל המוצר; צריך נייר גדול יותר או להקטין את העיצוב.'):null)),
     it.stand?standSec():null,
-    it.stand&&stPre()>=0?null:sec(it.stand?'📷 תמונה שלכם (לא חובה)':'🖼️ תמונות',true,filesInput(SB,'img','עד 3 תמונות',{max:SG_MAXIMG,edit:true,after:()=>setTimeout(rebuild,0)}),it.stand?el('button',{type:'button',class:'btn idbtn',on:{click:standBgs}},'🖼️ רקעים מוכנים'+(stBgN()>=0?' · '+ST_BG[stBgN()]:'')):null,ideasBtn('subl'),
+    it.stand&&stPre()>=0?null:sec(it.stand?'📷 תמונה שלכם (לא חובה)':'🖼️ תמונות',true,filesInput(SB,'img','עד 3 תמונות',{max:SG_MAXIMG,edit:true,after:()=>setTimeout(rebuild,0)}),...(it.stand?[el('div',{class:'strow'},el('button',{type:'button',class:'btn idbtn',on:{click:standBgs}},'🖼️ רקעים מוכנים'),ideasBtn('subl'))]:[ideasBtn('subl'),kitSec()]),
       col(SB,'bg','צבע רקע'), /* S-214: כפתור "ברכה עם רקע מוכן" הוסר (בקשת הושעיה) — S-228: במקומו "💡 אין לכם רעיון?" */
       el('p',{class:'hint'},'לוחצים על תמונה על המוצר וגוררים. ⤡ בפינה — גודל, ↻ למעלה — סיבוב (גם באלכסון). בטלפון: שתי אצבעות מגדילות ומסובבות.'),...sgImgs().map(sgImgCard)),
     it.stand&&stPre()>=0?null:sgBrushSec(),
     it.stand&&stPre()>=0?null:sec('✏️ כיתובים',true,...sgTexts().map(sgTextCard),el('button',{type:'button',class:'btn ghost',on:{click:sgAddText}},'➕ עוד כיתוב')),
     sec(isAdmin?'⬇️ קובץ להדפסה':'📦 הזמנה',true,it.stand?el('span',{'data-stord':''}):null,isAdmin&&it.stand?el('p',{class:'hint'},'🪵 הקובץ יוצא עם 30 מ"מ שוליים לכל צד ('+(it.w+60)+'×'+(+(it.h+60).toFixed(1))+' מ"מ), בלי קווי חיתוך. קובצי הלייזר — בדרייב, לא באתר.'):null,it.two?tog(SB,'both',isAdmin?'להדפיס גם לצד השני (אותו עיצוב)':'גם בצד השני (אותו עיצוב)'):null,num(SB,'qty','כמה יחידות',{min:1,max:200,step:1}),
       !isAdmin?el('p',{class:'hint'},isQuote('subl')?'לוחצים "שלח הזמנה" למטה — נחזור אליכם עם מחיר, משלוח או איסוף וזמן הכנה. משלמים רק אחרי שאישרתם.':'לוחצים "שלח הזמנה" למטה — נחזור אליכם לאישור, משלוח או איסוף וזמן הכנה. משלמים רק אחרי שאישרתם.'):null,
-      isAdmin?tog(SB,'mirror','הפוך במראה (לנייר סובלימציה)'):null,it.noMirror?el('p',{class:'hint',style:'color:#B42318'},'בזכוכית הזו מדפיסים בלי מראה (לפי הקטלוג).'):null,
-      isAdmin?el('p',{class:'hint'},'גודל אמיתי, בליד 2 מ"מ, כמה שיותר על כל דף. להדפיס ב-100%.'):null,
-      isAdmin?el('button',{type:'button',class:'btn gold',on:{click:()=>sublimationSheetsPDF(subPieces(),'sublimation-'+it.id,{mirror:!!SB.mirror,auto:true})}},'⬇️ קובץ לסובלימציה'):null,pjQBtn())];}
+      isAdmin&&it.noMirror?tog(SB,'mirror','🥃 זכוכית: הפוך במראה'):null,it.noMirror&&isAdmin?el('p',{class:'hint',style:'color:#B42318'},'בזכוכית מדפיסים בלי מראה. המדפסת הופכת לבד — לסמן כאן כדי לבטל את ההיפוך שלה.'):null,isAdmin&&it.dia?wrapSec(it):null,
+      isAdmin?polInfo(it):null,isAdmin?sublPaperSec():null,
+      isAdmin?el('button',{type:'button',class:'btn gold',on:{click:()=>{const pol=printPolicy(it);sublimationSheetsPDF(subPieces(),'sublimation-'+it.id,{mirror:!!(it.noMirror&&SB.mirror),auto:true,B:it.bleed?2:pol.bleed,pad:pol.pad,wrap:sublWrapOpts(it,pol)});}}},'⬇️ קובץ לסובלימציה'):null,pjQBtn())];}
 };
+// S-264: למנהל — קו מוצר, גלישה ומידת הקובץ בנפרד (הלקוח רואה רק את שטח הנטו)
+function polInfo(it){const p=printPolicy(it),o=sublWrapOpts(it,p),e=p.bleed+p.pad+(o.marks||o.label?SUBL_MARK:0),f=v=>+v.toFixed(1);
+  return el('div',{class:'polinfo'},el('p',{},el('b',{},'📐 '+POL_NAME[p.m]+(p.m!=='unv'&&!p.ok&&p.m!=='exc'?' (לא נמדד על המכבש)':'')),' · נטו '+f(it.w)+'×'+f(it.h)+' מ"מ · גלישת צבע '+p.bleed+' מ"מ'+(p.pad?' · לבן עד קו החיתוך '+p.pad+' מ"מ':'')+' · קובץ '+f(it.w+2*e)+'×'+f(it.h+2*e)+' מ"מ · 100%'),
+    el('p',{class:'hint'},'מקור: '+p.src+(SUBL.marks&&!o.marks?' · ✂️ בלי איקסים — אין תבנית מאושרת למוצר הזה':'')));}
 // ── S-91: ☕ ספל עם התמונה שלכם — פתוח ללקוחות. תמונה + כיתוב על פס עטיפה (20 ס"מ), תצוגה בתלת־ממד שמסתובבת, והזמנה.
 // ספלים מזיקית: 8501 (גובה 9.8, שטח 20×9.5) ו-8517 (גובה 9.5, שטח 20×8). מחיר: עד שהושעיה קובע — הצעת מחיר.
 const MUGS={'8501':{label:'ספל קלאסי',h:98,ph:95,r:40,top:40},'8517':{label:'ספל בעיצוב חדש',h:95,ph:80,r:41,top:43}};
@@ -5810,10 +5966,10 @@ function capBtn(L,pid){return capHe()?el('button',{type:'button',class:'btn ghos
 // S-228: 💡 אין לכם רעיון? רעיונות מוכנים — עיצובים מספריית העיצובים + הכיתובים, לפי "למי המתנה". הקוד ב-studio/ideas.js, נטען בלחיצה (יחד עם captions.js).
 function ideasBtn(pid){return capHe()?el('button',{type:'button',class:'btn idbtn',on:{click:()=>ideasOpen(pid)}},'💡 אין לכם רעיון? רעיונות מוכנים'):null;}
 function ideasOpen(pid,opt){const go=()=>window.studioIdeas.open(pid,opt);if(window.studioIdeas&&window.STUDIO_CAPTIONS)return go();
-  toastStay('פותח…');withTimeout(Promise.all([window.STUDIO_CAPTIONS?0:loadScript('captions.js?v=1'),window.studioIdeas?0:loadScript('ideas.js?v=7')]),15000,'ideas').then(()=>{toastDone();go();}).catch(()=>{toastDone();toast('לא הצלחתי לפתוח — בדקו את החיבור לאינטרנט ונסו שוב');});}
+  toastStay('פותח…');withTimeout(Promise.all([window.STUDIO_CAPTIONS?0:loadScript('captions.js?v=1'),window.studioIdeas?0:loadScript('ideas.js?v=10')]),15000,'ideas').then(()=>{toastDone();go();}).catch(()=>{toastDone();toast('לא הצלחתי לפתוח — בדקו את החיבור לאינטרנט ונסו שוב');});}
 // S-224: ⚡ הרבה מוצרים מהר (מנהל) — הקוד ב-studio/bulk.js, נטען רק בלחיצה. מחליף רק את הספל/המתנה לרגע הציור, כמו sublBatch.
 function bulkOpen(pid){if(!isAdmin)return;const go=()=>window.bulkWin.open(pid);if(window.bulkWin)return go();
-  toastStay('פותח…');withTimeout(loadScript('bulk.js?v=1'),15000,'bulk').then(()=>{toastDone();go();}).catch(()=>{toastDone();toast('לא הצלחתי לפתוח — בדקו את החיבור לאינטרנט ונסו שוב');});}
+  toastStay('פותח…');withTimeout(loadScript('bulk.js?v=2'),15000,'bulk').then(()=>{toastDone();go();}).catch(()=>{toastDone();toast('לא הצלחתי לפתוח — בדקו את החיבור לאינטרנט ונסו שוב');});}
 const bulkSec=pid=>isAdmin?sec('🔒 ⚡ הרבה '+(pid==='mug'?'ספלים':'מוצרים')+' מהר',false,el('p',{class:'hint'},'שופכים הרבה תמונות, בוחרים סגנון לכל אחת, ויוצא קובץ גליל אחד (או ישר למדפסת).'),
   el('button',{type:'button',class:'btn gold',on:{click:()=>bulkOpen(pid)}},'⚡ לפתוח')):null;
 const Mug={id:'mug',wz:true,label:'☕ ספל',
@@ -5834,8 +5990,8 @@ const Mug={id:'mug',wz:true,label:'☕ ספל',
         sec('✏️ כיתובים',true,...mgTexts().map(mgTextCard),el('button',{type:'button',class:'btn ghost',on:{click:mgAddText}},'➕ עוד כיתוב'))]},
       {ic:'✅',t:'סיום',h:'כמעט סיימנו — כמה ספלים?',secs:()=>[
         sec('🧮 כמות',true,el('div',{class:'shqty',role:'group','aria-label':'כמה ספלים'},B('−',()=>{MG.qty=Math.max(1,(MG.qty|0)-1);rebuild();}),el('span',{'aria-live':'polite'},String(MG.qty|0||1)),B('+',()=>{MG.qty=Math.min(99,(MG.qty|0||1)+1);rebuild();}))),
-        isAdmin?sec('🔒 למנהל — קובץ',true,tog(MG,'mirror','הפוך במראה'),el('p',{class:'hint'},'כבישה: מכבש ST-210 כפול 30 שנ\' ב-200°C · עטיפת פרו בתנור 180–240 שנ\'.'),
-          el('button',{type:'button',class:'btn gold',on:{click:()=>sublimationSheetsPDF(mugPieces(),'mug-'+MG.type,{mirror:MG.mirror!==false,auto:true})}},'⬇️ קובץ לסובלימציה'),pjQBtn()):null,bulkSec('mug')]}
+        isAdmin?sec('🔒 למנהל — קובץ',true,el('p',{class:'hint'},'כבישה: מכבש ST-210 כפול 30 שנ\' ב-200°C · עטיפת פרו בתנור 180–240 שנ\'.'),
+          el('button',{type:'button',class:'btn gold',on:{click:()=>sublimationSheetsPDF(mugPieces(),'mug-'+MG.type,{mirror:false,auto:true,B:0})}},'⬇️ קובץ לסובלימציה'),pjQBtn()):null,bulkSec('mug')]}
     ],{onGo:n=>{mgView=(n===0||n===3)?'3d':'edit';}});}
 };
 // ── S-136: אותו עורך שכבות של הספל (S-93) לכל המתנות — עד 3 תמונות וכמה כיתובים, גרירה, גודל, סיבוב, שכפול, ביטול. הקוד מועתק מהספל (קידומת sg), השטח = שטח ההדפסה של המוצר, נחתך לפי הצורה שלו.
@@ -5854,17 +6010,18 @@ function sgDrawLayerOf(make){let D=SB.layers.filter(L=>L.k==='draw').pop();if(!D
 function sgErase(x,y){let n=0;SB.layers.forEach(D=>{if(D.k!=='draw')return;D.strokes=D.strokes.filter(st=>{const r=st.w/2+1.5;for(let i=0;i<st.p.length;i+=2)if(Math.hypot(st.p[i]-x,st.p[i+1]-y)<r){n++;return false;}return true;});});return n;}
 function sgClearDraw(){if(!SB.layers.some(L=>L.k==='draw'&&L.strokes.length))return;sgSnap();SB.layers=SB.layers.filter(L=>L.k!=='draw');sgCommit();sgBar();sgSay('הציור נמחק. אפשר לבטל ב-↶');}
 const sgFont=L=>`800 ${L.fs}px "${fam(L.font)}", Rubik, sans-serif`;
-function sgSize(L){if(L.k==='draw')return[0,0];
+function sgSize(L){if(L.k==='draw')return[0,0];if(L.k==='deco')return[L.w,L.w*(L.a||1)];
   if(L.k==='img'){const f=sgImgOf(L),im=f&&f.img,a=im?(natH(im)/natW(im)):1;return[L.w,L.w*a];}
   _sgM.font=sgFont(L);_sgM.direction='rtl';const t=L.text||'';return[Math.max(L.fs,_sgM.measureText(t).width)+L.fs*.3,L.fs*1.3];}
 function sgNewImg(f,i,first){const M=subItem(),im=f.img,a=im?natW(im)/natH(im):1;
+  if(first&&kitOn()){const S=kitSlot(M);return{id:sgLid(),k:'img',src:phId(f),si:i,x:S.x,y:S.y,w:Math.min(S.w,S.h*a),rot:0};} /* S-243: ערכה מוכנה — התמונה נכנסת למקום השמור לה */
   if(first){const w=Math.max(SGW(),M.h*a);return{id:sgLid(),k:'img',src:phId(f),si:i,x:SGW()/2,y:M.h/2,w,rot:0};}
   const h=M.h*.62,w=Math.min(SGW()*.42,h*a),xs=[.5,.76,.24];return{id:sgLid(),k:'img',src:phId(f),si:i,x:SGW()*xs[i%3],y:M.h*.45,w,rot:0};}
 const sgNewText=(t='כיתוב')=>({id:sgLid(),k:'text',text:t,font:'Secular One',color:'#14294D',outline:'none',x:SGW()/2,y:subItem().h*(subItem().stand?.7:.82),fs:subItem().stand?12:Math.max(subItem().h*.14,Math.min(subItem().h*.4,SGW()*.06)),rot:0});
 // מסנכרן שכבות מול רשימת התמונות: תמונה חדשה = שכבה חדשה; תמונה שהוחלפה (חיתוך/רקע) שומרת מקום, גודל וסיבוב; תמונה שנמחקה — השכבה שלה יורדת
 function sgEnsure(){const M=subItem();
   if(Array.isArray(SB.layers)&&SB.lw&&(SB.lw!==M.w||SB.lh!==M.h)){const kx=M.w/SB.lw,ky=M.h/SB.lh,k=Math.sqrt(kx*ky),ow=SB.lw,oh=SB.lh;SB.lw=M.w;SB.lh=M.h;SG_UNDO.length=0;
-    SB.layers.forEach(L=>{let cover=false;if(L.k==='draw'){L.strokes.forEach(st=>{for(let i=0;i<st.p.length;i++)st.p[i]*=i%2?ky:kx;st.w*=k;});return;}if(L.k==='img'){const f=sgImgOf(L),im=f&&f.img,a=im?natW(im)/natH(im):1;cover=L.w>=ow*.98&&L.w/a>=oh*.98;if(cover){L.w=Math.max(M.w,M.h*a)*Math.max(1,L.w/Math.max(ow,oh*a));L.x=M.w/2+(L.x-ow/2)*kx;L.y=M.h/2+(L.y-oh/2)*ky;return;}const fit=L.w<=ow*1.001&&L.w/a<=oh*1.001;L.w*=k;if(fit)L.w=Math.min(L.w,M.w,M.h*a);}else L.fs*=k;L.x*=kx;L.y*=ky;});}
+    SB.layers.forEach(L=>{let cover=false;if(L.k==='draw'){L.strokes.forEach(st=>{for(let i=0;i<st.p.length;i++)st.p[i]*=i%2?ky:kx;st.w*=k;});return;}if(L.k==='img'){const f=sgImgOf(L),im=f&&f.img,a=im?natW(im)/natH(im):1;cover=L.w>=ow*.98&&L.w/a>=oh*.98;if(cover){L.w=Math.max(M.w,M.h*a)*Math.max(1,L.w/Math.max(ow,oh*a));L.x=M.w/2+(L.x-ow/2)*kx;L.y=M.h/2+(L.y-oh/2)*ky;return;}const fit=L.w<=ow*1.001&&L.w/a<=oh*1.001;L.w*=k;if(fit)L.w=Math.min(L.w,M.w,M.h*a);}else if(L.k==='deco')L.w*=k;else L.fs*=k;L.x*=kx;L.y*=ky;});}
   SB.lw=M.w;SB.lh=M.h;
   if(!Array.isArray(SB.layers)){SB.layers=[];
     if(SB.img&&SB.img[0]){const L0=sgNewImg(SB.img[0],0,true);L0.w*=Math.max(1,(+SB.zoom||100)/100);SB.layers.push(L0);}
@@ -5879,6 +6036,7 @@ function sgEnsure(){const M=subItem();
     let at=0;SB.layers.forEach((o,j)=>{if(o.k==='img')at=j+1;});SB.layers.splice(at,0,L);used.add(ids[i]);if(SGE)SGE.sel=L.id;});}
 function sgDrawLayer(ctx,L){if(L.k==='draw'){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';L.strokes.forEach(st=>{ctx.strokeStyle=st.c;ctx.lineWidth=st.w;ctx.beginPath();ctx.moveTo(st.p[0],st.p[1]);if(st.p.length<4)ctx.lineTo(st.p[0]+.01,st.p[1]);for(let i=2;i<st.p.length;i+=2)ctx.lineTo(st.p[i],st.p[i+1]);ctx.stroke();});ctx.restore();return;}const[w,h]=sgSize(L);ctx.save();ctx.translate(L.x,L.y);ctx.rotate((L.rot||0)*Math.PI/180);
   if(L.k==='img'){const im=sgLayerImg(L);if(im)ctx.drawImage(im,-w/2,-h/2,w,h);}
+  else if(L.k==='deco'){const d=decoImg(L.src);if(d&&d.ok&&!L.off)ctx.drawImage(d.im,-w/2,-h/2,w,h);}
   else if(L.text){ctx.font=sgFont(L);ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';
     if(L.outline&&L.outline!=='none'){ctx.lineJoin='round';ctx.lineWidth=L.fs*.18;ctx.strokeStyle=L.outline;ctx.strokeText(L.text,0,L.fs*.04);}
     ctx.fillStyle=L.color||'#14294D';ctx.fillText(L.text,0,L.fs*.04);}
@@ -5894,13 +6052,91 @@ function sgRemove(L){if(!L)return;sgSnap();SB.layers=SB.layers.filter(o=>o!==L);
 function sgDup(L){if(!L)return;if(L.k==='img'&&SB.layers.filter(o=>o.k==='img').length>=6)return;sgSnap();const n={...JSON.parse(JSON.stringify(L)),id:sgLid(),x:L.x+SGW()*.04,y:L.y+SGW()*.025};SB.layers.splice(SB.layers.indexOf(L)+1,0,n);SGE.sel=n.id;n.k==='text'?rebuild():sgCommit();}
 function sgFront(L){if(!L)return;sgSnap();SB.layers=SB.layers.filter(o=>o!==L).concat([L]);sgCommit();sgSay('הועבר למעלה — מעל השאר');}
 function sgRot(L,d){if(!L)return;sgSnap();L.rot=d==null?0:Math.round(((L.rot||0)+d)%360);sgCommit();sgSay('סיבוב '+Math.round(L.rot)+'°');}
-function sgScale(L,f){if(!L)return;sgSnap();if(L.k==='img')L.w=Math.max(3,Math.min(sgMaxW(),L.w*f));else L.fs=Math.max(1.5,Math.min(sgMaxFs(),L.fs*f));sgCommit();}
+function sgScale(L,f){if(!L)return;sgSnap();if(L.k==='img'||L.k==='deco')L.w=Math.max(3,Math.min(sgMaxW(),L.w*f));else L.fs=Math.max(1.5,Math.min(sgMaxFs(),L.fs*f));sgCommit();}
 function sgMove(L,dx,dy,ns){if(!L)return;if(!ns)sgSnap();L.x+=dx;L.y+=dy;sgCommit();}
 function sgCenter(L){if(!L)return;sgSnap();L.x=SGW()/2;L.y=subItem().h/2;sgCommit();sgSay('באמצע');}
+// ── S-243: ערכה מוכנה — "בקבוק חלל" (תיבת התיאום, משימה 04). קישוטים = שכבות k:'deco' נפרדות (src='space/sp01' → studio/space/sp01.webp), לא נספרים בשלוש התמונות.
+// התמונה נכנסת למקום שמור (kitSlot), השם לשורה מתחתיה (kitName). "🔀 פזרו מחדש" מזיז רק קישוטים לא נעולים, ולא נוגע בתמונה ובכיתוב. קישוט שהלקוח הזיז ביד ננעל לבד (L.lk). בלי AI ובלי רשת חוץ.
+var KITS={space:{t:'בקבוק חלל',ic:'🚀',bg:'#EAF0FF',thumb:'space/thumb.webp',tags:['חלל','כוכבים','כוכב','טיל','טילים','אסטרונאוט','ירח','חללית','כוכב לכת','space','rocket'],
+  deco:[['space/iz017',.40,.695],['space/sp03',.30,.577],['space/sp07',.26,.511],['space/sp09',.24,.75],['space/sp04',.20,1.261],['space/sp05',.20,.915],['space/sp06',.18,1.098],['space/sp08',.18,1.004],['space/sp01',.16,.982],['space/sp02',.12,1.12],['space/sp01',.10,.982],['space/sp02',.09,1.12]]},
+ football:{t:'בקבוק כדורגל',ic:'⚽',bg:'#E6F4EA',thumb:'kits/t-football.webp',tags:['כדורגל','כדור','ספורט','שער','גביע','אוהד','football','soccer'],
+  deco:[['kits/iz018',.40,.753],['kits/fb03',.30,.8],['kits/fb04',.26,.859],['kits/fb02',.24,.809],['kits/fb01',.22,.948],['kits/fb01',.14,.948],['kits/fb04',.14,.859]]},
+ jungle:{t:'בקבוק ג׳ונגל',ic:'🐯',bg:'#FFF4DC',thumb:'kits/t-jungle.webp',tags:['ג׳ונגל','גונגל','גיונגל','טיגריס','חיות','טוקן','תוכי','עלים','יער','jungle'],
+  deco:[['kits/jg01',.32,.929],['kits/jg02',.30,.725],['kits/jg03',.24,1.014],['kits/jg04',.22,1.256],['kits/jg03',.17,1.014],['kits/jg04',.15,1.256],['kits/jg03',.12,1.014]]},
+ hike:{t:'בקבוק טיול',ic:'🏔️',bg:'#FFF1E0',thumb:'kits/t-hike.webp',rot:8,tags:['טיול','טיולים','הרים','פסגה','מטייל','תרמיל','צופים','hiking'],deco:[['kits/iz011',.58,.671],['kits/iz011',.50,.671]]},
+ surf:{t:'בקבוק גלישה',ic:'🏄',bg:'#E3F7FA',thumb:'kits/t-surf.webp',rot:8,tags:['גלישה','גלשן','ים','גל','גלים','חוף','surf'],deco:[['kits/iz012',.58,.701],['kits/iz012',.50,.701]]},
+ run:{t:'בקבוק ריצה',ic:'👟',bg:'#F3ECFF',thumb:'kits/t-run.webp',rot:8,tags:['ריצה','רץ','רצה','נעל','ספורט','כושר','מרתון','running'],deco:[['kits/iz013',.58,.657],['kits/iz013',.50,.657]]},
+ basket:{t:'בקבוק כדורסל',ic:'🏀',bg:'#FFF0E3',thumb:'kits/t-basket.webp',rot:8,tags:['כדורסל','סל','כדור','ספורט','basketball'],deco:[['kits/iz014',.58,.64],['kits/iz014',.50,.64]]},
+ bike:{t:'בקבוק אופניים',ic:'🚵',bg:'#E8F4FF',thumb:'kits/t-bike.webp',rot:8,tags:['אופניים','רכיבה','הרים','ספורט','טיול','bike'],deco:[['kits/iz015',.58,.682],['kits/iz015',.50,.682]]},
+ sub:{t:'בקבוק צוללת',ic:'🐟',bg:'#E1F4FB',thumb:'kits/t-sub.webp',rot:8,tags:['צוללת','דגים','דג','ים','מים','ילדים'],deco:[['kits/iz016',.58,.698],['kits/iz016',.50,.698]]},
+ kayak:{t:'בקבוק קיאק',ic:'🛶',bg:'#E4F6EF',thumb:'kits/t-kayak.webp',rot:8,tags:['קיאק','שייט','חתירה','נהר','מים','טיול','kayak'],deco:[['kits/iz019',.58,.544],['kits/iz019',.50,.544]]},
+ turtle:{t:'בקבוק צב ים',ic:'🐢',bg:'#E2F6F4',thumb:'kits/t-turtle.webp',rot:8,tags:['צב','צבים','ים','חיות','מים','turtle'],deco:[['kits/iz020',.58,.651],['kits/iz020',.50,.651]]}};
+function kitFits(){const it=subItem();return !!it&&it.cat==='mugs'&&/בקבוק/.test(it.name)&&!it.stand;}
+function kitOn(){return !!(SB&&SB.kit&&KITS[SB.kit]&&kitFits());}
+function kitSlot(M){return{x:SGW()*.5,y:M.h*.42,w:Math.min(SGW()*.36,M.h*.66),h:M.h*.62};}
+function kitName(M){return{x:SGW()*.5,y:M.h*.86,fs:M.h*.1};}
+var DECO={},DECO_N=0;
+function decoImg(src){if(!/^(space|kits)\/[a-z0-9-]+$/.test(String(src||'')))return null;let d=DECO[src];
+  if(!d){const im=new Image();d=DECO[src]={im,ok:false};d.p=new Promise(r=>{im.onload=()=>{d.ok=true;DECO_N++;r();if(SGE)sgDraw();clearTimeout(_sgT);_sgT=setTimeout(rerender,60);};im.onerror=()=>{delete DECO[src];r();};});im.src=src+'.webp?v=1';}return d;}
+function kitReady(){const P=(SB.layers||[]).filter(L=>L.k==='deco').map(L=>{const d=decoImg(L.src);return d?d.p:0;});return withTimeout(Promise.all(P),20000,'deco').catch(()=>{});}
+// מלבן שתופס שכבה מסובבת
+function kitBox(L,g){const[w,h]=sgSize(L),a=(L.rot||0)*Math.PI/180,c=Math.abs(Math.cos(a)),n=Math.abs(Math.sin(a)),W=w*c+h*n,H=w*n+h*c;g=g||0;return[L.x-W/2-g,L.y-H/2-g,L.x+W/2+g,L.y+H/2+g];}
+function kitHit(a,b){return a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];}
+// מה אסור לכסות: כל תמונה של הלקוח (S-259: גם גדולה — לא מנחשים "רקע" לפי גודל), כיתובים עם טקסט, קישוטים נעולים, והמקומות השמורים כשהם עוד ריקים
+function kitKeep(){const M=subItem(),R=[],g=M.h*.025;
+  SB.layers.forEach(L=>{if(L.k==='img')R.push(kitBox(L,g));
+    else if(L.k==='text'&&String(L.text||'').trim())R.push(kitBox(L,g));else if(L.k==='deco'&&L.lk)R.push(kitBox(L,g*.4));});
+  if(!SB.layers.some(L=>L.k==='img')){const S=kitSlot(M);R.push([S.x-S.w/2-g,S.y-S.h/2-g,S.x+S.w/2+g,S.y+S.h/2+g]);}
+  if(!SB.layers.some(L=>L.k==='text'&&String(L.text||'').trim())){const N=kitName(M),w=SGW()*.4;R.push([N.x-w/2,N.y-N.fs*.8,N.x+w/2,N.y+N.fs*.8]);}
+  return R;}
+function kitScatter(){const M=subItem(),W=SGW(),H=M.h,m=H*.02,boxes=kitKeep(),free=SB.layers.filter(L=>L.k==='deco'&&!L.lk);
+  const RR=(KITS[SB.kit]&&KITS[SB.kit].rot)||44;free.sort((a,b)=>b.w*b.w*(b.a||1)-a.w*a.w*(a.a||1)).forEach(L=>{let best=null;const w0=L.w0||L.w;L.w0=w0;L.w=w0;
+    for(let shrink=0;shrink<4&&!best;shrink++){if(shrink)L.w*=.85;
+      for(let t=0;t<220;t++){L.rot=Math.round((Math.random()-.5)*RR);const[w,h]=sgSize(L),bb=kitBox({...L,x:0,y:0});const bw=bb[2]-bb[0],bh=bb[3]-bb[1];if(bw>W-2*m||bh>H-2*m)break;
+        const x=m+bw/2+Math.random()*(W-2*m-bw),y=m+bh/2+Math.random()*(H-2*m-bh),b=[x-bw/2,y-bh/2,x+bw/2,y+bh/2];void w;void h;
+        if(boxes.some(o=>kitHit(o,b)))continue;
+        const d=boxes.reduce((q,o)=>Math.min(q,Math.hypot((o[0]+o[2])/2-x,(o[1]+o[3])/2-y)),1e9);
+        if(!best||d>best.d)best={x,y,rot:L.rot,b,d};if(t>40&&best)break;}}
+    /* S-259: אין מקום בטוח — מדלגים על הקישוט (לא מניחים על תמונה/כיתוב/מחוץ לשטח). הוא חוזר בפיזור הבא אם יתפנה מקום */
+    if(!best){L.off=1;L.w=w0;return;}
+    L.off=0;L.x=best.x;L.y=best.y;L.rot=best.rot;boxes.push(best.b);});}
+var KIT_UNDO=[];
+function kitApply(id){const K=KITS[id];if(!K||!kitFits())return false;sgEnsure();sgSnap();const M=subItem();
+  SB.layers=SB.layers.filter(L=>L.k!=='deco');SB.kit=id;SB.bg=K.bg;
+  let T=SB.layers.find(L=>L.k==='text');if(!T){T=sgNewText('');SB.layers.push(T);}
+  if(!String(T.text||'').trim()){const N=kitName(M);Object.assign(T,{text:'',x:N.x,y:N.y,fs:N.fs,font:'Secular One',color:'#253457',outline:'#FFFFFF',rot:0});} /* שם שכבר נכתב — לא זז */
+  SB.layers.unshift(...K.deco.map(([src,f,a])=>{decoImg(src);return{id:sgLid(),k:'deco',src,w:M.h*f,a,x:SGW()/2,y:M.h/2,rot:0};}));
+  kitScatter();KIT_UNDO.length=0;if(SGE)SGE.sel=null;rebuild();
+  toast('✓ '+K.ic+' '+K.t+' מוכן — אפשר להוסיף תמונה ושם (לא חובה)');try{aiTrack('idea-kit',id+' · '+SB.item);}catch(e){}return true;}
+function kitShuffle(){if(!SB.layers.some(L=>L.k==='deco'&&!L.lk)){toast('כל הקישוטים נעולים — משחררים אחד ואז מפזרים');return;}
+  KIT_UNDO.push(JSON.stringify(SB.layers.filter(L=>L.k==='deco').map(L=>[L.id,L.x,L.y,L.rot,L.w,L.off?1:0])));if(KIT_UNDO.length>30)KIT_UNDO.shift();
+  kitScatter();sgCommit();kitSync();sgSay('הקישוטים פוזרו מחדש. התמונה והשם לא זזו');}
+function kitBack(){const u=KIT_UNDO.pop();if(!u)return;JSON.parse(u).forEach(([id,x,y,rot,w,off])=>{const L=SB.layers.find(o=>o.id===id);if(L)Object.assign(L,{x,y,rot,w,off:off?1:0});});sgCommit();kitSync();sgSay('הפיזור הקודם חזר');}
+function kitPhotoOut(){const M=subItem(),S=kitSlot(M),L=SB.layers.find(o=>o.k==='img');if(!L)return null;const[w,h]=sgSize(L);return(Math.abs(L.x-S.x)>1||Math.abs(L.y-S.y)>1||w>S.w+1||h>S.h+1)?L:null;}
+function kitFitPhoto(){const L=kitPhotoOut();if(!L)return;sgSnap();const M=subItem(),S=kitSlot(M),f=sgImgOf(L),a=f&&f.img?natW(f.img)/natH(f.img):1;Object.assign(L,{x:S.x,y:S.y,w:Math.min(S.w,S.h*a),rot:0});kitScatter();rebuild();sgSay('התמונה במקום שלה, והקישוטים סביבה');}
+function kitLock(){const L=sgSel();if(!L||L.k!=='deco')return;L.lk=L.lk?0:1;sgDraw();kitSync();sgSay(L.lk?'הקישוט נעול — לא יזוז בפיזור':'הקישוט משוחרר');}
+function kitOff(){sgSnap();SB.layers=SB.layers.filter(L=>L.k!=='deco');SB.kit='';KIT_UNDO.length=0;if(SGE)SGE.sel=null;rebuild();sgSay('הקישוטים הוסרו. אפשר לבטל ב-↶');}
+function kitSync(){const box=document.getElementById('kitSec');if(!box)return;const L=sgSel(),lb=box.querySelector('[data-kit-lock]'),ub=box.querySelector('[data-kit-undo]');
+  if(lb){const on=!!L&&L.k==='deco';lb.hidden=!on;if(on)lb.textContent=L.lk?'🔓 לשחרר את הקישוט':'🔒 לנעול את הקישוט';}
+  if(ub)ub.disabled=!KIT_UNDO.length;const ob=box.querySelector('[data-kit-off]');if(ob){const n=SB.layers.filter(o=>o.k==='deco'&&o.off).length;ob.hidden=!n;ob.textContent=n?'ℹ️ '+(n===1?'קישוט אחד לא נכנס':n+' קישוטים לא נכנסו')+' — אין מקום בלי לכסות את התמונה או השם':'';}}
+function kitSec(){if(!kitOn()||!SB.layers||!SB.layers.some(L=>L.k==='deco'))return null;const K=KITS[SB.kit];
+  const b=el('div',{class:'kitbox',id:'kitSec'},el('p',{class:'idsum'},K.ic+' קישוטי '+K.t.replace(/^בקבוק /,'')),
+    el('div',{class:'inline'},el('button',{type:'button',class:'btn gold',on:{click:kitShuffle}},'🔀 פזרו מחדש'),el('button',{type:'button',class:'btn ghost','data-kit-undo':'',disabled:KIT_UNDO.length?null:'',on:{click:kitBack}},'↶ ביטול')),
+    kitPhotoOut()?el('button',{type:'button',class:'btn',on:{click:kitFitPhoto}},'📷 להכניס את התמונה למקום שלה'):null,el('button',{type:'button',class:'btn ghost','data-kit-lock':'',hidden:'',on:{click:kitLock}},'🔒 לנעול את הקישוט'),
+    el('p',{class:'hint'},'רק הקישוטים זזים. התמונה והשם נשארים במקום. קישוט שהזזתם ביד ננעל לבד.'),
+    el('p',{class:'hint','data-kit-off':'',hidden:''}),
+    el('button',{type:'button',class:'linkish',on:{click:kitOff}},'✖ בלי הקישוטים'));
+  setTimeout(kitSync,0);return b;}
+// בעורך בלבד (לא בהדפסה): איפה התמונה והשם ייכנסו
+function kitGuides(x,s,M){const S=kitSlot(M),N=kitName(M);x.save();x.setLineDash([5/s,4/s]);x.strokeStyle='#8A94B8';x.lineWidth=1.4/s;x.fillStyle='#6B7499';x.textAlign='center';x.textBaseline='middle';x.direction='rtl';
+  if(!(SB.img||[]).length){x.strokeRect(S.x-S.w/2,S.y-S.h/2,S.w,S.h);x.font=`${13/s}px Rubik`;x.fillText('📷 התמונה שלכם',S.x,S.y-8/s);x.font=`${11/s}px Rubik`;x.fillText('(לא חובה)',S.x,S.y+10/s);}
+  if(!SB.layers.some(L=>L.k==='text'&&String(L.text||'').trim())){x.font=`${12/s}px Rubik`;x.fillText('✏️ השם כאן (לא חובה)',N.x,N.y);}
+  x.restore();}
+window.studioKits={forItem:()=>kitFits()?Object.keys(KITS).map(id=>Object.assign({id},KITS[id])):[],apply:kitApply};
 function sgSay(t){const n=document.getElementById('sgLive');if(n)n.textContent=t;}
-const sgName=L=>L.k==='draw'?'ציור':L.k==='img'?'תמונה '+((L.si|0)+1):'כיתוב "'+(L.text||'')+'"';
+const sgName=L=>L.k==='deco'?'קישוט'+(L.lk?' (נעול)':''):L.k==='draw'?'ציור':L.k==='img'?'תמונה '+((L.si|0)+1):'כיתוב "'+(L.text||'')+'"';
 function sgSelect(id){if(!SGE)return;SGE.sel=id;sgDraw();sgPanelSync();const L=sgSel();if(L)sgSay('נבחר: '+sgName(L));}
-function sgPanelSync(){const one=document.querySelectorAll('[data-sgl]:not([data-sgimg])').length===1;document.querySelectorAll('[data-sgl]').forEach(n=>{const on=n.dataset.sgimg?!!SGE&&SGE.adv===n.dataset.sgl:(one||!!SGE&&n.dataset.sgl===SGE.sel);n.classList.toggle('sel',on);const m=n.querySelector('.mgmore');if(m)m.hidden=!on;});}
+function sgPanelSync(){const one=document.querySelectorAll('[data-sgl]:not([data-sgimg])').length===1;document.querySelectorAll('[data-sgl]').forEach(n=>{const on=n.dataset.sgimg?!!SGE&&SGE.adv===n.dataset.sgl:(one||!!SGE&&n.dataset.sgl===SGE.sel);n.classList.toggle('sel',on);const m=n.querySelector('.mgmore');if(m)m.hidden=!on;});kitSync();}
 // ── העורך: שטח ההדפסה של המוצר, גדול ונקי. אצבע על תמונה/כיתוב = עריכה; בכל מקום אחר = גלילה רגילה של הדף
 function sgEditor(){const c=el('canvas',{class:'sheditor mged',id:'sg2d',tabindex:'0',role:'application','aria-label':'עריכה על המוצר. לוחצים על תמונה או כיתוב ואז גוררים. הפינה הכחולה משנה גודל, העיגול שלמעלה מסובב. שתי אצבעות: גודל וסיבוב. במקלדת: N בוחר את הבא, חיצים מזיזים, פלוס ומינוס גודל, סוגריים [ ] מסובבים, 0 מיישר, C לאמצע, D משכפל, F מעל השאר, Delete מוחק, Z מבטל, Escape מבטל בחירה. כל הפעולות גם בכפתורים שמעל המוצר'});
   SGE={c,sel:SGE?SGE.sel:null,adv:SGE?SGE.adv:null,drag:null,pinch:null,v:null};
@@ -5911,8 +6147,8 @@ function sgEditor(){const c=el('canvas',{class:'sheditor mged',id:'sg2d',tabinde
       if(L){e.preventDefault();if(!SGE.drag)sgSnap();SGE.drag=null;SGE.sel=L.id;SGE.pinch={L,d0:dist(e.touches[0],e.touches[1]),a0:ang(e.touches[0],e.touches[1]),w:L.w,fs:L.fs,rot:L.rot||0};sgPanelSync();}return;}
     const t=e.touches[0];if(!t)return;const[x,y]=toMm(t);if(sgHitHandle(x,y)||sgHitLayer(x,y))e.preventDefault();},{passive:false});
   c.addEventListener('touchmove',e=>{const P=SGE.pinch;if(!P||e.touches.length<2)return;e.preventDefault();const f=dist(e.touches[0],e.touches[1])/P.d0,L=P.L;
-    if(L.k==='img')L.w=Math.max(3,Math.min(sgMaxW(),P.w*f));else L.fs=Math.max(1.5,Math.min(sgMaxFs(),P.fs*f));L.rot=sgSnapRot(P.rot+ang(e.touches[0],e.touches[1])-P.a0);sgCommit();},{passive:false});
-  c.addEventListener('touchend',e=>{if(SGE.pinch&&e.touches.length<2){SGE.pinch=null;SGE.drag=null;SGE.guide=null;sgDraw();}});
+    if(L.k==='img'||L.k==='deco')L.w=Math.max(3,Math.min(sgMaxW(),P.w*f));else L.fs=Math.max(1.5,Math.min(sgMaxFs(),P.fs*f));L.rot=sgSnapRot(P.rot+ang(e.touches[0],e.touches[1])-P.a0);sgCommit();},{passive:false});
+  c.addEventListener('touchend',e=>{if(SGE.pinch&&e.touches.length<2){if(SGE.pinch.L.k==='deco'&&!SGE.pinch.L.lk){SGE.pinch.L.lk=1;kitSync();}SGE.pinch=null;SGE.drag=null;SGE.guide=null;sgDraw();}});
   c.addEventListener('pointerdown',e=>{if(SGE.pinch)return;if(sgBrushOn()){const[bx,by]=toMm(e);e.preventDefault();c.setPointerCapture(e.pointerId);sgSnap();
       if(SGB.erase){SGE.stroke={erase:true,n:sgErase(bx,by)};}else{const st={c:SGB.color,w:+SGB.w||1.6,p:[Math.round(bx*100)/100,Math.round(by*100)/100]};sgDrawLayerOf(true).strokes.push(st);SGE.stroke={st};}sgCommit();return;}
     const[x,y]=toMm(e),hd=sgHitHandle(x,y);
@@ -5925,33 +6161,33 @@ function sgEditor(){const c=el('canvas',{class:'sheditor mged',id:'sg2d',tabinde
     if(Math.hypot(x-D.x0,y-D.y0)*SGE.v.s>3)D.moved=true;if(!D.moved)return;
     if(D.mode==='move'){let nx=D.o.x+x-D.x0,ny=D.o.y+y-D.y0;const tol=6/SGE.v.s;SGE.guide={};
       if(Math.abs(nx-SGW()/2)<tol){nx=SGW()/2;SGE.guide.v=1;}if(Math.abs(ny-M.h/2)<tol){ny=M.h/2;SGE.guide.h=1;}L.x=nx;L.y=ny;}
-    else if(D.mode==='scale'){const r0=Math.hypot(D.x0-D.o.x,D.y0-D.o.y)||1,f=Math.hypot(x-L.x,y-L.y)/r0;if(L.k==='img')L.w=Math.max(3,Math.min(sgMaxW(),D.o.w*f));else L.fs=Math.max(1.5,Math.min(sgMaxFs(),D.o.fs*f));}
+    else if(D.mode==='scale'){const r0=Math.hypot(D.x0-D.o.x,D.y0-D.o.y)||1,f=Math.hypot(x-L.x,y-L.y)/r0;if(L.k==='img'||L.k==='deco')L.w=Math.max(3,Math.min(sgMaxW(),D.o.w*f));else L.fs=Math.max(1.5,Math.min(sgMaxFs(),D.o.fs*f));}
     else if(D.mode==='rot'){const a0=Math.atan2(D.y0-L.y,D.x0-L.x),a=Math.atan2(y-L.y,x-L.x);L.rot=sgSnapRot(D.o.rot+(a-a0)*180/Math.PI);SGE.guide={rot:1};}
     sgCommit();});
   const up=()=>{if(SGE.stroke){const K=SGE.stroke;SGE.stroke=null;if(K.erase&&!K.n)SG_UNDO.pop();sgCommit();sgBar();return;}const D=SGE.drag;if(!D)return;SGE.drag=null;SGE.guide=null;
     if(!D.moved){SG_UNDO.pop();if(D.was&&D.L.k==='text'&&D.mode==='move'){const inp=document.querySelector(`[data-sgl="${D.L.id}"] input[type=text]`);if(inp){inp.focus();inp.select();}}}
-    sgDraw();if(D.moved)sgSay(sgName(D.L)+(D.mode==='rot'?' · סיבוב '+Math.round(D.L.rot)+'°':''));};
+    if(D.moved&&D.L.k==='deco'&&!D.L.lk){D.L.lk=1;kitSync();}sgDraw();if(D.moved)sgSay(sgName(D.L)+(D.mode==='rot'?' · סיבוב '+Math.round(D.L.rot)+'°':''));};
   c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
   c.addEventListener('keydown',e=>{const L=sgSel(),s=(e.shiftKey?5:1)*Math.max(.25,SGW()/200),m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];
-    if('nNמ'.includes(e.key)&&SB.layers.length){const vis=SB.layers.filter(o=>o.k==='img'||o.text),i=vis.indexOf(L);const n=vis[(i+1)%vis.length];if(n)sgSelect(n.id);e.preventDefault();return;}
+    if('nNמ'.includes(e.key)&&SB.layers.length){const vis=SB.layers.filter(o=>o.k==='img'||(o.k==='deco'&&!o.off)||o.text),i=vis.indexOf(L);const n=vis[(i+1)%vis.length];if(n)sgSelect(n.id);e.preventDefault();return;}
     if('zZז'.includes(e.key)){sgUndo();e.preventDefault();return;}
     if(!L)return;if(m){sgMove(L,...m);e.preventDefault();}else if(e.key==='+'||e.key==='='){sgScale(L,1.05);e.preventDefault();}else if(e.key==='-'){sgScale(L,1/1.05);e.preventDefault();}
     else if(e.key===']'){sgRot(L,5);e.preventDefault();}else if(e.key==='['){sgRot(L,-5);e.preventDefault();}else if(e.key==='Delete'||e.key==='Backspace'){sgRemove(L);e.preventDefault();}
     else if(e.ctrlKey||e.metaKey||e.altKey)return;else if('dDג'.includes(e.key)){sgDup(L);e.preventDefault();}else if('fFכ'.includes(e.key)){sgFront(L);e.preventDefault();}else if('cCב'.includes(e.key)){sgCenter(L);e.preventDefault();}else if(e.key==='0'){sgRot(L,null);e.preventDefault();}else if(e.key==='Escape'){SGE.sel=null;sgDraw();sgPanelSync();}});
-  c.addEventListener('focus',()=>{if(!sgSel()){const n=SB.layers.find(o=>o.k==='img'||o.text);if(n)sgSelect(n.id);}});
+  c.addEventListener('focus',()=>{if(!sgSel()){const n=SB.layers.find(o=>o.k==='img'||o.k==='deco'||o.text);if(n)sgSelect(n.id);}});
   new ResizeObserver(()=>sgDraw()).observe(c);return c;}
 // סיבוב נצמד ל-0°, 45°, 90°… כשמתקרבים (4°) — כך קל לקבל "ישר" או "אלכסון" מדויק
 function sgSnapRot(r){r=((r%360)+540)%360-180;const q=Math.round(r/45)*45;return Math.abs(r-q)<4?q:Math.round(r);}
 function sgLocal(L,x,y){const a=-(L.rot||0)*Math.PI/180,dx=x-L.x,dy=y-L.y;return[dx*Math.cos(a)-dy*Math.sin(a),dx*Math.sin(a)+dy*Math.cos(a)];}
-function sgHitLayer(x,y){if(stPre()>=0)return null; /* S-242: עיצוב מוכן — אין שכבות לגרור */const pad=SGE&&SGE.v?6/SGE.v.s:2;for(let i=SB.layers.length-1;i>=0;i--){const L=SB.layers[i];if(L.k==='draw'||(L.k==='text'&&!L.text))continue;const[w,h]=sgSize(L),[lx,ly]=sgLocal(L,x,y);if(Math.abs(lx)<=Math.max(w/2+pad,pad*3.6)&&Math.abs(ly)<=Math.max(h/2+pad,pad*3.6))return L;}return null;}
+function sgHitLayer(x,y){if(stPre()>=0)return null; /* S-242: עיצוב מוכן — אין שכבות לגרור */const pad=SGE&&SGE.v?6/SGE.v.s:2;for(let i=SB.layers.length-1;i>=0;i--){const L=SB.layers[i];if(L.k==='draw'||(L.k==='text'&&!L.text)||L.off)continue;const[w,h]=sgSize(L),[lx,ly]=sgLocal(L,x,y);if(Math.abs(lx)<=Math.max(w/2+pad,pad*3.6)&&Math.abs(ly)<=Math.max(h/2+pad,pad*3.6))return L;}return null;}
 function sgHandles(L){const[w,h]=sgSize(L),s=SGE.v.s,a=(L.rot||0)*Math.PI/180,P=(lx,ly)=>[L.x+lx*Math.cos(a)-ly*Math.sin(a),L.y+lx*Math.sin(a)+ly*Math.cos(a)];
   /* S-140: הידיות מחוץ לתיבה — כיתוב קטן נשאר פנוי לגרירה; ידית שנופלת מתחת לסרגל העליון יורדת לתחתית */const o=16/s,lim=((SGE.v.tb||0)+14-SGE.v.oy)/s;let rot=P(0,-h/2-o-28/s),top=P(0,-h/2),del=P(-w/2-o,-h/2-o);if(rot[1]<lim){rot=P(0,h/2+o+28/s);top=P(0,h/2);}if(del[1]<lim)del=P(-w/2-o,h/2+o);/* S-215: תמונה גדולה מהמסך — הידיות נשארות בתוך המסך, כדי שאפשר יהיה לתפוס אותן */const V=SGE.v,K=q=>V.cw?[Math.min(Math.max(q[0],(22-V.ox)/s),(V.cw-22-V.ox)/s),Math.min(Math.max(q[1],lim+6/s),(V.ch-22-V.oy)/s)]:q;return{scale:K(P(w/2+o,h/2+o)),rot:K(rot),del:K(del),top};}
 function sgHitHandle(x,y){const L=sgSel();if(!L||!SGE.v)return null;const H=sgHandles(L),r=22/SGE.v.s;{const[w,h]=sgSize(L),[lx,ly]=sgLocal(L,x,y);if(Math.abs(lx)<=w/2&&Math.abs(ly)<=h/2){/* S-215: ידית שנדחקה פנימה (תמונה גדולה מהמסך) */for(const k of['del','rot','scale']){const[hx,hy]=sgLocal(L,H[k][0],H[k][1]);if(Math.abs(hx)<w/2&&Math.abs(hy)<h/2&&Math.hypot(x-H[k][0],y-H[k][1])<r)return k;}return null;}}for(const k of['del','rot','scale'])if(Math.hypot(x-H[k][0],y-H[k][1])<r)return k;return null;}
 function sgDraw(){if(!SGE||!SGE.c||!document.body.contains(SGE.c)||SGE.c.hidden)return;sgEnsure();{const b=sgBrushOn();SGE.c.style.touchAction=b?'none':'';SGE.c.style.cursor=b?'crosshair':'';}const c=SGE.c,M=subItem(),dpr=Math.min(2,window.devicePixelRatio||1),cw=c.clientWidth||320,ch=c.clientHeight||420;
   /* מלמעלה: סרגל (64px) · הפס · שורת סימון · למטה: המוצר בתלת־ממד, חי, בלי לכסות את שטח ההדפסה */
-  const tb=edBarH(cw),side=!!M.stand&&sb3dOk(); /* S-242: מעמד — לוח צר וגבוה: העריכה בצד ימין והתלת־ממד בצד שמאל, תמיד גלוי (גם בטלפון) */
-  const res=side?0:sb3dOk()?edRes(ch,tb,Math.max(84,Math.min(ch*(cw<560?.26:.36),230))):0,half=side?cw*.5:cw,s=Math.max(.05,Math.min(half*(side?.84:cw<560?.8:.9)/SGW(),(ch-res-tb-30)/M.h)),W=SGW()*s,H=M.h*s,ox=side?cw-half+(half-W)/2:(cw-W)/2,oy=tb+Math.max(0,(ch-res-tb-30-H)/2);SGE.v={s,ox,oy,tb,cw,ch};
-  const b3=document.getElementById('sb3d');if(side&&b3&&b3.classList.contains('inset')){b3.style.display='';Object.assign(b3.style,{height:Math.max(120,ch-tb-12)+'px',width:Math.round(half-8)+'px',maxWidth:'none',left:'4px',bottom:'6px',top:'auto',transform:'none'});}
+  const tb=edBarH(cw),side=!!M.stand&&sb3dOk();document.body.classList.toggle('stnd',side); /* S-242: מעמד — לוח צר וגבוה: העריכה בצד ימין והתלת־ממד בצד שמאל, תמיד גלוי (גם בטלפון) */
+  const tbS=side?(innerWidth<900&&document.body.classList.contains('focus-min')?58:14):tb,res=side?0:sb3dOk()?edRes(ch,tb,Math.max(84,Math.min(ch*(cw<560?.26:.36),230))):0,half=side?cw*.5:cw,s=Math.max(.05,Math.min(half*(side?.84:cw<560?.8:.9)/SGW(),(ch-res-tbS-(side?14:30))/M.h)),W=SGW()*s,H=M.h*s,ox=side?cw-half+(half-W)/2:(cw-W)/2,oy=tbS+Math.max(0,(ch-res-tbS-(side?14:30)-H)/2);SGE.v={s,ox,oy,tb,cw,ch};
+  const b3=document.getElementById('sb3d');if(side&&b3&&b3.classList.contains('inset')){const hd=innerWidth<900&&document.body.classList.contains('focus-min')?52:8;b3.style.display='';Object.assign(b3.style,{height:Math.max(90,ch-hd-10)+'px',width:Math.round(half-8)+'px',maxWidth:'none',left:'4px',bottom:'6px',top:'auto',transform:'none'});} /* S-242: התלת־ממד מתחת לכפתורי הכותרת בלבד (לא מתחת לסרגל העריכה) — כך הוא גדול וגלוי גם בטלפון נמוך */
   else{if(b3&&b3.classList.contains('inset'))b3.style.display=res?'':'none';if(b3&&b3.classList.contains('inset')&&res){const top=oy+H+30,hh=Math.max(80,ch-top-8);Object.assign(b3.style,{height:hh+'px',width:Math.min(cw*.6,hh*1.3)+'px',maxWidth:'none',left:'50%',bottom:'8px',transform:'translateX(-50%)'});}}
   c.width=Math.round(cw*dpr);c.height=Math.round(ch*dpr);const x=c.getContext('2d');x.scale(dpr,dpr);x.save();x.translate(ox,oy);x.scale(s,s);
   const L0=sgSel();
@@ -5965,8 +6201,8 @@ function sgDraw(){if(!SGE||!SGE.c||!document.body.contains(SGE.c)||SGE.c.hidden)
   x.textAlign='left';x.fillText('☕ ידית',0,M.h+10/s);x.textAlign='right';x.fillText('ידית ☕',SGW(),M.h+10/s);}
   if(M.stand)stGuides(x,s);
   const G=SGE.guide;if(G){x.strokeStyle='#E11D74';x.lineWidth=1/s;x.setLineDash([4/s,3/s]);x.beginPath();if(G.v){x.moveTo(SGW()/2,0);x.lineTo(SGW()/2,M.h);}if(G.h){x.moveTo(0,M.h/2);x.lineTo(SGW(),M.h/2);}x.stroke();x.setLineDash([]);}
-  if(stPre()<0&&(!M.stand||stBgN()<0)&&!(SB.img||[]).length&&!SB.layers.some(o=>o.text)){x.fillStyle='#9AA5B1';x.font=`${15/s}px Rubik`;x.textAlign='center';x.textBaseline='middle';x.fillText(M.stand?'📷 התמונה':'📷 כאן תופיע התמונה',SGW()/2,M.h/2);}
-  if(L0&&(L0.k==='img'||L0.text)){const[w,h]=sgSize(L0),Hd=sgHandles(L0);x.save();x.translate(L0.x,L0.y);x.rotate((L0.rot||0)*Math.PI/180);x.strokeStyle='#2563EB';x.lineWidth=2/s;x.strokeRect(-w/2,-h/2,w,h);x.restore();
+  if(kitOn())kitGuides(x,s,M);else if(stPre()<0&&(!M.stand||stBgN()<0)&&!(SB.img||[]).length&&!SB.layers.some(o=>o.text)){x.fillStyle='#9AA5B1';x.font=`${15/s}px Rubik`;x.textAlign='center';x.textBaseline='middle';x.fillText(M.stand?'📷 התמונה':'📷 כאן תופיע התמונה',SGW()/2,M.h/2);}
+  if(L0&&(L0.k==='img'||L0.k==='deco'||L0.text)){const[w,h]=sgSize(L0),Hd=sgHandles(L0);x.save();x.translate(L0.x,L0.y);x.rotate((L0.rot||0)*Math.PI/180);x.strokeStyle='#2563EB';x.lineWidth=2/s;x.strokeRect(-w/2,-h/2,w,h);x.restore();
     x.strokeStyle='#2563EB';x.lineWidth=1.5/s;x.beginPath();x.moveTo(...Hd.top);x.lineTo(...Hd.rot);x.stroke();
     const dot=(p,r,fill,stroke,glyph)=>{x.fillStyle=fill;x.strokeStyle=stroke;x.lineWidth=2/s;x.beginPath();x.arc(p[0],p[1],r/s,0,7);x.fill();x.stroke();if(glyph){x.fillStyle=stroke;x.font=`700 ${18/s}px Rubik`;x.textAlign='center';x.textBaseline='middle';x.fillText(glyph,p[0],p[1]+.5/s);}};
     dot(Hd.scale,16,'#fff','#2563EB','⤡');dot(Hd.rot,16,'#fff','#2563EB','↻');dot(Hd.del,15,'#fff','#DC2626','×');
@@ -7537,6 +7773,8 @@ function mug3dUpdate(){const T=THREE,M=mugType(),key=MG.type;
 const PRODUCTS=[Stickers,Keychains,Cards,Memory,Quartets,Trivia,Snakes,Bingo,Domino,Dice,Puzzle,Tangram,Ludo,Blessing,Photo,Cutf,Tshirt,Mug,Sublim,Ocr,Ad,Admin];
 // לינק ישיר למוצר אחד (S-33): studio/?p=memory — נפתח ישר עליו ומציג רק אותו בסרגל, עם "כל הסטודיו" לחזרה.
 // כך כל משחק בסטודיו הוא לינק נפרד (רכזת /games/ ומודעות). ב-? ולא ב-# — ה-# שמור לכניסה מהמייל (Supabase).
+/* מתנות חוזרות ללשונית "מתנות" בחנות, משחקים — ללשונית המשחקים (תיבת תיאום 03, 6/12) */
+const storeBack=()=>'../store/#'+(['subl','mug','tshirt','keychains','photo','blessing'].includes(((typeof FOCUS!=='undefined'&&FOCUS)||(typeof cur!=='undefined'&&cur)||{}).id)?'gifts':'print');
 const FOCUS=(()=>{try{const id=new URLSearchParams(location.search).get('p');return PRODUCTS.find(x=>x.id===id&&!x.adminOnly)||null;}catch(e){return null;}})();
 // ═══════════ האפליקציה ═══════════
 let cur=Stickers,curPage=0,built={pages:[]};
@@ -7571,6 +7809,7 @@ document.addEventListener('wheel',e=>{if(e.defaultPrevented||e.ctrlKey||e.shiftK
       lo=rtl?-max:0,hi=rtl?0:max;if((d>0&&v>=hi-1)||(d<0&&v<=lo+1))return;e.preventDefault();n.scrollLeft=Math.min(hi,Math.max(lo,v+d));return;}}},{passive:false});
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),2600);}
 function toastStay(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);} // S-167: הודעה שנשארת עד toastDone
+function toastSticky(m){toastStay(m+'  ✕');const t=document.getElementById('toast');t.onclick=()=>{t.onclick=null;toastDone();};} // S-259: שגיאה/אישור שנשארים עד לחיצה
 function toastDone(){const t=document.getElementById('toast');clearTimeout(toast._t);t.classList.remove('on');}
 // ═══════════ שמירת תמונות במכשיר (IndexedDB) ═══════════
 // localStorage מחזיק הגדרות בלבד. התמונות — כולל חיתוכים והסרות רקע — נשמרות כאן כ-Blob כדי לשרוד רענון.
@@ -7689,7 +7928,7 @@ rerender=()=>{if(SUBL.busy)return;cancelAnimationFrame(_raf);_raf=requestAnimati
   if(curPage>=built.pages.length)curPage=0;renderHow();sizeCanvas();if(cur.id!=='ad'&&cur.id!=='cutf')drawPreview();showStage(); /* S-206: בעורכים הקנבס של הדף מוסתר */drawPagebar();updateOrderBtn();updateExportBtns();save();});};
 rebuild=()=>{if(SUBL.busy)return;if(AD_LIB&&cur===Ad&&!adLocked())setTimeout(adLibLoad,0);syncShareUrl();document.body.classList.toggle('wz',isWz());const y=ctrls.scrollTop,wy=window.scrollY;ctrls.innerHTML='';
   const _items=[].concat(cur.panel()).flat().filter(Boolean);
-  ctrls.append(...(isWz()?[]:[el('p',{class:'intro'},cur.intro)]),...(!cur.wz&&AUTO_WZ.has(cur.id)?autoWz(cur.id,_items):_items),...(wzEarly()?[]:[shopSection()]).filter(Boolean),...(!['admin','ocr'].includes(cur.id)&&!(cur.id==='ad'&&(adLocked()||adTabbed()&&AD_TAB!=='out'))&&!wzEarly()?[saveLoadSection()]:[]),el('div',{class:'foot'},installBtn(),(isAdmin||!/[?&]admin\b/.test(location.search))?'':el('button',{type:'button',on:{click:openLogin}},'כניסת מנהל')));ctrls.scrollTop=y;window.scrollTo(0,wy);rerender();};
+  ctrls.append(...(isWz()?[]:[el('p',{class:'intro'},cur.intro)]),...(!cur.wz&&AUTO_WZ.has(cur.id)?autoWz(cur.id,_items):_items),...(wzEarly()?[]:[shopSection()]).filter(Boolean),...(!['admin','ocr'].includes(cur.id)&&!(cur.id==='ad'&&(adLocked()||adTabbed()&&AD_TAB!=='out'))&&!wzEarly()?[saveLoadSection()]:[]),el('div',{class:'foot'},installBtn(),(isAdmin||!(wasAdmin()||/[?&]admin\b/.test(location.search)))?'':el('button',{type:'button',on:{click:openLogin}},'כניסת מנהל')));ctrls.scrollTop=y;window.scrollTo(0,wy);rerender();};
 // S-165: מחזיקי מפתחות — בתצוגה רק מחזיק אחד בדו־ממד (לא דף ההדפסה). SE.kidIdx = איזה שם מוצג
 /* S-216: שלב "עיצוב" במחזיקי מפתחות — העורך (#seCv) עובר מההגדרות לתצוגה שלמעלה. קודם היו שניים: תצוגה למעלה ועורך גדול למטה שתפס את הגלילה */
 function kcStageEditor(){const st=cv.parentElement,on=cur.id==='keychains'&&!!WZ.keychains&&WZ.keychains.step===1,inC=document.querySelector('.controls #seCv'),old=st.querySelector('#seCv.instage');
@@ -7743,7 +7982,8 @@ function buildTabs(){const t=document.getElementById('tabs');t.innerHTML='';docu
   // S-42: במצב מוצר יחיד יש בשורה גם קישור "כל הסטודיו" — קישור לא יכול לשבת בתוך tablist, אז שם השורה היא ניווט רגיל
   if(FOCUS)t.removeAttribute('role');else t.setAttribute('role','tablist');
   PRODUCTS.filter(p=>(!p.adminOnly||isAdmin)&&(!PROD_OFF.has(p.id)||(isAdmin&&FOCUS===p))&&(!FOCUS||p===FOCUS||p===cur)).forEach(p=>t.append(el('button',{role:FOCUS?undefined:'tab',type:'button','aria-selected':FOCUS?undefined:String(p===cur),'aria-current':FOCUS&&p===cur?'page':undefined,title:PROD_OFF.has(p.id)?'כבוי — לקוחות לא רואים (manage.html ← מוצרים)':undefined,on:{click:()=>{cur=p;curPage=0;buildTabs();rebuild();window.scrollTo(0,0);}}},p.label+(PROD_OFF.has(p.id)?' 🚫':''))));
-  if(FOCUS)t.append(isAdmin?el('a',{class:'tab-all',href:'./'},'☰ כל הסטודיו'):MIKDASH?el('a',{class:'tab-all',href:'../mikdash/'},'→ חזרה לחנות המקדש'):el('a',{class:'tab-all',href:'../store/#print'},'→ חזרה לחנות'));}
+  if(!FOCUS||isAdmin)t.append(el('a',{class:'tab-lib',href:'../library/',target:'_blank',rel:'noopener'},'📚 ספריית תמונות')); // S-261: לשונית לספריית העיצובים (בקשת הושעיה 6/12) — מנהל (גם במוצר יחיד) — בלשונית חדשה, כדי שהעבודה בסטודיו לא תאבד
+  if(FOCUS)t.append(isAdmin?el('a',{class:'tab-all',href:'./'},'☰ כל הסטודיו'):MIKDASH?el('a',{class:'tab-all',href:'../mikdash/'},'→ חזרה לחנות המקדש'):el('a',{class:'tab-all',href:storeBack()},'→ חזרה לחנות'));}
 
 async function ensureFonts(){await Promise.all(cur.fonts().filter(Boolean).map(loadFont));if(cur.id==='cards'&&cuUsesIco())await loadCardIcons().catch(()=>{});if(cur.art)await Promise.all(cur.art().map(id=>cardArt(id).p));if(cur.ready)await cur.ready();await document.fonts.ready;} // cur.ready — למשל סולמות וחבלים: הרסטר של הלוח חייב להיות מוכן לפני PDF // גם ציורי קלפים — שלא ייצאו ריקים ב-PDF
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.hidden=true;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},30000);} // 30 שנ׳: באנדרואיד קובץ גדול עוד נשמר כשהקישור כבר בוטל
@@ -8088,6 +8328,7 @@ const SB_URL='https://sccivxenkyzxolpraexf.supabase.co',SB_KEY='sb_publishable_C
 // מנהל (סשן שמור, ?admin, או חזרה מקישור כניסה עם #access_token) נשאר בסטודיו המלא.
 (function studioGate(){if(FOCUS)return;const q=location.search,h=location.hash;if(/[?&]admin\b/.test(q)||/access_token|error_description/.test(h))return;
   let adm=false;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);const t=/^sb-.*-auth-token$/.test(k)?(localStorage.getItem(k)||'').toLowerCase():'';if(t&&(t.includes(ADMIN_EMAIL)||(localStorage.getItem('studio_admin')&&t.includes(localStorage.getItem('studio_admin'))))){adm=true;break;}}}catch(e){} // S-233: מנהלת נוספת (studio_admins) — נזכרת במכשיר אחרי אישור השרת
+  try{if(localStorage.getItem('studio_was_admin'))adm=true;}catch(e){} // S-257: מכשיר שהיה פעם מנהל נשאר בסטודיו גם אחרי שהחיבור נותק — ומקבל כפתור "🔑 כניסה למנהל" למעלה (תצוגה בלבד, ההרשאה ב-RLS)
   if(!adm)location.replace('../games/#print');})();
 const ORDER_FN=SB_URL+'/functions/v1/studio-order',ORDER_WA='972505918734';
 const PRICE={stickers:25,cards:20,memory:30,quartets:20,domino:30,dice:40,puzzle:119},PRICE_MIN={stickers:99,cards:149,memory:129,quartets:149,domino:149,dice:99}; // S-84: גיבוי בלבד — המחירים האמיתיים מהשרת
@@ -8199,8 +8440,8 @@ function couponBox(price,onSet){const inp=el('input',{type:'text',dir:'ltr',auto
   const ab=el('button',{type:'button',class:'btn ghost',on:{click:apply}},'החל');inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply();}});
   const box=el('div',{class:'cpbox',hidden:''},el('div',{class:'inline'},inp,ab),msg);
   return el('div',{},el('button',{type:'button',class:'linkish','aria-expanded':'false',on:{click:e=>{box.hidden=!box.hidden;e.currentTarget.setAttribute('aria-expanded',String(!box.hidden));if(!box.hidden)inp.focus();}}},'🎟️ יש לי קוד הנחה'),box);}
-function emptyArt(){const Ls=cur.id==='subl'?SB.layers:cur.id==='mug'?MG.layers:null;if(!Array.isArray(Ls))return false;
-  return !Ls.some(L=>L.k==='img'||(L.k==='text'&&String(L.text||'').trim())||(L.k==='draw'&&L.strokes&&L.strokes.length));} // S-152: מוצר בלי תמונה/כיתוב/ציור = הזמנה ריקה
+function emptyArt(){const Ls=cur.id==='subl'?SB.layers:cur.id==='mug'?MG.layers:null;if(!Array.isArray(Ls))return false;if(cur.id==='subl'&&stPre()>=0)return false; /* S-259: מעמד עם עיצוב מוכן — העיצוב הוא הרקע, לא שכבה, ולכן ההזמנה נחסמה */
+  return !Ls.some(L=>L.k==='img'||L.k==='deco'||(L.k==='text'&&String(L.text||'').trim())||(L.k==='draw'&&L.strokes&&L.strokes.length));} // S-152: מוצר בלי תמונה/כיתוב/ציור = הזמנה ריקה
 // S-168: בראש חלון ההזמנה — "הדפסה אצלנו" / "מדפיסים בבית". בבית: שאלות ההדפסה + הורדת ה-PDF (חינם או 10 ₪)
 function pzHomeOnly(){return cur.id==='puzzle'&&!pzBlank()&&!isAdmin;} // S-170: פאזל נייר — רק הדפסה בבית (אין פאזל נייר מוכן)
 function orderChooser(home){if(isAdmin||!homeAvail()||pzHomeOnly())return null;
@@ -8347,7 +8588,7 @@ async function cartAdd(btn,err){if(!window.JSZip){err.textContent='ספריית 
   catch(e){console.error(e);err.textContent=/quota/i.test(String(e&&(e.name||e.message)))?'אין מספיק מקום במכשיר כדי לשמור בסל — שלחו את ההזמנה עכשיו או הסירו מוצר מהסל':'לא הצלחנו להוסיף לסל — נסו שוב';btn.disabled=false;btn.textContent=t;}}
 function cartAdded(rec,updated){const url=URL.createObjectURL(rec.preview),n=CART.items.length;
   oBody().innerHTML='';document.getElementById('orderTitle').textContent=updated?'✓ הפריט עודכן בסל':'✓ נוסף לסל';
-  const go=el('a',{class:'btn gold',style:'text-align:center;text-decoration:none',href:MIKDASH?'../mikdash/':'../store/#print'},'🛍️ המשך לקנות');
+  const go=el('a',{class:'btn gold',style:'text-align:center;text-decoration:none',href:MIKDASH?'../mikdash/':storeBack()},'🛍️ המשך לקנות');
   oBody().append(el('img',{class:'prev',src:url,alt:rec.label+' — '+rec.detail}),el('p',{class:'hint',role:'status'},rec.label+' בסל. בסל יש עכשיו '+n+(n===1?' מוצר':' מוצרים')+' — שולחים את כולם יחד בהזמנה אחת.'),
     go,el('button',{type:'button',class:'btn ghost',on:{click:openCart}},'🛒 לסל ולהזמנה ('+n+')'));go.focus();}
 // ── פתיחת פריט: רק ה-state של המוצר שלו מוחלף (שאר המוצרים שעל המסך נשארים) ──
@@ -8376,7 +8617,7 @@ function renderCart(){const body=oBody();if(CART.busy)return;(CART.urls||[]).for
   const v={name:keepV('cartName')??(saved.name||''),phone:keepV('cartPhone')??(saved.phone||''),note:keepV('cartNote')??''};
   body.innerHTML='';const items=CART.items,undo=CART.undo;
   const undoBar=undo?el('div',{class:'cundo',role:'status'},el('span',{},'הוסר מהסל: '+undo.label),el('button',{type:'button',class:'btn ghost',id:'cartUndo',on:{click:cartUndo}},'בטל ↩')):null;
-  const shop=el('a',{class:'btn ghost',style:'text-align:center;text-decoration:none',href:MIKDASH?'../mikdash/':'../store/#print'},'🛍️ המשך לקנות');
+  const shop=el('a',{class:'btn ghost',style:'text-align:center;text-decoration:none',href:MIKDASH?'../mikdash/':storeBack()},'🛍️ המשך לקנות');
   if(!items.length){body.append(...[undoBar,el('p',{class:'hint'},'הסל ריק. בוחרים מוצר, מעצבים, ובחלון ההזמנה לוחצים "🛒 הוסף לסל".'),shop].filter(Boolean));return;}
   const list=el('ul',{class:'clist','aria-label':'המוצרים בסל'},items.map(r=>{const u=URL.createObjectURL(r.preview);CART.urls.push(u);
     return el('li',{class:'citem'},el('img',{src:u,alt:r.label+' — '+r.detail,width:'120',height:'90'}),
@@ -8444,10 +8685,12 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 addEventListener('storage',e=>{if(e.key===CART_IDX&&!CART.busy)cartLoad().then(()=>{if(CART.view==='cart')renderCart();});});
 // ── מנהל ──
 let _pendTab=null;
-function setAdmin(on){isAdmin=on;document.body.classList.toggle('admin',on);document.getElementById('ver').innerHTML='';document.getElementById('ver').append(VERSION,on?el('span',{class:'adminbadge',style:'margin-inline-start:8px'},'מנהל'):'');
+function setAdmin(on){isAdmin=on;updateAdmTop();document.body.classList.toggle('admin',on);document.getElementById('ver').innerHTML='';document.getElementById('ver').append(VERSION,on?el('span',{class:'adminbadge',style:'margin-inline-start:8px'},'מנהל'):'');
   if(!on&&cur.adminOnly)cur=Stickers;if(on&&_pendTab){cur=_pendTab;_pendTab=null;}prodOffGuard();buildTabs();rebuild();}
-function openLogin(){document.getElementById('loginModal').hidden=false;document.getElementById('loginEmail').focus();}
-async function sendLogin(){const em=document.getElementById('loginEmail').value.trim(),msg=document.getElementById('loginMsg');if(!sb){msg.textContent='החיבור לשרת לא נטען';return;}
+function openLogin(){const i=document.getElementById('loginEmail');try{if(!i.value)i.value=localStorage.getItem('studio_login_email')||'';}catch(e){}document.getElementById('loginMsg').textContent='';document.getElementById('loginModal').hidden=false;i.focus();}
+const wasAdmin=()=>{try{return !!localStorage.getItem('studio_was_admin');}catch(e){return false;}};
+let _authChecked=false;function updateAdmTop(){const b=document.getElementById('admTop');if(b)b.hidden=isAdmin||!_authChecked||!(wasAdmin()||/[?&]admin\b/.test(location.search));} // S-257
+async function sendLogin(){const em=document.getElementById('loginEmail').value.trim(),msg=document.getElementById('loginMsg');if(!sb){msg.textContent='החיבור לשרת לא נטען';return;}if(!em){msg.textContent='כותבים מייל';return;}try{localStorage.setItem('studio_login_email',em);}catch(e){}
   const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.href.split('#')[0]}});
   msg.textContent=error?(error.status===429||/rate|seconds/i.test(error.message||'')?'נשלח כבר קישור לפני רגע — חכו דקה ונסו שוב, או השתמשו בקישור האחרון שהגיע':'לא ניתן לשלוח קישור לכתובת הזו')
     :'נשלח קישור. לוחצים עליו פעם אחת בלבד (הוא חד-פעמי), וחוזרים לכאן — הכניסה תזוהה לבד.';}
@@ -8530,34 +8773,152 @@ function pjMatNow(){const id=cur&&cur.id,it=id==='subl'&&typeof subItem==='funct
 // גליל לכל חומר: אריזה (3 ס"מ בין תמונות) → PDF בגודל אמיתי → studio-orders/batch/ → עבודה בתור עם ההזמנות שבתוכה
 // S-237: העיצוב שעל המסך (מנהל) → ישר לשרשרת ההדפסה, בחומר הנכון. אותה אריזה ואותו PDF כמו הזמנות (pjQueueRolls), בלי מראה (הדרייבר הופך).
 async function pjQueueDesign(){if(!isAdmin||SUBL.busy)return;if(!window.jspdf){toast('ספריית ה-PDF לא נטענה — צריך חיבור לאינטרנט');return;}
-  const id=cur.id,it=id==='subl'&&typeof subItem==='function'?subItem():null,name=({domino:'דומינו',puzzle:'פאזל',tangram:'טנגרם',ludo:'לודו',mug:'ספל'})[id]||(it&&it.name)||'עיצוב',mat=pjMatNow();
-  if(!confirm('לשלוח את ה'+name+' שעל המסך לשרשרת ההדפסה?\nחומר: '+(PJ_MAT[mat]||mat)+'\nאם "להדפיס באמת" דלוק — המחשב ידפיס מיד.'))return;
+  const id=cur.id,it=id==='subl'&&typeof subItem==='function'?subItem():null,name=({domino:'דומינו',puzzle:'פאזל',tangram:'טנגרם',ludo:'לודו',mug:'ספל',tshirt:'חולצה'})[id]||(it&&it.name)||'עיצוב',mat=pjMatNow();
+  /* S-251: בלי confirm — חלון "בדיקה לפני הדפסה" מראה הכול ואפשר לבטל שם */
   const mir0=SUBL.mirror;SUBL.mirror=false;let r=null;
   try{await ensureFonts();r=sublPiecesNow();}catch(e){console.error(e);}finally{SUBL.mirror=mir0;}
   if(!r||!r.length){toast('אין כאן עדיין קובץ להדפסה — בוחרים מוצר מוכן ותמונה');return;}
   if(id==='puzzle'){const n=Math.max(1,Math.min(12,SUBL.copies|0||1));r=Array(n).fill(r[0]);}
   await pjQueueRolls(r.map(i=>({...i,code:'✋ '+name,oid:null,mat})),[]);}
-const pjQBtn=()=>isAdmin?el('button',{type:'button',class:'btn',on:{click:()=>pjQueueDesign()}},'🖨️ לשלוח לשרשרת ההדפסה'):null;
+// S-254: המנהל שומר את העיצוב שעל המסך ב"הזמנות מהסטודיו" (עם design.zip, כמו הזמנת לקוח) — ושם מסמנים כמה הזמנות → גליל אחד.
+// studio-order action=admin_create (מנהל בלבד, בלי הגבלת 5 ביום, טלפון לא חובה, מחיר 0) → העלאה חתומה → finalize.
+async function pjSaveOrder(btn){if(!isAdmin||SUBL.busy)return;if(!window.jspdf||!window.JSZip){toast('ספריות ה-PDF/ZIP לא נטענו — צריך חיבור לאינטרנט');return;}
+  const nm=prompt('שם להזמנה (למשל: ספל לשכנה). אפשר להשאיר ריק:','');if(nm===null)return;
+  const t0=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent='מכין…';}
+  try{const {data}=await sb.auth.getSession(),tok=data&&data.session&&data.session.access_token;if(!tok)throw new Error('צריך להיכנס כמנהל');
+    const {pdfBlob,pvBlob,cutBlob,cutExt,nSheets,summary}=await buildOrderFiles(),design=productDesign(),{blob:zip}=await withTimeout(designZipBlob(),30000,'timeout');
+    sublBusy(true,'שומר בהזמנות מהסטודיו…');
+    const r=await withTimeout(fetch(ORDER_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+tok},
+      body:JSON.stringify({action:'admin_create',name:nm.trim()||'✋ '+(cur.label||cur.id),product:cur.id,sheets:Math.max(1,Math.min(40,nSheets|0||1)),design,summary,cutExt})}),30000,'timeout');
+    const j=await r.json().catch(()=>null);if(!j||!j.ok)throw new Error(({forbidden:'צריך להיכנס כמנהל',design_too_large:'העיצוב גדול מדי'})[j&&j.error]||('שגיאה '+r.status+(j&&j.error?' '+j.error:'')));
+    await withTimeout(putSigned(j.uploads['print.pdf'],new Blob([pdfBlob],{type:'application/pdf'})),120000,'timeout');await withTimeout(putSigned(j.uploads['preview.jpg'],pvBlob),60000,'timeout');
+    if(cutBlob)await withTimeout(putSigned(j.uploads['cut.'+cutExt],cutBlob),60000,'timeout');
+    await withTimeout(putSigned(j.uploads['design.zip'],new Blob([zip],{type:'application/zip'})),60000,'timeout');
+    const f=await fetch(ORDER_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'finalize',id:j.id,code:j.code})}).then(x=>x.json()).catch(()=>null);if(!f||!f.ok)throw new Error((f&&f.error)||'finalize');
+    toast('📋 נשמר בהזמנות מהסטודיו: '+j.code+'. שם מסמנים כמה הזמנות → "🖨️ לשלוח לתור ההדפסה" (גליל אחד)');}
+  catch(e){console.error(e);toast('⚠ '+(e.message==='timeout'?'השמירה לוקחת יותר מדי זמן — בדקו את החיבור ונסו שוב':e.message));}
+  finally{sublBusy(false);if(btn){btn.disabled=false;btn.textContent=t0;}}}
+const pjQBtn=()=>isAdmin?el('span',{class:'inline'},el('button',{type:'button',class:'btn gold',on:{click:e=>pjSaveOrder(e.currentTarget)}},'📋 לשמור בהזמנות מהסטודיו'),
+  el('button',{type:'button',class:'btn',on:{click:()=>pjQueueDesign()}},'🖨️ להדפיס עכשיו')):null;
 async function pjQueueRolls(items,fail){if(!window.jspdf){toast('ספריית ה-PDF לא נטענה — צריך חיבור לאינטרנט');return;}
-  const paper=!SUBL_PAPER[SUBL.paper][2]?SUBL.paper:'r35',sw=SUBL_PAPER[paper][1],groups={};items.forEach(i=>{(groups[i.mat]=groups[i.mat]||[]).push(i);});
-  const stamp0=new Date().toISOString().slice(0,16).replace(/[-:T]/g,''),sent=[];sublBusy(true,'מכין גלילים לתור ההדפסה…');
+  const paper=sublRollKey();let sw=SUBL_PAPER[paper][1];const free=()=>new Set(items.map(i=>i.c)).forEach(c=>{if(c)c.width=c.height=0;});
+  // S-251: קודם בודקים — הגליל, אורך הנייר, ומה להשאיר לפעם הבאה. הממתינים מהפעם הקודמת חוזרים לכאן לבד.
+  let held=[];sublBusy(true,'בודק מה חיכה לפעם הבאה…');try{held=await pjLoadHeld();}catch(e){console.error(e);toast('⚠ לא הצלחתי לבדוק מה מחכה — ממשיכים בלי');}finally{sublBusy(false);}
+  if(!items.length&&!held.length){toast('אין כרגע מה להדפיס');return 0;}
+  const rv=pjGroups([...items,...held]),cfg=await pjReview(rv,sw);if(cfg&&cfg.sw)sw=cfg.sw; // S-264: הגליל שנבחר בחלון הבדיקה
+  if(!cfg){free();toast('✕ בוטל — לא נשלח כלום'+(held.length?'. מה שחיכה — ממשיך לחכות':''));return 0;}
+  const now=rv.flatMap(g=>g.items.slice(0,cfg.get(g))),back=rv.filter(g=>g.holdId&&cfg.get(g)>0);let nHold=0;
+  sublBusy(true,'שומר לפעם הבאה…');
+  try{for(const g of rv){const rest=g.items.slice(cfg.get(g));if(rest.length&&!(g.holdId&&rest.length===g.items.length)){await pjHold(g,rest);nHold+=rest.length;}}}
+  catch(e){console.error(e);toastSticky('⚠ לא נשמר לפעם הבאה: '+(e.message==='timeout'?'לוקח יותר מדי זמן — בדקו חיבור':e.message)+(nHold?' ('+nHold+' כן נשמרו)':'')+' · לא נשלח כלום');sublBusy(false);free();if(nHold)pjRefresh();return 0;}
+  sublBusy(false);
+  if(nHold)pjRefresh();
+  if(!now.length){free();toastSticky('✓ ⏳ נשמר לפעם הבאה ('+nHold+') — מופיע למעלה בתור. לא הודפס כלום');return 0;}
+  const groups={};now.forEach(i=>{(groups[i.mat]=groups[i.mat]||[]).push(i);});
+  const stamp0=new Date().toISOString().slice(0,19).replace(/[-:T]/g,'')+'-'+Math.random().toString(36).slice(2,6),sent=[];let okAll=false; // S-251: עם שניות — שתי שליחות באותה דקה דרסו קובץsublBusy(true,'מכין גלילים לתור ההדפסה…');
   try{for(const mat in groups){const its=groups[mat],P=sublPack(its,sw);[...new Set(P.skipped.map(o=>o.code))].forEach(c=>fail.push(c+' (רחב מהגליל)'));
       for(let k=0;k<P.parts.length;k++){const g=P.parts[k],cv=sublRollCanvas(sw,g.ph,g.slots);if(!cv){fail.push(mat+' (גדול מדי)');continue;}
         const pdf=new jspdf.jsPDF({unit:'mm',format:[sw,g.ph],orientation:sw>g.ph?'landscape':'portrait'});pdf.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,sw,g.ph,undefined,'FAST');cv.width=cv.height=0;
         const codes=[...new Set(g.slots.map(q=>q.code))],ids=[...new Set(g.slots.map(q=>q.oid).filter(Boolean))],path=`batch/${stamp0}-${mat}${P.parts.length>1?'-'+(k+1):''}.pdf`;
         const {error:ue}=await withTimeout(sb.storage.from('studio-orders').upload(path,pdf.output('blob'),{contentType:'application/pdf',upsert:true}),60000,'timeout');if(ue)throw new Error('העלאה: '+ue.message);
         const {error:je}=await sb.from('print_jobs').insert({file:path,code:(codes.length<=3?codes.join('+'):codes[0]+'+'+(codes.length-1))+' · '+sw/10+'×'+(g.ph/10).toFixed(0)+' ס"מ',material:mat,order_ids:ids,copies:1});if(je)throw new Error(je.message);
-        if(ids.length)await sb.from('studio_orders').update({status:'in_progress'}).in('id',ids);sent.push(PJ_MAT[mat]+' '+(g.ph/10).toFixed(0)+' ס"מ');}}}
-  catch(e){console.error(e);toast('⚠ '+e.message);}finally{sublBusy(false);new Set(items.map(i=>i.c)).forEach(c=>{if(c)c.width=c.height=0;});}
-  if(sent.length)toast('🖨️ נשלח לתור: '+sent.join(' · ')+' (גליל '+sw/10+' ס"מ, '+sublGap()/10+' ס"מ בין תמונות)'+(fail.length?' · לא נכנסו: '+fail.join(', '):''));
+        if(ids.length)await sb.from('studio_orders').update({status:'in_progress'}).in('id',ids);sent.push(PJ_MAT[mat]+' '+(g.ph/10).toFixed(0)+' ס"מ');}}
+    okAll=true;}
+  catch(e){console.error(e);toast('⚠ '+e.message);}finally{sublBusy(false);free();new Set(held.map(i=>i.c)).forEach(c=>{if(c)c.width=c.height=0;});}
+  if(okAll)for(const g of back)try{await pjUnhold(g.holdId,g.items[0].holdFile);}catch(e){console.error(e);} // נשלח — כבר לא ממתין. נכשל באמצע → נשאר ממתין (עדיף פעמיים מאשר לאבד)
+  if(sent.length)toast('🖨️ נשלח לתור: '+sent.join(' · ')+' (גליל '+sw/10+' ס"מ, '+sublGap()/10+' ס"מ בין תמונות)'+(nHold?' · ⏳ '+nHold+' לפעם הבאה':'')+(fail.length?' · לא נכנסו: '+fail.join(', '):''));
   return sent.length;}
-const PJ_HE={queued:'⏳ בתור',claimed:'⬇️ בהורדה',downloaded:'📁 ירד לתיקייה',printed:'✅ הודפס',failed:'⚠️ נכשל',cancelled:'✕ בוטל'};
+// ═══ S-251: 🧻 בדיקה לפני הדפסה — רואים את הגליל ואת אורך הנייר, מורידים פריטים "לפעם הבאה" (חוסך נייר), או מבטלים.
+// מה שמורידים נשמר בתור כשורה status='held' (print_claim לוקח רק queued — הסוכן לא נוגע בה), והקובץ batch/hold/*.json (התמונות בגודל אמיתי).
+// בשליחה הבאה הממתינים חוזרים לבדיקה לבד. "💡 הצעה חכמה": שורה אחרונה חצי ריקה → להשאיר אותה לפעם הבאה; ממתין שנכנס בחור בלי להאריך → להכניס.
+const PJ_FILL=.7; // שורה אחרונה מלאה פחות מזה = בזבוז
+const pjLen=P=>P.parts.reduce((a,g)=>a+g.ph,0); // מ"מ נייר בפועל (כל החלקים, עם השוליים)
+function pjGroups(items){const G=[],by=new Map();
+  items.forEach(it=>{const k=it.holdId?'h:'+it.holdId:(it.code||'')+'|'+(it.oid||'')+'|'+(it.mat||'other');let g=by.get(k);
+    if(!g){g={k,code:it.code||'—',oid:it.oid||null,mat:it.mat||'other',items:[],holdId:it.holdId||null};by.set(k,g);G.push(g);}it._g=g;g.items.push(it);});
+  G.forEach(g=>{g.same=g.items.length>1&&g.items.every(i=>i.c===g.items[0].c);g.n=g.items.length;});return G;}
+const pjIncl=(groups,cfg,mat)=>groups.filter(g=>g.mat===mat).flatMap(g=>g.items.slice(0,cfg.get(g)));
+// cfg: Map(קבוצה → כמה עכשיו). מחזיר cfg חדש שחוסך נייר
+function pjSmart(groups,cfg0,sw){const cfg=new Map(cfg0),aw=sw-6;
+  for(const mat of new Set(groups.map(g=>g.mat))){
+    for(let t=0;t<40;t++){const its=pjIncl(groups,cfg,mat);if(!its.length)break;const P=sublPack(its,sw),L=pjLen(P),part=P.parts[P.parts.length-1];if(!part)break;
+      const my=Math.max(...part.slots.map(s=>s.y)),row=part.slots.filter(s=>Math.abs(s.y-my)<.5);if(row.reduce((a,s)=>a+s.w,0)/aw>=PJ_FILL)break;
+      const cnt=new Map();row.forEach(s=>cnt.set(s._g,(cnt.get(s._g)||0)+1));let ok=true;const next=new Map(cfg);
+      for(const[g,c]of cnt){if(g.same)next.set(g,cfg.get(g)-c);else if(c>=cfg.get(g))next.set(g,0);else ok=false;}
+      if(!ok||!pjIncl(groups,next,mat).length)break;const P2=sublPack(pjIncl(groups,next,mat),sw);if(pjLen(P2)<L-1)cfg.forEach((v,g)=>cfg.set(g,next.get(g)));else break;}
+    const its=pjIncl(groups,cfg,mat);if(!its.length)continue;const P0=sublPack(its,sw);let L=pjLen(P0);const np=P0.parts.length;
+    for(const g of groups.filter(g=>g.mat===mat).sort((a,b)=>(b.holdId?1:0)-(a.holdId?1:0)))
+      while(cfg.get(g)<g.items.length){const v=cfg.get(g),nv=g.same?v+1:g.items.length;cfg.set(g,nv);const P=sublPack(pjIncl(groups,cfg,mat),sw);
+        if(pjLen(P)<=L+.5&&P.parts.length===np&&!P.skipped.length){L=pjLen(P);}else{cfg.set(g,v);break;}}}
+  return cfg;}
+// ציור קטן של הגליל (כל החלקים אחד מתחת לשני)
+function pjRollPreview(P,sw){const tot=pjLen(P)+Math.max(0,P.parts.length-1)*8;if(!tot)return el('p',{class:'hint'},'אין כאן כלום להדפסה עכשיו');
+  const cssW=Math.min(300,Math.max(120,560*sw/Math.max(tot,1))),s=Math.min(cssW/sw,640/tot),dpr=Math.min(2,devicePixelRatio||1),c=el('canvas',{class:'pjroll',role:'img','aria-label':'הגליל: '+(pjLen(P)/10).toFixed(0)+' ס"מ נייר'});
+  c.width=Math.round(sw*s*dpr);c.height=Math.round(tot*s*dpr);c.style.width=Math.round(sw*s)+'px';const x=c.getContext('2d');x.scale(dpr*s,dpr*s);let y0=0;
+  P.parts.forEach(g=>{x.fillStyle='#fff';x.fillRect(0,y0,sw,g.ph);x.strokeStyle='#94A3B8';x.lineWidth=1/s;x.strokeRect(0,y0,sw,g.ph);
+    g.slots.forEach(q=>{try{if(q.rot){x.save();x.translate(q.x+q.w,y0+q.y);x.rotate(Math.PI/2);x.drawImage(q.c,0,0,q.h,q.w);x.restore();}else x.drawImage(q.c,q.x,y0+q.y,q.w,q.h);}catch(e){x.fillStyle='#CBD5E1';x.fillRect(q.x,y0+q.y,q.w,q.h);}});
+    y0+=g.ph+8;});return c;}
+function pjThumb(c,max=56){const k=Math.min(max/(c.width||1),max/(c.height||1)),t=el('canvas',{class:'pjthumb','aria-hidden':'true'});t.width=Math.max(1,Math.round((c.width||1)*k));t.height=Math.max(1,Math.round((c.height||1)*k));
+  try{t.getContext('2d').drawImage(c,0,0,t.width,t.height);}catch(e){}return t;}
+// החלון. resolve: Map(קבוצה → כמה עכשיו) או null = ביטול
+function pjReview(groups,sw){return new Promise(res=>{const cfg=new Map(groups.map(g=>[g,g.n])),back=document.activeElement;let m,lenAll=0;
+  const mats=[...new Set(groups.map(g=>g.mat))],lenAllOf=()=>mats.reduce((a,mat)=>a+pjLen(sublPack(pjIncl(groups,new Map(groups.map(g=>[g,g.items.length])),mat),sw)),0);
+  const done=v=>{if(v)v.sw=sw;m.remove();document.body.style.overflow='';removeEventListener('keydown',esc,true);try{back&&back.isConnected&&back.focus();}catch(e){}res(v);};
+  const esc=e=>{if(e.key==='Escape'&&!document.querySelector('.st-bar')){e.stopPropagation();done(null);}};
+  const body=el('div',{class:'obody'}),send=el('button',{type:'button',class:'btn gold',on:{click:()=>done(cfg)}},''),
+    later=el('button',{type:'button',class:'btn ghost',on:{click:()=>{groups.forEach(g=>cfg.set(g,0));done(cfg);}}},'⏳ הכול לפעם הבאה'),
+    cancel=el('button',{type:'button',class:'btn ghost',on:{click:()=>done(null)}},'✕ ביטול — לא להדפיס');
+  const draw=()=>{body.innerHTML='';lenAll=lenAllOf();let lenNow=0,area=0,nNow=0;const secs=[];
+    for(const mat of mats){const its=pjIncl(groups,cfg,mat),P=sublPack(its,sw),L=pjLen(P);lenNow+=L;nNow+=its.length-P.skipped.length;
+      P.parts.forEach(g=>g.slots.forEach(q=>{area+=q.w*q.h;}));
+      const rows=groups.filter(g=>g.mat===mat).map(g=>{const v=cfg.get(g),tot=g.items.length,it0=g.items[0],sz=(it0.w/10).toFixed(1)+'×'+(it0.h/10).toFixed(1)+' ס"מ',set=n=>{cfg.set(g,Math.max(0,Math.min(tot,n)));draw();};
+        const ctl=g.same?el('span',{class:'pjcnt'},el('button',{type:'button',class:'btn ghost','aria-label':'פחות עכשיו — '+g.code,disabled:v<=0?'':undefined,on:{click:()=>set(v-1)}},'−'),
+            el('b',{'aria-live':'polite'},v+' מתוך '+tot+' עכשיו'),el('button',{type:'button',class:'btn ghost','aria-label':'יותר עכשיו — '+g.code,disabled:v>=tot?'':undefined,on:{click:()=>set(v+1)}},'+'))
+          :el('div',{class:'seg pjseg',role:'group','aria-label':'מתי להדפיס — '+g.code},el('button',{type:'button','aria-pressed':String(!!v),on:{click:()=>set(tot)}},'🖨️ עכשיו'),el('button',{type:'button','aria-pressed':String(!v),on:{click:()=>set(0)}},'⏳ לפעם הבאה')); // S-252: שני כפתורים ברורים — כפתור אחד שמתחלף נראה כמו "לשלוח" ונלחץ בטעות
+        return el('div',{class:'pjitem'+(v?'':' off')},pjThumb(it0.c),el('div',{class:'pjinfo'},el('b',{},g.code),el('span',{class:'hint'},(tot>1?(g.same?'×'+tot+' · ':tot+' חלקים · '):'')+sz+(g.holdId?' · ⏳ חיכה מהפעם הקודמת':''))),groups.length===1&&!g.same?null:ctl);});
+      secs.push(el('section',{class:'pjmat'},el('h3',{},(PJ_MAT[mat]||mat)+' · '+(L/10).toFixed(0)+' ס"מ נייר'+(P.parts.length>1?' ('+P.parts.length+' חלקים)':'')),
+        el('div',{class:'pjgrid'},pjRollPreview(P,sw),el('div',{class:'pjlist'},...rows)),
+        P.skipped.length?el('p',{class:'err'},'⚠ רחבים מהגליל ('+(sw-2*sublM())+' מ"מ שימושי) — לא נכנסים, לא מקטינים ולא חותכים: '+P.skipped.map(o=>o.code+' ('+Math.round(Math.min(o.w,o.h))+' מ"מ)').join(', ')):null));}
+    const smart=pjSmart(groups,cfg,sw),lenSmart=mats.reduce((a,mat)=>a+pjLen(sublPack(pjIncl(groups,smart,mat),sw)),0),diff=[];
+    groups.forEach(g=>{const a=cfg.get(g),b=smart.get(g);if(a!==b)diff.push((b<a?'להשאיר ':'להוסיף ')+g.code+(g.same||Math.abs(a-b)>1?' ×'+Math.abs(a-b):''));});
+    const save=lenAll-lenNow,eff=lenNow?Math.round(area/(lenNow*sw)*100):0;
+    body.append(...[el('div',{class:'pjpaper'},el('b',{},'🧻 הגליל שבמדפסת: '+SUBL_PAPER[sublRollKey()][0]),sublPaperSec(()=>{sw=SUBL_PAPER[sublRollKey()][1];draw();},{rollsOnly:true})),el('p',{class:'pjsum'},'🧻 נייר עכשיו: ',el('b',{},(lenNow/10).toFixed(0)+' ס"מ'),' · ניצול '+eff+'%',save>=10?el('span',{class:'pjsave'},' · חוסך '+(save/10).toFixed(0)+' ס"מ'):null),
+      diff.length&&lenNow-lenSmart>=10?el('div',{class:'pjtip'},el('span',{},'💡 הצעה: '+diff.join(', ')+' — חוסך עוד '+((lenNow-lenSmart)/10).toFixed(0)+' ס"מ נייר'),
+        el('button',{type:'button',class:'btn gold',on:{click:()=>{smart.forEach((v,g)=>cfg.set(g,v));draw();}}},'✓ לעשות ככה')):null,
+      el('p',{class:'hint'},'מה שמסמנים "⏳ לפעם הבאה" נשמר בתור ולא מודפס. בהדפסה הבאה הוא חוזר לכאן לבד.'),...secs,
+      el('div',{class:'inline pjacts'},send,later,cancel),el('p',{class:'hint'},'אם "להדפיס באמת" דלוק — המחשב ידפיס מיד אחרי השליחה.')].filter(Boolean));
+    send.textContent=nNow?'🖨️ להדפיס עכשיו — '+nNow+' פריטים, '+(lenNow/10).toFixed(0)+' ס"מ':'⏳ לשמור הכול לפעם הבאה';};
+  m=el('div',{class:'fmodal pvmodal',id:'pjReview',role:'dialog','aria-modal':'true','aria-label':'בדיקה לפני הדפסה',on:{click:e=>{if(e.target===m)done(null);}}},
+    el('div',{class:'fsheet'},el('div',{class:'fhead'},el('h2',{},'🧻 בדיקה לפני הדפסה'),el('span',{style:'flex:1'}),el('button',{type:'button','aria-label':'סגירה — לא להדפיס',on:{click:()=>done(null)}},'✕')),body));
+  draw();document.body.append(m);document.body.style.overflow='hidden';addEventListener('keydown',esc,true);send.focus();});}
+// הממתינים לפעם הבאה ← פריטים (תמונה בגודל אמיתי)
+async function pjLoadHeld(){const {data,error}=await withTimeout(sb.from('print_jobs').select('*').eq('status','held').order('created_at'),20000,'timeout');if(error)throw new Error(error.message);
+  const out=[],bad=[];for(const j of data||[]){try{const {data:b,error:e}=await withTimeout(sb.storage.from('studio-orders').download(j.file),60000,'timeout');if(e||!b)throw new Error('notfound');
+      const d=JSON.parse(await b.text()),imgs=await Promise.all(d.imgs.map(u=>withTimeout(new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error('decode'));im.src=u;}),30000,'timeout')));
+      d.items.forEach(i=>out.push({c:imgs[i.i],w:i.w,h:i.h,code:d.code,oid:d.oid||null,mat:j.material||d.mat,holdId:j.id,holdFile:j.file}));}
+    catch(e){console.error(e);bad.push(j.code||j.id);}}
+  if(bad.length)toast('⚠ לא הצלחתי לטעון ממתינים: '+bad.join(', '));return out;}
+// קבוצה (או חלק ממנה) → שורה "⏳ לפעם הבאה" בתור
+async function pjHold(g,its){const idx=new Map(),imgs=[];
+  const rows=its.map(it=>{if(!idx.has(it.c)){let u;try{u=it.c.toDataURL?it.c.toDataURL('image/jpeg',.95):null;}catch(e){}
+      if(!u){const c=document.createElement('canvas');c.width=it.c.naturalWidth||it.c.width;c.height=it.c.naturalHeight||it.c.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(it.c,0,0);u=c.toDataURL('image/jpeg',.95);c.width=c.height=0;}
+      idx.set(it.c,imgs.length);imgs.push(u);}return{i:idx.get(it.c),w:it.w,h:it.h};});
+  const path='batch/hold/'+new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')+'-'+Math.random().toString(36).slice(2,8)+'.json';
+  const {error:ue}=await withTimeout(sb.storage.from('studio-orders').upload(path,new Blob([JSON.stringify({v:1,code:g.code,oid:g.oid,mat:g.mat,items:rows,imgs})],{type:'application/json'}),{contentType:'application/json',upsert:false}),60000,'timeout');if(ue)throw new Error('שמירה לפעם הבאה: '+ue.message);
+  /* S-259: מאשרים רק אחרי שהשורה באמת קיימת (select אחרי insert). נכשל → מוחקים את הקובץ, כדי שניסיון חוזר לא ישאיר כפילות */
+  const {data:row,error:je}=await withTimeout(sb.from('print_jobs').insert({file:path,code:g.code+(its.length>1?' ×'+its.length:''),material:g.mat,order_ids:g.oid?[g.oid]:[],copies:1,status:'held'}).select('id').single(),20000,'timeout').catch(e=>({error:e}));
+  if(je||!row||!row.id){try{await sb.storage.from('studio-orders').remove([path]);}catch(e){}throw new Error('שמירה לפעם הבאה: '+((je&&je.message)||'השורה לא נוצרה'));}}
+function pjRefresh(){try{window.dispatchEvent(new Event('pj-refresh'));}catch(e){}}
+async function pjUnhold(id,file){const {error}=await withTimeout(sb.from('print_jobs').delete().eq('id',id),20000,'timeout');if(error)throw new Error(error.message);
+  if(file)try{await withTimeout(sb.storage.from('studio-orders').remove([file]),20000,'timeout');}catch(e){console.error(e);}}
+const PJ_HE={held:'⏳ לפעם הבאה',queued:'⏳ בתור',claimed:'⬇️ בהורדה',downloaded:'📁 ירד לתיקייה',printed:'✅ הודפס',failed:'⚠️ נכשל',cancelled:'✕ בוטל'};
 async function pjSha(t){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('print-agent:'+t));return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 /* S-210: was printSection — the same name as the admin "print and cut" section (line ~1399) overrode it, so every customer saw this admin section in the steps */
 function printChainSection(){if(!isAdmin)return null;const box=el('div',{class:'pjbox'},el('p',{class:'hint'},'טוען…')),add=el('div',{class:'pjadd',hidden:true}),qform=pjAddForm(()=>load()); // add מחוץ ל-load — שהקוד לא ייעלם ברענון
   const load=async()=>{if(!sb){box.innerHTML='';return;}
-    const [{data:ags,error:e1},{data:jobs,error:e2}]=await Promise.all([sb.from('print_agents').select('*').order('created_at'),sb.from('print_jobs').select('*').order('created_at',{ascending:false}).limit(25)]);
-    box.innerHTML='';if(e1||e2){box.append(el('p',{class:'err'},'שגיאה: '+((e1||e2).message)));return;}
+    const [{data:ags,error:e1},{data:jobs0,error:e2},{data:held,error:e3}]=await Promise.all([sb.from('print_agents').select('*').order('created_at'),sb.from('print_jobs').select('*').neq('status','held').order('created_at',{ascending:false}).limit(25),sb.from('print_jobs').select('*').eq('status','held').order('created_at')]);
+    const jobs=[...(held||[]),...(jobs0||[])]; // S-251: הממתינים לפעם הבאה — תמיד למעלה, גם אם ישנים
+    box.innerHTML='';if(e1||e2||e3){box.append(el('p',{class:'err'},'שגיאה: '+((e1||e2||e3).message)));return;}
     const now=Date.now();
     box.append(el('h4',{},'💻 מחשבי הדפסה'));
     if(!ags.length)box.append(el('p',{class:'hint'},'עוד אין מחשב מחובר. לוחצים "➕ חיבור מחשב הדפסה" ומריצים את הפקודה במחשב שליד המדפסת.'));
@@ -8592,13 +8953,16 @@ function printChainSection(){if(!isAdmin)return null;const box=el('div',{class:'
           el('li',{},'חוזרים לכאן ולוחצים רענון — יופיע 🟢 מחובר ורשימת המדפסות. בוחרים את מדפסת הסובלימציה.')),
         el('p',{class:'hint'},'בהתחלה המחשב רק מוריד קבצים לתיקייה (בדיקה). אחרי הדפסת ניסיון טובה — "🖨️ להדפיס באמת".'));load();}}},'➕ חיבור מחשב הדפסה'),el('button',{type:'button',class:'btn ghost',on:{click:load}},'רענון')),add);
     box.append(el('h4',{},'📋 תור ההדפסה (האחרונים)'),qform);
+    if(held&&held.length)box.append(el('div',{class:'pjtip'},el('span',{},'⏳ '+held.length+(held.length===1?' עבודה מחכה':' עבודות מחכות')+' לפעם הבאה (לא מודפסות עד שמחליטים)'),
+      el('button',{type:'button',class:'btn gold',on:{click:async e=>{e.target.disabled=true;try{await pjQueueRolls([],[]);}finally{load();}}}},'🧻 לבדוק ולהדפיס עכשיו')));
     if(!jobs.length)box.append(el('p',{class:'hint'},'התור ריק. מסמנים הזמנות ברשימה → "🖨️ לשלוח לתור ההדפסה" (גליל לכל חומר), או בהזמנה אחת "🖨️ לאשר ולהדפיס".'));
     jobs.forEach(j=>{const upd=async p=>{const {error}=await sb.from('print_jobs').update(p).eq('id',j.id);if(error)toast(error.message);load();};
-      box.append(el('div',{class:'pjrow'},el('button',{type:'button',class:'pjeye','aria-label':'לראות מה מדפיסים: '+(j.code||''),on:{click:()=>pvJob(j)}},'👁'),el('b',{},j.code||'—'),el('span',{},PJ_MAT[j.material]||''),el('span',{},PJ_HE[j.status]||j.status),el('span',{class:'hint'},(j.copies>1?'×'+j.copies+' · ':'')+new Date(j.created_at).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})),
+      box.append(el('div',{class:'pjrow'+(j.status==='held'?' held':'')},j.status==='held'?el('span',{class:'pjeye','aria-hidden':'true'},'⏳'):el('button',{type:'button',class:'pjeye','aria-label':'לראות מה מדפיסים: '+(j.code||''),on:{click:()=>pvJob(j)}},'👁'),el('b',{},j.code||'—'),el('span',{},PJ_MAT[j.material]||''),el('span',{},PJ_HE[j.status]||j.status),el('span',{class:'hint'},(j.copies>1?'×'+j.copies+' · ':'')+new Date(j.created_at).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})),
         j.error?el('span',{class:'err'},j.error):null,
         ['failed','downloaded','cancelled','printed'].includes(j.status)?el('button',{type:'button',on:{click:()=>{if(j.status==='printed'&&!confirm('העבודה "'+(j.code||'')+'" כבר נשלחה למדפסת. להדפיס אותה עוד פעם?'))return;upd({status:'queued',attempts:0,error:null,agent_id:null});}}},j.status==='printed'?'🔁 להדפיס שוב':'🔁 שוב'):null,
-        ['queued','claimed'].includes(j.status)?el('button',{type:'button',on:{click:()=>upd({status:'cancelled'})}},'✕ ביטול'):null));});};
-  load();
+        ['queued','claimed'].includes(j.status)?el('button',{type:'button',on:{click:()=>upd({status:'cancelled'})}},'✕ ביטול'):null,
+        j.status==='held'?el('button',{type:'button',on:{click:async()=>{if(!confirm('להסיר את "'+(j.code||'')+'" מהממתינים? הוא לא יודפס.'))return;try{await pjUnhold(j.id,j.file);}catch(e){toast(e.message);}load();}}},'🗑 להסיר'):null));});};
+  load();window.addEventListener('pj-refresh',()=>{if(box.isConnected)load();}); // S-259: אחרי "לפעם הבאה" — הממתין מופיע בלי F5
   return sec('🖨️ שרשרת הדפסה',false,el('p',{class:'hint'},'מאשרים הזמנה → נכנסת לתור → המחשב שליד המדפסת מוריד ומדפיס לבד. בשבת התור עוצר (מ-40 דק׳ לפני השקיעה עד 40 דק׳ אחרי מוצ"ש).'),box);}
 // ═══ S-234: חלון "בגדול" + תצוגה של קובץ ההדפסה (PDF מצויר לתמונה). pdf.js נטען רק כשפותחים תצוגה, עם timeout.
 const PDFJS_BASE='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';let _pdfjsP=null;
@@ -8764,14 +9128,14 @@ async function ordDelete(o,reload){
   document.getElementById('ver').textContent=VERSION;
   document.getElementById('fontClose').onclick=closeFontGallery;document.getElementById('fontModal').addEventListener('click',e=>{if(e.target.id==='fontModal')closeFontGallery();});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeFontGallery();closeOrder();document.getElementById('loginModal').hidden=true;}});
   await Promise.all([loadShared('hebrew-fonts.js'),loadShared('back-assets.js')]);
-  document.getElementById('orderClose').onclick=closeOrder;document.getElementById('loginClose').onclick=()=>document.getElementById('loginModal').hidden=true;document.getElementById('loginSend').onclick=sendLogin;
+  document.getElementById('orderClose').onclick=closeOrder;document.getElementById('loginClose').onclick=()=>document.getElementById('loginModal').hidden=true;document.getElementById('loginSend').onclick=sendLogin;document.getElementById('admTop').onclick=openLogin;document.getElementById('loginEmail').addEventListener('keydown',e=>{if(e.key==='Enter')sendLogin();});
   if(MIKDASH){Domino.label='דומינו המקדש';}
   if(MIKDASH){Puzzle.label='פאזל בית המקדש';DOM_RULES.classic.who='ילדים צעירים ומשחק משפחתי — לומדים להכיר את שבעת המינים וכלי המקדש תוך כדי משחק.';PZ_BLANKS_MK();} // S-114
   if(MIKDASH){document.title='חנות מוצרי המקדש — משחקים, חולצות ומתנות';const h=document.querySelector('header.top .brand h1');if(h)h.innerHTML='🕍 חנות <b>מוצרי המקדש</b>';const fi=document.querySelector('link[rel~="icon"]');if(fi)fi.href='../mikdash/art/wall-oil.webp';} // S-113: חנות המקדש נפרדת מאתר הבית
   if(MIKDASH){Blessing.intro='🕍 מדבקת ברכה של המקדש: בוחרים תמונה של בית המקדש מהמאגר, בוחרים פסוק, פונט וגודל — ומורידים PDF מוכן להדפסה.';}
   if(MIKDASH){Bingo.label='בינגו המקדש';Bingo.intro='🎯 בינגו המקדש: לוחות עם כלי המקדש, ביכורים, קורבנות ובגדי הכהן הגדול — כל לוח שונה, ויש קלפי קריאה לגזירה. מתאים לכיתה, לגן ולשולחן השבת.';}
   const q0=new URLSearchParams(location.search);makeStates();restore();if(MIKDASH){qtMkInit();mmMkInit();bgMkInit();dmMkInit();giftMkInit();v3Page=false;}blApplyUrl();v3InitInline();try{const q=new URLSearchParams(location.search);if(q.get('p')==='ludo'&&['all','pieces','board'].includes(q.get('what')))LD.what=q.get('what');
-    if(q.get('p')==='subl'&&q.get('item')){const si=SUB_ITEMS.find(i=>i.id===q.get('item'));if(si){SB.item=si.id;SB.cat=si.cat;SB.mirror=!si.noMirror;SB.picked=true;}}}catch(e){}if(FOCUS)cur=FOCUS;else if(q0.has('home')&&cur===Ad)cur=Stickers;if(cur.adminOnly){if(cur.id!=='admin')_pendTab=cur;cur=Stickers;}prodOffGuard();
+    if(q.get('p')==='subl'&&q.get('item')){const si=SUB_ITEMS.find(i=>i.id===q.get('item'));if(si){SB.item=si.id;SB.cat=si.cat;SB.mirror=false;SB.picked=true;}}}catch(e){}if(FOCUS)cur=FOCUS;else if(q0.has('home')&&cur===Ad)cur=Stickers;if(cur.adminOnly){if(cur.id!=='admin')_pendTab=cur;cur=Stickers;}prodOffGuard();
   buildTabs();sizeCanvas();rebuild();
   if(cuUsesIco())loadCardIcons().then(()=>rebuild()).catch(()=>{});
   loadImages().then(n=>{if(n){rebuild();toast(n===1?'התמונה שלכם נטענה מחדש':n+' תמונות נטענו מחדש');}});
@@ -8779,8 +9143,9 @@ async function ordDelete(o,reload){
   cartLoad().then(()=>{if(CART.edit&&!CART.items.some(r=>r.id===CART.edit))cartSetEdit(null);try{const u=new URL(location.href);if(u.searchParams.has('cart')){u.searchParams.delete('cart');history.replaceState(null,'',u);openCart();}}catch(e){}});
   // כניסה מקישור במייל: באנדרואיד הקישור נפתח לפעמים בכרום, והאפליקציה המותקנת (שכבר פתוחה) לא יודעת על זה —
   // האחסון משותף, אז בודקים שוב בכל חזרה לחלון. קישור שכבר שומש/פג חוזר עם #error — מציגים הסבר במקום שקט.
+  setTimeout(()=>{_authChecked=true;updateAdmTop();},4000); // S-257: גם בלי תשובה מהשרת — הכפתור מופיע
   if(sb){let _admEm=null,_admOk=false; // S-233: מנהל = ADMIN_EMAIL, או מייל בטבלה studio_admins (השרת מחליט — RPC is_studio_admin; ההרשאה האמיתית ב-RLS)
-    const setA=(on,em)=>{try{if(on&&em!==ADMIN_EMAIL)localStorage.setItem('studio_admin',em);else if(!on)localStorage.removeItem('studio_admin');}catch(e){}if(on!==isAdmin){setAdmin(on);if(on)toast('נכנסת כמנהל');}};
+    const setA=(on,em)=>{try{if(on&&em!==ADMIN_EMAIL)localStorage.setItem('studio_admin',em);else if(!on)localStorage.removeItem('studio_admin');}catch(e){}if(on){try{localStorage.setItem('studio_was_admin','1');}catch(e){}}if(on!==isAdmin){setAdmin(on);if(on)toast('נכנסת כמנהל');}_authChecked=true;updateAdmTop();};
     const apply=async sess=>{const em=(sess?.user?.email||'').toLowerCase();
       if(!em){_admEm=null;setA(false);return;}
       if(em===ADMIN_EMAIL){_admEm=em;setA(true,em);return;}

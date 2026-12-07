@@ -4,6 +4,7 @@
  *  עיצובישי = Itzuvishi · מאצ׳טו = One Match · מצא את הזהה = Trouve la paire · מחולל = créateur · רביעיות = jeu des 7 familles · ₪ stays ₪
  */
 ITZ_I18N.add('fr', {
+  "הדמיה": "Illustration",
   "מ-{0} ₪ במקום {1} ₪": "à partir de {0} ₪ (au lieu de {1} ₪)",
   "{0} ₪ במקום {1} ₪": "{0} ₪ (au lieu de {1} ₪)",
   "הדפסה {0} ס״מ": "Zone d’impression {0} cm",
@@ -135,6 +136,9 @@ ITZ_I18N.add('fr', {
   "מעצבים, רואים בתלת־ממד ומזמינים — שרוול קצר או ארוך, כל המידות": "Créez, voyez en 3D et commandez — manches courtes ou longues, toutes les tailles",
   "🆕 ספל עם התמונה שלכם": "🆕 Une tasse avec votre photo",
   "תמונה וכיתוב מסביב לספל — רואים בתלת־ממד ומזמינים": "Une photo et un texte tout autour de la tasse — voyez en 3D et commandez",
+  "מעמד טלפון מעץ עם הדפסה צבעונית": "Un support de téléphone en bois avec une impression colorée",
+  "🆕 מעמד טלפון מעץ": "🆕 Un support de téléphone en bois",
+  "עם שם, תמונה ורקע לבחירה — רואים בתלת־ממד ומזמינים": "Avec un nom, une photo et un fond au choix — voyez en 3D et commandez",
   "חמישה מחזיקי מפתחות מעץ עם הדפסה: לבבות עם תמונת ילדה, השם נועה ופרחים, מלבן עם תמונת משפחה ועיגול עם השם איתי": "Cinq porte-clés en bois imprimés : des cœurs avec la photo d’une fille, le prénom Noa et des fleurs, un rectangle avec une photo de famille et un cercle avec le prénom Itaï",
   "🆕 מחזיק מפתחות עם העיצוב שלכם": "🆕 Un porte-clés à votre image",
   "מחזיק עץ בצורת לב, מלבן או עיגול — שם או תמונה, ומזמינים": "Un porte-clés en bois en forme de cœur, rectangle ou cercle — un prénom ou une photo, et commandez",
@@ -265,6 +269,8 @@ ITZ_I18N.add('fr', {
   "מתנות לחנוכה עם התמונות שלכם": "Cadeaux de Hanoukka avec vos photos",
   "20% הנחה": "20 % de réduction",
   "על כל המשחקים והמתנות · עד יום שני, 14.12, כדי שהמתנה תגיע בזמן לחג": "Sur tous les jeux et cadeaux · jusqu’au lundi 14.12, pour que votre cadeau arrive à temps pour la fête",
+  "על כל המשחקים והמתנות · עד יום שני, 14.12": "Sur tous les jeux et cadeaux · jusqu’au lundi 14.12",
+  "צריכים את המתנה לפני סוף החג? בדקו איתנו זמינות לאיסוף.": "Besoin du cadeau avant la fin de la fête ? Vérifiez avec nous la disponibilité pour un retrait.",
   "ההנחה כבר בתוך המחיר — לא צריך קוד.": "La réduction est déjà incluse dans le prix — pas besoin de code.",
   "🎁 לבחור מתנה": "🎁 Choisir un cadeau"
 });
