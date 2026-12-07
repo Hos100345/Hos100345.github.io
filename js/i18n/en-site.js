@@ -9,6 +9,9 @@
  *  "בוואטסאפ" = on WhatsApp · arrows: Hebrew "←" (forward in RTL) = "→" in English
  */
 ITZ_I18N.add('en', {
+  '📍 עיצובישי: בכניסה למצפה יריחו, ליד תחנת הדלק': '📍 Itzuvishi: at the entrance to Mitzpe Yericho, next to the gas station',
+  '🚗 ניווט בוויז': '🚗 Navigate with Waze',
+  '🗺️ גוגל מפות': '🗺️ Google Maps',
   /* ── common ── */
   '📤 שלחו לחבר': '📤 Send to a friend',
   'וואטסאפ': 'WhatsApp',
