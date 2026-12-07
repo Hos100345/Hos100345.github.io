@@ -4,6 +4,9 @@
  *  עיצובישי = Itzuvishi · מאצ׳טו = One Match · מצא את הזהה = Trouve la paire · מחולל = créateur · רביעיות = jeu des 7 familles · ₪ stays ₪
  */
 ITZ_I18N.add('fr', {
+  "📍 עיצובישי: בכניסה למצפה יריחו, ליד תחנת הדלק": "📍 Itzuvishi : à l’entrée de Mitzpé Yéricho, à côté de la station-service",
+  "🚗 ניווט בוויז": "🚗 Itinéraire avec Waze",
+  "🗺️ גוגל מפות": "🗺️ Google Maps",
   "📤 שלחו לחבר": "📤 Envoyer à un ami",
   "וואטסאפ": "WhatsApp",
   "וואטסאפ להושעיה": "WhatsApp à Hoshaya",
