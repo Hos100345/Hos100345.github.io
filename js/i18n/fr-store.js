@@ -4,6 +4,7 @@
  *  עיצובישי = Itzuvishi · מאצ׳טו = One Match · מצא את הזהה = Trouve la paire · מחולל = créateur · רביעיות = jeu des 7 familles · ₪ stays ₪
  */
 ITZ_I18N.add('fr', {
+  "הדמיה": "Illustration",
   "מ-{0} ₪ במקום {1} ₪": "à partir de {0} ₪ (au lieu de {1} ₪)",
   "{0} ₪ במקום {1} ₪": "{0} ₪ (au lieu de {1} ₪)",
   "הדפסה {0} ס״מ": "Zone d’impression {0} cm",
