@@ -1211,6 +1211,7 @@ ITZ_I18N.add('en', {
   "גלילה שמאלה": "Scroll left",
   "גלילה ימינה": "Scroll right",
   /* ── S-265: 🎨 בחירת רקע ── */
+  "🖼️ רקעים": "🖼️ Backgrounds",
   "🎨 בחירת רקע": "🎨 Choose a background",
   "בחירת רקע": "Choose a background",
   "צבע אחד": "One color",
