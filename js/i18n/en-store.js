@@ -284,5 +284,10 @@ ITZ_I18N.add('en', {
   'על כל המשחקים והמתנות · עד יום שני, 14.12': 'On all games and gifts · until Monday, 14.12',
   'צריכים את המתנה לפני סוף החג? בדקו איתנו זמינות לאיסוף.': 'Need the gift before the end of the holiday? Check pickup availability with us.',
   'ההנחה כבר בתוך המחיר — לא צריך קוד.': 'The discount is already in the price — no code needed.',
-  '🎁 לבחור מתנה': '🎁 Choose a gift'
+  '🎁 לבחור מתנה': '🎁 Choose a gift',
+  "פד לעכבר מרובע עם הדפסה של הרים, שמש ותרמיל": "A square mouse pad printed with mountains, a sun and a backpack",
+  "🆕 פד לעכבר": "🆕 Mouse pad",
+  "23×19 ס״מ — תמונה ושם על כל הפד, רואים בתלת־ממד": "23×19 cm — a photo and a name on the whole pad, see it in 3D",
+  "פד לעכבר מרובע": "Square mouse pad",
+  "23×19 ס״מ · הדפסה מלאה": "23×19 cm · full print"
 });

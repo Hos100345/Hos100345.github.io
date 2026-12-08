@@ -272,5 +272,10 @@ ITZ_I18N.add('fr', {
   "על כל המשחקים והמתנות · עד יום שני, 14.12": "Sur tous les jeux et cadeaux · jusqu’au lundi 14.12",
   "צריכים את המתנה לפני סוף החג? בדקו איתנו זמינות לאיסוף.": "Besoin du cadeau avant la fin de la fête ? Vérifiez avec nous la disponibilité pour un retrait.",
   "ההנחה כבר בתוך המחיר — לא צריך קוד.": "La réduction est déjà incluse dans le prix — pas besoin de code.",
-  "🎁 לבחור מתנה": "🎁 Choisir un cadeau"
+  "🎁 לבחור מתנה": "🎁 Choisir un cadeau",
+  "פד לעכבר מרובע עם הדפסה של הרים, שמש ותרמיל": "Un tapis de souris carré imprimé de montagnes, d’un soleil et d’un sac à dos",
+  "🆕 פד לעכבר": "🆕 Tapis de souris",
+  "23×19 ס״מ — תמונה ושם על כל הפד, רואים בתלת־ממד": "23×19 cm — une photo et un nom sur tout le tapis, à voir en 3D",
+  "פד לעכבר מרובע": "Tapis de souris carré",
+  "23×19 ס״מ · הדפסה מלאה": "23×19 cm · impression complète"
 });
