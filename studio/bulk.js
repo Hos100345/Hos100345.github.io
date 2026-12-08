@@ -120,7 +120,7 @@ async function makeRolls(queue){if(!BK.tiles.length||SUBL.busy)return;if(queue&&
   const fonts=new Set([BK.font]);BK.tiles.forEach(t=>{if(t.style==='tpl')(rootOf().layers||[]).forEach(L=>{if(L.k==='text')fonts.add(L.font);});});
   await Promise.all([...fonts].map(f=>loadFont(f)));await document.fonts.ready;
   const{W,H}=dims(),B=isMugPid()?0:sublBleedOf(subItem()),paper=!SUBL_PAPER[SUBL.paper][2]?SUBL.paper:'r35',sw=SUBL_PAPER[paper][1],stamp=new Date().toISOString().slice(5,16).replace(/[-:T]/g,''),items=[],fail=[],files=[],sent=[];
-  BK.tiles.forEach((t,i)=>{try{const r=withTile(t,()=>({n:isMugPid()?mugPieces().length:subPieces().length,mat:pjMatNow()}));for(let k=0;k<r.n;k++)items.push({w:W+2*B,h:H+2*B,code:'Q'+(i+1),tid:t.id,mat:r.mat});}catch(e){console.error(e);fail.push('Q'+(i+1));}});
+  BK.tiles.forEach((t,i)=>{try{const r=withTile(t,()=>({n:isMugPid()?mugPieces().length:subPieces().length,mat:pjMatNow()}));const d=isMugPid()?{w:W+2*B,h:H+2*B}:pressFitDims(W+2*B,H+2*B,W,H); /* S-283: בגבולות המכבש השטוח, כמו sublPiecesNow */for(let k=0;k<r.n;k++)items.push({w:d.w,h:d.h,code:'Q'+(i+1),tid:t.id,mat:r.mat});}catch(e){console.error(e);fail.push('Q'+(i+1));}});
   const render=t=>withTile(t,()=>{const r=sublPiecesNow();return r&&r[0]&&r[0].c;}); // ציור אחד בגודל אמיתי (300dpi + בליד), כולל מראה אם מסומן
   sublBusy(true,'מכין '+items.length+(isMugPid()?' ספלים':' יחידות')+' לגליל…');
   try{const byMat={};items.forEach(it=>{(byMat[it.mat]=byMat[it.mat]||[]).push(it);});
