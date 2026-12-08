@@ -38,6 +38,7 @@
     .site-top .brand{display:flex;align-items:center;gap:var(--sp-2);color:#fff;text-decoration:none;font-weight:800;min-height:var(--tap)}
     .site-top .brand img{width:42px;height:42px;border-radius:50%;background:#fff;padding:2px;object-fit:contain}
     .site-top .home{color:#fff;text-decoration:none;font-weight:700;font-size:var(--fs-sm);padding:var(--sp-2) var(--sp-4);min-height:var(--tap);display:inline-flex;align-items:center;border-radius:var(--r-pill);border:1.5px solid rgba(255,255,255,.55)}
+    @media(max-width:420px){html:not([lang=he]) .site-top .brand span{display:none}.site-top .home{padding:var(--sp-2) var(--sp-3)}} /* W-92: בצרפתית השם עלה על בורר השפה */
 
     .offline{background:var(--c-warn-soft);color:var(--c-warn);font-weight:700;text-align:center;padding:var(--sp-2) var(--sp-4);border-bottom:1px solid var(--c-line)}
 
@@ -590,13 +591,21 @@ function drawStars(){
   })(i);
   $('vAvg').textContent=(mine?'הדירוג שלכם: '+mine+' ⭐ · ':'')+(cur.rating_count?'ממוצע '+cur.rating_avg.toFixed(1)+' מתוך 5 ('+cur.rating_count+')':'עוד לא דורג — היו הראשונים');
 }
+// W-92 (חיפוש באגים 8/12): "עצבו בעצמכם" פתח את עורך הפרסומת שמבקש קוד — גם אחרי סינון "בקבוקים".
+// עכשיו: המוצר שסיננו (או הסוג של העיצוב, או המוצר הראשון שמתאים לו) → העורך של המוצר הזה עם העיצוב עליו. אין עורך מתאים → ספל.
+var STUDIO_OF={'כוסות':'p=mug','בקבוקים':'p=subl&item=8703-1','מחזיקי מפתחות':'p=keychains','מעמדי טלפון':'p=subl&item=wood-stand','חולצות':'p=tshirt',
+  'סינרים':'p=subl&item=7603','מגנטים':'p=subl&item=8381','תמונות':'p=subl&item=8360-1','מתנות לבית':'p=subl&item=7175-11','תיקים':'p=subl&item=7315-9',
+  'ילקוטים וקלמרים':'p=subl&item=7309-1','מטבח ותחתיות':'p=subl&item=7410-13'};
+function studioHref(it){var fits=Array.isArray(it.fits)?it.fits:[],k=[LIB.prod,it.category].concat(fits).filter(function(x){return x&&STUDIO_OF[x];})[0];
+  var q=k?STUDIO_OF[k]:'p=mug';if(k==='סינרים'&&(LIB.aud==='kids'||it.audience==='kids'))q='p=subl&item=7602';
+  return '../studio/?'+q+'&lib='+encodeURIComponent(it.id);}
 function openView(it){
   cur=it;
   $('vTitle').textContent=it.title||'עיצוב';
   var im=$('vImg');im.alt=it.title||'עיצוב מהספרייה';im.onerror=function(){if(im.src!==it.thumb)im.src=it.thumb;};im.src=it.url||it.thumb;
   $('vMeta').textContent=ICON[it.category]+' '+it.category+(it.contributor?' · מאת '+it.contributor:'');
   $('vShare').setAttribute('data-share-url','./?d='+it.id);
-  $('vDesign').href='../studio/?p=ad&lib='+encodeURIComponent(it.id); // S-200: העיצוב נפתח בעורך הפרסומת כרקע
+  $('vDesign').href=studioHref(it); // W-92: לעורך של המוצר (לא לעורך הפרסומת שמבקש קוד)
   $('vShare').setAttribute('data-share-text',(it.title||'עיצוב')+' — מספריית העיצובים של עיצובישי ⭐');
   $('vFit').textContent=fitText(it);var fe=$('vFitEdit');fe.textContent='';if(isAdmin)fe.appendChild(fitEditor(it,function(){$('vFit').textContent=fitText(it);}));
   drawStars();var tb=$('vTagBox');tb.textContent='';tb.appendChild(tagBox(it,false));show($('dlgView'));
