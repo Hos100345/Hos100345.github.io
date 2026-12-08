@@ -1407,5 +1407,8 @@ ITZ_I18N.add('fr', {
   "סבתא הכי טובה": "Meilleure mamie du monde",
   "הטנגרם של נועה": "Le tangram de Noa",
   "מזל טוב נועה!": "Félicitations, Noa !",
-  "הדומינו של משפחת כהן": "Le domino de la famille Cohen"
+  "הדומינו של משפחת כהן": "Le domino de la famille Cohen",
+  "פד לעכבר מרובע": "Tapis de souris carré",
+  "לבן, גב גומי שחור": "Blanc, dos en caoutchouc noir",
+  "הדפסה מלאה · בכפולות של 10": "Impression complète · par multiples de 10"
 });
