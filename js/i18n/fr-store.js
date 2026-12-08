@@ -273,6 +273,11 @@ ITZ_I18N.add('fr', {
   "צריכים את המתנה לפני סוף החג? בדקו איתנו זמינות לאיסוף.": "Besoin du cadeau avant la fin de la fête ? Vérifiez avec nous la disponibilité pour un retrait.",
   "ההנחה כבר בתוך המחיר — לא צריך קוד.": "La réduction est déjà incluse dans le prix — pas besoin de code.",
   "🎁 לבחור מתנה": "🎁 Choisir un cadeau",
+  "פד לעכבר מרובע עם הדפסה של הרים, שמש ותרמיל": "Un tapis de souris carré imprimé de montagnes, d’un soleil et d’un sac à dos",
+  "🆕 פד לעכבר": "🆕 Tapis de souris",
+  "23×19 ס״מ — תמונה ושם על כל הפד, רואים בתלת־ממד": "23×19 cm — une photo et un nom sur tout le tapis, à voir en 3D",
+  "פד לעכבר מרובע": "Tapis de souris carré",
+  "23×19 ס״מ · הדפסה מלאה": "23×19 cm · impression complète",
   /* W-91: מוצרים חדשים בחנות (תיק גב, קלמר, 19 מתנות מזיקית) — היו בעברית באנגלית */
   "אבן בזלת 30×20": "Pierre d’ardoise 30×20",
   "תמונה מעץ עם רגל ניקל (קטן)": "Photo sur bois avec support nickelé (petite)",

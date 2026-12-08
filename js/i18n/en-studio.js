@@ -1425,5 +1425,8 @@ ITZ_I18N.add('en', {
   "סבתא הכי טובה": "Best Grandma Ever",
   "הטנגרם של נועה": "Noa's tangram",
   "מזל טוב נועה!": "Congratulations, Noa!",
-  "הדומינו של משפחת כהן": "The Cohen family domino"
+  "הדומינו של משפחת כהן": "The Cohen family domino",
+  "פד לעכבר מרובע": "Square mouse pad",
+  "לבן, גב גומי שחור": "White, black rubber back",
+  "הדפסה מלאה · בכפולות של 10": "Full print · sold in multiples of 10"
 });

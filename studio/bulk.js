@@ -9,6 +9,7 @@ const STY={full:['🖼️','מלא'],fit:['⬜','במרכז'],twice:['👯','פ�
 const isMugPid=()=>BK.pid==='mug';
 const rootOf=()=>isMugPid()?MG:SB;
 const dims=()=>{if(isMugPid()){const M=mugType();return{W:MUG_W,H:M.ph,wrap:true};}const it=subItem();return{W:it.w,H:it.h,wrap:!!it.mug||it.w/it.h>1.6,it};};
+const unitOf=n=>{const u=isMugPid()||dims().it.mug?['ספל','ספלים']:dims().it.unit||['יחידה','יחידות'];return n===1?u[0]:u[1];}; // S-281: פד/פדים
 const prodName=()=>isMugPid()?mugType().label:subItem().name.split(' (')[0];
 const tplOk=()=>{const r=rootOf();return Array.isArray(r.layers)&&r.layers.some(L=>L.k==='img');};
 const styles=()=>Object.keys(STY).filter(k=>(k!=='twice'||dims().wrap)&&(k!=='tpl'||tplOk()));
@@ -64,7 +65,7 @@ function close(){if(win){win.remove();win=null;}}
 async function addFiles(files){const add=await readImages(files,200);add.forEach(f=>BK.tiles.push({id:lid(),f,style:BK.style,text:'',qty:1,z:1,dx:0,dy:0}));if(add.length){paint();toast('נוספו '+add.length+(add.length===1?' תמונה':' תמונות'));}}
 const totalQty=()=>BK.tiles.reduce((a,t)=>a+Math.max(1,t.qty|0||1),0);
 function redrawAll(){if(!win)return;win.querySelectorAll('canvas[data-bk]').forEach(c=>{const t=BK.tiles.find(x=>x.id===c.dataset.bk);if(t)drawTile(t,c);});}
-function sumText(){const n=totalQty();return BK.tiles.length?BK.tiles.length+(BK.tiles.length===1?' תמונה':' תמונות')+' · '+n+' '+(isMugPid()||dims().it.mug?(n===1?'ספל':'ספלים'):(n===1?'יחידה':'יחידות')):'עוד אין תמונות';}
+function sumText(){const n=totalQty();return BK.tiles.length?BK.tiles.length+(BK.tiles.length===1?' תמונה':' תמונות')+' · '+n+' '+unitOf(n):'עוד אין תמונות';}
 function segOf(get,set,list){return el('div',{class:'seg',role:'group'},...list.map(([v,t])=>el('button',{type:'button','aria-pressed':String(get()===v),on:{click:e=>{set(v);[...e.currentTarget.parentNode.children].forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)));}}},t)));}
 
 function paint(){if(!win)return;const sc=win.querySelector('.obody'),top=sc?sc.scrollTop:0;win.innerHTML='';
@@ -74,7 +75,7 @@ function paint(){if(!win)return;const sc=win.querySelector('.obody'),top=sc?sc.s
   const fontSel=el('select',{'aria-label':'פונט לכיתובים',on:{change:e=>{BK.font=e.target.value;loadFont(BK.font);document.fonts.ready.then(redrawAll);}}},...(fonts.length?fonts:[{f:BK.font,he:BK.font}]).map(r=>el('option',{value:r.f,selected:r.f===fam(BK.font)?'':undefined},r.he||r.f)));
   const color=el('input',{type:'color',value:BK.color,style:'width:48px;min-width:48px;height:40px;padding:2px;flex:none','aria-label':'צבע הכיתוב',on:{input:e=>{BK.color=e.target.value;redrawAll();}}});
   const allText=el('input',{type:'text',placeholder:'כיתוב אחד לכולם (לא חובה)','aria-label':'כיתוב לכל הכרטיסים',style:'min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;flex:1;min-width:10em'});
-  const head=el('div',{class:'fhead'},el('h2',{},'⚡ הרבה '+(isMugPid()?'ספלים':'מוצרים')+' מהר'),el('span',{class:'hint'},'🔒 מנהל'),el('span',{style:'flex:1'}),el('button',{type:'button','aria-label':'סגירה',on:{click:close}},'✕'));
+  const head=el('div',{class:'fhead'},el('h2',{},'⚡ הרבה '+(isMugPid()?'ספלים':(dims().it.unit||[0,'מוצרים'])[1])+' מהר'),el('span',{class:'hint'},'🔒 מנהל'),el('span',{style:'flex:1'}),el('button',{type:'button','aria-label':'סגירה',on:{click:close}},'✕'));
   const body=el('div',{class:'obody'},
     el('div',{class:'bkbar'},el('b',{},(isMugPid()?'☕ ':'🎁 ')+prodName()),
       isMugPid()?segOf(()=>MG.type,v=>{MG.type=v;paint();rerender();},Object.entries(MUGS).map(([k,v])=>[k,v.label])):el('span',{class:'hint'},'(מוצר אחר — בוחרים במסך הרגיל ופותחים שוב)'),
@@ -114,7 +115,7 @@ function tileCard(t,i){const cv=el('canvas',{width:520,height:260,'data-bk':t.id
 
 // גליל לכל חומר. יחידה = כרטיס (כל העותקים שלו אותו ציור). הקנבס בגודל אמיתי נוצר רק לחלק הגליל שמכינים עכשיו.
 async function makeRolls(queue){if(!BK.tiles.length||SUBL.busy)return;if(queue&&!window.jspdf){toast('ספריית ה-PDF לא נטענה — צריך חיבור לאינטרנט');return;}
-  if(queue&&!window.confirm('לשלוח '+totalQty()+' '+(isMugPid()?'ספלים':'יחידות')+' לשרשרת ההדפסה? המחשב שליד המדפסת ידפיס אותם לבד.'))return;
+  if(queue&&!window.confirm('לשלוח '+totalQty()+' '+unitOf(totalQty())+' לשרשרת ההדפסה? המחשב שליד המדפסת ידפיס אותם לבד.'))return;
   const mir0=SUBL.mirror;if(queue)SUBL.mirror=false; /* לתור — בלי מראה, כמו sublBatch: הדרייבר הופך לפי המדפסת של החומר */
   const fonts=new Set([BK.font]);BK.tiles.forEach(t=>{if(t.style==='tpl')(rootOf().layers||[]).forEach(L=>{if(L.k==='text')fonts.add(L.font);});});
   await Promise.all([...fonts].map(f=>loadFont(f)));await document.fonts.ready;
