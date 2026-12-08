@@ -2,7 +2,8 @@
 // W-91: תאומים באנגלית לעיצובי הספרייה (משימת דוט 10) — כל קובץ <8 תווים של המזהה>-en.(jpg|png|webp) נכנס לשורה הקיימת
 // דרך הפעולה import_en של design-library (קובץ ב-en/<id>, הכיתוב באנגלית מ-en-titles.csv). קבצי stand-* מדולגים (הם בריפו).
 // ⛔ האסימון עובר רק במשתנה סביבה — לא בקובץ ולא בגיט.
-//   DL_EN_TOKEN=<אסימון> node tools/library-import/import-en.mjs <תיקייה> [--dry-run]
+//   DL_CODE=<קוד השותף> node tools/library-import/import-en.mjs <תיקייה>   (רק תאום חדש; עיצוב שכבר יש לו אנגלית → 409)
+//   או DL_EN_TOKEN=<אסימון> node tools/library-import/import-en.mjs <תיקייה> [--dry-run]
 //   או: DL_ADMIN_JWT=<access_token של מנהל> node …
 // אפשר להריץ שוב — מחליף את הקובץ באנגלית (upsert). node 18+ (fetch מובנה). לא דורש את הריפו: הכיתובים נקראים מאותה תיקייה של הסקריפט או מ-GitHub.
 import fs from 'node:fs';
@@ -14,9 +15,9 @@ const ANON = 'sb_publishable_Ctloh48bIY2Lxm_YmTiSGA_1ADr5FDz'; // ציבורי (
 const ENDPOINT = process.env.DL_ENDPOINT || SB_URL + '/functions/v1/design-library';
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const DRY = process.argv.includes('--dry-run');
-const TOKEN = (process.env.DL_EN_TOKEN || '').trim(), JWT = (process.env.DL_ADMIN_JWT || '').trim();
+const CODE = (process.env.DL_CODE || '').trim(), TOKEN = (process.env.DL_EN_TOKEN || '').trim(), JWT = (process.env.DL_ADMIN_JWT || '').trim();
 if (!args[0]) { console.error('שימוש: DL_EN_TOKEN=… node import-en.mjs <תיקייה> [--dry-run]'); process.exit(2); }
-if (!DRY && !TOKEN && !JWT) { console.error('חסר DL_EN_TOKEN או DL_ADMIN_JWT'); process.exit(2); }
+if (!DRY && !CODE && !TOKEN && !JWT) { console.error('חסר DL_CODE (קוד השותף), DL_EN_TOKEN או DL_ADMIN_JWT'); process.exit(2); }
 
 async function titles() {
   const here = path.dirname(fileURLToPath(import.meta.url));
@@ -42,13 +43,14 @@ for (const { f, m } of files) {
   const buf = fs.readFileSync(f);
   if (buf.length > 10 * 1024 * 1024) { console.log(`✗ ${id8} — מעל 10MB`); bad++; continue; }
   if (DRY) { console.log(`· ${id8} ${(buf.length / 1024 | 0)}KB "${T.get(id8) || ''}"`); continue; }
-  const body = { action: 'import_en', id: id8, token: TOKEN || undefined, title_en: T.get(id8) || undefined, image: `data:${MIME[ext]};base64,${buf.toString('base64')}` };
+  const body = { action: 'import_en', id: id8, token: TOKEN || undefined, code: CODE || undefined, title_en: T.get(id8) || undefined, image: `data:${MIME[ext]};base64,${buf.toString('base64')}` };
   let j = {}, st = 0;
   for (let k = 0; k < 3; k++) {
     try {
       const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: ANON, ...(JWT ? { Authorization: 'Bearer ' + JWT } : {}) }, body: JSON.stringify(body), signal: AbortSignal.timeout(120000) });
       st = r.status; j = await r.json().catch(() => ({}));
-      if (st < 500) break;
+      if (st < 500 && st !== 429) break;
+      if (st === 429) await new Promise((z) => setTimeout(z, 60000));
     } catch (e) { j = { error: String(e.message || e) }; }
     await new Promise((z) => setTimeout(z, 3000));
   }

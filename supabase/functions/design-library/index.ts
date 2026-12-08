@@ -2,7 +2,7 @@
 // ⚠ פריסה עם verify_jwt=false: חברים בלי חשבון צופים, מדרגים ומעלים. ההרשאה נבדקת כאן:
 //   • list / rate — ציבורי, בלי קוד. רק עיצובים מאושרים.
 //   • upload — קוד שותף משותף (נשמר בטבלה רק כ-sha256 של 'dl:'+UPPER(code)), או JWT של מנהל (ייבוא בלי הגבלת קצב).
-//   • import_en (W-91) — תאום באנגלית לעיצוב קיים: מנהל או אסימון זמני מ-design_library_import_tokens. list עם lang≠he מחזיר את האנגלית, והיא קודם.
+//   • import_en (W-91) — תאום באנגלית לעיצוב קיים: מנהל, אסימון זמני מ-design_library_import_tokens, או קוד שותף (רק תאום חדש). list עם lang≠he מחזיר את האנגלית, והיא קודם.
 //   • admin_* — JWT של משתמש ב-ADMIN_EMAILS (ברירת מחדל hoshaya@gmail.com), כמו ads-drive / site-gallery.
 // כל העלאה נכנסת כ-pending ומופיעה רק אחרי אישור. כפילות (אותו sha256 של הקובץ) מסומנת ב-duplicate_of — לא נחסמת.
 // הגבלות: 30 העלאות לשעה לכל קוד · 300 ביום לכולם · 60 דירוגים לשעה למצביע · 20 קודים שגויים לרבע שעה לכתובת IP.
@@ -332,6 +332,14 @@ export async function handle(req: Request, db: any, env: (k: string) => string |
         const { data: t } = await db.from(TOKENS).select("expires_at").eq("token_hash", await sha256hex("dle:" + body.token)).maybeSingle();
         ok = !!t && new Date(t.expires_at).getTime() > Date.now();
       }
+      let partner = false; // קוד שותף: רק תאום חדש, לא החלפה של קיים
+      if (!ok && body.code) {
+        const ipHash = await sha256hex("dli:" + ip);
+        const bad = await countLog(db, "bad_code", ipHash, 15 * 60e3);
+        if (bad !== null && bad > LIMITS.badCodes15m) return json({ error: "יותר מדי ניסיונות — נסו שוב בעוד רבע שעה" }, 429);
+        const { data: c } = await db.from(CODES).select("active").eq("code_hash", await codeHash(body.code)).maybeSingle();
+        if (c?.active) ok = partner = true; else await writeLog(db, ipHash, "bad_code", false);
+      }
       if (!ok) return json({ error: "אין הרשאה" }, 401);
       const key = String(body.id || "").toLowerCase();
       if (!/^[0-9a-f]{8}(-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})?$/.test(key)) return json({ error: "חסר מזהה" }, 400);
@@ -339,6 +347,7 @@ export async function handle(req: Request, db: any, env: (k: string) => string |
       if (fe) throw new Error(fe.message);
       if (!rows || rows.length !== 1) return json({ error: rows?.length ? "יותר מעיצוב אחד למזהה" : "העיצוב לא נמצא" }, 404);
       const row = rows[0];
+      if (partner && row.asset_path_en) return json({ error: "כבר יש לעיצוב הזה גרסה באנגלית", reason: "exists" }, 409);
       const img = parseImage(body.image, ["png", "jpeg", "webp"]);
       if ("error" in img) return json({ error: img.error }, 400);
       const path = `en/${row.id}.${EXT[img.kind]}`;

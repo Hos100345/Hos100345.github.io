@@ -309,9 +309,14 @@ await t('W-91 import_en: אסימון/מנהל, מזהה קצר, list לפי ש�
     L = await call(db, { action: 'list', lang });
     assert.equal(L.j.items[0].title, 'Life Is Beautiful'); assert.ok(L.j.items[0].url.includes('/en/')); assert.equal(L.j.items[0].lang, 'en');
   }
+  const b2 = await call(db, { action: 'upload', code: CODE, image: PNG });
+  assert.equal((await call(db, { action: 'import_en', id: b2.j.id, image: PNG2, code: 'wrong' })).status, 401);
+  assert.equal((await call(db, { action: 'import_en', id: b2.j.id, image: PNG2, code: CODE })).status, 200, 'קוד שותף — תאום חדש');
+  assert.equal((await call(db, { action: 'import_en', id: b2.j.id, image: PNG, code: CODE })).status, 409, 'קוד שותף לא מחליף');
   L = await call(db, { action: 'list', id: a.j.id, lang: 'en' }); assert.ok(L.j.items[0].url.includes('/en/'));
   L = await call(db, { action: 'list', id: a.j.id, lang: 'he' }); assert.ok(!L.j.items[0].url.includes('/en/'));
   await call(db, { action: 'admin_delete', id: a.j.id }, { jwt: 'tok.admin.x' });
+  await call(db, { action: 'admin_delete', id: b2.j.id }, { jwt: 'tok.admin.x' });
   assert.equal(db.files.size, 0, 'מחיקה מוחקת גם את האנגלית');
 });
 console.log(`\n${n} בדיקות עברו.`);
