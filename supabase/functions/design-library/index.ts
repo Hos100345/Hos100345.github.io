@@ -2,6 +2,7 @@
 // ⚠ פריסה עם verify_jwt=false: חברים בלי חשבון צופים, מדרגים ומעלים. ההרשאה נבדקת כאן:
 //   • list / rate — ציבורי, בלי קוד. רק עיצובים מאושרים.
 //   • upload — קוד שותף משותף (נשמר בטבלה רק כ-sha256 של 'dl:'+UPPER(code)), או JWT של מנהל (ייבוא בלי הגבלת קצב).
+//   • import_en (W-91) — תאום באנגלית לעיצוב קיים: מנהל, אסימון זמני מ-design_library_import_tokens, או קוד שותף (רק תאום חדש). list עם lang≠he מחזיר את האנגלית, והיא קודם.
 //   • admin_* — JWT של משתמש ב-ADMIN_EMAILS (ברירת מחדל hoshaya@gmail.com), כמו ads-drive / site-gallery.
 // כל העלאה נכנסת כ-pending ומופיעה רק אחרי אישור. כפילות (אותו sha256 של הקובץ) מסומנת ב-duplicate_of — לא נחסמת.
 // הגבלות: 30 העלאות לשעה לכל קוד · 300 ביום לכולם · 60 דירוגים לשעה למצביע · 20 קודים שגויים לרבע שעה לכתובת IP.
@@ -20,7 +21,15 @@ const MAX_BODY = 29 * 1024 * 1024; // שתי תמונות של 10MB ב-base64 (+
 const SIGN_TTL = 3600;
 const T = "design_library", LOG = "design_library_log", CODES = "design_library_codes", RATINGS = "design_ratings";
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const PUBLIC_COLS = "id,created_at,title,category,contributor,rating_avg,rating_count,width,height,asset_path,tags,fits,audience";
+const PUBLIC_COLS = "id,created_at,title,category,contributor,rating_avg,rating_count,width,height,asset_path,tags,fits,audience,asset_path_en,title_en,width_en,height_en";
+// W-91: תאום באנגלית לעיצוב עם כיתוב עברי (משימת דוט 10). אותה שורה, קובץ נוסף ב-en/<id>.<ext>.
+//   list עם lang שאינו he → מקבלים את הקובץ והכיתוב באנגלית (אם יש). עברית לא משתנה.
+const TOKENS = "design_library_import_tokens";
+export const wantsEn = (lang: unknown) => typeof lang === "string" && /^[a-z]{2}$/.test(lang) && lang !== "he";
+export function langRow(r: any, en: boolean) {
+  if (!en || !r?.asset_path_en) return r;
+  return { ...r, asset_path: r.asset_path_en, title: r.title_en || r.title, width: r.width_en || r.width, height: r.height_en || r.height, lang: "en" };
+}
 const TAGS = "design_tag_votes";
 
 const CORS = {
@@ -145,7 +154,7 @@ const pub = (r: any) => ({
   id: r.id, created_at: r.created_at, title: r.title || "", category: r.category, contributor: r.contributor || "",
   rating_avg: Number(r.rating_avg) || 0, rating_count: r.rating_count || 0, width: r.width || null, height: r.height || null,
   url: r.url, thumb: r.thumb, tags: (r.tags && typeof r.tags === "object") ? r.tags : {},
-  fits: Array.isArray(r.fits) ? r.fits : [], audience: r.audience || "all",
+  fits: Array.isArray(r.fits) ? r.fits : [], audience: r.audience || "all", lang: r.lang || "he", has_en: !!r.asset_path_en,
 });
 // W-76: תיוג — "בן", "בת", "בוס"… בלי # ובלי סימנים, עד 24 תווים
 export function cleanTag(s: unknown): string {
@@ -187,19 +196,21 @@ export async function handle(req: Request, db: any, env: (k: string) => string |
         const { data, error } = await db.from(T).select(PUBLIC_COLS).eq("id", body.id).eq("status", "approved").maybeSingle();
         if (error) throw new Error(error.message);
         if (!data) return json({ items: [], more: false });
-        return json({ items: (await sign(db, [data])).map(pub), more: false });
+        return json({ items: (await sign(db, [langRow(data, wantsEn(body.lang))])).map(pub), more: false });
       }
+      const en = wantsEn(body.lang);
       let q = db.from(T).select(PUBLIC_COLS).eq("status", "approved");
       if (body.category && CATS.includes(body.category)) q = q.eq("category", body.category);
       if (body.product && PRODUCTS.includes(body.product)) q = q.contains("fits", [body.product]); // W-87
       if (body.audience === "kids" || body.audience === "adults") q = q.in("audience", [body.audience, "all"]);
+      if (en) q = q.order("has_en", { ascending: false }); // W-91: באנגלית — עיצובים באנגלית קודם
       q = body.sort === "top"
         ? q.order("rating_avg", { ascending: false }).order("rating_count", { ascending: false }).order("created_at", { ascending: false })
         : q.order("created_at", { ascending: false });
       const { data, error } = await q.range(page * size, page * size + size); // size+1 שורות — כדי לדעת אם יש עוד
       if (error) throw new Error(error.message);
       const rows = (data || []) as any[];
-      const out: any = { items: (await sign(db, rows.slice(0, size))).map(pub), more: rows.length > size };
+      const out: any = { items: (await sign(db, rows.slice(0, size).map((r) => langRow(r, en)))).map(pub), more: rows.length > size };
       if (page === 0) {
         const { data: cs } = await db.from(T).select("category").eq("status", "approved").limit(5000);
         const cats: Record<string, number> = {};
@@ -314,6 +325,42 @@ export async function handle(req: Request, db: any, env: (k: string) => string |
       return json({ ok: true, id, duplicate: !!dup });
     }
 
+    // ── import_en (W-91): תאום באנגלית לעיצוב קיים. מנהל, או אסימון ייבוא זמני (sha256 בטבלה, עם תפוגה) ──
+    if (action === "import_en") {
+      let ok = await isAdmin(db, req, env);
+      if (!ok && typeof body.token === "string" && body.token.length >= 24) {
+        const { data: t } = await db.from(TOKENS).select("expires_at").eq("token_hash", await sha256hex("dle:" + body.token)).maybeSingle();
+        ok = !!t && new Date(t.expires_at).getTime() > Date.now();
+      }
+      let partner = false; // קוד שותף: רק תאום חדש, לא החלפה של קיים
+      if (!ok && body.code) {
+        const ipHash = await sha256hex("dli:" + ip);
+        const bad = await countLog(db, "bad_code", ipHash, 15 * 60e3);
+        if (bad !== null && bad > LIMITS.badCodes15m) return json({ error: "יותר מדי ניסיונות — נסו שוב בעוד רבע שעה" }, 429);
+        const { data: c } = await db.from(CODES).select("active").eq("code_hash", await codeHash(body.code)).maybeSingle();
+        if (c?.active) ok = partner = true; else await writeLog(db, ipHash, "bad_code", false);
+      }
+      if (!ok) return json({ error: "אין הרשאה" }, 401);
+      const key = String(body.id || "").toLowerCase();
+      if (!/^[0-9a-f]{8}(-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})?$/.test(key)) return json({ error: "חסר מזהה" }, 400);
+      const { data: rows, error: fe } = await db.from(T).select("id,asset_path,asset_path_en,title_en").gte("id", key.length === 8 ? key + "-0000-0000-0000-000000000000" : key).lte("id", key.length === 8 ? key + "-ffff-ffff-ffff-ffffffffffff" : key).limit(2);
+      if (fe) throw new Error(fe.message);
+      if (!rows || rows.length !== 1) return json({ error: rows?.length ? "יותר מעיצוב אחד למזהה" : "העיצוב לא נמצא" }, 404);
+      const row = rows[0];
+      if (partner && row.asset_path_en) return json({ error: "כבר יש לעיצוב הזה גרסה באנגלית", reason: "exists" }, 409);
+      const img = parseImage(body.image, ["png", "jpeg", "webp"]);
+      if ("error" in img) return json({ error: img.error }, 400);
+      const path = `en/${row.id}.${EXT[img.kind]}`;
+      const st = db.storage.from(BUCKET);
+      const up = await withTimeout(st.upload(path, img.bytes, { contentType: MIME[img.kind], upsert: true }), 30000) as any;
+      if (up?.error) throw new Error("upload: " + up.error.message);
+      if (row.asset_path_en && row.asset_path_en !== path && row.asset_path_en !== row.asset_path) await st.remove([row.asset_path_en]);
+      const d = dims(img.bytes, img.kind);
+      const { error: ue } = await db.from(T).update({ asset_path_en: path, title_en: cleanText(body.title_en, 160) || row.title_en || null, width_en: d?.w || null, height_en: d?.h || null }).eq("id", row.id);
+      if (ue) throw new Error(ue.message);
+      return json({ ok: true, id: row.id, path, w: d?.w || null, h: d?.h || null });
+    }
+
     // ── פעולות מנהל ──
     if (!action.startsWith("admin_")) return json({ error: "פעולה לא מוכרת" }, 400);
     if (!(await isAdmin(db, req, env))) return json({ error: "מנהל בלבד — היכנסו עם המייל של הושעיה" }, 401);
@@ -420,9 +467,9 @@ export async function handle(req: Request, db: any, env: (k: string) => string |
     if (action === "admin_delete") {
       const id = String(body.id || "");
       if (!UUID_RE.test(id)) return json({ error: "חסר מזהה" }, 400);
-      const { data: row } = await db.from(T).select("id,asset_path,asset_cut_path").eq("id", id).maybeSingle();
+      const { data: row } = await db.from(T).select("id,asset_path,asset_cut_path,asset_path_en").eq("id", id).maybeSingle();
       if (!row) return json({ ok: true, gone: true });
-      const files = [row.asset_path, row.asset_cut_path].filter(Boolean);
+      const files = [row.asset_path, row.asset_cut_path, row.asset_path_en].filter(Boolean);
       if (files.length) await withTimeout(db.storage.from(BUCKET).remove(files), 20000);
       const { error } = await db.from(T).delete().eq("id", id);
       if (error) throw new Error(error.message);

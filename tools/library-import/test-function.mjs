@@ -18,7 +18,7 @@ const F = await import(path.join(ROOT, 'supabase/functions/design-library/index.
 
 // ── Supabase מזויף ──
 function fakeDb({ admins = { 'tok.admin.x': 'hoshaya@gmail.com', 'tok.user.x': 'someone@x.com' }, missing = [] } = {}) {
-  const tables = { design_library: [], design_library_codes: [], design_ratings: [], design_library_log: [] };
+  const tables = { design_library: [], design_library_codes: [], design_ratings: [], design_library_log: [], design_library_admins: [], design_library_import_tokens: [] };
   const files = new Map();
   let logId = 0;
   const recalc = (id) => {
@@ -33,6 +33,7 @@ function fakeDb({ admins = { 'tok.admin.x': 'hoshaya@gmail.com', 'tok.user.x': '
       eq(k, v) { st.filters.push((r) => r[k] === v); return b; },
       neq(k, v) { st.filters.push((r) => r[k] !== v); return b; },
       gte(k, v) { st.filters.push((r) => r[k] >= v); return b; },
+      lte(k, v) { st.filters.push((r) => r[k] <= v); return b; },
       in(k, vs) { st.filters.push((r) => vs.includes(r[k])); return b; },
       order(k, o = {}) { st.order.push([k, o.ascending !== false]); return b; },
       range(a, z) { st.range = [a, z]; return b; },
@@ -81,7 +82,7 @@ function fakeDb({ admins = { 'tok.admin.x': 'hoshaya@gmail.com', 'tok.user.x': '
   const storage = {
     from() {
       return {
-        async upload(p, bytes) { if (files.has(p)) return { error: { message: 'exists' } }; files.set(p, bytes); return { data: { path: p }, error: null }; },
+        async upload(p, bytes, o = {}) { if (files.has(p) && !o.upsert) return { error: { message: 'exists' } }; files.set(p, bytes); return { data: { path: p }, error: null }; },
         async createSignedUrl(p, ttl, o) { return { data: { signedUrl: `https://signed/${p}${o?.transform ? '?w=' + o.transform.width : ''}` }, error: null }; },
         async createSignedUrls(ps) { return { data: ps.map((p) => ({ path: p, signedUrl: `https://signed/${p}` })), error: null }; },
         async move(a, z) { if (!files.has(a)) return { error: { message: 'not found' } }; files.set(z, files.get(a)); files.delete(a); return { error: null }; },
@@ -285,5 +286,37 @@ await t('CORS + שיטות + גוף לא תקין', async () => {
   assert.equal((await F.handle(new Request('http://x/'), db, env)).status, 405);
   assert.equal((await F.handle(new Request('http://x/', { method: 'POST', body: '{bad' }), db, env)).status, 400);
   assert.equal((await call(db, { action: 'nope' })).status, 400);
+});
+await t('W-91 import_en: אסימון/מנהל, מזהה קצר, list לפי שפה', async () => {
+  const db = fakeDb(); await seedCode(db);
+  const a = await call(db, { action: 'upload', code: CODE, title: 'כיתוב: החיים יפים', image: PNG });
+  await call(db, { action: 'admin_review', id: a.j.id, status: 'approved' }, { jwt: 'tok.admin.x' });
+  const id8 = a.j.id.slice(0, 8);
+  assert.equal((await call(db, { action: 'import_en', id: id8, image: PNG2 })).status, 401);
+  assert.equal((await call(db, { action: 'import_en', id: id8, image: PNG2, token: 'x'.repeat(30) })).status, 401);
+  const tok = 'T'.repeat(32);
+  db.tables.design_library_import_tokens.push({ token_hash: await F.sha256hex('dle:' + tok), expires_at: new Date(Date.now() - 1000).toISOString() });
+  assert.equal((await call(db, { action: 'import_en', id: id8, image: PNG2, token: tok })).status, 401, 'פג תוקף');
+  db.tables.design_library_import_tokens[0].expires_at = new Date(Date.now() + 3600e3).toISOString();
+  assert.equal((await call(db, { action: 'import_en', id: 'ffffffff', image: PNG2, token: tok })).status, 404);
+  const r = await call(db, { action: 'import_en', id: id8, image: PNG2, token: tok, title_en: 'Life Is Beautiful' });
+  assert.equal(r.status, 200); assert.equal(r.j.id, a.j.id); assert.ok(db.files.has('en/' + a.j.id + '.png'));
+  const again = await call(db, { action: 'import_en', id: a.j.id, image: PNG2 }, { jwt: 'tok.admin.x' });
+  assert.equal(again.status, 200, 'החלפה (upsert) מותרת');
+  let L = await call(db, { action: 'list' });
+  assert.equal(L.j.items[0].title, 'כיתוב: החיים יפים'); assert.ok(!L.j.items[0].url.includes('/en/')); assert.equal(L.j.items[0].has_en, true); assert.equal(L.j.items[0].lang, 'he');
+  for (const lang of ['en', 'fr']) {
+    L = await call(db, { action: 'list', lang });
+    assert.equal(L.j.items[0].title, 'Life Is Beautiful'); assert.ok(L.j.items[0].url.includes('/en/')); assert.equal(L.j.items[0].lang, 'en');
+  }
+  const b2 = await call(db, { action: 'upload', code: CODE, image: PNG });
+  assert.equal((await call(db, { action: 'import_en', id: b2.j.id, image: PNG2, code: 'wrong' })).status, 401);
+  assert.equal((await call(db, { action: 'import_en', id: b2.j.id, image: PNG2, code: CODE })).status, 200, 'קוד שותף — תאום חדש');
+  assert.equal((await call(db, { action: 'import_en', id: b2.j.id, image: PNG, code: CODE })).status, 409, 'קוד שותף לא מחליף');
+  L = await call(db, { action: 'list', id: a.j.id, lang: 'en' }); assert.ok(L.j.items[0].url.includes('/en/'));
+  L = await call(db, { action: 'list', id: a.j.id, lang: 'he' }); assert.ok(!L.j.items[0].url.includes('/en/'));
+  await call(db, { action: 'admin_delete', id: a.j.id }, { jwt: 'tok.admin.x' });
+  await call(db, { action: 'admin_delete', id: b2.j.id }, { jwt: 'tok.admin.x' });
+  assert.equal(db.files.size, 0, 'מחיקה מוחקת גם את האנגלית');
 });
 console.log(`\n${n} בדיקות עברו.`);
