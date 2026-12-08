@@ -317,4 +317,16 @@ ITZ_I18N.add('en', {
   "קלמר ירוק עם קלפה שחורה ולוח לבן מודפס בבלונים": "Green pencil case with a black flap and a white panel printed with balloons",
   "🆕 קלמר עם קלפה": "🆕 Pencil case with a flap",
   "תמונה ושם על הקלפה — 5 צבעים, רואים בתלת־ממד": "A photo and name on the flap — 5 colors, see it in 3D",
+  /* S-283: תיק שרוכים, כיסוי מזוודה, תמונות חדשות */
+  "קלמר ירוק עם קלפה שחורה ולוח לבן מודפס: ילד מחייך, קשת וכדור הארץ": "Green pencil case with a black flap and a white printed panel: a smiling boy, a rainbow and the Earth",
+  "פד לעכבר מרובע עם הדפסה של הרים ויער בצבעי מים": "A square mouse pad printed with watercolor mountains and a forest",
+  "תיק שרוכים לבן מבד עם הדפסה: ההרפתקה מחכה לנו, הרים ונהר": "A white fabric drawstring bag printed with mountains, a river and a Hebrew caption",
+  "🆕 תיק שרוכים מבד": "🆕 Fabric drawstring bag",
+  "40×33 ס״מ — הדפסה על כל התיק, לגן, לחוג ולטיול": "40×33 cm — print on the whole bag, for preschool, clubs and trips",
+  "מזוודה עם כיסוי לבן מודפס: העולם מחכה לנו ומפת עולם": "A suitcase with a white printed cover: a world map and a Hebrew caption",
+  "🆕 כיסוי למזוודה": "🆕 Suitcase cover",
+  "מזוודה בינונית 24״ — מזהים אותה מיד על המסוע": "Medium 24″ suitcase — spot it right away on the carousel",
+  "כיסוי למזוודה 24״": "Suitcase cover 24″",
+  "53×73 ס״מ · הדפסה מלאה, שני הצדדים": "53×73 cm · full print, both sides",
+  "40×33 ס״מ · הדפסה מלאה": "40×33 cm · full print",
 });

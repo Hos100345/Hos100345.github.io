@@ -1428,5 +1428,7 @@ ITZ_I18N.add('en', {
   "הדומינו של משפחת כהן": "The Cohen family domino",
   "פד לעכבר מרובע": "Square mouse pad",
   "לבן, גב גומי שחור": "White, black rubber back",
-  "הדפסה מלאה · בכפולות של 10": "Full print · sold in multiples of 10"
+  "הדפסה מלאה · בכפולות של 10": "Full print · sold in multiples of 10",
+  /* S-283: תיק שרוכים, כיסוי מזוודה, תמונות חדשות */
+  "כיסוי למזוודה 24״": "Suitcase cover 24″",
 });
