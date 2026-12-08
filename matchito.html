@@ -14252,6 +14252,11 @@ async function cloudAutosave(){
       if(e1)throw e1; rowId=ins.id;
     }
     const existing=(ex&&ex.game_data&&ex.game_data.images)||[];
+    // D-113: הטיוטה בענן אחת לכל החשבון — גם לכמה מכשירים. מכשיר עם מאגר קטן (למשל רק לוגו הגב)
+    // דרס את הטיוטה של המכשיר שבו נבנה המשחק, ומחק את התמונות שלה מהענן (חיה מונטג, 8/12: 75→1).
+    // ירידה של יותר מחצי מטיוטה של 10+ תמונות = לא דורסים. שמירה ידנית בשם עדיין עובדת כרגיל.
+    const nSym=(design.rows||[]).length;
+    if(existing.length>=10&&nSym<existing.length/2){console.warn('cloudAutosave: skipped shrink',existing.length,'→',nSym);_cloudAutoDirty=false;return;}
     const havePaths=new Set(existing.map(im=>im.path));
     const images=[];
     let failed=0;
@@ -14270,7 +14275,8 @@ async function cloudAutosave(){
     const stale=existing.map(im=>im.path).filter(p=>p&&!keep.has(p));
     if(stale.length){try{await SB.storage.from(SB_BUCKET).remove(stale);}catch(e){}}
     // עדכון רץ תמיד — גם אם חלק נכשלו; dirty נשאר true כדי שהאוטוסייב הבא ישלים
-    await SB.from('designs').update({game_data:{settings:design.settings||{},symbolCount:images.length,images}}).eq('id',rowId);
+    const{error:upErr}=await SB.from('designs').update({game_data:{settings:design.settings||{},symbolCount:images.length,images}}).eq('id',rowId);
+    if(upErr)throw upErr;   // D-113: שגיאה כאן נבלעה בשקט — dirty נשאר true והניסיון הבא ישלים
     _cloudAutoDirty=(failed>0);
   }catch(e){console.warn('cloudAutosave:',e);}
   finally{_cloudAutoBusy=false;}
@@ -14392,6 +14398,7 @@ if(SB){
       applySessionTier(session).then(()=>{
         toast(t('msg.signedInSyncingDesigns'),'ok');
         syncDesigns(session);
+        kickCloudBackup();   // D-113
         maybeAutoSaveAfterCloudConnect().then(()=>postConnectChecks());
         if(!_codesShown){_codesShown=true;showMyCodes();}
       });
@@ -14411,7 +14418,10 @@ if(SB){
 }
 
 // חיבור למסך הנעילה
-window._afterUnlock=()=>{idbLoad();};
+// D-113: גיבוי לענן רץ רק אחרי שינוי. לקוחה שנכנסה עם המייל ולא שינתה כלום — העבודה שבמכשיר לא הגיעה לענן לעולם
+// (חיה מונטג, 8/12: 92 תמונות במכשיר, 1 בגיבוי). אחרי כל כניסה — גיבוי אחד של מה שכבר במכשיר.
+function kickCloudBackup(){idbLoad().then(()=>{if(isSignedIn()&&S.assets.length&&!window.__supportMode)schedCloudAutosave();}).catch(()=>{});}
+window._afterUnlock=()=>{idbLoad();kickCloudBackup();};
 
 // אם כבר פתוח מהסשן — שחזור המאגר מיד
 // טעינת דף: הלקוחה חזרה לאתר אחרי ששילמה בלשונית אחרת.
