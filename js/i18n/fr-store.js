@@ -305,4 +305,16 @@ ITZ_I18N.add('fr', {
   "קלמר ירוק עם קלפה שחורה ולוח לבן מודפס בבלונים": "Trousse verte avec un rabat noir et un panneau blanc imprimé de ballons",
   "🆕 קלמר עם קלפה": "🆕 Trousse à rabat",
   "תמונה ושם על הקלפה — 5 צבעים, רואים בתלת־ממד": "Une photo et un prénom sur le rabat — 5 couleurs, en 3D",
+  /* S-283: תיק שרוכים, כיסוי מזוודה, תמונות חדשות */
+  "קלמר ירוק עם קלפה שחורה ולוח לבן מודפס: ילד מחייך, קשת וכדור הארץ": "Trousse verte à rabat noir avec un panneau blanc imprimé : un garçon souriant, un arc-en-ciel et la Terre",
+  "פד לעכבר מרובע עם הדפסה של הרים ויער בצבעי מים": "Tapis de souris carré imprimé de montagnes et d'une forêt à l'aquarelle",
+  "תיק שרוכים לבן מבד עם הדפסה: ההרפתקה מחכה לנו, הרים ונהר": "Sac à cordon en tissu blanc imprimé de montagnes, d'une rivière et d'une phrase en hébreu",
+  "🆕 תיק שרוכים מבד": "🆕 Sac à cordon en tissu",
+  "40×33 ס״מ — הדפסה על כל התיק, לגן, לחוג ולטיול": "40×33 cm — impression sur tout le sac, pour la crèche, les activités et les sorties",
+  "מזוודה עם כיסוי לבן מודפס: העולם מחכה לנו ומפת עולם": "Une valise avec une housse blanche imprimée : une carte du monde et une phrase en hébreu",
+  "🆕 כיסוי למזוודה": "🆕 Housse de valise",
+  "מזוודה בינונית 24״ — מזהים אותה מיד על המסוע": "Valise moyenne 24″ — on la repère tout de suite sur le tapis",
+  "כיסוי למזוודה 24״": "Housse de valise 24″",
+  "53×73 ס״מ · הדפסה מלאה, שני הצדדים": "53×73 cm · impression complète, des deux côtés",
+  "40×33 ס״מ · הדפסה מלאה": "40×33 cm · impression complète",
 });

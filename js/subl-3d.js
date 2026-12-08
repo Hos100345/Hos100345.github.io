@@ -93,7 +93,10 @@
     '7175-11': { kind: 'pouch', name: 'ציפה לכרית כיסא 40×40', bw: 400, bh: 400, w: 400, h: 400, fabric: 'linen', base: '#EFE8DA' },
     '7362-5': { kind: 'pouch', name: 'אריזת מתנה פשתן 10×15', bw: 100, bh: 150, w: 100, h: 150, fabric: 'linen', base: '#E6D9C2' },
     '7363-5': { kind: 'pouch', name: 'אריזת מתנה פשתן 15×20', bw: 150, bh: 200, w: 150, h: 200, fabric: 'linen', base: '#E6D9C2' },
-    '7307-4': { kind: 'tote', name: 'תיק שרוכים בד 40×33', w: 330, h: 400, gusset: 0, handle: 'short' },
+    // S-283: תיק שרוכים בד (זיקית 7307-4) — קטלוג: 40×33, בד לבן, שרוכים לבנים, הדפסה מלאה. שרוכים יוצאים מהמנהרה למעלה ונקשרים בפינות התחתונות
+    '7307-4': { kind: 'drawstring', name: 'תיק שרוכים בד 40×33', w: 330, h: 400, base: '#FAFAF7', cord: '#F4F2EC' },
+    // S-283: כיסוי למזוודה 24״ (זיקית 7300-2) — קטלוג: 53×73 (הבד), לבן, הדפסה מלאה דו־צדדית. מולבש על מזוודה ~44×66×26 עם ידיות דרך פתחים וגלגלים
+    '7300-2': { kind: 'suitcase', name: 'כיסוי למזוודה 24״', w: 530, h: 730, bw: 440, bh: 660, d: 250, base: '#FAFAF7', two: true },
     '7331': { kind: 'pouch', name: 'קלמר דו־צדדי בד', bw: 230, bh: 145, w: 200, h: 125, fabric: 'canvas', base: '#F4EFE4', two: true },
     '8714-2': { kind: 'mug', name: 'האג מאג טרמי פנינה', w: 200, h: 90, mh: 120, r: 40, top: 43, metal: true, lid: 'clear', hr: .24, body: '#F4F1EC' },
     // S-281: פד לעכבר מרובע (זיקית 7402-2) — קטלוג: 23×19, עובי 4 מ"מ, הדפסה מלאה, בד לבן על גב גומי שחור
@@ -101,7 +104,7 @@
     // S-244: תיק גב לגן עם קלפה (זיקית 7309-1) — מידות מהקטלוג 24×36×10; לפי הצילום של הושעיה: תיק אדום, קלפה אדומה ועליה לוח לבן 19×23.5 להדפסה
     '7309-1': { kind: 'backpack', name: 'תיק גב לגן עם קלפה', w: 190, h: 235, bw: 240, bh: 360, d: 100, ftop: 62, base: '#C62A24', colors: { '7309-r': ['אדום', '#C62A24'], '7309-1': ['ורוד', '#D9849A'], '7309-m': ['פוקסיה', '#D63384'], '7309-2': ['כחול כהה', '#3A3F55'], '7309-3': ['אפור', '#8A8D93'] } },
     // S-244: קלמר 3 תאים (זיקית 7326-1) — לפי הצילום והקטלוג (21.5×14.5×7): גוף ירוק, קלפה שחורה ועליה לוח לבן 19.8×11.8, לולאת יד בצד
-    '7326-1': { kind: 'backpack', name: 'קלמר 3 תאים עם קלפה', w: 198, h: 118, bw: 215, bh: 145, d: 70, bv: 9, rr: 12, ftop: 20, fw: 211, base: '#6BD84A', flap: '#26282B', loop: true, colors: { '7326-5': ['ירוק', '#6BD84A'], '7326-1': ['כחול', '#2F6FD6'], '7326-2': ['ורוד', '#F06AA6'], '7326-3': ['אדום', '#D6332B'], '7326-6': ['ג׳ינס', '#5A7397'] } },
+    '7326-1': { kind: 'backpack', name: 'קלמר 3 תאים עם קלפה', w: 198, h: 118, bw: 215, bh: 145, d: 70, bv: 14, rr: 20, ftop: 20, fw: 211, base: '#6BD84A', flap: '#26282B', loop: true, colors: { '7326-5': ['ירוק', '#6BD84A'], '7326-1': ['כחול', '#2F6FD6'], '7326-2': ['ורוד', '#F06AA6'], '7326-3': ['אדום', '#D6332B'], '7326-6': ['ג׳ינס', '#5A7397'] } },
   };
   const SRC = (document.currentScript && document.currentScript.src) || W.location.href;
   const LEATHER = { white: ['לבן', '#F7F5F0'], pink: ['ורוד עתיק', '#D9A3A8'], turq: ['טורקיז', '#4FB3B0'], tan: ['חום בהיר', '#C49A6C'] };
@@ -749,9 +752,15 @@
     // עובי הקלפה — שפה כהה מתחת
     const lip = new TH.Mesh(new TH.BoxGeometry(fw, 2.5, 3), PHYS(TH, { color: new TH.Color(fl).multiplyScalar(.78), roughness: .85 })); lip.position.set(0, H0 / 2 - 6 - fh, D / 2 + 1.5); G.add(lip);
     const strapM = new TH.MeshStandardMaterial({ color: it.loop ? red : dark, roughness: 1, side: TH.DoubleSide, bumpMap: bumpTex('canvas', 3, 30, 400), bumpScale: .3 });
-    if (it.loop) { // לולאת יד בצד (קלמר)
-      const lp = new TH.CatmullRomCurve3([new TH.Vector3(-W0 / 2 + 8, H0 / 2 - 4, 6), new TH.Vector3(-W0 / 2 - 4, H0 / 2 + 40, 4), new TH.Vector3(-W0 / 2 - 14, H0 / 2 + 70, 0), new TH.Vector3(-W0 / 2 - 22, H0 / 2 + 40, -4), new TH.Vector3(-W0 / 2 - 2, H0 / 2 - 4, -6)]);
-      G.add(new TH.Mesh(ribbon(lp, 14, 50), strapM));
+    if (it.loop) { // S-283: קלמר — לולאת יד קצרה שנופלת מהפינה (לא עומדת באוויר) + רוכסן לאורך התפר העליון
+      const lp = new TH.CatmullRomCurve3([new TH.Vector3(-W0 / 2 + 6, H0 / 2 - 6, 8), new TH.Vector3(-W0 / 2 - 14, H0 / 2 - 2, 10), new TH.Vector3(-W0 / 2 - 30, H0 / 2 - 22, 8), new TH.Vector3(-W0 / 2 - 34, H0 / 2 - 50, 4), new TH.Vector3(-W0 / 2 - 20, H0 / 2 - 58, 0), new TH.Vector3(-W0 / 2 - 8, H0 / 2 - 34, -2), new TH.Vector3(-W0 / 2 + 2, H0 / 2 - 12, -4)]);
+      G.add(new TH.Mesh(ribbon(lp, 13, 70), strapM));
+      const zt = cv(1024, 32), zx = zt.getContext('2d'); zx.fillStyle = '#2A2B2E'; zx.fillRect(0, 0, 1024, 32); zx.fillStyle = '#8C8F94'; for (let i = 0; i < 1024; i += 7) zx.fillRect(i, 11, 4, 10);
+      const zipW = W0 - 2 * rr, tape = new TH.Mesh(new TH.BoxGeometry(zipW, 1.6, 10), [0, 1, 2, 3, 4, 5].map(k => new TH.MeshStandardMaterial({ color: k === 2 ? 0xffffff : 0x2A2B2E, roughness: .8, map: k === 2 ? tex(zt) : null })));
+      tape.position.set(0, H0 / 2 + .4, -D * .12); G.add(tape);
+      const metal = new TH.MeshStandardMaterial({ color: 0xC8C8C8, metalness: .9, roughness: .3 }), pull = new TH.Group();
+      pull.add(new TH.Mesh(new TH.BoxGeometry(9, 4, 10), metal)); const tb = new TH.Mesh(new TH.BoxGeometry(6, 16, 1.8), metal); tb.position.set(0, 2, -8); tb.rotation.x = -1.2; pull.add(tb);
+      pull.position.set(zipW / 2 - 12, H0 / 2 + 2, -D * .12); G.add(pull);
       return { group: G, spin: 'full' };
     }
     // ידית עליונה
@@ -770,7 +779,73 @@
     return { group: G, spin: 'full' };
   }
 
-  const BUILD = { backpack: buildBackpack, stand: buildStand, pouch: buildPouch, tote: buildTote, diecut: buildDiecut, mitt: buildMitt, mat: buildFlat, coaster: buildFlat, mug: buildMug, opener: buildOpener, shade: buildShade, glass: buildGlass, photo: buildPhoto, panel: buildPanel, vessel: buildVessel, tin: buildTin, cuff: buildCuff, brush: buildBrush, apron: buildApron, doormat: buildDoormat };
+  /* S-283: תיק שרוכים — שני צדדים מנופחים, מנהרה מכווצת למעלה, שרוכים מהמנהרה אל הפינות התחתונות (מאחור), טבעות חיזוק בפינות */
+  function buildDrawstring(it, art) {
+    const TH = T(), G = new TH.Group(), w = it.w, h = it.h, hem = 26;
+    const P = []; // קו מתאר: למעלה מכווץ קצת (השרוך מושך), התחתית ישרה עם פינות מעוגלות
+    for (let i = 0; i <= 24; i++) { const t = i / 24, x = -w / 2 + t * w; P.push([x * .94, -h / 2 + 4 * Math.sin(t * PI * 9) * .4]); }
+    roundRectPts(w, h, 10, 6).filter(([x, y]) => y > 0).sort((a, b) => (a[0] > 0 ? 0 : 1) - (b[0] > 0 ? 0 : 1) || (a[0] > 0 ? a[1] - b[1] : b[1] - a[1])).forEach(q => P.push(q));
+    const Q = [P[0]].concat(P.slice(1, 25)); // עליון משמאל לימין
+    const right = [[w / 2, -h / 2 + 30], [w / 2, h / 2 - 10]], left = [[-w / 2, h / 2 - 10], [-w / 2, -h / 2 + 30]];
+    const C = Q.concat([[w / 2 * .97, -h / 2 + 14]], right, [[w / 2 - 10, h / 2], [-w / 2 + 10, h / 2]], left, [[-w / 2 * .97, -h / 2 + 14]]);
+    const face = side => faceCanvas(w, h, it.base, art(it.w, it.h, side), it.w, it.h, 'canvas', { weave: .3, after: (x) => {
+      x.fillStyle = 'rgba(0,0,0,.05)'; x.fillRect(0, 0, w, hem); x.strokeStyle = 'rgba(0,0,0,.18)'; x.lineWidth = .5; x.setLineDash([2.2, 1.6]);
+      x.beginPath(); x.moveTo(0, hem + 1); x.lineTo(w, hem + 1); x.stroke(); } });
+    const B = pillowPair(C, {
+      depth: 20, soft: 90, wrinkle: 2.2, kind: 'canvas', front: face('front'), back: face(null), mat: { rep: 5 },
+      ridge: (X, Y, t) => { const top = Y + h / 2; return top < hem * 2.2 ? (3.2 * Math.sin(X * .16) + 1.6 * Math.sin(X * .41 + 1)) * Math.exp(-top / (hem * .9)) * Math.min(1, t * 4) : 0; },
+      pipe: 1.3, pipeColor: new TH.Color(it.base).multiplyScalar(.95),
+    });
+    G.add(B);
+    // שרוכים: יוצאים מהפינות העליונות, מעל המנהרה לרוחב, ויורדים מאחור לפינות התחתונות
+    const cordM = new TH.MeshPhysicalMaterial({ color: it.cord, roughness: .85, sheen: new TH.Color(.3, .3, .3), bumpMap: bumpTex('canvas', 3, 40, 900), bumpScale: .5 });
+    [-1, 1].forEach(s => {
+      const top = h / 2 - 13;
+      const c = new TH.CatmullRomCurve3([
+        new TH.Vector3(s * (w / 2 - 6) * .94, top, 4), new TH.Vector3(s * (w / 2 + 10), top + 12, 0), new TH.Vector3(s * (w / 2 + 34), top - 20, -14),
+        new TH.Vector3(s * (w / 2 + 44), 0, -22), new TH.Vector3(s * (w / 2 + 26), -h / 2 + 70, -18), new TH.Vector3(s * (w / 2 - 4), -h / 2 + 14, -6)]);
+      G.add(new TH.Mesh(new TH.TubeGeometry(c, 90, 2.6, 10, false), cordM));
+      // לולאת השרוך מעל המנהרה (נראית בחזית מהפינה פנימה)
+      const lp = new TH.CatmullRomCurve3([new TH.Vector3(s * (w / 2 - 6) * .94, top, 4), new TH.Vector3(s * (w / 2 - 40), top + 30, 6), new TH.Vector3(s * (w / 2 - 90), top + 46, 0), new TH.Vector3(s * (w / 2 - 120), top + 20, -6), new TH.Vector3(s * (w / 2 - 70), top - 2, -10)]);
+      G.add(new TH.Mesh(new TH.TubeGeometry(lp, 60, 2.6, 10, false), cordM));
+      // פינה תחתונה: לשונית חיזוק + עין מתכת
+      const tab = new TH.Mesh(new TH.BoxGeometry(22, 22, 3), new TH.MeshPhysicalMaterial({ color: new TH.Color(it.base).multiplyScalar(.9), roughness: .9 }));
+      tab.position.set(s * (w / 2 - 6), -h / 2 + 12, 0); tab.rotation.z = s * PI / 4; G.add(tab);
+      const eye = new TH.Mesh(new TH.TorusGeometry(4.5, 1.6, 10, 24), new TH.MeshStandardMaterial({ color: 0xC9CBCE, metalness: .9, roughness: .3 }));
+      eye.position.set(s * (w / 2 - 6), -h / 2 + 12, 2); G.add(eye);
+    });
+    return { group: G, spin: 'full' };
+  }
+
+  /* S-283: כיסוי למזוודה — "כרית" עמוקה בצורת מזוודה (פינות מעוגלות), ההדפסה על החזית והגב, ידית טרולי, ידית עליונה וגלגלים */
+  function buildSuitcase(it, art) {
+    const TH = T(), G = new TH.Group(), bw = it.bw, bh = it.bh, D = it.d, P = roundRectPts(bw, bh, 46, 10);
+    const face = side => { const pr = art(it.w, it.h, side); return faceCanvas(bw, bh, it.base, pr, bh * 1.04 * it.w / it.h, bh * 1.04, 'canvas', { weave: .25, pp: ppFor(bw, bh, 2000) }); };
+    const B = pillowPair(P, { depth: D / 2, soft: 34, wrinkle: .8, kind: 'canvas', front: face('front'), back: face(it.two ? 'back' : null), mat: { rep: 5 }, step: 3.2 });
+    G.add(B);
+    // רוכסן תחתון + פספול בשפה
+    const zipM = new TH.MeshPhysicalMaterial({ color: 0xE9E7E2, roughness: .8 });
+    G.add(tube(resample(P, 260), 2.4, zipM));
+    // ידית טרולי (מאחור, למעלה)
+    const metal = new TH.MeshStandardMaterial({ color: 0x9CA0A6, metalness: .85, roughness: .32 }), black = new TH.MeshPhysicalMaterial({ color: 0x1D1E20, roughness: .55 });
+    const rz = -D * .32, ry0 = bh / 2 - 10, rh = 170;
+    [-1, 1].forEach(s => { const r = new TH.Mesh(new TH.CylinderGeometry(7, 7, rh, 20), metal); r.position.set(s * 95, ry0 + rh / 2, rz); G.add(r);
+      const sl = new TH.Mesh(new TH.BoxGeometry(26, 8, 22), black); sl.position.set(s * 95, ry0 + 2, rz); G.add(sl); });
+    const bar = new TH.Mesh(new TH.BoxGeometry(220, 26, 34), black); bar.position.set(0, ry0 + rh + 8, rz); G.add(bar);
+    // ידית עליונה (יוצאת דרך פתח בכיסוי)
+    const hp = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * PI; hp.push(new TH.Vector3(-60 * Math.cos(a), bh / 2 - 6 + 34 * Math.sin(a), D * .08)); }
+    G.add(new TH.Mesh(new TH.TubeGeometry(new TH.CatmullRomCurve3(hp), 40, 9, 14, false), black));
+    // גלגלים כפולים בארבע הפינות
+    [-1, 1].forEach(sx => [-1, 1].forEach(sz => {
+      const hub = new TH.Mesh(new TH.BoxGeometry(34, 26, 30), black); hub.position.set(sx * (bw / 2 - 42), -bh / 2 - 4, sz * D * .3); G.add(hub);
+      [-9, 9].forEach(o => { const wh = new TH.Mesh(new TH.CylinderGeometry(20, 20, 12, 28), new TH.MeshPhysicalMaterial({ color: 0x2A2B2E, roughness: .45 }));
+        wh.rotation.z = PI / 2; wh.position.set(sx * (bw / 2 - 42) + o, -bh / 2 - 26, sz * D * .3); G.add(wh); });
+    }));
+    // רגליות בצד
+    return { group: G, spin: 'full' };
+  }
+
+  const BUILD = { drawstring: buildDrawstring, suitcase: buildSuitcase, backpack: buildBackpack, stand: buildStand, pouch: buildPouch, tote: buildTote, diecut: buildDiecut, mitt: buildMitt, mat: buildFlat, coaster: buildFlat, mug: buildMug, opener: buildOpener, shade: buildShade, glass: buildGlass, photo: buildPhoto, panel: buildPanel, vessel: buildVessel, tin: buildTin, cuff: buildCuff, brush: buildBrush, apron: buildApron, doormat: buildDoormat };
 
   function build(id, art, opt = {}) {
     const it = ITEMS[id]; if (!it) throw new Error('subl-3d: unknown ' + id);

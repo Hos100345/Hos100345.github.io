@@ -1410,5 +1410,7 @@ ITZ_I18N.add('fr', {
   "הדומינו של משפחת כהן": "Le domino de la famille Cohen",
   "פד לעכבר מרובע": "Tapis de souris carré",
   "לבן, גב גומי שחור": "Blanc, dos en caoutchouc noir",
-  "הדפסה מלאה · בכפולות של 10": "Impression complète · par multiples de 10"
+  "הדפסה מלאה · בכפולות של 10": "Impression complète · par multiples de 10",
+  /* S-283: תיק שרוכים, כיסוי מזוודה, תמונות חדשות */
+  "כיסוי למזוודה 24״": "Housse de valise 24″",
 });
