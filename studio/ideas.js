@@ -226,7 +226,8 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
     body.append(...kitRow(q),el('p',{class:'hint'},'⏳ טוען עיצובים…'));
     libLoad().then(items=>{if(my!==seq)return;body.innerHTML='';const kr=kitRow(q);body.append(...kr);
       if(!items.length){body.append(el('p',{class:'hint'},'עוד אין עיצובים בספרייה.'));return;}
-      const R=rank(items,q,pid),hits=R.filter(x=>x.hit),rest=R.filter(x=>!x.hit);
+      // S-276 (חיפוש באגים 8/12): אותו כיתוב פעמיים (גרסאות כמעט זהות בספרייה) נראה כמו כפילות — מציגים רק את הראשונה בדירוג
+      const seen=new Set(),R=rank(items,q,pid).filter(x=>{const k=niceTitle(x.it.title);if(k==='עיצוב')return true;if(seen.has(k))return false;seen.add(k);return true;}),hits=R.filter(x=>x.hit),rest=R.filter(x=>!x.hit);
       if(q.any){body.append(el('p',{class:'idsum'},hits.length?'✨ '+hits.length+' עיצובים שמתאימים במיוחד':kr.length?'עוד עיצובים':'לא מצאתי עיצוב מתויג למילה הזו — הנה כל העיצובים.'));
         if(hits.length){body.append(grid(hits),el('p',{class:'idsum'},'עוד עיצובים'));}}
       body.append(grid(q.any&&hits.length?rest:R));
@@ -331,5 +332,5 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
   document.body.append(m);drawWho();paint();
   const s=whoRow.querySelector('[aria-pressed="true"]');if(s){s.scrollIntoView({inline:'nearest',block:'nearest'});s.focus({preventScroll:true});}
 }
-window.studioIdeas={open,_t:{query,rank,niceTitle,has,WHO,ravQuery,ravLoad,addQuote}};
+window.studioIdeas={open,add:(pid,it)=>addDesign(pid,it),_t:{query,rank,niceTitle,has,WHO,ravQuery,ravLoad,addQuote}};
 })();
