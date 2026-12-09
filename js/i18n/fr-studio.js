@@ -1426,4 +1426,18 @@ ITZ_I18N.add('fr', {
   "זוהר צפוני": "Aurore boréale",
   "עוד אין עיצובים בספרייה": "Pas encore de modèles dans la bibliothèque",
   "⚠ לא הצלחתי לטעון את העיצובים — בדקו את האינטרנט": "⚠ Impossible de charger les modèles — vérifiez votre connexion",
+  /* S-285: נושאים לפי מוצר ברקעים ובקישוטים */
+  "✨ מתאים למוצר הזה": "✨ Pour ce produit",
+  "נושאים": "Thèmes",
+  "🍳 מטבח": "🍳 Cuisine",
+  "☕ קפה ושתייה": "☕ Café et boissons",
+  "🧸 ילדים": "🧸 Enfants",
+  "👨‍👩‍👧 משפחה": "👨‍👩‍👧 Famille",
+  "💕 אהבה": "💕 Amour",
+  "🏠 בית": "🏠 Maison",
+  "🕎 חגים ושבת": "🕎 Fêtes et Chabbat",
+  "🍎 מורה וגננת": "🍎 Enseignants",
+  "💻 משרד ומחשב": "💻 Bureau et ordinateur",
+  "🌿 טבע ופרחים": "🌿 Nature et fleurs",
+  "⚽ ספורט": "⚽ Sport",
 });

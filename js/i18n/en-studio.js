@@ -1444,4 +1444,18 @@ ITZ_I18N.add('en', {
   "זוהר צפוני": "Northern lights",
   "עוד אין עיצובים בספרייה": "No designs in the library yet",
   "⚠ לא הצלחתי לטעון את העיצובים — בדקו את האינטרנט": "⚠ Couldn’t load the designs — check your internet",
+  /* S-285: נושאים לפי מוצר ברקעים ובקישוטים */
+  "✨ מתאים למוצר הזה": "✨ Fits this product",
+  "נושאים": "Topics",
+  "🍳 מטבח": "🍳 Kitchen",
+  "☕ קפה ושתייה": "☕ Coffee & drinks",
+  "🧸 ילדים": "🧸 Kids",
+  "👨‍👩‍👧 משפחה": "👨‍👩‍👧 Family",
+  "💕 אהבה": "💕 Love",
+  "🏠 בית": "🏠 Home",
+  "🕎 חגים ושבת": "🕎 Holidays & Shabbat",
+  "🍎 מורה וגננת": "🍎 Teachers",
+  "💻 משרד ומחשב": "💻 Office & computer",
+  "🌿 טבע ופרחים": "🌿 Nature & flowers",
+  "⚽ ספורט": "⚽ Sport",
 });
