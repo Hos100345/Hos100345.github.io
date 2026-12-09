@@ -1431,4 +1431,17 @@ ITZ_I18N.add('en', {
   "הדפסה מלאה · בכפולות של 10": "Full print · sold in multiples of 10",
   /* S-283: תיק שרוכים, כיסוי מזוודה, תמונות חדשות */
   "כיסוי למזוודה 24״": "Suitcase cover 24″",
+  /* S-284: רעיונות מג׳מיני — רקעים + 🎲 הפתע אותי */
+  "🎲 הפתע אותי": "🎲 Surprise me",
+  "מסגרת ורדים": "Rose frame",
+  "אי הקפה": "Coffee island",
+  "עץ זית ושורשים": "Olive tree and roots",
+  "שיש ועלים": "Marble and leaves",
+  "פרחים בלילה": "Night flowers",
+  "קשת אבן בשקיעה": "Stone arch at sunset",
+  "רימונים וזית": "Pomegranates and olives",
+  "כדור פורח": "Hot air balloon",
+  "זוהר צפוני": "Northern lights",
+  "עוד אין עיצובים בספרייה": "No designs in the library yet",
+  "⚠ לא הצלחתי לטעון את העיצובים — בדקו את האינטרנט": "⚠ Couldn’t load the designs — check your internet",
 });

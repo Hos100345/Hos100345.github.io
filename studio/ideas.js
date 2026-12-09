@@ -218,7 +218,7 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
     el('span',{class:'ph'},el('img',{src:K.thumb,alt:'',loading:'lazy',decoding:'async'})),el('span',{class:'tt'},K.ic+' '+K.t)))));
   function kitRow(q){const k=kitHits(q);if(!k.length)return[];return[el('p',{class:'idsum'},q.any?(k.length>1?'✨ עיצובים מוכנים שמתאימים':'✨ עיצוב מוכן שמתאים בדיוק'):'🎁 עיצובים מוכנים לבקבוק'),kitGrid(k)];}
   let seq=0;
-  function paint(){const q=query(ST.who,ST.typed),my=++seq;body.innerHTML='';whoBox.hidden=ST.tab==='ai'||ST.tab==='rav';ravBox.innerHTML='';
+  function paint(){const q=query(ST.who,ST.typed),my=++seq;body.innerHTML='';whoBox.hidden=ST.tab==='ai'||ST.tab==='rav';ravBox.innerHTML='';surRow.hidden=ST.tab==='ai'||ST.tab==='rav';
     if(ST.tab==='rav')return paintRav();
     if(ST.typed.trim())ravHint(my);
     if(ST.tab==='cap')return paintCaps(q);
@@ -322,9 +322,24 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
         if(j.left!=null)toast(j.left>0?'🎨 אפשר לצייר עוד '+j.left+' היום':'🎨 זו התמונה האחרונה שאפשר לצייר היום');}
       catch(e){toast('⚠ '+(e.message==='timeout'?'הציור לקח יותר מדי זמן — נסו שוב':e.message));b.disabled=false;b.textContent=t;}}}},t);return b;};
     show();return box;}
+  // S-284 (רעיון של ג׳מיני, הושעיה אישר 9/12): 🎲 הפתע אותי — רעיון אחד במקרה. אם נבחר "למי המתנה" — רק מתוך מה שמתאים לו.
+  // כיתובים: הכיתוב עולה למוצר (כמו לחיצה על כיתוב). עיצובים: התצוגה הגדולה של עיצוב אחד, והלקוח מחליט אם לשים.
+  const rnd=a=>a[Math.floor(Math.random()*a.length)];
+  function surprise(){const q=query(ST.who,ST.typed);
+    if(ST.tab==='cap'){const clean=t=>t.replace(/^\*/,''),all=[],fit=[];
+      CAP.forEach(c=>c.items.forEach(x=>{x=clean(x);if(!all.includes(x))all.push(x);if(q.any&&(has(x,q.words)||q.topics.includes(c.id))&&!fit.includes(x))fit.push(x);}));
+      if(all.length)pickCaption(pid,rnd(fit.length?fit:all),L,close);return;}
+    surBtn.disabled=true;
+    libLoad().then(items=>{if(!items.length){toast('עוד אין עיצובים בספרייה');return;}
+      const R=rank(items,q,pid),hits=R.filter(x=>x.hit);let it=rnd(q.any&&hits.length?hits:R).it;
+      if(pvIt&&it.id===pvIt.id&&R.length>1)it=rnd(R.filter(x=>x.it.id!==pvIt.id)).it;preview(it);})
+    .catch(()=>toast('⚠ לא הצלחתי לטעון את העיצובים — בדקו את האינטרנט'))
+    .finally(()=>{surBtn.disabled=false;});}
+  const surBtn=el('button',{type:'button',class:'btn ghost idsurp',on:{click:surprise}},'🎲 הפתע אותי');
+  const surRow=el('div',{class:'inline'},surBtn);
   const main=el('div',{class:'idmain'},
     el('p',{class:'hint'},mode==='cap'?'לוחצים על כיתוב, ואז בוחרים פונט. אחר כך אפשר לשנות כל מילה.':'בוחרים עיצוב מוכן — והוא נכנס למוצר. אחר כך אפשר לשנות הכול.'),
-    whoBox,tabs,ravBox,body);
+    whoBox,surRow,tabs,ravBox,body);
   const m=el('div',{class:'fmodal',id:'ideaModal',style:'z-index:70',role:'dialog','aria-modal':'true','aria-label':mode==='cap'?'רעיונות לכיתוב':'עיצובים מוכנים'},el('div',{class:'fsheet idsheet'},
     el('div',{class:'fhead'},el('h2',{},mode==='cap'?'✍️ רעיונות לכיתוב':'🖼️ עיצובים מוכנים'),el('span',{style:'flex:1'}),el('button',{type:'button','aria-label':'סגירה',on:{click:close}},'✕')),
     el('div',{class:'obody'},main,pv)));
