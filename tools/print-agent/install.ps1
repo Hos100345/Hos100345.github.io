@@ -26,8 +26,13 @@ if (-not $haveSumatra) {
   catch { Write-Host 'Could not install SumatraPDF automatically - install it from sumatrapdfreader.org' -ForegroundColor Yellow }
 }
 $script = Join-Path $Base 'print-agent.ps1'
-$act = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}"' -f $script)
-$trg = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
+# conhost --headless: on Win11 Windows Terminal ignores -WindowStyle Hidden and shows a black window;
+# closing it killed the agent (0xC000013A). Headless conhost = no window at all.
+$act = New-ScheduledTaskAction -Execute 'conhost.exe' -Argument ('--headless powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}"' -f $script)
+$trgLogon = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
+# Every 5 minutes: if the agent was killed, start it again (MultipleInstances IgnoreNew skips if running).
+$trgRepeat = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
+$trg = @($trgLogon, $trgRepeat)
 $set = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) -MultipleInstances IgnoreNew
 Register-ScheduledTask -TaskName 'Itzuvishi Print Agent' -Action $act -Trigger $trg -Settings $set -Force | Out-Null
 Start-ScheduledTask -TaskName 'Itzuvishi Print Agent'
