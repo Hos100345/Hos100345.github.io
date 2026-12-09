@@ -1413,4 +1413,17 @@ ITZ_I18N.add('fr', {
   "הדפסה מלאה · בכפולות של 10": "Impression complète · par multiples de 10",
   /* S-283: תיק שרוכים, כיסוי מזוודה, תמונות חדשות */
   "כיסוי למזוודה 24״": "Housse de valise 24″",
+  /* S-284: רעיונות מג׳מיני — רקעים + 🎲 הפתע אותי */
+  "🎲 הפתע אותי": "🎲 Surprends-moi",
+  "מסגרת ורדים": "Cadre de roses",
+  "אי הקפה": "L’île du café",
+  "עץ זית ושורשים": "Olivier et racines",
+  "שיש ועלים": "Marbre et feuilles",
+  "פרחים בלילה": "Fleurs de nuit",
+  "קשת אבן בשקיעה": "Arche de pierre au coucher du soleil",
+  "רימונים וזית": "Grenades et olives",
+  "כדור פורח": "Montgolfière",
+  "זוהר צפוני": "Aurore boréale",
+  "עוד אין עיצובים בספרייה": "Pas encore de modèles dans la bibliothèque",
+  "⚠ לא הצלחתי לטעון את העיצובים — בדקו את האינטרנט": "⚠ Impossible de charger les modèles — vérifiez votre connexion",
 });
