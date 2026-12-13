@@ -30,6 +30,13 @@ returns integer language sql immutable as $$
   select case p_delivery when 'pickup' then 0 when 'registered' then 30 when 'express' then 70 end
 $$;
 
+-- S-290 (הושעיה 13/12: "שיהיו זהים למחירים של מצ'טו"): קלפים, זיכרון ורביעיות — מחיר לחפיסה לפי מספר הקלפים,
+-- בדיוק כמו printOrderPrice במאצ'טו: עד 31 קלפים 70 ₪, 32–57 קלפים 80 ₪, 58 ומעלה 110 ₪.
+create or replace function public.studio_deck_price(p_cards integer)
+returns integer language sql immutable as $$
+  select case when p_cards > 57 then 110 when p_cards > 31 then 80 else 70 end
+$$;
+
 create or replace function public.create_studio_order(p jsonb)
  returns jsonb
  language plpgsql
@@ -43,7 +50,7 @@ declare v_phone text := p->>'customer_phone'; v_count int; v_id uuid; v_code tex
   -- S-290: תשלום בלינק לקלפים
   v_pay jsonb := case when jsonb_typeof(p->'design'->'pay') = 'object' then p->'design'->'pay' end;
   v_design jsonb := case when jsonb_typeof(p->'design') = 'object' then (p->'design') - 'pay' else p->'design' end;
-  v_flow text; v_del text; v_ship int := 0; v_addr jsonb; v_pv boolean := false;
+  v_flow text; v_del text; v_ship int := 0; v_addr jsonb; v_pv boolean := false; v_n int;
 begin
   if v_phone is null or v_phone = '' then raise exception 'invalid_phone' using errcode='P0001'; end if;
   -- S-188: בתוך סל ההגבלה כבר נבדקה פעם אחת לכל הסל (create_studio_cart). יחידה = הזמנה בודדת או סל שלם
@@ -73,6 +80,11 @@ begin
       v_units := case when v_product = 'puzzle' then 1 else v_sheets end;
       v_price := coalesce(studio_price(v_product, v_units),0);
     end if;
+  end if;
+  -- S-290: מספר הקלפים מגיע מהדף (design.cards). בלי מספר (גרסה ישנה / פריט ישן בסל) — המחיר הישן לפי דפים
+  if v_product in ('cards','memory','quartets') and jsonb_typeof(p->'design'->'cards') = 'number' then
+    v_n := floor((p->'design'->>'cards')::numeric)::int;
+    if v_n between 1 and coalesce(v_sheets,0) * 60 then v_price := studio_deck_price(v_n); end if;
   end if;
   v_price := coalesce(v_price,0);
   select percent, title into v_sale, v_sale_title from studio_sales where active and now() >= starts_at and now() <= ends_at order by percent desc limit 1;

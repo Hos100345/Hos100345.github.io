@@ -8667,7 +8667,7 @@ if(sb)withTimeout(sb.from('site_products').select('key').eq('enabled',false),800
   const was=[...PROD_OFF].sort().join(',');PROD_OFF=new Set(off);if(was===off.slice().sort().join(','))return;
   try{if(prodOffGuard()){buildTabs();rebuild();}else buildTabs();}catch(e){}}).catch(()=>{});
 function physicalSheets(b){return b.pages.filter(p=>p.kind==='front').length;}
-function priceFor(id,b){if(id==='keychains')return kcPrice(kcCount(),KC.shape);if(id==='subl')return Math.max(1,Math.min(200,SB.qty|0||1))*(BLANK_PRICE['subl-'+SB.item]||0);if(id==='mug')return (MG.qty|0||1)*(BLANK_PRICE['mug-'+MG.type]||0);if(id==='tshirt'){shOrderInit();const q=SH.order.reduce((a,r)=>a+(r.qty|0),0);return q*(BLANK_PRICE[shSideUsed('front')&&shSideUsed('back')?'tshirt-both':'tshirt-front']||0);}const k=blankKey(id);if(k&&BLANK_PRICE[k]>0)return BLANK_PRICE[k];return id==='puzzle'?PRICE.puzzle:Math.max(PRICE_MIN[id]||0,PRICE[id]*physicalSheets(b));} // S-84: לא פחות ממחיר המינימום של המוצר
+function priceFor(id,b){if(LINK_PRODS.includes(id)&&b){const n=cardCount(b);if(n)return deckPrice(n);}if(id==='keychains')return kcPrice(kcCount(),KC.shape);if(id==='subl')return Math.max(1,Math.min(200,SB.qty|0||1))*(BLANK_PRICE['subl-'+SB.item]||0);if(id==='mug')return (MG.qty|0||1)*(BLANK_PRICE['mug-'+MG.type]||0);if(id==='tshirt'){shOrderInit();const q=SH.order.reduce((a,r)=>a+(r.qty|0),0);return q*(BLANK_PRICE[shSideUsed('front')&&shSideUsed('back')?'tshirt-both':'tshirt-front']||0);}const k=blankKey(id);if(k&&BLANK_PRICE[k]>0)return BLANK_PRICE[k];return id==='puzzle'?PRICE.puzzle:Math.max(PRICE_MIN[id]||0,PRICE[id]*physicalSheets(b));} // S-84: לא פחות ממחיר המינימום של המוצר
 // S-37: הדפסה בבית. חינם: קוביות, וזיכרון בלי גב. השאר 10 ₪ — נפתח כשיהיה לינק תשלום (HOME_PAY_URL), עד אז הכפתור מוסתר.
 const HOME_PRICE=10,HOME_PAY_URL='https://mrng.to/2QJStnFmbJ';   // לינק Morning קבוע (productId 61739b91…) — S-38
 // S-290: קלפים, זיכרון ורביעיות — משלמים מיד בלינק פתוח של Morning (אותו לינק של הדפסות מאצ'טו, matchito_pay_links), כמו במאצ'טו:
@@ -8675,6 +8675,8 @@ const HOME_PRICE=10,HOME_PAY_URL='https://mrng.to/2QJStnFmbJ';   // לינק Mor
 // המחיר והמשלוח נקבעים בשרת (create_studio_order + studio_ship_price); התשלום מסומן בשרת (mpo_mark_paid), וההתראה יוצאת רק אחרי התשלום.
 const LINK_PRODS=['cards','memory','quartets'],STUDIO_SHIP={pickup:0,registered:30,express:70};
 const SHIP_HE={pickup:'איסוף עצמי',registered:'דואר רשום',express:'שליח עד הדלת'};
+// הושעיה 13/12: מחירים זהים להדפסת מאצ'טו (printOrderPrice) — מחיר לחפיסה לפי מספר הקלפים. השרת מחשב אותו דבר (studio_deck_price)
+const deckPrice=n=>n>57?110:n>31?80:70,cardCount=b=>b.pages.filter(p=>p.kind==='front').reduce((a,p)=>a+(p.placed||[]).length,0);
 const linkPay=price=>LINK_PRODS.includes(cur.id)&&!isQuote()&&!cartEditing()&&price>0;
 let ORD_DEEP=null; // S-290: ?order=ST-xxxx מההתראה — פותח את ההזמנה בפאנל המנהל
 // תצוגה סופית: מדפדפים בכל דפי ההזמנה (קלפים וגב) לפני השליחה
@@ -8763,7 +8765,7 @@ const PD_ROOT={stickers:'ST',cards:'CD',memory:'MM',quartets:'QT',domino:'DM',di
 function productDesign(){const snap=snapshot(),map=PD_ROOT,st=snap[map[cur.id]];
   if(cur.id==='keychains'&&st){st.qty=kcCount();} // S-154: השרת מחשב מחיר לפי הכמות והצורה
   if(cur.id==='tshirt'&&st){shOrderInit();st.order=SH.order;st.backUsed=shSideUsed('front')&&shSideUsed('back');} // S-85: השרת מחשב מחיר = סך החולצות × (קדימה / קדימה+גב)
-  return{product:cur.id,version:VERSION,settings:snap.G,state:st};}
+  return{product:cur.id,version:VERSION,settings:snap.G,state:st,cards:LINK_PRODS.includes(cur.id)?cardCount(cur.build()):undefined};} // S-290: מספר הקלפים — השרת קובע לפיו את המחיר
 const ERR={upload_timeout:'ההעלאה איטית מדי — בדקו את החיבור לאינטרנט ונסו שוב',invalid_qty:'צריך לפחות חולצה אחת ברשימה',invalid_phone:'מספר הטלפון לא תקין',rate_limited:'נשלחו יותר מדי הזמנות מהטלפון הזה היום. אפשר לפנות בוואטסאפ.',design_too_large:'העיצוב גדול מדי לשליחה',invalid_sheets:'מספר הדפים לא נתמך (עד 40)',files_missing:'העלאת הקבצים לא הושלמה — נסו שוב',network:'בעיית תקשורת — נסו שוב',build_timeout:'הכנת הקבצים לוקחת יותר מדי זמן — נסו שוב',invalid_items:'אפשר עד 10 מוצרים בהזמנה אחת',invalid_product:'אחד המוצרים בסל עוד לא זמין להזמנה — הסירו אותו ונסו שוב',cart_unsupported:'עוד אי אפשר לשלוח כמה מוצרים בבת אחת. הסל נשמר — אפשר לשלוח כל מוצר בנפרד (✏️ עריכה ואז "שלח הזמנה"), או לכתוב לנו בוואטסאפ'};
 // S-84: קוד הנחה — "🎟️ יש לי קוד הנחה" נפתח לשדה ו"החל". השרת בודק (check_studio_coupon) ושוב בזמן ההזמנה — המחיר הסופי תמיד מהשרת
 function couponBox(price,onSet){const inp=el('input',{type:'text',dir:'ltr',autocomplete:'off',autocapitalize:'characters',placeholder:'קוד','aria-label':'קוד הנחה',style:'text-transform:uppercase'}),msg=el('p',{class:'hint','aria-live':'polite'});
