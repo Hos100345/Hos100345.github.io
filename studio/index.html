@@ -8804,7 +8804,8 @@ function openOrder(){if(pzHomeOnly())return homeOrderView();CART.view='';
   let coupon='';const cpBox=isQuote()?null:couponBox(price,(code,pct)=>{coupon=code;showPrice(Math.max(code?pct:0,SALE.pct));});
   const sbx=lp?shipBox(v=>{ship=v;updTot();}):null,pvOk=el('input',{type:'checkbox'}),okL=lp?el('label',{class:'pvok'},pvOk,el('span',{},'בדקתי את כל הקלפים ואת הגב — ככה אני רוצה את ההדפסה')):null;
   oBody().innerHTML='';oBody().append(...[orderChooser(false),lp?finalPreview(b):el('img',{class:'prev',src:onWhite(prev).toDataURL('image/jpeg',.8),alt:'תצוגת הדף הראשון'}),
-    priceBox,cpBox,sbx,totLine,el('p',{class:'hint'},lp?'אחרי השליחה משלמים בלינק תשלום מאובטח, ואנחנו מתחילים להכין.':isQuote()?'נחזור אליכם עם מחיר, משלוח או איסוף וזמן הכנה. משלמים רק אחרי שאישרתם.':'זה מחיר ההדפסה. נחזור אליכם לאישור סופי — משלוח או איסוף וזמן הכנה. משלמים רק אחרי שאישרתם.'),el('p',{class:'hint'},orderLine(b)),
+    priceBox,cpBox,sbx,totLine,lp?el('p',{class:'hint qty'},'📦 מזמינים כמות ורוצים הנחה? ',el('a',{href:`https://wa.me/${ORDER_WA}?text=${encodeURIComponent('שלום הושעיה, אני רוצה להזמין כמות של '+cur.label+' ואשמח לשמוע על הנחה.')}`,target:'_blank',rel:'noopener'},'כתבו לנו בוואטסאפ')):null, // S-290: הושעיה 13/12
+    el('p',{class:'hint'},lp?'אחרי השליחה משלמים בלינק תשלום מאובטח, ואנחנו מתחילים להכין.':isQuote()?'נחזור אליכם עם מחיר, משלוח או איסוף וזמן הכנה. משלמים רק אחרי שאישרתם.':'זה מחיר ההדפסה. נחזור אליכם לאישור סופי — משלוח או איסוף וזמן הכנה. משלמים רק אחרי שאישרתם.'),el('p',{class:'hint'},orderLine(b)),
     name,phone,note,okL,termsLine(),err,send,addB].filter(Boolean)); // S-188: בלי "null" (orderChooser/cpBox ריקים בספל, מחזיקים והצעת מחיר)
   updTot();
   send.onclick=()=>{let pay=null;if(lp){if(!pvOk.checked){err.textContent='סמנו שבדקתם את כל הקלפים ואת הגב';return;}const g=sbx.get();if(g.error){err.textContent=g.error;return;}pay=Object.assign({flow:'link',preview_ok:true},g);} // S-290
