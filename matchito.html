@@ -667,6 +667,27 @@ function dcfgSave(patch){
 </div>
 
 <!-- D-115: הזמנת הדפסה — הפרטים נשמרים בטבלה matchito_print_orders, והשרת שולח להושעיה התראה מיידית (כמו הזמנה מהסטודיו) -->
+<!-- D-117: תצוגה מקדימה סופית לפני הזמנת הדפסה — הלקוח מדפדף בכל הקלפים (וגב) ומאשר -->
+<div class="modal-bg" id="pv-modal" hidden data-esc="#pv-close" style="z-index:10002">
+  <div class="modal-card" style="max-width:480px;width:96%;padding:1rem;max-height:96vh;overflow:auto;text-align:center">
+    <h2 data-i18n="pv.title" style="font-size:1.2rem;font-weight:800;margin:0 0 .2rem">👀 תצוגה סופית לפני הדפסה</h2>
+    <p data-i18n="pv.sub" style="font-size:.88rem;color:var(--muted);margin:0 0 .6rem">ככה ייראו הקלפים בהדפסה. דפדפו בכולם ובדקו שהכול נכון.</p>
+    <div style="position:relative;display:flex;align-items:center;justify-content:center;gap:.4rem">
+      <button id="pv-prev" type="button" class="btn btn-sec" aria-label="הקלף הקודם" style="padding:.5rem .7rem;font-size:1.2rem">→</button>
+      <canvas id="pv-cv" width="600" height="600" style="width:min(70vw,340px);height:min(70vw,340px);touch-action:pan-y;border-radius:12px;background:#f8fafc"></canvas>
+      <button id="pv-next" type="button" class="btn btn-sec" aria-label="הקלף הבא" style="padding:.5rem .7rem;font-size:1.2rem">←</button>
+    </div>
+    <p id="pv-count" aria-live="polite" style="font-weight:700;margin:.5rem 0 .3rem"></p>
+    <button id="pv-flip" type="button" class="btn btn-sec" style="margin:0 auto .7rem"></button>
+    <label style="display:flex;gap:.5rem;align-items:flex-start;text-align:right;background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:.6rem .7rem;cursor:pointer;margin:0 0 .6rem">
+      <input id="pv-ok" type="checkbox" style="margin-top:.2rem;width:1.1rem;height:1.1rem">
+      <span data-i18n="pv.confirm" style="font-size:.92rem;font-weight:600">בדקתי את הקלפים — ככה אני רוצה את ההדפסה</span>
+    </label>
+    <button id="pv-go" type="button" class="btn btn-wa" disabled data-i18n="pv.go" style="width:100%;justify-content:center">✅ מאשר/ת — להמשך הזמנה</button>
+    <div><button data-i18n="pv.back" id="pv-close" type="button" style="background:none;border:none;color:var(--muted);cursor:pointer;font-family:inherit;font-size:.9rem;text-decoration:underline;padding:.4rem">חזרה לעריכה</button></div>
+  </div>
+</div>
+
 <div class="modal-bg" id="po-modal" hidden data-esc="#po-close" style="z-index:10002">
   <div class="modal-card" style="max-width:440px;width:94%;padding:1.2rem;max-height:92vh;overflow:auto">
     <h2 data-i18n="po.title" style="font-size:1.25rem;font-weight:800;margin:0 0 .3rem;text-align:center">🖨️ הזמנת הדפסה</h2>
@@ -708,6 +729,7 @@ function dcfgSave(patch){
         <a id="po-pay" class="btn" href="#" target="_blank" rel="noopener" style="width:100%;justify-content:center;background:#16a34a;color:#fff;font-weight:800"></a>
         <p id="po-paynote" style="font-size:.85rem;color:var(--muted);margin:.45rem 0 0"></p>
       </div>
+      <p id="po-file" role="status" aria-live="polite" hidden style="font-size:.86rem;margin:0 0 .7rem;font-weight:600"></p>
       <button data-i18n="po.okWa" class="btn btn-sec" id="po-wa" type="button" style="width:100%;justify-content:center">💬 לשלוח לנו גם בוואטסאפ</button>
     </div>
     <div id="po-msg" role="status" aria-live="polite" style="font-size:.88rem;min-height:1.3em;margin-top:.5rem;color:#b91c1c;font-weight:600;text-align:center"></div>
@@ -1328,6 +1350,17 @@ const I18N={
     'export.printOrderFeature3':'📍 איסוף עצמי מדפוס קשת, בית שמש — מורדי הגטאות 7, מתחם השוקניון, או משלוח עד הבית (דואר רשום או מהיר)',
     'export.printOrderBtn':'🖨️ להזמנת הדפסה',
     'export.printOrderNote':'עד 31 קלפים — 70 ₪ · 57 קלפים — 80 ₪ · 73 או 91 קלפים — 110 ₪. ממלאים פרטים ובוחרים איסוף, דואר רשום או משלוח מהיר; נחזור אליכם לאישור סופי וזמן הכנה. משלמים לנו רק אחרי האישור, תשלום אחד על הכל: ההדפסה והמשלוח.',
+    'pv.title':'👀 תצוגה סופית לפני הדפסה',
+    'pv.sub':'ככה ייראו הקלפים בהדפסה. דפדפו בכולם ובדקו שהכול נכון.',
+    'pv.prev':'הקלף הקודם','pv.next':'הקלף הבא',
+    'pv.count':'קלף {i} מתוך {n}','pv.countBack':'גב הקלף',
+    'pv.toBack':'🔄 להציג את הגב','pv.toFront':'🔄 חזרה לקלפים',
+    'pv.confirm':'בדקתי את הקלפים — ככה אני רוצה את ההדפסה',
+    'pv.go':'✅ מאשר/ת — להמשך הזמנה','pv.back':'חזרה לעריכה',
+    'pv.needGame':'קודם יוצרים את המשחק, ואז מזמינים הדפסה',
+    'po.fileUp':'⏳ שולחים אלינו את קובץ ההדפסה… נא לא לסגור את הדף',
+    'po.fileOk':'✅ קובץ ההדפסה התקבל אצלנו',
+    'po.fileFail':'הקובץ לא נשלח, אבל ההזמנה נשמרה ונחזור אליכם',
     'po.title':'🖨️ הזמנת הדפסה',
     'po.game':'המשחק: {cards} קלפים · {price} ₪ למשחק',
     'po.name':'שם מלא',
@@ -2223,6 +2256,17 @@ const I18N={
     'export.printOrderFeature3':'📍 Pickup from Keshet Print, Beit Shemesh — 7 Mordei HaGeta’ot St., Shukanyon complex, or home delivery (registered mail or express)',
     'export.printOrderBtn':'🖨️ Order printing',
     'export.printOrderNote':'Up to 31 cards — ₪70 · 57 cards — ₪80 · 73 or 91 cards — ₪110. Fill in your details and choose pickup, registered mail or express delivery; we’ll confirm the order and preparation time. You pay us only after confirmation, one payment for everything: printing and shipping.',
+    'pv.title':'👀 Final preview before printing',
+    'pv.sub':'This is how the cards will be printed. Flip through all of them and check everything.',
+    'pv.prev':'Previous card','pv.next':'Next card',
+    'pv.count':'Card {i} of {n}','pv.countBack':'Card back',
+    'pv.toBack':'🔄 Show the back','pv.toFront':'🔄 Back to the cards',
+    'pv.confirm':'I checked the cards — this is how I want them printed',
+    'pv.go':'✅ Confirm — continue to order','pv.back':'Back to editing',
+    'pv.needGame':'Create the game first, then order printing',
+    'po.fileUp':'⏳ Sending us the print file… please keep this page open',
+    'po.fileOk':'✅ We received the print file',
+    'po.fileFail':'The file was not sent, but your order is saved and we will get back to you',
     'po.title':'🖨️ Order printing',
     'po.game':'Your game: {cards} cards · ₪{price} per game',
     'po.name':'Full name',
@@ -10159,6 +10203,17 @@ document.addEventListener('click',e=>{   // D-92: 'לפנייה' פותח ווא
 document.getElementById('gift-close').addEventListener('click',()=>{document.getElementById('gift-modal').hidden=true;});
 document.getElementById('gift-buy').addEventListener('click',()=>{document.getElementById('gift-modal').hidden=true;window.showUpgradeModal&&window.showUpgradeModal();});
 
+// D-117: הוצא מ-doExport כדי שגם קובץ ההדפסה שנשלח אלינו בהזמנה (PO) ייצא עם הפונט הנכון.
+async function ensureExportFonts(){
+  if(S.back.text.font&&(S.back.text.main||S.back.text.sub)){
+    const hit=backFontLookup(S.back.text.font);
+    if(hit){
+      try{await withTimeout(hit.lib.load(S.back.text.font),10000,'טעינת הפונט נתקעה');}
+      catch(e){console.warn('export font load:',e);}
+    }
+  }
+  if(numOn()&&S.back.num.font){const hn=backFontLookup(S.back.num.font);if(hn){try{await withTimeout(hn.lib.load(S.back.num.font),10000,'טעינת הפונט נתקעה');}catch(e){console.warn('export num font load:',e);}}}   // D-99
+}
 async function doExport(type,opts){
   if(!isWithinTier(S.order)){
     window.showUpgradeModal&&window.showUpgradeModal();
@@ -10183,14 +10238,7 @@ async function doExport(type,opts){
   // אז בלי זה גב עם פונט Google שעוד לא נטען היה נופל בשקט לפונט המערכת
   // בייצוא בזמן שהתצוגה החיה כבר מציגה את הפונט הנכון. fail-open — כשל
   // רשת לא חוסם ייצוא, הטקסט פשוט יוצא בפונט הגיבוי כמו קודם.
-  if(S.back.text.font&&(S.back.text.main||S.back.text.sub)){
-    const hit=backFontLookup(S.back.text.font);
-    if(hit){
-      try{await withTimeout(hit.lib.load(S.back.text.font),10000,'טעינת הפונט נתקעה');}
-      catch(e){console.warn('export font load:',e);}
-    }
-  }
-  if(numOn()&&S.back.num.font){const hn=backFontLookup(S.back.num.font);if(hn){try{await withTimeout(hn.lib.load(S.back.num.font),10000,'טעינת הפונט נתקעה');}catch(e){console.warn('export num font load:',e);}}}   // D-99
+  await ensureExportFonts();
   resetExport();
   document.getElementById('exp-prog').classList.add('on');
   const setp=(p,t)=>{document.getElementById('exp-bar').style.width=p+'%';document.getElementById('exp-lbl').textContent=t;};
@@ -10562,6 +10610,7 @@ async function expPrintPDF(setp,opts){
   const shapeLabel=S.shape==='circle'?'circle':(isSpecialShape()?S.shape:'square');
   const fn=`matchito-print-${S.deck.length}cards-${trimMm}mm-${shapeLabel}-bleed${bleedMm}${each?'-duplex':''}.pdf`;
   const blob=pdf.output('blob');
+  if(opts.returnBlob){setp(100,'');return{blob,fn};}   // D-117: קובץ להזמנת הדפסה — נשלח אלינו, בלי כפתור הורדה, בלי logGame/track
   if(_exportUrl)URL.revokeObjectURL(_exportUrl);
   _exportUrl=URL.createObjectURL(blob);
   const lnk=document.getElementById('dl-link');
@@ -13697,7 +13746,7 @@ const PO=(function(){
     opener=e&&e.currentTarget||null;
     const g=poGameInfo();
     $('po-game').textContent=g.n?t('po.game',{cards:g.n,price:g.price}):'';
-    shipLabels();form.hidden=false;done.hidden=true;$('po-paybox').hidden=true;$('po-ok').textContent=t('po.ok');say('');addr.hidden=del()==='pickup';
+    shipLabels();form.hidden=false;done.hidden=true;$('po-paybox').hidden=true;$('po-file').hidden=true;$('po-ok').textContent=t('po.ok');say('');addr.hidden=del()==='pickup';
     m.hidden=false;setTimeout(()=>{try{$('po-name').focus();}catch(_){}} ,30);
   }
   function close(){m.hidden=true;if(opener&&opener.focus&&document.contains(opener))try{opener.focus();}catch(_){}}
@@ -13720,7 +13769,8 @@ const PO=(function(){
     }
     const g=poGameInfo(),sub=currentSub();
     lastText=poWaText(g,o);
-    const row=Object.assign({},o,{cards:g.n||null,symbols:g.spc||null,size_mm:Math.round(g.size)||null,
+    const id=poNewId();   // D-117: המזהה נוצר בדפדפן — כך הקובץ נשמר בשם ההזמנה בלי לקרוא את הטבלה (anon בלי select)
+    const row=Object.assign({},o,{id,preview_ok:!!PV.confirmed,cards:g.n||null,symbols:g.spc||null,size_mm:Math.round(g.size)||null,
       shape:g.shape,price_per_game:g.price,account_code:sub.code||null,account_label:sub.label||null});
     busy=true;send.disabled=true;send.setAttribute('aria-busy','true');send.textContent=t('po.sending');say('');
     let saved=false,tooMany=false;
@@ -13733,7 +13783,7 @@ const PO=(function(){
     busy=false;send.disabled=false;send.removeAttribute('aria-busy');send.textContent=t('po.send');
     logGame({total:S.order?S.order.total:'',cards:S.deck.length||'',sizeMm:S.cardSizeMm,filename:'🚚 בקשת הדפסה ומשלוח',type:'print-order'});
     window.track&&window.track('print-order',{cards:g.n||'',symbols:g.spc||'',detail:`קוטר ${g.size}מ"מ · ${g.shape} · ${o.delivery}${saved?'':' · לא נשמר'}`});
-    if(saved){form.hidden=true;done.hidden=false;poShowPay(g,o);return;}
+    if(saved){form.hidden=true;done.hidden=false;poShowPay(g,o);poUploadFile(id);return;}
     if(tooMany){say(t('po.tooMany'));return;}
     poOpenWa(lastText);say(t('po.fallback'));
   });
@@ -13755,9 +13805,85 @@ const PO=(function(){
       a.onclick=()=>{window.track&&window.track('print-pay-click',{detail:`${amount} ₪ · ${o.delivery}`});};
     }catch(e){console.warn('pay link lookup failed:',e);}
   }
+  function poNewId(){
+    if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+    const b=crypto.getRandomValues(new Uint8Array(16));b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;
+    const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+    return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
+  }
+  // D-117: אחרי שההזמנה נשמרה — מייצרים את קובץ ההדפסה (כמו "PDF לבית דפוס", גב אחד בסוף) ושולחים לאחסון פרטי.
+  // רק הושעיה מוריד אותו מהפאנל. כשל = ההזמנה עדיין שמורה (כמו קודם, יוצרים קשר עם הלקוח).
+  async function poUploadFile(id){
+    const st=$('po-file');const show=(txt,c)=>{st.textContent=txt;st.style.color=c||'';st.hidden=false;};
+    show(t('po.fileUp'),'#b45309');
+    let ok=false;
+    try{
+      await ensureExportFonts();
+      const r=await expPrintPDF((p)=>{show(t('po.fileUp')+(p>3&&p<100?` ${p}%`:''),'#b45309');},{admin:true,backMode:'end',returnBlob:true});
+      if(!r||!r.blob)throw new Error('no-pdf');
+      const {error}=await withTimeout(SB.storage.from('matchito-print').upload(`${id}.pdf`,r.blob,{contentType:'application/pdf',upsert:false}),180000,'timeout');
+      if(error)throw error;
+      ok=true;
+    }catch(e){console.warn('print file upload failed:',e);}
+    show(ok?t('po.fileOk'):t('po.fileFail'),ok?'#15803d':'#b91c1c');
+    window.track&&window.track('print-file',{detail:ok?'uploaded':'failed'});
+  }
   return{open};
 })();
-function orderPrint(e){PO.open(e);}
+// D-117: תצוגה סופית לפני הזמנת הדפסה — הלקוח מדפדף בכל הקלפים (ובגב), מסמן "בדקתי" ורק אז ממשיך לטופס ההזמנה.
+const PV=(function(){
+  const $=id=>document.getElementById(id);
+  const m=$('pv-modal');if(!m)return{open(e){PO.open(e);},confirmed:false};
+  const cv=$('pv-cv'),ok=$('pv-ok'),go=$('pv-go'),flip=$('pv-flip'),cnt=$('pv-count');
+  const api={open,confirmed:false};
+  let i=0,back=false,opener=null,numB=null;
+  function hasBack(){return!!(S.back&&S.back.enabled);}
+  function draw(){
+    const n=S.deck.length;
+    try{
+      if(back){
+        if(numOn()){if(!numB)numB=makeNumberedBackDrawer();numB(cv,i);}
+        else drawCardBack(cv);
+      }else drawCard(cv,S.layouts[i],S.imgEls,S.shape);
+    }catch(e){console.warn('preview draw:',e);}
+    cnt.textContent=(back&&!numOn())?t('pv.countBack'):t('pv.count',{i:i+1,n});
+    flip.hidden=!hasBack();flip.textContent=back?t('pv.toFront'):t('pv.toBack');
+    $('pv-prev').disabled=(back&&!numOn())||n<2;$('pv-next').disabled=(back&&!numOn())||n<2;
+  }
+  function step(d){const n=S.deck.length;if(n<2||(back&&!numOn()))return;i=(i+d+n)%n;draw();}
+  function open(e){
+    opener=e&&e.currentTarget||null;
+    if(!S.deck||!S.deck.length||!S.layouts||!S.layouts[0]){toast(t('pv.needGame'),'err');return;}
+    i=0;back=false;ok.checked=false;go.disabled=true;api.confirmed=false;
+    const px=Math.min(900,Math.round(340*Math.min(2.5,window.devicePixelRatio||1)));cv.width=cv.height=px;
+    $('pv-prev').setAttribute('aria-label',t('pv.prev'));$('pv-next').setAttribute('aria-label',t('pv.next'));
+    m.hidden=false;draw();setTimeout(()=>{try{$('pv-next').focus();}catch(_){}} ,30);
+  }
+  function close(refocus){m.hidden=true;if(numB){try{numB.free();}catch(_){}numB=null;}
+    if(refocus!==false&&opener&&opener.focus&&document.contains(opener))try{opener.focus();}catch(_){}}
+  // RTL: החץ הימני (→) הוא "הקודם"
+  $('pv-prev').addEventListener('click',()=>step(-1));
+  $('pv-next').addEventListener('click',()=>step(1));
+  flip.addEventListener('click',()=>{back=!back;draw();});
+  ok.addEventListener('change',()=>{go.disabled=!ok.checked;});
+  go.addEventListener('click',()=>{if(!ok.checked)return;api.confirmed=true;
+    window.track&&window.track('print-preview-ok',{cards:S.deck.length});
+    const op=opener;close(false);PO.open(op?{currentTarget:op}:null);});
+  $('pv-close').addEventListener('click',()=>close());
+  m.addEventListener('click',e=>{if(e.target===m)close();});
+  m.addEventListener('keydown',e=>{
+    if(e.target&&e.target.tagName==='INPUT')return;
+    const rtl=document.documentElement.dir!=='ltr';
+    if(e.key==='ArrowLeft'){e.preventDefault();step(rtl?1:-1);}
+    else if(e.key==='ArrowRight'){e.preventDefault();step(rtl?-1:1);}
+  });
+  let sx=null;
+  cv.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+  cv.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;
+    if(Math.abs(dx)<40)return;const rtl=document.documentElement.dir!=='ltr';step((dx<0)===rtl?1:-1);});
+  return api;
+})();
+function orderPrint(e){PV.open(e);}
 document.getElementById('btn-print-order').addEventListener('click',orderPrint);
 document.getElementById('btn-print-order-2').addEventListener('click',orderPrint);
 if(!PRINT_ORDER_ENABLED){
