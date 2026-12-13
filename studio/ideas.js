@@ -29,6 +29,8 @@ const WHO=[
 // מילים שלא אומרות למי המתנה — לא מחפשים לפיהן ("לבוס שלי" → בוס)
 const STOP=new Set(['שלי','שלנו','שלו','שלה','שלך','שלהם','הכי','עם','את','של','על','אל','זה','זו','מתנה','מתנות','בשביל','עבור','יקר','יקרה','יקרים','שלום','יום','לי','גם','או','רוצה','רוצים','מחפש','מחפשת','משהו']);
 const PRE='הולבכמש'; // "לסבתא" → "סבתא", "ולבוס" → "בוס"
+// S-287: חנות המקדש (?set=mikdash) — רק רעיונות של המקדש. אין מתאים → מצב ריק (העלאת תמונה / עיצוב ריק), לא רעיונות מהחנות הרגילה. ובכיוון ההפוך: הכיתובים של המקדש לא בחנות הרגילה
+const MK=document.documentElement.classList.contains('theme-mikdash'),MKW=['מקדש','ירושלים','ציון','כהן','כהנים','לויים','מנורה','היכל','כותל','הר הבית','קורבן','ושכנתי','בית תפילה','הר קודשי'];
 const norm=s=>String(s||'').replace(/[\u0591-\u05C7]/g,'').replace(/[״"׳']/g,'').toLowerCase().trim();
 const strip=s=>{s=norm(s);const out=[s];for(let i=1;i<=2&&s.length-i>=2&&PRE.includes(s[i-1]);i++)out.push(s.slice(i));return out;};
 // מה הלקוח בחר/כתב → {words, topics}
@@ -41,6 +43,8 @@ function query(who,typed){const words=new Set(),topics=new Set();
   return {words:[...words],topics:[...topics],any:words.size>0};}
 const toks=text=>{const out=new Set();norm(text).split(/[^\u05D0-\u05EAa-z0-9]+/).forEach(x=>{if(x)strip(x).forEach(v=>out.add(v));});return out;};
 const has=(text,words)=>{const n=norm(text),T=toks(text);return words.some(w=>w.length<=3||/\s/.test(w)?(T.has(w)||(/\s/.test(w)&&n.includes(w))):n.includes(w));};
+const mkFit=t=>has(t,MKW.map(norm)),mkItem=it=>mkFit([it.title,[].concat(it.tags||[]).join(' '),[].concat(it.who||[]).join(' '),it.category||''].join(' '));
+const libFor=()=>libLoad().then(items=>MK?items.filter(mkItem):items);
 
 // ── הספרייה: כל העיצובים המאושרים, פעם אחת לביקור (קישורים חתומים לשעה → מרעננים אחרי 50 דק׳) ──
 let LIBP=null,LIBT=0;
@@ -174,7 +178,7 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
   // S-265 (בקשת הושעיה 7/12): שני כפתורים נפרדים — 'des' = 🖼️ עיצובים מוכנים (+ 📜 רבנים) · 'cap' = ✍️ רעיונות לכיתוב (+ 💬 ספרו לנו)
   const mode=opt.mode||(opt.tab==='cap'||opt.tab==='ai'?'cap':'des');
   if(opt.tab)ST.tab=opt.tab;else if(ST.tab==='rav'&&!ravFit(pid))ST.tab='des';
-  if(mode==='des'&&ST.tab!=='des'&&ST.tab!=='rav')ST.tab='des';if(mode==='cap'&&ST.tab!=='cap'&&ST.tab!=='ai')ST.tab='cap';const L=opt.layer||null,ret=document.activeElement,CAP=window.STUDIO_CAPTIONS||[];
+  if(mode==='des'&&ST.tab!=='des'&&ST.tab!=='rav')ST.tab='des';if(mode==='cap'&&ST.tab!=='cap'&&ST.tab!=='ai')ST.tab='cap';const L=opt.layer||null,ret=document.activeElement,CAP0=window.STUDIO_CAPTIONS||[],CAP=MK?CAP0.map(c=>c.id==='mikdash'?c:{...c,items:c.items.filter(x=>mkFit(x))}).filter(c=>c.items.length).sort((a,b)=>(b.id==='mikdash')-(a.id==='mikdash')):CAP0.filter(c=>c.id!=='mikdash');
   const font=fam(L?L.font:'Secular One');loadFont(font);
   const close=()=>{m.remove();document.removeEventListener('keydown',esc,true);if(ret&&ret.isConnected)ret.focus({preventScroll:true});};
   const esc=e=>{if(e.key==='Escape'&&!document.querySelector('.st-bar')){e.stopPropagation();if(!pv.hidden)back();else close();}};
@@ -189,9 +193,13 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
   // לשוניות
   const ravBox=el('div',{class:'idravbox'}),tabs=el('div',{class:'seg idtabs',role:'tablist'}),body=el('div',{class:'idbody','aria-live':'polite'});
   const tabBtn=(id,t)=>el('button',{type:'button',role:'tab','aria-selected':String(ST.tab===id),'aria-pressed':String(ST.tab===id),on:{click:()=>{ST.tab=id;tabs.querySelectorAll('button').forEach(b=>{const on=b.dataset.t===id;b.setAttribute('aria-selected',String(on));b.setAttribute('aria-pressed',String(on));});paint();}},'data-t':id},t);
-  if(mode==='cap')tabs.append(tabBtn('cap','✍️ כיתובים'),aiOk()?tabBtn('ai','💬 ספרו לנו'):null);
-  else{const rb=tabBtn('rav','📜 רבנים');if(!ravFit(pid)&&ST.tab!=='rav'){rb.hidden=true;tabs.hidden=true;}tabs.append(tabBtn('des','🖼️ עיצובים'),rb);} // בלי רבנים — לשונית אחת, אז בלי שורת לשוניות
-  if(ST.tab==='ai'&&!aiOk())ST.tab='cap';
+  if(mode==='cap')tabs.append(...[tabBtn('cap','✍️ כיתובים'),aiOk()&&!MK?tabBtn('ai','💬 ספרו לנו'):null].filter(Boolean)); // S-287: append(null) הציג "null"
+  else{const rb=tabBtn('rav','📜 רבנים');if(MK&&ST.tab==='rav')ST.tab='des';if((MK||!ravFit(pid))&&ST.tab!=='rav'){rb.hidden=true;tabs.hidden=true;}tabs.append(tabBtn('des','🖼️ עיצובים'),rb);} // בלי רבנים — לשונית אחת, אז בלי שורת לשוניות
+  if(ST.tab==='ai'&&(!aiOk()||MK))ST.tab='cap';
+  // S-287: חנות המקדש בלי רעיון מתאים — שני כפתורים במקום רעיונות מהחנות הרגילה
+  const mkEmpty=what=>[el('p',{class:'idsum'},'עוד אין לנו '+what+' לחנות המקדש למוצר הזה.'),el('div',{class:'inline'},
+    el('button',{type:'button',class:'btn gold',on:{click:()=>{close();const i=[...document.querySelectorAll('input[type=file]')].find(x=>/image/.test(x.accept||'')&&x.isConnected);if(i)i.click();}}},'📷 העלאת תמונה'),
+    el('button',{type:'button',class:'btn ghost',on:{click:close}},'✏️ להתחיל מעיצוב ריק'))];
   // תצוגה גדולה של עיצוב
   const pv=el('div',{class:'idprev',hidden:''});let pvIt=null;
   let pvY=0;const back=()=>{pv.hidden=true;main.hidden=false;pv.parentElement.scrollTop=pvY;const b=pvIt&&body.querySelector(`[data-id="${pvIt.id}"]`);if(b)b.focus({preventScroll:true});};
@@ -206,7 +214,7 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
     el('span',{class:'ph'},(()=>{const i=el('img',{src:it.thumb||it.url,alt:'',loading:'lazy',decoding:'async'});i.onerror=()=>{if(it.url&&i.src!==it.url)i.src=it.url;};return i;})()),
     el('span',{class:'tt'},niceTitle(it.title))))));
   // S-243: ערכה מוכנה (בקבוק חלל) — אריח ראשון בבקבוקים, ועולה בחיפוש "חלל"/"כוכבים"/"טיל". הקוד של הערכה ב-index.html (studioKits)
-  const KITS=pid!=='kc'&&!isMug(pid)&&!isShirt(pid)&&window.studioKits?window.studioKits.forItem():[];
+  const KITS=!MK&&pid!=='kc'&&!isMug(pid)&&!isShirt(pid)&&window.studioKits?window.studioKits.forItem():[];
   const kitHits=q=>KITS.filter(K=>q.any?has(K.tags.join(' ')+' '+K.t,q.words):true);
   function kitPreview(K){pvIt={id:'kit-'+K.id};pv.innerHTML='';
     const go=el('button',{type:'button',class:'btn gold shbig',on:{click:()=>{if(window.studioKits.apply(K.id))close();}}},'✅ לשים על הבקבוק');
@@ -218,14 +226,14 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
     el('span',{class:'ph'},el('img',{src:K.thumb,alt:'',loading:'lazy',decoding:'async'})),el('span',{class:'tt'},K.ic+' '+K.t)))));
   function kitRow(q){const k=kitHits(q);if(!k.length)return[];return[el('p',{class:'idsum'},q.any?(k.length>1?'✨ עיצובים מוכנים שמתאימים':'✨ עיצוב מוכן שמתאים בדיוק'):'🎁 עיצובים מוכנים לבקבוק'),kitGrid(k)];}
   let seq=0;
-  function paint(){const q=query(ST.who,ST.typed),my=++seq;body.innerHTML='';whoBox.hidden=ST.tab==='ai'||ST.tab==='rav';ravBox.innerHTML='';surRow.hidden=ST.tab==='ai'||ST.tab==='rav';
+  function paint(){const q=query(ST.who,ST.typed),my=++seq;body.innerHTML='';whoBox.hidden=MK||ST.tab==='ai'||ST.tab==='rav';ravBox.innerHTML='';surRow.hidden=ST.tab==='ai'||ST.tab==='rav';
     if(ST.tab==='rav')return paintRav();
-    if(ST.typed.trim())ravHint(my);
+    if(ST.typed.trim()&&!MK)ravHint(my);
     if(ST.tab==='cap')return paintCaps(q);
     if(ST.tab==='ai')return paintAI();
     body.append(...kitRow(q),el('p',{class:'hint'},'⏳ טוען עיצובים…'));
-    libLoad().then(items=>{if(my!==seq)return;body.innerHTML='';const kr=kitRow(q);body.append(...kr);
-      if(!items.length){body.append(el('p',{class:'hint'},'עוד אין עיצובים בספרייה.'));return;}
+    libFor().then(items=>{if(my!==seq)return;body.innerHTML='';const kr=kitRow(q);body.append(...kr);
+      if(!items.length){body.append(...(MK?mkEmpty('עיצובים מוכנים'):[el('p',{class:'hint'},'עוד אין עיצובים בספרייה.')]));return;}
       // S-276 (חיפוש באגים 8/12): אותו כיתוב פעמיים (גרסאות כמעט זהות בספרייה) נראה כמו כפילות — מציגים רק את הראשונה בדירוג
       const seen=new Set(),R=rank(items,q,pid).filter(x=>{const k=niceTitle(x.it.title);if(k==='עיצוב')return true;if(seen.has(k))return false;seen.add(k);return true;}),hits=R.filter(x=>x.hit),rest=R.filter(x=>!x.hit);
       if(q.any){body.append(el('p',{class:'idsum'},hits.length?'✨ '+hits.length+' עיצובים שמתאימים במיוחד':kr.length?'עוד עיצובים':'לא מצאתי עיצוב מתויג למילה הזו — הנה כל העיצובים.'));
@@ -274,7 +282,7 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
       draw();})
     .catch(()=>{if(my!==seq)return;body.innerHTML='';body.append(el('p',{class:'hint'},'⚠ לא הצלחתי לטעון — בדקו את האינטרנט.'),el('button',{type:'button',class:'btn ghost',on:{click:paint}},'🔄 נסו שוב'));});}
   function paintCaps(q){const clean=t=>t.replace(/^\*/,''),item=t=>el('button',{type:'button',style:`font-family:"${font}",sans-serif`,on:{click:()=>pickCaption(pid,t,L,close)}},t);
-    if(!CAP.length){body.append(el('p',{class:'hint'},'⏳ טוען כיתובים…'));return;}
+    if(!CAP.length){body.append(...(MK&&CAP0.length?mkEmpty('כיתובים'):[el('p',{class:'hint'},'⏳ טוען כיתובים…')]));return;}
     if(q.any){const hit=[],near=[];
       CAP.forEach(c=>c.items.forEach(x=>{x=clean(x);if(hit.includes(x))return;if(has(x,q.words))hit.push(x);}));
       CAP.filter(c=>q.topics.includes(c.id)).forEach(c=>c.items.forEach(x=>{x=clean(x);if(!hit.includes(x)&&!near.includes(x))near.push(x);}));
@@ -282,9 +290,12 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
       else{if(hit.length)body.append(el('p',{class:'idsum'},'✨ כיתובים בדיוק בשבילכם'),el('div',{class:'caplist'},...hit.map(item)));
         if(near.length)body.append(el('p',{class:'idsum'},hit.length?'עוד כיתובים שמתאימים':'כיתובים שמתאימים'),el('div',{class:'caplist'},...near.map(item)));
         return;}}
+    // S-285: נושאים שמתאימים למוצר (קרש חיתוך → מטבח) — ראשונים בשורה, והראשון נפתח מיד כשנכנסים למוצר
+    const CT=window.STUDIO_CAPTION_THEMES||{},ptop=[];(window.studioThemes?window.studioThemes(pid):[]).forEach(t=>(CT[t]||[]).forEach(x=>{if(!ptop.includes(x)&&CAP.some(c=>c.id===x))ptop.push(x);}));
+    const tk=pid+'|'+(typeof SB!=='undefined'&&pid!=='mug'&&pid!=='kc'?SB.item:'');if(ST.topicK!==tk){ST.topicK=tk;if(ptop.length)ST.topic=ptop[0];}
     if(!CAP.some(c=>c.id===ST.topic))ST.topic=CAP[0].id;
     const tops=el('div',{class:'captops',role:'group','aria-label':'נושאים'}),list=el('div',{class:'caplist'});
-    CAP.forEach(c=>tops.append(el('button',{type:'button','aria-pressed':String(c.id===ST.topic),on:{click:()=>{ST.topic=c.id;paint();}}},c.t)));
+    CAP.slice().sort((a,b)=>{const i=ptop.indexOf(a.id),j=ptop.indexOf(b.id);return(i<0?99:i)-(j<0?99:j);}).forEach(c=>tops.append(el('button',{type:'button','aria-pressed':String(c.id===ST.topic),on:{click:()=>{ST.topic=c.id;paint();}}},c.t)));
     const c=CAP.find(c=>c.id===ST.topic);if(c)list.append(...c.items.map(clean).map(item));
     body.append(tops,list);}
   // 💬 ספרו לנו — שיחה קצרה עם היועץ: עיצובים מהספרייה + כיתובים חדשים + תמונות חדשות
@@ -327,10 +338,11 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
   const rnd=a=>a[Math.floor(Math.random()*a.length)];
   function surprise(){const q=query(ST.who,ST.typed);
     if(ST.tab==='cap'){const clean=t=>t.replace(/^\*/,''),all=[],fit=[];
-      CAP.forEach(c=>c.items.forEach(x=>{x=clean(x);if(!all.includes(x))all.push(x);if(q.any&&(has(x,q.words)||q.topics.includes(c.id))&&!fit.includes(x))fit.push(x);}));
+      const CT=window.STUDIO_CAPTION_THEMES||{},pt=[].concat(...(window.studioThemes?window.studioThemes(pid):[]).map(t=>CT[t]||[]));
+      CAP.forEach(c=>c.items.forEach(x=>{x=clean(x);if(!all.includes(x))all.push(x);if((q.any?(has(x,q.words)||q.topics.includes(c.id)):pt.includes(c.id))&&!fit.includes(x))fit.push(x);}));
       if(all.length)pickCaption(pid,rnd(fit.length?fit:all),L,close);return;}
     surBtn.disabled=true;
-    libLoad().then(items=>{if(!items.length){toast('עוד אין עיצובים בספרייה');return;}
+    libFor().then(items=>{if(!items.length){toast(MK?'עוד אין עיצובים מוכנים לחנות המקדש':'עוד אין עיצובים בספרייה');return;}
       const R=rank(items,q,pid),hits=R.filter(x=>x.hit);let it=rnd(q.any&&hits.length?hits:R).it;
       if(pvIt&&it.id===pvIt.id&&R.length>1)it=rnd(R.filter(x=>x.it.id!==pvIt.id)).it;preview(it);})
     .catch(()=>toast('⚠ לא הצלחתי לטעון את העיצובים — בדקו את האינטרנט'))
