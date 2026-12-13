@@ -1359,8 +1359,10 @@ const I18N={
     'po.ok':'✅ ההזמנה התקבלה! נחזור אליכם בוואטסאפ לאישור ולתשלום.',
     'po.okWa':'💬 לשלוח לנו גם בוואטסאפ',
     'po.okPay':'✅ ההזמנה נשמרה! נשאר רק לשלם, ואנחנו מתחילים להכין.',
-    'po.payBtn':'💳 לתשלום {amount} ₪',
-    'po.payNote':'התשלום כולל את ההדפסה והמשלוח. בדף התשלום כתבו את אותו מספר טלפון ({phone}), כדי שנזהה את ההזמנה שלכם.',
+    'po.payBtn':'💳 לתשלום — להקליד {amount} ₪',
+    'po.payNote':'בדף התשלום מקלידים בדיוק {amount} ₪ ({detail}), וכותבים את אותו מספר טלפון ({phone}), כדי שנזהה את ההזמנה שלכם.',
+    'po.payPrint':'הדפסה {price} ₪','po.payPrintN':'הדפסה {n} × {price} ₪',
+    'po.payReg':'דואר רשום {p} ₪','po.payExp':'משלוח מהיר {p} ₪',
     'po.fallback':'לא הצלחנו לשמור את ההזמנה באתר — נפתחה הודעת וואטסאפ עם כל הפרטים, רק לשלוח.',
     'export.printPreviewTitle':'👁 תצוגה מקדימה לפני הדפסה',
     'export.printPreviewPrevBtn':'‹ הקודם',
@@ -2252,8 +2254,10 @@ const I18N={
     'po.ok':'✅ Order received! We’ll get back to you on WhatsApp to confirm and arrange payment.',
     'po.okWa':'💬 Also send us a WhatsApp',
     'po.okPay':'✅ Order saved! Just pay and we’ll start preparing it.',
-    'po.payBtn':'💳 Pay ₪{amount}',
-    'po.payNote':'The payment covers printing and shipping. On the payment page, enter the same phone number ({phone}) so we can match your order.',
+    'po.payBtn':'💳 Pay — enter ₪{amount}',
+    'po.payNote':'On the payment page, type exactly ₪{amount} ({detail}) and the same phone number ({phone}) so we can match your order.',
+    'po.payPrint':'printing ₪{price}','po.payPrintN':'printing {n} × ₪{price}',
+    'po.payReg':'registered mail ₪{p}','po.payExp':'express delivery ₪{p}',
     'po.fallback':'We couldn’t save the order on the site — a WhatsApp message with all the details has opened, just send it.',
     'export.printPreviewTitle':'👁 Preview before printing',
     'export.printPreviewPrevBtn':'‹ Previous',
@@ -13733,18 +13737,22 @@ const PO=(function(){
     if(tooMany){say(t('po.tooMany'));return;}
     poOpenWa(lastText);say(t('po.fallback'));
   });
-  // D-116: תשלום מיד בהזמנה — לינק Morning קבוע לפי מחיר+משלוח, לעותק אחד. אין לינק בטבלה = כמו קודם.
+  // D-116: תשלום מיד בהזמנה — לינק Morning אחד בסכום פתוח (הושעיה 13/12). האתר מראה כמה להקליד.
+  // אין לינק פעיל בטבלה matchito_pay_links = כמו קודם (בלי כפתור תשלום).
   async function poShowPay(g,o){
-    if(o.copies!==1||!window.SB||!g.price)return;
+    if(!window.SB||!(g.price>0)||!(o.copies>=1))return;
+    const ship=o.shipping_ils||0,amount=g.price*o.copies+ship;
     try{
-      const {data,error}=await withTimeout(SB.from('matchito_pay_links').select('url,amount')
-        .eq('print_price',g.price).eq('delivery',o.delivery).eq('is_active',true).maybeSingle(),8000,'timeout');
+      const {data,error}=await withTimeout(SB.from('matchito_pay_links').select('url')
+        .eq('is_active',true).order('created_at',{ascending:false}).limit(1).maybeSingle(),8000,'timeout');
       if(error||!data||!/^https:\/\/(mrng\.to|pages\.greeninvoice\.co\.il)\//.test(data.url||''))return;
-      if(Number(data.amount)!==g.price+(o.shipping_ils||0))return;
-      const a=$('po-pay');a.href=data.url;a.textContent=t('po.payBtn',{amount:data.amount});
-      $('po-paynote').textContent=t('po.payNote',{phone:o.phone});
+      const parts=[o.copies>1?t('po.payPrintN',{n:o.copies,price:g.price}):t('po.payPrint',{price:g.price})];
+      if(o.delivery==='registered')parts.push(t('po.payReg',{p:ship}));
+      if(o.delivery==='express')parts.push(t('po.payExp',{p:ship}));
+      const a=$('po-pay');a.href=data.url;a.textContent=t('po.payBtn',{amount});
+      $('po-paynote').textContent=t('po.payNote',{amount,detail:parts.join(' + '),phone:o.phone});
       $('po-ok').textContent=t('po.okPay');$('po-paybox').hidden=false;
-      a.onclick=()=>{window.track&&window.track('print-pay-click',{detail:`${data.amount} ₪ · ${o.delivery}`});};
+      a.onclick=()=>{window.track&&window.track('print-pay-click',{detail:`${amount} ₪ · ${o.delivery}`});};
     }catch(e){console.warn('pay link lookup failed:',e);}
   }
   return{open};
