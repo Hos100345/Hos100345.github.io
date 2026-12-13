@@ -1458,4 +1458,16 @@ ITZ_I18N.add('en', {
   "💻 משרד ומחשב": "💻 Office & computer",
   "🌿 טבע ופרחים": "🌿 Nature & flowers",
   "⚽ ספורט": "⚽ Sport",
+  /* S-287: חיתוך גלוי, הסרת לבן, מחזיקי מפתחות, חנות המקדש */
+  "⛶ חיתוך תמונה": "⛶ Crop photo",
+  "🧽 הורדנו את הרקע הלבן מסביב.": "🧽 We removed the white background around it.",
+  "↩ להחזיר את המקור": "↩ Restore the original",
+  "📷 התמונה שלכם": "📷 Your photo",
+  "תמונה לכל המחזיקים": "A photo for all the keychains",
+  "אותה תמונה על כל המחזיקים. השם של כל ילד וכמה מחזיקים — בשלב \"שמות\".": "The same photo on all the keychains. Each child’s name and how many keychains — in the “Names” step.",
+  "עוד אין לנו עיצובים מוכנים לחנות המקדש למוצר הזה.": "We don’t have ready designs for the Temple store for this product yet.",
+  "עוד אין לנו כיתובים לחנות המקדש למוצר הזה.": "We don’t have captions for the Temple store for this product yet.",
+  "📷 העלאת תמונה": "📷 Upload a photo",
+  "✏️ להתחיל מעיצוב ריק": "✏️ Start from a blank design",
+  "עוד אין עיצובים מוכנים לחנות המקדש": "No ready designs for the Temple store yet",
 });
