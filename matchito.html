@@ -680,11 +680,11 @@ function dcfgSave(patch){
       <input id="po-copies" type="number" inputmode="numeric" min="1" max="50" value="1" style="width:100%;box-sizing:border-box;padding:.55rem .75rem;border-radius:var(--rs);border:1.5px solid var(--border);font-family:inherit;font-size:1rem;margin-bottom:.55rem">
       <fieldset style="border:none;padding:0;margin:.2rem 0 .6rem">
         <legend data-i18n="po.how" style="font-size:.86rem;font-weight:700;margin-bottom:.3rem">איך לקבל את המשחק?</legend>
-        <label style="display:flex;gap:.45rem;align-items:center;padding:.3rem 0;cursor:pointer"><input type="radio" name="po-del" value="pickup" checked><span data-i18n="po.pickup">איסוף עצמי — דפוס קשת, בית שמש</span></label>
-        <label style="display:flex;gap:.45rem;align-items:center;padding:.3rem 0;cursor:pointer"><input type="radio" name="po-del" value="home"><span data-i18n="po.home">משלוח עד הבית בדואר</span></label>
+        <label style="display:flex;gap:.45rem;align-items:flex-start;padding:.3rem 0;cursor:pointer"><input type="radio" name="po-del" value="pickup" checked style="margin-top:.25rem"><span><span data-i18n="po.pickup">איסוף עצמי — דפוס קשת, בית שמש</span> <b class="po-ship-price" data-ship="pickup"></b></span></label>
+        <label style="display:flex;gap:.45rem;align-items:flex-start;padding:.3rem 0;cursor:pointer"><input type="radio" name="po-del" value="registered" style="margin-top:.25rem"><span><span data-i18n="po.registered">דואר רשום עד הבית</span> <b class="po-ship-price" data-ship="registered"></b><br><small data-i18n="po.registeredTime" style="color:var(--muted)">כמה ימי עסקים, עם מספר מעקב</small></span></label>
+        <label style="display:flex;gap:.45rem;align-items:flex-start;padding:.3rem 0;cursor:pointer"><input type="radio" name="po-del" value="express" style="margin-top:.25rem"><span><span data-i18n="po.express">⚡ משלוח מהיר עד הדלת</span> <b class="po-ship-price" data-ship="express"></b><br><small data-i18n="po.expressTime" style="color:var(--muted)">שליח עד הדלת, יום עסקים אחד אחרי שהמשחק מוכן</small></span></label>
       </fieldset>
       <div id="po-addr" hidden>
-        <p data-i18n="po.homeNote" style="font-size:.8rem;color:var(--muted);margin:0 0 .5rem">מחיר המשלוח נמסר באישור ההזמנה.</p>
         <label data-i18n="po.city" for="po-city" style="display:block;font-size:.86rem;color:var(--text);margin-bottom:.2rem">יישוב</label>
         <input id="po-city" type="text" autocomplete="address-level2" maxlength="60" style="width:100%;box-sizing:border-box;padding:.55rem .75rem;border-radius:var(--rs);border:1.5px solid var(--border);font-family:inherit;font-size:1rem;margin-bottom:.55rem">
         <div style="display:flex;gap:.5rem">
@@ -1321,9 +1321,9 @@ const I18N={
     'export.printOrderDesc':'לא חייבים להדפיס לבד — נדפיס את המשחק שלכם בבית דפוס איכותי, נחתוך כל קלף בצורה מדויקת ונכין אותו לאיסוף.',
     'export.printOrderFeature1':'🖨️ הדפסה מקצועית על נייר קשיח',
     'export.printOrderFeature2':'✂️ חיתוך מדויק לכל קלף',
-    'export.printOrderFeature3':'📍 איסוף עצמי מדפוס קשת, בית שמש — מורדי הגטאות 7, מתחם השוקניון, או משלוח עד הבית בדואר',
+    'export.printOrderFeature3':'📍 איסוף עצמי מדפוס קשת, בית שמש — מורדי הגטאות 7, מתחם השוקניון, או משלוח עד הבית (דואר רשום או מהיר)',
     'export.printOrderBtn':'🖨️ להזמנת הדפסה',
-    'export.printOrderNote':'עד 31 קלפים — 70 ₪ · 57 קלפים — 80 ₪ · 73 או 91 קלפים — 110 ₪. ממלאים פרטים ואיך לקבל את המשחק; נחזור אליכם לאישור סופי, זמן הכנה ומחיר המשלוח, ומשלמים רק אחרי האישור.',
+    'export.printOrderNote':'עד 31 קלפים — 70 ₪ · 57 קלפים — 80 ₪ · 73 או 91 קלפים — 110 ₪. ממלאים פרטים ובוחרים איסוף, דואר רשום או משלוח מהיר; נחזור אליכם לאישור סופי וזמן הכנה, ומשלמים רק אחרי האישור.',
     'po.title':'🖨️ הזמנת הדפסה',
     'po.game':'המשחק: {cards} קלפים · {price} ₪ למשחק',
     'po.name':'שם מלא',
@@ -1331,8 +1331,12 @@ const I18N={
     'po.copies':'כמה עותקים',
     'po.how':'איך לקבל את המשחק?',
     'po.pickup':'איסוף עצמי — דפוס קשת, בית שמש',
-    'po.home':'משלוח עד הבית בדואר',
-    'po.homeNote':'מחיר המשלוח נמסר באישור ההזמנה.',
+    'po.registered':'דואר רשום עד הבית',
+    'po.registeredTime':'כמה ימי עסקים, עם מספר מעקב',
+    'po.express':'⚡ משלוח מהיר עד הדלת',
+    'po.expressTime':'שליח עד הדלת, יום עסקים אחד אחרי שהמשחק מוכן',
+    'po.free':'חינם',
+    'po.shipPrice':'+{p} ₪',
     'po.city':'יישוב',
     'po.street':'רחוב',
     'po.houseNo':'מספר בית',
@@ -2207,9 +2211,9 @@ const I18N={
     'export.printOrderDesc':'No need to print it yourself — we’ll print your game at a quality print shop, cut each card precisely, and have it ready for pickup.',
     'export.printOrderFeature1':'🖨️ Professional printing on card stock',
     'export.printOrderFeature2':'✂️ Precise cutting for every card',
-    'export.printOrderFeature3':'📍 Pickup from Keshet Print, Beit Shemesh — 7 Mordei HaGeta’ot St., Shukanyon complex, or home delivery by mail',
+    'export.printOrderFeature3':'📍 Pickup from Keshet Print, Beit Shemesh — 7 Mordei HaGeta’ot St., Shukanyon complex, or home delivery (registered mail or express)',
     'export.printOrderBtn':'🖨️ Order printing',
-    'export.printOrderNote':'Up to 31 cards — ₪70 · 57 cards — ₪80 · 73 or 91 cards — ₪110. Fill in your details and how to get the game; we’ll confirm the order, preparation time and shipping price, and you pay only after confirmation.',
+    'export.printOrderNote':'Up to 31 cards — ₪70 · 57 cards — ₪80 · 73 or 91 cards — ₪110. Fill in your details and choose pickup, registered mail or express delivery; we’ll confirm the order and preparation time, and you pay only after confirmation.',
     'po.title':'🖨️ Order printing',
     'po.game':'Your game: {cards} cards · ₪{price} per game',
     'po.name':'Full name',
@@ -2217,8 +2221,12 @@ const I18N={
     'po.copies':'How many copies',
     'po.how':'How do you want the game?',
     'po.pickup':'Pickup — Keshet Print, Beit Shemesh',
-    'po.home':'Home delivery by mail',
-    'po.homeNote':'We’ll tell you the shipping price when we confirm the order.',
+    'po.registered':'Registered mail to your home',
+    'po.registeredTime':'A few business days, with tracking',
+    'po.express':'⚡ Express delivery to your door',
+    'po.expressTime':'Courier to your door, one business day after the game is ready',
+    'po.free':'free',
+    'po.shipPrice':'+₪{p}',
     'po.city':'Town',
     'po.street':'Street',
     'po.houseNo':'House number',
@@ -3683,12 +3691,12 @@ window.applyI18n=applyI18n;
     <ul class="po-list">
       <li data-i18n="export.printOrderFeature1">🖨️ הדפסה מקצועית על נייר קשיח</li>
       <li data-i18n="export.printOrderFeature2">✂️ חיתוך מדויק לכל קלף</li>
-      <li data-i18n="export.printOrderFeature3">📍 איסוף עצמי מדפוס קשת, בית שמש — מורדי הגטאות 7, מתחם השוקניון, או משלוח עד הבית בדואר</li>
+      <li data-i18n="export.printOrderFeature3">📍 איסוף עצמי מדפוס קשת, בית שמש — מורדי הגטאות 7, מתחם השוקניון, או משלוח עד הבית (דואר רשום או מהיר)</li>
     </ul>
     <div class="brow" style="margin-top:1rem">
       <button data-i18n="export.printOrderBtn" class="btn btn-wa" id="btn-print-order">🖨️ להזמנת הדפסה</button>
     </div>
-    <p data-i18n="export.printOrderNote" style="font-size:.78rem;color:var(--muted);margin-top:.6rem">עד 31 קלפים — 70 ₪ · 57 קלפים — 80 ₪ · 73 או 91 קלפים — 110 ₪. ממלאים פרטים ואיך לקבל את המשחק; נחזור אליכם לאישור סופי, זמן הכנה ומחיר המשלוח, ומשלמים רק אחרי האישור.</p>
+    <p data-i18n="export.printOrderNote" style="font-size:.78rem;color:var(--muted);margin-top:.6rem">עד 31 קלפים — 70 ₪ · 57 קלפים — 80 ₪ · 73 או 91 קלפים — 110 ₪. ממלאים פרטים ובוחרים איסוף, דואר רשום או משלוח מהיר; נחזור אליכם לאישור סופי וזמן הכנה, ומשלמים רק אחרי האישור.</p>
   </div>
 </section>
 
@@ -13641,6 +13649,10 @@ function printOrderPrice(cards){return cards>57?110:cards>31?80:70;}
 // D-115 (13/12/2026, הושעיה): במקום לפתוח וואטסאפ ריק — חלון עם שם, טלפון, עותקים, ואיסוף או משלוח עד הבית (כתובת).
 // ההזמנה נשמרת ב-matchito_print_orders (anon insert, RLS) → טריגר בשרת שולח להושעיה התראה מיידית (ntfy, כמו הזמנה מהסטודיו).
 // fail-open: אם השמירה נכשלה (רשת), נפתחת הודעת וואטסאפ עם כל הפרטים — אף הזמנה לא הולכת לאיבוד.
+// מחיר משלוח שהלקוח רואה ומשלם (₪). ⛔ הושעיה קובע — שינוי כאן = המחיר באתר. מקור: מחירוני דואר ישראל 05–06/2026
+// (רשום 200–500 ג׳ 19.50–24.50 ₪; שליח "מהיום למחר" עד 1 ק״ג 45–67 ₪; דלת לדלת 69.50 ₪) + אריזה.
+const SHIP_PRICES={pickup:0,registered:25,express:70};
+const SHIP_HE={pickup:'איסוף עצמי מדפוס קשת, בית שמש (מורדי הגטאות 7, מתחם השוקניון)',registered:'דואר רשום עד הבית',express:'⚡ משלוח מהיר עד הדלת'};
 function poGameInfo(){
   const shape=S.shape==='circle'?'עגול':'מרובע';
   const n=S.deck.length||(S.order&&S.order.total)||0;
@@ -13649,9 +13661,9 @@ function poGameInfo(){
 function poWaText(g,o){
   const specs=g.n?`\nפרטי המשחק: ${g.n} קלפים${g.spc?` · ${g.spc} סמלים בקלף`:''} · קוטר ${g.size} מ"מ · קלף ${g.shape}`:'';
   const price=g.n?`\nמחיר: ${g.price} ₪ למשחק`:'';
-  const del=o.delivery==='home'
-    ?`\nמשלוח עד הבית: ${o.street} ${o.house_no}${o.apartment?', '+o.apartment:''}, ${o.city}${o.zip?' '+o.zip:''}`
-    :'\nאיסוף עצמי מדפוס קשת, בית שמש (מורדי הגטאות 7, מתחם השוקניון)';
+  const del=o.delivery!=='pickup'
+    ?`\n${SHIP_HE[o.delivery]} (${o.shipping_ils} ₪): ${o.street} ${o.house_no}${o.apartment?', '+o.apartment:''}, ${o.city}${o.zip?' '+o.zip:''}`
+    :'\n'+SHIP_HE.pickup;
   return `שלום! סיימתי לעצב משחק מאצ׳טו במחולל ואשמח להזמין הדפסה אצלכם 🖨️${specs}${price}${del}\nשם: ${o.customer_name}\nטלפון: ${o.phone}\nכמות עותקים: ${o.copies}${o.notes?'\nהערות: '+o.notes:''}`;
 }
 function poOpenWa(text){
@@ -13665,12 +13677,13 @@ const PO=(function(){
   let busy=false,opener=null,lastText='';
   const say=(txt)=>{msg.textContent=txt||'';};
   const del=()=>(form.querySelector('input[name="po-del"]:checked')||{}).value||'pickup';
-  form.querySelectorAll('input[name="po-del"]').forEach(r=>r.addEventListener('change',()=>{addr.hidden=del()!=='home';}));
+  form.querySelectorAll('input[name="po-del"]').forEach(r=>r.addEventListener('change',()=>{addr.hidden=del()==='pickup';}));
+  function shipLabels(){form.querySelectorAll('.po-ship-price').forEach(b=>{const p=SHIP_PRICES[b.dataset.ship];b.textContent=p?t('po.shipPrice',{p}):'· '+t('po.free');});}
   function open(e){
     opener=e&&e.currentTarget||null;
     const g=poGameInfo();
     $('po-game').textContent=g.n?t('po.game',{cards:g.n,price:g.price}):'';
-    form.hidden=false;done.hidden=true;say('');addr.hidden=del()!=='home';
+    shipLabels();form.hidden=false;done.hidden=true;say('');addr.hidden=del()==='pickup';
     m.hidden=false;setTimeout(()=>{try{$('po-name').focus();}catch(_){}} ,30);
   }
   function close(){m.hidden=true;if(opener&&opener.focus&&document.contains(opener))try{opener.focus();}catch(_){}}
@@ -13681,11 +13694,12 @@ const PO=(function(){
     ev.preventDefault();if(busy)return;
     const v=id=>($(id).value||'').trim();
     const o={customer_name:v('po-name'),phone:v('po-phone').replace(/[^0-9+() -]/g,''),copies:parseInt(v('po-copies'),10),
-      delivery:del(),city:null,street:null,house_no:null,apartment:null,zip:null,notes:v('po-notes')||null};
+      delivery:del(),shipping_ils:null,city:null,street:null,house_no:null,apartment:null,zip:null,notes:v('po-notes')||null};
+    o.shipping_ils=SHIP_PRICES[o.delivery]||0;
     if(o.customer_name.length<2){say(t('po.needName'));$('po-name').focus();return;}
     if(o.phone.replace(/\D/g,'').length<9){say(t('po.needPhone'));$('po-phone').focus();return;}
     if(!(o.copies>=1&&o.copies<=50)){say(t('po.needCopies'));$('po-copies').focus();return;}
-    if(o.delivery==='home'){
+    if(o.delivery!=='pickup'){
       o.city=v('po-city');o.street=v('po-street');o.house_no=v('po-house');o.apartment=v('po-apt')||null;o.zip=v('po-zip').replace(/\D/g,'')||null;
       if(o.city.length<2||o.street.length<2||!o.house_no){say(t('po.needAddress'));$(o.city.length<2?'po-city':o.street.length<2?'po-street':'po-house').focus();return;}
       if(o.zip&&o.zip.length!==7){say(t('po.badZip'));$('po-zip').focus();return;}
@@ -13704,7 +13718,7 @@ const PO=(function(){
     }catch(e){console.warn('print order save failed:',e);}
     busy=false;send.disabled=false;send.removeAttribute('aria-busy');send.textContent=t('po.send');
     logGame({total:S.order?S.order.total:'',cards:S.deck.length||'',sizeMm:S.cardSizeMm,filename:'🚚 בקשת הדפסה ומשלוח',type:'print-order'});
-    window.track&&window.track('print-order',{cards:g.n||'',symbols:g.spc||'',detail:`קוטר ${g.size}מ"מ · ${g.shape} · ${o.delivery==='home'?'משלוח':'איסוף'}${saved?'':' · לא נשמר'}`});
+    window.track&&window.track('print-order',{cards:g.n||'',symbols:g.spc||'',detail:`קוטר ${g.size}מ"מ · ${g.shape} · ${o.delivery}${saved?'':' · לא נשמר'}`});
     if(saved){form.hidden=true;done.hidden=false;return;}
     if(tooMany){say(t('po.tooMany'));return;}
     poOpenWa(lastText);say(t('po.fallback'));

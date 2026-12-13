@@ -1,7 +1,7 @@
 -- D-115 (13/12/2026, בקשת הושעיה): הזמנת הדפסה מהמחולל (מאצ׳טו) נשמרת בטבלה ומקפיצה התראה מיידית בטלפון,
 -- בדיוק כמו הזמנה מהסטודיו (עיצובישי): טריגר → notify.on_order() → notify.flush() → ntfy.
--- הלקוח ממלא בחלון: שם, טלפון, עותקים, איסוף עצמי או משלוח עד הבית (יישוב, רחוב, מספר, דירה, מיקוד).
--- ⛔ אין כאן חישוב תשלום: price_per_game הוא המחיר שהלקוח ראה במחולל (printOrderPrice), לתצוגה בלבד.
+-- הלקוח ממלא בחלון: שם, טלפון, עותקים, ובוחר: איסוף עצמי / דואר רשום / משלוח מהיר עד הדלת (יישוב, רחוב, מספר, דירה, מיקוד).
+-- ⛔ אין כאן חישוב תשלום: price_per_game ו-shipping_ils הם המחירים שהלקוח ראה במחולל, לתצוגה בלבד.
 -- אידמפוטנטי. הושעיה מריץ אחרי אישור (או דרך MCP apply_migration).
 
 create table if not exists public.matchito_print_orders (
@@ -11,7 +11,8 @@ create table if not exists public.matchito_print_orders (
   phone          text not null check (phone ~ '^[0-9+() -]{9,20}$'),
   email          text check (email is null or char_length(email) <= 120),
   copies         int  not null default 1 check (copies between 1 and 50),
-  delivery       text not null default 'pickup' check (delivery in ('pickup','home')),
+  delivery       text not null default 'pickup' check (delivery in ('pickup','registered','express')),
+  shipping_ils   int  check (shipping_ils is null or shipping_ils between 0 and 500),
   city           text check (city is null or char_length(city) <= 60),
   street         text check (street is null or char_length(street) <= 120),
   house_no       text check (house_no is null or char_length(house_no) <= 20),
@@ -27,7 +28,7 @@ create table if not exists public.matchito_print_orders (
   price_per_game int  check (price_per_game is null or price_per_game between 0 and 1000),
   status         text not null default 'new' check (status in ('new','sent_to_print','shipped','done','cancelled')),
   notified       boolean not null default false,
-  -- משלוח עד הבית = חייבים יישוב, רחוב ומספר בית
+  -- כל משלוח (רשום או מהיר) = חייבים יישוב, רחוב ומספר בית
   constraint mpo_home_needs_address check (
     delivery = 'pickup' or (char_length(btrim(coalesce(city,''))) >= 2
                             and char_length(btrim(coalesce(street,''))) >= 2
@@ -108,14 +109,17 @@ begin
     update public.studio_downloads set notified = true where external_id = r.external_id; n := n + 1;
   end loop;
   -- D-115: הזמנת הדפסה ממאצ׳טו
-  for r in select id, customer_name, phone, copies, delivery, city, cards, price_per_game
+  for r in select id, customer_name, phone, copies, delivery, city, cards, price_per_game, shipping_ils
              from public.matchito_print_orders
              where not notified for update skip locked loop
     perform notify.send('🖨️ הזמנת הדפסה — מאצ׳טו',
       r.customer_name || ' · ' || r.phone || ' · ' || coalesce(r.cards::text,'?') || ' קלפים · '
       || r.copies || (case when r.copies = 1 then ' עותק' else ' עותקים' end)
       || coalesce(' · ' || r.price_per_game || ' ₪ למשחק', '')
-      || ' · ' || (case when r.delivery = 'home' then 'משלוח ל' || coalesce(r.city,'?') else 'איסוף עצמי' end));
+      || ' · ' || (case r.delivery when 'express' then '⚡ משלוח מהיר ל' || coalesce(r.city,'?')
+                        when 'registered' then 'דואר רשום ל' || coalesce(r.city,'?')
+                        else 'איסוף עצמי' end)
+      || coalesce(' (' || nullif(r.shipping_ils,0) || ' ₪)', ''));
     update public.matchito_print_orders set notified = true where id = r.id; n := n + 1;
   end loop;
   return n;
