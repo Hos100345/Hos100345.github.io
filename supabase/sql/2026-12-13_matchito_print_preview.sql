@@ -2,7 +2,7 @@
 -- נשמר אצלנו ומוריד אותו מפאנל הניהול, (3) הלקוח מאשר תצוגה מקדימה סופית לפני ההזמנה.
 -- ערוץ ההתראות (ntfy) אינו פרטי — לכן בהתראה רק מה שקרה + קישור לפאנל (manage.html#orders, מאחורי כניסת מנהל).
 -- שם, טלפון, כתובת וקובץ — רק בפאנל.
--- אידמפוטנטי. לא הופעל — מחכה לאישור הושעיה.
+-- אידמפוטנטי. הופעל 13/12 באישור הושעיה ("רק אחרי תשלום").
 
 -- ── עמודות חדשות בהזמנה ──
 alter table public.matchito_print_orders add column if not exists preview_ok boolean not null default false;
@@ -37,7 +37,7 @@ create policy "admin delete matchito print files" on storage.objects
   for delete using (bucket_id = 'matchito-print'
     and lower(coalesce(auth.jwt() ->> 'email','')) = 'hoshaya@gmail.com');
 
--- ── התראת הזמנה חדשה: בלי שם/טלפון/עיר ──
+-- ── התראות: הזמנת מאצ׳טו חדשה לא שולחת התראה; רק תשלום (mpo_mark_paid) ──
 create or replace function notify.flush()
  returns integer language plpgsql security definer set search_path to 'notify', 'public' as $function$
 declare r record; n int := 0;
@@ -61,15 +61,9 @@ begin
       coalesce(r.amount::text,'?') || ' ₪');
     update public.studio_downloads set notified = true where external_id = r.external_id; n := n + 1;
   end loop;
-  -- D-115 + D-117: הזמנת הדפסה ממאצ׳טו — בלי פרטי הלקוח (הם בפאנל)
-  for r in select id, cards, copies, price_per_game, shipping_ils from public.matchito_print_orders
-             where not notified for update skip locked loop
-    perform notify.send('🖨️ הזמנת הדפסה חדשה — מאצ׳טו',
-      coalesce(r.cards::text,'?') || ' קלפים · ' || r.copies || (case when r.copies = 1 then ' עותק' else ' עותקים' end)
-      || coalesce(' · ' || (coalesce(r.price_per_game,0)*r.copies + coalesce(r.shipping_ils,0)) || ' ₪', '')
-      || ' · עוד לא שולם · הפרטים בפאנל');
-    update public.matchito_print_orders set notified = true where id = r.id; n := n + 1;
-  end loop;
+  -- D-115 + D-117: הזמנת הדפסה ממאצ׳טו — בלי התראה כשנכנסת הזמנה (הושעיה 13/12: "רק אחרי תשלום").
+  -- ההתראה נשלחת רק מ-mpo_mark_paid, בלי פרטי הלקוח. ההזמנה עצמה בפאנל.
+  update public.matchito_print_orders set notified = true where not notified;
   return n;
 end $function$;
 
