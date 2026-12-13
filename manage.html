@@ -244,11 +244,12 @@ async function loadMatchitoOrders(){
   if(error){box.innerHTML='<p class="msg" style="color:var(--err)">שגיאה: '+esc(error.message)+'</p>';return;}
   mpoRows=data;
   if(!data.length){box.innerHTML='<p class="hint">עוד אין הזמנות.</p>';return;}
-  box.innerHTML='<table><thead><tr><th>מתי</th><th>לקוח</th><th>משחק</th><th>איך</th><th>מצב</th></tr></thead><tbody>'+data.map(o=>
+  box.innerHTML='<table><thead><tr><th>מתי</th><th>לקוח</th><th>משחק</th><th>איך</th><th>תשלום</th><th>מצב</th></tr></thead><tbody>'+data.map(o=>
     `<tr><td>${new Date(o.created_at).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})}</td>`+
     `<td>${esc(o.customer_name)}<br><a href="https://wa.me/972${esc(String(o.phone||'').replace(/\D/g,'').replace(/^972/,'').replace(/^0/,''))}" dir="ltr">${esc(o.phone)}</a>${o.account_label?'<br><small>'+esc(o.account_label)+'</small>':''}</td>`+
     `<td>${o.cards??'?'} קלפים<br><small>${o.copies} עותקים${o.price_per_game!=null?' · '+o.price_per_game+' ₪ למשחק':''}</small>${o.notes?'<br><small>📝 '+esc(o.notes)+'</small>':''}</td>`+
     `<td>${esc(MPO_SHIP[o.delivery]||o.delivery)}${o.shipping_ils?' · '+o.shipping_ils+' ₪':''}${o.delivery!=='pickup'?'<br><small>'+esc(mpoAddress(o))+'</small>':''}</td>`+
+    `<td>${o.paid?'✅ שולם'+(o.paid_amount!=null?'<br><small>'+o.paid_amount+' ₪</small>':''):'⏳ לא שולם'}</td>`+
     `<td><select data-mpo-st="${esc(o.id)}" aria-label="מצב ההזמנה">${Object.entries(MPO_STATUS).map(([k,v])=>`<option value="${k}"${k===o.status?' selected':''}>${v}</option>`).join('')}</select>`+'</td></tr>').join('')+'</tbody></table>';
   box.querySelectorAll('[data-mpo-st]').forEach(sel=>sel.addEventListener('change',()=>mpoSetStatus(sel.dataset.mpoSt,sel.value)));
 }

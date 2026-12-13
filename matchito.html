@@ -703,7 +703,11 @@ function dcfgSave(patch){
       <button data-i18n="po.send" class="btn btn-wa" id="po-send" type="submit" style="width:100%;justify-content:center">📨 לשלוח הזמנה</button>
     </form>
     <div id="po-done" hidden style="text-align:center">
-      <p data-i18n="po.ok" style="font-size:1.02rem;font-weight:800;color:#065f46;margin:.4rem 0 .8rem">✅ ההזמנה התקבלה! נחזור אליכם בוואטסאפ לאישור ולתשלום.</p>
+      <p data-i18n="po.ok" id="po-ok" style="font-size:1.02rem;font-weight:800;color:#065f46;margin:.4rem 0 .8rem">✅ ההזמנה התקבלה! נחזור אליכם בוואטסאפ לאישור ולתשלום.</p>
+      <div id="po-paybox" hidden style="margin:0 0 .8rem">
+        <a id="po-pay" class="btn" href="#" target="_blank" rel="noopener" style="width:100%;justify-content:center;background:#16a34a;color:#fff;font-weight:800"></a>
+        <p id="po-paynote" style="font-size:.85rem;color:var(--muted);margin:.45rem 0 0"></p>
+      </div>
       <button data-i18n="po.okWa" class="btn btn-sec" id="po-wa" type="button" style="width:100%;justify-content:center">💬 לשלוח לנו גם בוואטסאפ</button>
     </div>
     <div id="po-msg" role="status" aria-live="polite" style="font-size:.88rem;min-height:1.3em;margin-top:.5rem;color:#b91c1c;font-weight:600;text-align:center"></div>
@@ -1354,6 +1358,9 @@ const I18N={
     'po.tooMany':'כבר נשלחו כמה הזמנות מהטלפון הזה. נסו שוב בעוד כמה דקות, או שלחו לנו בוואטסאפ.',
     'po.ok':'✅ ההזמנה התקבלה! נחזור אליכם בוואטסאפ לאישור ולתשלום.',
     'po.okWa':'💬 לשלוח לנו גם בוואטסאפ',
+    'po.okPay':'✅ ההזמנה נשמרה! נשאר רק לשלם, ואנחנו מתחילים להכין.',
+    'po.payBtn':'💳 לתשלום {amount} ₪',
+    'po.payNote':'התשלום כולל את ההדפסה והמשלוח. בדף התשלום כתבו את אותו מספר טלפון ({phone}), כדי שנזהה את ההזמנה שלכם.',
     'po.fallback':'לא הצלחנו לשמור את ההזמנה באתר — נפתחה הודעת וואטסאפ עם כל הפרטים, רק לשלוח.',
     'export.printPreviewTitle':'👁 תצוגה מקדימה לפני הדפסה',
     'export.printPreviewPrevBtn':'‹ הקודם',
@@ -2244,6 +2251,9 @@ const I18N={
     'po.tooMany':'Several orders were already sent from this phone. Try again in a few minutes, or message us on WhatsApp.',
     'po.ok':'✅ Order received! We’ll get back to you on WhatsApp to confirm and arrange payment.',
     'po.okWa':'💬 Also send us a WhatsApp',
+    'po.okPay':'✅ Order saved! Just pay and we’ll start preparing it.',
+    'po.payBtn':'💳 Pay ₪{amount}',
+    'po.payNote':'The payment covers printing and shipping. On the payment page, enter the same phone number ({phone}) so we can match your order.',
     'po.fallback':'We couldn’t save the order on the site — a WhatsApp message with all the details has opened, just send it.',
     'export.printPreviewTitle':'👁 Preview before printing',
     'export.printPreviewPrevBtn':'‹ Previous',
@@ -13683,7 +13693,7 @@ const PO=(function(){
     opener=e&&e.currentTarget||null;
     const g=poGameInfo();
     $('po-game').textContent=g.n?t('po.game',{cards:g.n,price:g.price}):'';
-    shipLabels();form.hidden=false;done.hidden=true;say('');addr.hidden=del()==='pickup';
+    shipLabels();form.hidden=false;done.hidden=true;$('po-paybox').hidden=true;$('po-ok').textContent=t('po.ok');say('');addr.hidden=del()==='pickup';
     m.hidden=false;setTimeout(()=>{try{$('po-name').focus();}catch(_){}} ,30);
   }
   function close(){m.hidden=true;if(opener&&opener.focus&&document.contains(opener))try{opener.focus();}catch(_){}}
@@ -13719,10 +13729,24 @@ const PO=(function(){
     busy=false;send.disabled=false;send.removeAttribute('aria-busy');send.textContent=t('po.send');
     logGame({total:S.order?S.order.total:'',cards:S.deck.length||'',sizeMm:S.cardSizeMm,filename:'🚚 בקשת הדפסה ומשלוח',type:'print-order'});
     window.track&&window.track('print-order',{cards:g.n||'',symbols:g.spc||'',detail:`קוטר ${g.size}מ"מ · ${g.shape} · ${o.delivery}${saved?'':' · לא נשמר'}`});
-    if(saved){form.hidden=true;done.hidden=false;return;}
+    if(saved){form.hidden=true;done.hidden=false;poShowPay(g,o);return;}
     if(tooMany){say(t('po.tooMany'));return;}
     poOpenWa(lastText);say(t('po.fallback'));
   });
+  // D-116: תשלום מיד בהזמנה — לינק Morning קבוע לפי מחיר+משלוח, לעותק אחד. אין לינק בטבלה = כמו קודם.
+  async function poShowPay(g,o){
+    if(o.copies!==1||!window.SB||!g.price)return;
+    try{
+      const {data,error}=await withTimeout(SB.from('matchito_pay_links').select('url,amount')
+        .eq('print_price',g.price).eq('delivery',o.delivery).eq('is_active',true).maybeSingle(),8000,'timeout');
+      if(error||!data||!/^https:\/\/(mrng\.to|pages\.greeninvoice\.co\.il)\//.test(data.url||''))return;
+      if(Number(data.amount)!==g.price+(o.shipping_ils||0))return;
+      const a=$('po-pay');a.href=data.url;a.textContent=t('po.payBtn',{amount:data.amount});
+      $('po-paynote').textContent=t('po.payNote',{phone:o.phone});
+      $('po-ok').textContent=t('po.okPay');$('po-paybox').hidden=false;
+      a.onclick=()=>{window.track&&window.track('print-pay-click',{detail:`${data.amount} ₪ · ${o.delivery}`});};
+    }catch(e){console.warn('pay link lookup failed:',e);}
+  }
   return{open};
 })();
 function orderPrint(e){PO.open(e);}
