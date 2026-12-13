@@ -1323,7 +1323,7 @@ const I18N={
     'export.printOrderFeature2':'✂️ חיתוך מדויק לכל קלף',
     'export.printOrderFeature3':'📍 איסוף עצמי מדפוס קשת, בית שמש — מורדי הגטאות 7, מתחם השוקניון, או משלוח עד הבית (דואר רשום או מהיר)',
     'export.printOrderBtn':'🖨️ להזמנת הדפסה',
-    'export.printOrderNote':'עד 31 קלפים — 70 ₪ · 57 קלפים — 80 ₪ · 73 או 91 קלפים — 110 ₪. ממלאים פרטים ובוחרים איסוף, דואר רשום או משלוח מהיר; נחזור אליכם לאישור סופי וזמן הכנה, ומשלמים רק אחרי האישור.',
+    'export.printOrderNote':'עד 31 קלפים — 70 ₪ · 57 קלפים — 80 ₪ · 73 או 91 קלפים — 110 ₪. ממלאים פרטים ובוחרים איסוף, דואר רשום או משלוח מהיר; נחזור אליכם לאישור סופי וזמן הכנה. משלמים לנו רק אחרי האישור, תשלום אחד על הכל: ההדפסה והמשלוח.',
     'po.title':'🖨️ הזמנת הדפסה',
     'po.game':'המשחק: {cards} קלפים · {price} ₪ למשחק',
     'po.name':'שם מלא',
@@ -2213,7 +2213,7 @@ const I18N={
     'export.printOrderFeature2':'✂️ Precise cutting for every card',
     'export.printOrderFeature3':'📍 Pickup from Keshet Print, Beit Shemesh — 7 Mordei HaGeta’ot St., Shukanyon complex, or home delivery (registered mail or express)',
     'export.printOrderBtn':'🖨️ Order printing',
-    'export.printOrderNote':'Up to 31 cards — ₪70 · 57 cards — ₪80 · 73 or 91 cards — ₪110. Fill in your details and choose pickup, registered mail or express delivery; we’ll confirm the order and preparation time, and you pay only after confirmation.',
+    'export.printOrderNote':'Up to 31 cards — ₪70 · 57 cards — ₪80 · 73 or 91 cards — ₪110. Fill in your details and choose pickup, registered mail or express delivery; we’ll confirm the order and preparation time. You pay us only after confirmation, one payment for everything: printing and shipping.',
     'po.title':'🖨️ Order printing',
     'po.game':'Your game: {cards} cards · ₪{price} per game',
     'po.name':'Full name',
@@ -3696,7 +3696,7 @@ window.applyI18n=applyI18n;
     <div class="brow" style="margin-top:1rem">
       <button data-i18n="export.printOrderBtn" class="btn btn-wa" id="btn-print-order">🖨️ להזמנת הדפסה</button>
     </div>
-    <p data-i18n="export.printOrderNote" style="font-size:.78rem;color:var(--muted);margin-top:.6rem">עד 31 קלפים — 70 ₪ · 57 קלפים — 80 ₪ · 73 או 91 קלפים — 110 ₪. ממלאים פרטים ובוחרים איסוף, דואר רשום או משלוח מהיר; נחזור אליכם לאישור סופי וזמן הכנה, ומשלמים רק אחרי האישור.</p>
+    <p data-i18n="export.printOrderNote" style="font-size:.78rem;color:var(--muted);margin-top:.6rem">עד 31 קלפים — 70 ₪ · 57 קלפים — 80 ₪ · 73 או 91 קלפים — 110 ₪. ממלאים פרטים ובוחרים איסוף, דואר רשום או משלוח מהיר; נחזור אליכם לאישור סופי וזמן הכנה. משלמים לנו רק אחרי האישור, תשלום אחד על הכל: ההדפסה והמשלוח.</p>
   </div>
 </section>
 
@@ -13651,7 +13651,7 @@ function printOrderPrice(cards){return cards>57?110:cards>31?80:70;}
 // fail-open: אם השמירה נכשלה (רשת), נפתחת הודעת וואטסאפ עם כל הפרטים — אף הזמנה לא הולכת לאיבוד.
 // מחיר משלוח שהלקוח רואה ומשלם (₪). ⛔ הושעיה קובע — שינוי כאן = המחיר באתר. מקור: מחירוני דואר ישראל 05–06/2026
 // (רשום 200–500 ג׳ 19.50–24.50 ₪; שליח "מהיום למחר" עד 1 ק״ג 45–67 ₪; דלת לדלת 69.50 ₪) + אריזה.
-const SHIP_PRICES={pickup:0,registered:25,express:70};
+const SHIP_PRICES={pickup:0,registered:30,express:70}; // הושעיה 13/12: רשום 30, מהיר 70
 const SHIP_HE={pickup:'איסוף עצמי מדפוס קשת, בית שמש (מורדי הגטאות 7, מתחם השוקניון)',registered:'דואר רשום עד הבית',express:'⚡ משלוח מהיר עד הדלת'};
 function poGameInfo(){
   const shape=S.shape==='circle'?'עגול':'מרובע';
