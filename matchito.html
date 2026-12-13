@@ -4313,6 +4313,19 @@ window.applyI18n=applyI18n;
       <button onclick="closeAdminPanel()" style="margin-right:auto;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.15);color:#a5b4fc;border-radius:8px;padding:.35rem .85rem;cursor:pointer;font-family:inherit;font-size:.85rem">✕ סגור</button>
     </div>
 
+    <!-- D-118: הזמנות הדפסה — לחיצה על התראת התשלום בטלפון פותחת לכאן (matchito.html?admin#admin-orders) -->
+    <div class="adm-sec" id="adm-orders">
+      <h3>🖨️ הזמנות הדפסה</h3>
+      <div style="display:flex;gap:.5rem;align-items:center;margin-bottom:.6rem">
+        <button class="btn btn-pri" id="adm-po-refresh" type="button" style="font-size:.8rem;padding:.35rem .9rem">🔄 רענון</button>
+        <span id="adm-po-msg" role="status" style="font-size:.8rem;color:#94a3b8"></span>
+      </div>
+      <div id="adm-po-list" style="overflow-x:auto"></div>
+      <h3 style="margin-top:1rem">💳 תשלומים שלא שויכו להזמנה</h3>
+      <div id="adm-po-unmatched" style="overflow-x:auto"></div>
+      <div class="adm-hint2">תשלום בלינק ההדפסה (30 יום) שלא נמצאה לו הזמנה עם אותו טלפון או מייל.</div>
+    </div>
+
     <div class="adm-sec">
       <h3>⚙️ הגדרות כלליות</h3>
       <div style="display:flex;gap:.65rem;align-items:center;flex-wrap:wrap">
@@ -12990,6 +13003,65 @@ function openAdminPanel(){
   adminRenderCodes();
   adminRenderGames();
   refreshSubscribersUI();
+  admRenderPrintOrders();
+}
+// ── D-118: הזמנות הדפסה בלוח הבקרה (אותן הרשאות כמו manage.html: RLS לפי מייל המנהל) ──
+const ADM_PO_STATUS={new:'🆕 חדשה',sent_to_print:'📤 נשלחה לדפוס',shipped:'📦 נשלחה ללקוח',done:'✅ הסתיימה',cancelled:'✖ בוטלה'};
+const ADM_PO_SHIP={pickup:'🏪 איסוף',registered:'📮 דואר רשום',express:'⚡ משלוח מהיר'};
+function admH(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function admRenderPrintOrders(){
+  const box=document.getElementById('adm-po-list'),msg=document.getElementById('adm-po-msg');if(!box||!SB)return;
+  if(!isAdminUser()){box.innerHTML='<div class="adm-hint2">צריך להתחבר עם מייל המנהל.</div>';return;}
+  msg.textContent='טוען…';
+  const{data,error}=await SB.from('matchito_print_orders').select('*').order('created_at',{ascending:false}).limit(20);
+  if(error){msg.textContent='שגיאה: '+error.message;return;}
+  msg.textContent='';
+  if(!data.length){box.innerHTML='<div class="adm-hint2">עוד אין הזמנות.</div>';}
+  else box.innerHTML='<table class="adm-tbl" style="min-width:640px"><thead><tr><th>מתי</th><th>לקוח</th><th>משחק</th><th>משלוח</th><th>תשלום</th><th>קובץ</th><th>מצב</th></tr></thead><tbody>'+data.map(o=>{
+    const ph=String(o.phone||'').replace(/\D/g,'').replace(/^972/,'').replace(/^0/,'');
+    const addr=o.delivery!=='pickup'?`${o.street||''} ${o.house_no||''}${o.apartment?', '+o.apartment:''}, ${o.city||''}${o.zip?' '+o.zip:''}`:'';
+    return `<tr><td>${new Date(o.created_at).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})}</td>`+
+      `<td>${admH(o.customer_name)}<br><a href="https://wa.me/972${admH(ph)}" target="_blank" rel="noopener" dir="ltr" style="color:#a5b4fc">${admH(o.phone)}</a></td>`+
+      `<td>${o.cards??'?'} קלפים<br><small>${o.copies} עותקים${o.price_per_game!=null?' · '+o.price_per_game+' ₪':''}</small>${o.notes?'<br><small>📝 '+admH(o.notes)+'</small>':''}</td>`+
+      `<td>${admH(ADM_PO_SHIP[o.delivery]||o.delivery)}${o.shipping_ils?' · '+o.shipping_ils+' ₪':''}${addr?'<br><small>'+admH(addr)+'</small>':''}</td>`+
+      `<td>${o.paid?'✅ שולם'+(o.paid_amount!=null?'<br><small>'+o.paid_amount+' ₪</small>':''):'⏳ לא שולם'}${o.pay_issue?'<br><small style="color:#fca5a5">⚠️ '+admH(o.pay_issue)+'</small>':''}</td>`+
+      `<td><button type="button" class="btn btn-sec" data-po-file="${admH(o.id)}" style="font-size:.75rem;padding:.3rem .6rem">⬇️ קובץ</button>${o.preview_ok?'<br><small>👀 אישר תצוגה</small>':''}</td>`+
+      `<td><select class="adm-inp" data-po-st="${admH(o.id)}" aria-label="מצב ההזמנה" style="width:auto">${Object.entries(ADM_PO_STATUS).map(([k,v])=>`<option value="${k}"${k===o.status?' selected':''}>${v}</option>`).join('')}</select></td></tr>`;
+  }).join('')+'</tbody></table>';
+  box.querySelectorAll('[data-po-file]').forEach(b=>b.addEventListener('click',()=>admPoFile(b)));
+  box.querySelectorAll('[data-po-st]').forEach(sel=>sel.addEventListener('change',()=>admPoStatus(sel.dataset.poSt,sel.value)));
+  const um=document.getElementById('adm-po-unmatched');
+  const r=await SB.rpc('mpo_unmatched_payments');
+  if(r.error){um.innerHTML='<div class="adm-hint2">שגיאה: '+admH(r.error.message)+'</div>';return;}
+  um.innerHTML=!(r.data&&r.data.length)?'<div class="adm-hint2">אין. 👍</div>':'<table class="adm-tbl"><thead><tr><th>מתי</th><th>סכום</th><th>טלפון</th><th>מייל</th></tr></thead><tbody>'+r.data.map(x=>
+    `<tr><td>${new Date(x.created_at).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})}</td><td>${admH(x.amount)} ₪</td><td dir="ltr">${admH(x.phone)}</td><td dir="ltr">${admH(x.email)}</td></tr>`).join('')+'</tbody></table>';
+}
+async function admPoFile(b){
+  const id=b.dataset.poFile,old=b.textContent;b.disabled=true;b.textContent='…';
+  const{data,error}=await SB.storage.from('matchito-print').createSignedUrl(id+'.pdf',600,{download:'matchito-'+id.slice(0,8)+'.pdf'});
+  b.disabled=false;b.textContent=old;
+  if(error||!data||!data.signedUrl){toast('אין קובץ להזמנה הזו — אפשר לבקש מהלקוח','err');return;}
+  location.href=data.signedUrl;
+}
+async function admPoStatus(id,st){
+  const{data,error}=await SB.from('matchito_print_orders').update({status:st}).eq('id',id).select('id');
+  if(error||!data||!data.length)toast('לא נשמר'+(error?': '+error.message:''),'err');else toast('✓ '+(ADM_PO_STATUS[st]||st),'ok');
+  admRenderPrintOrders();
+}
+document.getElementById('adm-po-refresh').addEventListener('click',admRenderPrintOrders);
+// קישור מהתראת התשלום: matchito.html?admin#admin-orders — פותח את לוח הבקרה על ההזמנות (גם מעל מסך הקוד).
+let _admLinkDone=false,_admLinkWarned=false;
+function maybeOpenAdminFromLink(sessionKnown){
+  if(_admLinkDone||location.hash!=='#admin-orders')return;
+  if(isAdminUser()){
+    _admLinkDone=true;_admAuthed=true;
+    const ap=document.getElementById('admin-panel');ap.style.zIndex='10001';
+    openAdminPanel();
+    setTimeout(()=>{const sec=document.getElementById('adm-orders');if(sec)sec.scrollIntoView({block:'start'});},50);
+  }else if(sessionKnown&&!_admLinkWarned){
+    _admLinkWarned=true;
+    toast('כדי לראות את ההזמנות — כניסת מנהל במייל (למטה במסך הכניסה)','err');
+  }
 }
 
 // ── ניהול מנויים (דרך Edge Function, מאובטח למנהל המחובר) ──
@@ -13928,6 +14000,7 @@ function updateAuthUI(session){
     inEl.hidden=true;outEl.hidden=false;dot.hidden=true;
   }
   renderDesigns();   // מרענן את רשימת העיצובים (מקומי + ענן)
+  try{maybeOpenAdminFromLink(true);}catch(e){console.warn('admin link:',e);}
   if(typeof updateLocalNote==='function')updateLocalNote();
   if(typeof refreshSubscribersUI==='function')refreshSubscribersUI();
   if(typeof window.dobbleRefreshAiButton==='function')window.dobbleRefreshAiButton();
