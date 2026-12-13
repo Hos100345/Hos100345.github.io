@@ -97,9 +97,12 @@
     </div>
     <div class="card">
       <h2>🎯 הזמנות הדפסה — מאצ׳טו</h2>
-      <p class="hint">20 האחרונות, עם פרטי הלקוח, סוג המשלוח והכתובת. את ההזמנה לבית הדפוס שולחים בעצמכם. מחירי המשלוח שהלקוח רואה: <code>SHIP_PRICES</code> ב-matchito.html.</p>
+      <p class="hint">20 האחרונות, עם פרטי הלקוח, סוג המשלוח, הכתובת וקובץ ההדפסה. את ההזמנה לבית הדפוס שולחים בעצמכם. מחירי המשלוח שהלקוח רואה: <code>SHIP_PRICES</code> ב-matchito.html.</p>
       <div id="mpo-list" style="margin-top:10px"></div>
       <p class="msg" id="mpo-msg"></p>
+      <h3 style="font-size:1rem;margin:14px 0 4px">💳 תשלומים שלא שויכו להזמנה</h3>
+      <p class="hint">תשלום בלינק ההדפסה (30 יום אחרונים) שלא נמצאה לו הזמנה עם אותו טלפון או מייל.</p>
+      <div id="mpo-unmatched" style="margin-top:6px"></div>
     </div>
     <div class="card">
       <h2>🎁 הורדה להדפסה בבית — במתנה ללקוח</h2>
@@ -244,14 +247,35 @@ async function loadMatchitoOrders(){
   if(error){box.innerHTML='<p class="msg" style="color:var(--err)">שגיאה: '+esc(error.message)+'</p>';return;}
   mpoRows=data;
   if(!data.length){box.innerHTML='<p class="hint">עוד אין הזמנות.</p>';return;}
-  box.innerHTML='<table><thead><tr><th>מתי</th><th>לקוח</th><th>משחק</th><th>איך</th><th>תשלום</th><th>מצב</th></tr></thead><tbody>'+data.map(o=>
+  box.innerHTML='<table><thead><tr><th>מתי</th><th>לקוח</th><th>משחק</th><th>איך</th><th>תשלום</th><th>קובץ</th><th>מצב</th></tr></thead><tbody>'+data.map(o=>
     `<tr><td>${new Date(o.created_at).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})}</td>`+
     `<td>${esc(o.customer_name)}<br><a href="https://wa.me/972${esc(String(o.phone||'').replace(/\D/g,'').replace(/^972/,'').replace(/^0/,''))}" dir="ltr">${esc(o.phone)}</a>${o.account_label?'<br><small>'+esc(o.account_label)+'</small>':''}</td>`+
     `<td>${o.cards??'?'} קלפים<br><small>${o.copies} עותקים${o.price_per_game!=null?' · '+o.price_per_game+' ₪ למשחק':''}</small>${o.notes?'<br><small>📝 '+esc(o.notes)+'</small>':''}</td>`+
     `<td>${esc(MPO_SHIP[o.delivery]||o.delivery)}${o.shipping_ils?' · '+o.shipping_ils+' ₪':''}${o.delivery!=='pickup'?'<br><small>'+esc(mpoAddress(o))+'</small>':''}</td>`+
-    `<td>${o.paid?'✅ שולם'+(o.paid_amount!=null?'<br><small>'+o.paid_amount+' ₪</small>':''):'⏳ לא שולם'}</td>`+
+    `<td>${o.paid?'✅ שולם'+(o.paid_amount!=null?'<br><small>'+o.paid_amount+' ₪</small>':''):'⏳ לא שולם'}${o.pay_issue?'<br><small style="color:var(--err)">⚠️ '+esc(o.pay_issue)+'</small>':''}</td>`+
+    `<td><button type="button" class="btn" data-mpo-file="${esc(o.id)}" style="padding:.3rem .6rem;font-size:.85rem">⬇️ קובץ להדפסה</button>${o.preview_ok?'<br><small>👀 הלקוח אישר תצוגה</small>':''}</td>`+
     `<td><select data-mpo-st="${esc(o.id)}" aria-label="מצב ההזמנה">${Object.entries(MPO_STATUS).map(([k,v])=>`<option value="${k}"${k===o.status?' selected':''}>${v}</option>`).join('')}</select>`+'</td></tr>').join('')+'</tbody></table>';
   box.querySelectorAll('[data-mpo-st]').forEach(sel=>sel.addEventListener('change',()=>mpoSetStatus(sel.dataset.mpoSt,sel.value)));
+  box.querySelectorAll('[data-mpo-file]').forEach(b=>b.addEventListener('click',()=>mpoFile(b)));
+  loadMpoUnmatched();
+}
+// D-117: קובץ ההדפסה שהלקוח שלח (אחסון פרטי matchito-print, קריאה רק למייל של הושעיה). קישור חתום ל-10 דקות.
+async function mpoFile(b){
+  const m=$('mpo-msg'),id=b.dataset.mpoFile;
+  b.disabled=true;const old=b.textContent;b.textContent='…';
+  const{data,error}=await sb.storage.from('matchito-print').createSignedUrl(id+'.pdf',600,{download:'matchito-'+id.slice(0,8)+'.pdf'});
+  b.disabled=false;b.textContent=old;
+  if(error||!data||!data.signedUrl){m.style.color='var(--err)';m.textContent='אין קובץ להזמנה הזו (אולי הלקוח סגר את הדף לפני שנשלח). אפשר לבקש ממנו את הקובץ.';return;}
+  m.textContent='';location.href=data.signedUrl;
+}
+async function loadMpoUnmatched(){
+  const box=$('mpo-unmatched');if(!box)return;
+  const{data,error}=await sb.rpc('mpo_unmatched_payments');
+  if(error){box.innerHTML='<p class="msg" style="color:var(--err)">שגיאה: '+esc(error.message)+'</p>';return;}
+  if(!data||!data.length){box.innerHTML='<p class="hint">אין. 👍</p>';return;}
+  box.innerHTML='<table><thead><tr><th>מתי</th><th>סכום</th><th>טלפון</th><th>מייל</th></tr></thead><tbody>'+data.map(r=>
+    `<tr><td>${new Date(r.created_at).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})}</td><td>${esc(String(r.amount??''))} ₪</td>`+
+    `<td dir="ltr">${esc(r.phone||'')}</td><td dir="ltr">${esc(r.email||'')}</td></tr>`).join('')+'</tbody></table>';
 }
 async function mpoSetStatus(id,st){
   const m=$('mpo-msg');
