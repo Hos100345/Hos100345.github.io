@@ -97,7 +97,7 @@
     </div>
     <div class="card">
       <h2>🎯 הזמנות הדפסה — מאצ׳טו</h2>
-      <p class="hint">20 האחרונות. "📤 לבית הדפוס" פותח וואטסאפ עם הודעה מוכנה (משחק, עותקים, סוג המשלוח והכתובת). מחירי המשלוח שהלקוח רואה: <code>SHIP_PRICES</code> ב-matchito.html. את קובץ ההדפסה מצרפים בוואטסאפ ולוחצים שלח.</p>
+      <p class="hint">20 האחרונות, עם פרטי הלקוח, סוג המשלוח והכתובת. את ההזמנה לבית הדפוס שולחים בעצמכם. מחירי המשלוח שהלקוח רואה: <code>SHIP_PRICES</code> ב-matchito.html.</p>
       <div id="mpo-list" style="margin-top:10px"></div>
       <p class="msg" id="mpo-msg"></p>
     </div>
@@ -233,22 +233,10 @@ async function loadOrders(){
 }
 
 // ── D-115: הזמנות הדפסה ממאצ׳טו (matchito_print_orders — RLS: רק המייל של הושעיה) ──
-// מספר הוואטסאפ של בית הדפוס, בפורמט 9725XXXXXXXX. ריק = וואטסאפ נפתח עם ההודעה ובוחרים איש קשר.
-const PRINT_SHOP_WA='';
 const MPO_STATUS={new:'🆕 חדשה',sent_to_print:'📤 נשלחה לדפוס',shipped:'📦 נשלחה ללקוח',done:'✅ הסתיימה',cancelled:'✖ בוטלה'};
 let mpoRows=[];
 const MPO_SHIP={pickup:'🏪 איסוף',registered:'📮 דואר רשום',express:'⚡ משלוח מהיר'};
 function mpoAddress(o){return o.delivery!=='pickup'?`${o.street} ${o.house_no}${o.apartment?', '+o.apartment:''}, ${o.city}${o.zip?' '+o.zip:''}`:'';}
-function mpoShopText(o){
-  const game=`${o.cards||'?'} קלפים${o.shape?' · קלף '+o.shape:''}${o.size_mm?' · '+o.size_mm+' מ"מ':''}`;
-  const lines=['שלום, הזמנת הדפסה חדשה — משחק מאצ׳טו',`המשחק: ${game}`,`עותקים: ${o.copies}`,'הדפסה על נייר קשיח וחיתוך של כל קלף'];
-  if(o.delivery==='express'){lines.push('⚡ משלוח מהיר עד הדלת אל:',o.customer_name,o.phone,mpoAddress(o));}
-  else if(o.delivery==='registered'){lines.push('דואר רשום עד הבית אל:',o.customer_name,o.phone,mpoAddress(o));}
-  else lines.push(`איסוף עצמי מכם. שם הלקוח: ${o.customer_name}, טלפון ${o.phone}`);
-  if(o.notes)lines.push('הערות הלקוח: '+o.notes);
-  lines.push('קובץ ההדפסה מצורף. תודה!');
-  return lines.join('\n');
-}
 async function loadMatchitoOrders(){
   const box=$('mpo-list');if(!isAdmin())return needLogin(box);
   box.innerHTML='<p class="hint">טוען…</p>';
@@ -261,14 +249,8 @@ async function loadMatchitoOrders(){
     `<td>${esc(o.customer_name)}<br><a href="https://wa.me/972${esc(String(o.phone||'').replace(/\D/g,'').replace(/^972/,'').replace(/^0/,''))}" dir="ltr">${esc(o.phone)}</a>${o.account_label?'<br><small>'+esc(o.account_label)+'</small>':''}</td>`+
     `<td>${o.cards??'?'} קלפים<br><small>${o.copies} עותקים${o.price_per_game!=null?' · '+o.price_per_game+' ₪ למשחק':''}</small>${o.notes?'<br><small>📝 '+esc(o.notes)+'</small>':''}</td>`+
     `<td>${esc(MPO_SHIP[o.delivery]||o.delivery)}${o.shipping_ils?' · '+o.shipping_ils+' ₪':''}${o.delivery!=='pickup'?'<br><small>'+esc(mpoAddress(o))+'</small>':''}</td>`+
-    `<td><select data-mpo-st="${esc(o.id)}" aria-label="מצב ההזמנה">${Object.entries(MPO_STATUS).map(([k,v])=>`<option value="${k}"${k===o.status?' selected':''}>${v}</option>`).join('')}</select>`+
-    `<div style="margin-top:6px"><button class="btn" type="button" data-mpo-shop="${esc(o.id)}">📤 לבית הדפוס</button></div></td></tr>`).join('')+'</tbody></table>';
+    `<td><select data-mpo-st="${esc(o.id)}" aria-label="מצב ההזמנה">${Object.entries(MPO_STATUS).map(([k,v])=>`<option value="${k}"${k===o.status?' selected':''}>${v}</option>`).join('')}</select>`+'</td></tr>').join('')+'</tbody></table>';
   box.querySelectorAll('[data-mpo-st]').forEach(sel=>sel.addEventListener('change',()=>mpoSetStatus(sel.dataset.mpoSt,sel.value)));
-  box.querySelectorAll('[data-mpo-shop]').forEach(b=>b.addEventListener('click',()=>{
-    const o=mpoRows.find(r=>r.id===b.dataset.mpoShop);if(!o)return;
-    window.open('https://wa.me/'+(PRINT_SHOP_WA||'')+'?text='+encodeURIComponent(mpoShopText(o)),'_blank','noopener');
-    if(o.status==='new')mpoSetStatus(o.id,'sent_to_print');
-  }));
 }
 async function mpoSetStatus(id,st){
   const m=$('mpo-msg');
