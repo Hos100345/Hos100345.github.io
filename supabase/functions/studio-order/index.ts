@@ -33,6 +33,29 @@ function validatePhone(raw: unknown): string | null {
 const truncate = (raw: unknown, max: number) => { const s = String(raw ?? '').trim(); return s ? s.slice(0, max) : null; };
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
+// הודעת וואטסאפ ללקוח ברגע שההזמנה נכנסה — דרך בוט הוואטסאפ (ריפו hoshaya-whatsapp-bot, נתיב /api/notify).
+// תבנית מאושרת אצל מטא (ברירת מחדל order_received, פרמטרים: שם, מספר הזמנה). בשבת הבוט שומר ושולח במוצ"ש.
+// ⛔ לעולם לא מכשיל הזמנה: חסר הגדרה / תקלה / timeout = רק לוג. סודות: WA_BOT_URL, WA_NOTIFY_KEY, WA_ORDER_TEMPLATE (אופציונלי).
+async function notifyWhatsApp(phone: string, name: string | null, code: string): Promise<boolean> {
+  const url = Deno.env.get('WA_BOT_URL'), key = Deno.env.get('WA_NOTIFY_KEY');
+  if (!url || !key || !/^05\d{8}$/.test(phone)) return false;
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 5000);
+  try {
+    const r = await fetch(url.replace(/\/$/, '') + '/api/notify', {
+      method: 'POST', signal: ctl.signal,
+      headers: { 'content-type': 'application/json', 'x-api-key': key },
+      body: JSON.stringify({ phone, template: Deno.env.get('WA_ORDER_TEMPLATE') || 'order_received', language: 'he', params: [name || 'לקוח יקר', code] }),
+    });
+    const out = await r.json().catch(() => ({}));
+    console.log('WA_NOTIFY', code, r.status, JSON.stringify(out).slice(0, 200));
+    return r.ok;
+  } catch (e) {
+    console.error('WA_NOTIFY_ERROR', code, String((e as Error)?.message || e));
+    return false;
+  } finally { clearTimeout(t); }
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return fail('method_not_allowed', 405);
@@ -196,7 +219,7 @@ Deno.serve(async (req) => {
     if (body.action === 'finalize') {
       const id = String(body.id ?? ''), code = String(body.code ?? '');
       if (!UUID_RE.test(id) || !/^ST-\d{4,}$/.test(code)) return fail('invalid_order', 400);
-      const { data: row } = await admin.from('studio_orders').select('id,status,created_at').eq('id', id).eq('code', code).maybeSingle();
+      const { data: row } = await admin.from('studio_orders').select('id,status,created_at,customer_phone,customer_name,cart_code').eq('id', id).eq('code', code).maybeSingle();
       if (!row) return fail('not_found', 404);
       if (row.status !== 'uploading') return json({ ok: true, code, already: true });
       const { data: objs, error } = await admin.storage.from(BUCKET).list(id);
@@ -205,6 +228,14 @@ Deno.serve(async (req) => {
       if (!files.includes('print.pdf') || !files.includes('preview.jpg')) return fail('files_missing', 400);
       await admin.from('studio_orders').update({ status: 'new', files }).eq('id', id);
       console.log('STUDIO_ORDER_FINALIZED', code, files.join(','));
+      // וואטסאפ ללקוח — הודעה אחת להזמנה. בסל: רק על המוצר הראשון בסל (הקוד הנמוך), כדי שלא תצא הודעה לכל מוצר.
+      // ⛔ לא נוגעים בעמודה notified — היא של התראות המנהל (admin_new_orders).
+      let first = true;
+      if (row.cart_code) {
+        const { data: firstRow } = await admin.from('studio_orders').select('code').eq('cart_code', row.cart_code).order('code').limit(1).maybeSingle();
+        first = !firstRow || firstRow.code === code;
+      }
+      if (first) await notifyWhatsApp(String(row.customer_phone ?? ''), row.customer_name ?? null, row.cart_code || code);
       return json({ ok: true, code });
     }
     return fail('invalid_action', 400);
