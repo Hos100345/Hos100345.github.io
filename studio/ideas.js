@@ -282,9 +282,12 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
       else{if(hit.length)body.append(el('p',{class:'idsum'},'✨ כיתובים בדיוק בשבילכם'),el('div',{class:'caplist'},...hit.map(item)));
         if(near.length)body.append(el('p',{class:'idsum'},hit.length?'עוד כיתובים שמתאימים':'כיתובים שמתאימים'),el('div',{class:'caplist'},...near.map(item)));
         return;}}
+    // S-285: נושאים שמתאימים למוצר (קרש חיתוך → מטבח) — ראשונים בשורה, והראשון נפתח מיד כשנכנסים למוצר
+    const CT=window.STUDIO_CAPTION_THEMES||{},ptop=[];(window.studioThemes?window.studioThemes(pid):[]).forEach(t=>(CT[t]||[]).forEach(x=>{if(!ptop.includes(x)&&CAP.some(c=>c.id===x))ptop.push(x);}));
+    const tk=pid+'|'+(typeof SB!=='undefined'&&pid!=='mug'&&pid!=='kc'?SB.item:'');if(ST.topicK!==tk){ST.topicK=tk;if(ptop.length)ST.topic=ptop[0];}
     if(!CAP.some(c=>c.id===ST.topic))ST.topic=CAP[0].id;
     const tops=el('div',{class:'captops',role:'group','aria-label':'נושאים'}),list=el('div',{class:'caplist'});
-    CAP.forEach(c=>tops.append(el('button',{type:'button','aria-pressed':String(c.id===ST.topic),on:{click:()=>{ST.topic=c.id;paint();}}},c.t)));
+    CAP.slice().sort((a,b)=>{const i=ptop.indexOf(a.id),j=ptop.indexOf(b.id);return(i<0?99:i)-(j<0?99:j);}).forEach(c=>tops.append(el('button',{type:'button','aria-pressed':String(c.id===ST.topic),on:{click:()=>{ST.topic=c.id;paint();}}},c.t)));
     const c=CAP.find(c=>c.id===ST.topic);if(c)list.append(...c.items.map(clean).map(item));
     body.append(tops,list);}
   // 💬 ספרו לנו — שיחה קצרה עם היועץ: עיצובים מהספרייה + כיתובים חדשים + תמונות חדשות
@@ -327,7 +330,8 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
   const rnd=a=>a[Math.floor(Math.random()*a.length)];
   function surprise(){const q=query(ST.who,ST.typed);
     if(ST.tab==='cap'){const clean=t=>t.replace(/^\*/,''),all=[],fit=[];
-      CAP.forEach(c=>c.items.forEach(x=>{x=clean(x);if(!all.includes(x))all.push(x);if(q.any&&(has(x,q.words)||q.topics.includes(c.id))&&!fit.includes(x))fit.push(x);}));
+      const CT=window.STUDIO_CAPTION_THEMES||{},pt=[].concat(...(window.studioThemes?window.studioThemes(pid):[]).map(t=>CT[t]||[]));
+      CAP.forEach(c=>c.items.forEach(x=>{x=clean(x);if(!all.includes(x))all.push(x);if((q.any?(has(x,q.words)||q.topics.includes(c.id)):pt.includes(c.id))&&!fit.includes(x))fit.push(x);}));
       if(all.length)pickCaption(pid,rnd(fit.length?fit:all),L,close);return;}
     surBtn.disabled=true;
     libLoad().then(items=>{if(!items.length){toast('עוד אין עיצובים בספרייה');return;}
