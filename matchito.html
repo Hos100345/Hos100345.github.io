@@ -4318,6 +4318,7 @@ window.applyI18n=applyI18n;
       <h3>🖨️ הזמנות הדפסה</h3>
       <div style="display:flex;gap:.5rem;align-items:center;margin-bottom:.6rem">
         <button class="btn btn-pri" id="adm-po-refresh" type="button" style="font-size:.8rem;padding:.35rem .9rem">🔄 רענון</button>
+        <label style="display:flex;gap:.3rem;align-items:center;font-size:.8rem;color:#94a3b8;cursor:pointer"><input type="checkbox" id="adm-po-all"> להציג גם הזמנות שהודפסו</label>
         <span id="adm-po-msg" role="status" style="font-size:.8rem;color:#94a3b8"></span>
       </div>
       <div id="adm-po-list" style="overflow-x:auto"></div>
@@ -13006,17 +13007,20 @@ function openAdminPanel(){
   admRenderPrintOrders();
 }
 // ── D-118: הזמנות הדפסה בלוח הבקרה (אותן הרשאות כמו manage.html: RLS לפי מייל המנהל) ──
-const ADM_PO_STATUS={new:'🆕 חדשה',sent_to_print:'📤 נשלחה לדפוס',shipped:'📦 נשלחה ללקוח',done:'✅ הסתיימה',cancelled:'✖ בוטלה'};
+const ADM_PO_STATUS={new:'🆕 חדשה',sent_to_print:'📤 נשלחה לדפוס',shipped:'📦 נשלחה ללקוח',done:'✅ הודפס',cancelled:'✖ בוטלה'};   // D-119: done = "הודפס" — יורד מהרשימה
 const ADM_PO_SHIP={pickup:'🏪 איסוף',registered:'📮 דואר רשום',express:'⚡ משלוח מהיר'};
 function admH(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 async function admRenderPrintOrders(){
   const box=document.getElementById('adm-po-list'),msg=document.getElementById('adm-po-msg');if(!box||!SB)return;
   if(!isAdminUser()){box.innerHTML='<div class="adm-hint2">צריך להתחבר עם מייל המנהל.</div>';return;}
   msg.textContent='טוען…';
-  const{data,error}=await SB.from('matchito_print_orders').select('*').order('created_at',{ascending:false}).limit(20);
+  const all=!!(document.getElementById('adm-po-all')||{}).checked;
+  let q=SB.from('matchito_print_orders').select('*').order('created_at',{ascending:false}).limit(all?50:30);
+  if(!all)q=q.not('status','in','(done,cancelled)');   // D-119: מה שהודפס (או בוטל) יורד מהרשימה, לא נמחק
+  const{data,error}=await q;
   if(error){msg.textContent='שגיאה: '+error.message;return;}
   msg.textContent='';
-  if(!data.length){box.innerHTML='<div class="adm-hint2">עוד אין הזמנות.</div>';}
+  if(!data.length){box.innerHTML='<div class="adm-hint2">'+(all?'עוד אין הזמנות.':'אין הזמנות שמחכות להדפסה. 👍')+'</div>';}
   else box.innerHTML='<table class="adm-tbl" style="min-width:640px"><thead><tr><th>מתי</th><th>לקוח</th><th>משחק</th><th>משלוח</th><th>תשלום</th><th>קובץ</th><th>מצב</th></tr></thead><tbody>'+data.map(o=>{
     const ph=String(o.phone||'').replace(/\D/g,'').replace(/^972/,'').replace(/^0/,'');
     const addr=o.delivery!=='pickup'?`${o.street||''} ${o.house_no||''}${o.apartment?', '+o.apartment:''}, ${o.city||''}${o.zip?' '+o.zip:''}`:'';
@@ -13026,10 +13030,11 @@ async function admRenderPrintOrders(){
       `<td>${admH(ADM_PO_SHIP[o.delivery]||o.delivery)}${o.shipping_ils?' · '+o.shipping_ils+' ₪':''}${addr?'<br><small>'+admH(addr)+'</small>':''}</td>`+
       `<td>${o.paid?'✅ שולם'+(o.paid_amount!=null?'<br><small>'+o.paid_amount+' ₪</small>':''):'⏳ לא שולם'}${o.pay_issue?'<br><small style="color:#fca5a5">⚠️ '+admH(o.pay_issue)+'</small>':''}</td>`+
       `<td><button type="button" class="btn btn-sec" data-po-file="${admH(o.id)}" style="font-size:.75rem;padding:.3rem .6rem">⬇️ קובץ</button>${o.preview_ok?'<br><small>👀 אישר תצוגה</small>':''}</td>`+
-      `<td><select class="adm-inp" data-po-st="${admH(o.id)}" aria-label="מצב ההזמנה" style="width:auto">${Object.entries(ADM_PO_STATUS).map(([k,v])=>`<option value="${k}"${k===o.status?' selected':''}>${v}</option>`).join('')}</select></td></tr>`;
+      `<td>${o.status!=='done'?`<button type="button" class="btn btn-ok" data-po-printed="${admH(o.id)}" style="font-size:.75rem;padding:.3rem .6rem;margin-bottom:.3rem">✅ הודפס</button><br>`:''}<select class="adm-inp" data-po-st="${admH(o.id)}" aria-label="מצב ההזמנה" style="width:auto">${Object.entries(ADM_PO_STATUS).map(([k,v])=>`<option value="${k}"${k===o.status?' selected':''}>${v}</option>`).join('')}</select></td></tr>`;
   }).join('')+'</tbody></table>';
   box.querySelectorAll('[data-po-file]').forEach(b=>b.addEventListener('click',()=>admPoFile(b)));
   box.querySelectorAll('[data-po-st]').forEach(sel=>sel.addEventListener('change',()=>admPoStatus(sel.dataset.poSt,sel.value)));
+  box.querySelectorAll('[data-po-printed]').forEach(b=>b.addEventListener('click',()=>{b.disabled=true;admPoStatus(b.dataset.poPrinted,'done');}));
   const um=document.getElementById('adm-po-unmatched');
   const r=await SB.rpc('mpo_unmatched_payments');
   if(r.error){um.innerHTML='<div class="adm-hint2">שגיאה: '+admH(r.error.message)+'</div>';return;}
@@ -13049,6 +13054,7 @@ async function admPoStatus(id,st){
   admRenderPrintOrders();
 }
 document.getElementById('adm-po-refresh').addEventListener('click',admRenderPrintOrders);
+document.getElementById('adm-po-all').addEventListener('change',admRenderPrintOrders);
 // קישור מהתראת התשלום: matchito.html?admin#admin-orders — פותח את לוח הבקרה על ההזמנות (גם מעל מסך הקוד).
 let _admLinkDone=false,_admLinkWarned=false;
 function maybeOpenAdminFromLink(sessionKnown){
