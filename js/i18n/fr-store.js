@@ -49,7 +49,7 @@ ITZ_I18N.add('fr', {
   "עם הפנים של המשפחה": "Avec les visages de votre famille",
   "משחקים עם הפנים של המשפחה": "Des jeux avec les visages de votre famille",
   "מעצבים בטלפון, ואנחנו מדפיסים — או מדפיסים בבית.": "Vous créez sur votre téléphone, et nous imprimons — ou imprimez chez vous.",
-  "שלום הושעיה, הגעתי ממחולל המשחקים": "Bonjour Hoshaya, je viens du créateur de jeux",
+  "שלום הושעיה, הגעתי ממחולל המשחקים (מקור: עמוד החנות)": "Bonjour Hoshaya, je viens du créateur de jeux (source : page boutique)",
   "הזמנת משחק בוואטסאפ": "Commander un jeu sur WhatsApp",
   "משחקים מודפסים": "Jeux imprimés",
   "חפיסת קלפים אישית — נסיך, מלכה ומלך עם תמונות של בני המשפחה": "Un jeu de cartes personnel — valet, dame et roi avec les photos des membres de la famille",

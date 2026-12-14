@@ -67,7 +67,7 @@ ITZ_I18N.add('en', {
   'מעצבים משחק קלפים אישי מהתמונות שלכם: מצא את הזהה, משחק זיכרון, רביעיות משפחתיות, דומינו, פאזל וקוביות. משחק שלא ברשימה? מחולל קלפים חופשי. מתנה אישית ליום הולדת, לסבא וסבתא, לבר מצווה ולסוף שנה.': 'Design a personal card game from your photos: Spot the Match, memory, family Happy Families, dominoes, puzzles and dice. Game not on the list? Use the free-form card maker. A personal gift for birthdays, grandparents, bar mitzvahs and end of year.',
   'מחולל משחקי קלפים מהתמונות שלכם': 'Card game maker from your photos',
   'זיכרון, רביעיות, דומינו, מצא את הזהה, פאזל, קוביות, בינגו, טנגרם, לודו — וגם חולצה מודפסת — מהתמונות שלכם. משחק שלא ברשימה? מחולל קלפים חופשי.': 'Memory, Happy Families, dominoes, Spot the Match, puzzles, dice, bingo, tangram, Ludo — and even a printed T-shirt — from your photos. Game not on the list? Use the free-form card maker.',
-  'שלום הושעיה, הגעתי מדף מחולל משחקי הקלפים ואשמח לשמוע פרטים 🃏': 'Hi Hoshaya, I came from the card game maker page and would love to hear more 🃏',
+  'שלום הושעיה, הגעתי מדף מחולל משחקי הקלפים ואשמח לשמוע פרטים 🃏 (מקור: עמוד משחקי הקלפים)': 'Hi Hoshaya, I came from the card game maker page and would love to hear more 🃏 (source: card games page)',
   'מחולל משחקי קלפים': 'Card game maker',
   'בוחרים משחק, מעלים תמונות — ומקבלים משחק קלפים אישי להדפסה: מצא את הזהה, משחק זיכרון, רביעיות, דומינו, פאזל וקוביות. משחק שלא ברשימה? מעצבים אותו במחולל הקלפים החופשי.': 'Pick a game, upload photos — and get a personal card game ready to print: Spot the Match, memory, Happy Families, dominoes, puzzles and dice. Game not on the list? Design it in the free-form card maker.',
   '🃏 לבחירת משחק': '🃏 Choose a game',

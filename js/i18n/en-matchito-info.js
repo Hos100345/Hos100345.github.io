@@ -11,7 +11,7 @@ ITZ_I18N.add('en', {
   'מחולל מאצ׳טו אישי': 'One Match maker',
 
   /* ── WhatsApp texts ── */
-  'שלום הושעיה, ראיתי את מחולל הדאבל האישי ואשמח לשמוע עוד פרטים 🎯': 'Hi Hoshaya, I saw the One Match maker and would love to hear more 🎯',
+  'שלום הושעיה, ראיתי את מחולל המאצ׳טו האישי ואשמח לשמוע עוד פרטים 🎯 (מקור: עמוד המאצ׳טו)': 'Hi Hoshaya, I saw the One Match maker and would love to hear more 🎯 (source: One Match page)',
   'שלום הושעיה, ראיתי את האתר ואשמח לשמוע פרטים (מקור: עמוד המאצ׳טו)': 'Hi Hoshaya, I saw the website and would love to hear more (source: One Match page)',
   'משחק מאצ׳טו אישי מהתמונות שלכם 🎯': 'A personal One Match game from your own photos 🎯',
 

@@ -51,7 +51,7 @@ ITZ_I18N.add('en', {
   'עם הפנים של המשפחה': 'With your family’s faces',
   'משחקים עם הפנים של המשפחה': 'Games with your family’s faces',
   'מעצבים בטלפון, ואנחנו מדפיסים — או מדפיסים בבית.': 'You design on your phone, and we print — or print it at home.',
-  'שלום הושעיה, הגעתי ממחולל המשחקים': 'Hi Hoshaya, I came from the game maker',
+  'שלום הושעיה, הגעתי ממחולל המשחקים (מקור: עמוד החנות)': 'Hi Hoshaya, I came from the game maker (source: store page)',
   'הזמנת משחק בוואטסאפ': 'Order a game on WhatsApp',
   'משחקים מודפסים': 'Printed games',
   'חפיסת קלפים אישית — נסיך, מלכה ומלך עם תמונות של בני המשפחה': 'A personal deck of cards — jack, queen and king with photos of family members',
