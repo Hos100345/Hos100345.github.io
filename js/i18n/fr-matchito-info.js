@@ -8,7 +8,7 @@ ITZ_I18N.add('fr', {
   "הופכים תמונות ורגעים אישיים למשחק קלפים מקצועי תוך דקות — לימי הולדת, חתונות, בר/בת מצווה, בתי ספר, תנועות נוער וימי גיבוש. חבילה אחת, 4 משחקים שונים.": "Transformez vos photos et souvenirs en un jeu de cartes professionnel en quelques minutes — pour anniversaires, mariages, bar/bat-mitsvahs, écoles, mouvements de jeunesse et journées de cohésion. Un seul jeu, 4 jeux différents.",
   "הופכים תמונות ורגעים אישיים למשחק קלפים מקצועי תוך דקות — לכל אירוע, קבוצה או כיתה. חבילה אחת, 4 משחקים שונים.": "Transformez vos photos et souvenirs en un jeu de cartes professionnel en quelques minutes — pour tout événement, groupe ou classe. Un seul jeu, 4 jeux différents.",
   "מחולל מאצ׳טו אישי": "Créateur One Match",
-  "שלום הושעיה, ראיתי את מחולל הדאבל האישי ואשמח לשמוע עוד פרטים 🎯": "Bonjour Hoshaya, j’ai vu le créateur One Match et j’aimerais en savoir plus 🎯",
+  "שלום הושעיה, ראיתי את מחולל המאצ׳טו האישי ואשמח לשמוע עוד פרטים 🎯 (מקור: עמוד המאצ׳טו)": "Bonjour Hoshaya, j’ai vu le créateur One Match et j’aimerais en savoir plus 🎯 (source : page One Match)",
   "שלום הושעיה, ראיתי את האתר ואשמח לשמוע פרטים (מקור: עמוד המאצ׳טו)": "Bonjour Hoshaya, j’ai vu le site et j’aimerais en savoir plus (source : page One Match)",
   "משחק מאצ׳טו אישי מהתמונות שלכם 🎯": "Un jeu One Match personnel avec vos photos 🎯",
   "🎨 חדש": "🎨 Nouveau",
