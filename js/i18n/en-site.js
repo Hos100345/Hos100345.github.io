@@ -166,6 +166,7 @@ ITZ_I18N.add('en', {
   'ספל קרמיקה לבן 300 מ"ל עם תמונה וכיתוב שעוטפים אותו מסביב. רואים אותו בתלת־ממד לפני שמזמינים. ההדפסה לא יורדת בשטיפה.': 'A white 300 ml ceramic mug with a photo and text wrapped all around it. See it in 3D before you order. The print doesn’t wash off.',
   'מתנה לסבא וסבתא, למורה, ליום הולדת': 'A gift for grandparents, a teacher, a birthday',
   '36 ₪ לספל': '36 ₪ per mug',
+  'מ-45 ₪ לספל': 'From 45 ₪ per mug',
   'עצבו ספל ←': 'Design a mug →',
   '✏️ משחק שלא ברשימה? מחולל קלפים חופשי': '✏️ Game not on the list? Free-form card maker',
   'קלפים עגולים או מלבניים עם תמונה וכיתוב על כל קלף, גב בעיצוב אישי, ומוכן להדפסה. מתאים לכל משחק שאתם ממציאים: משחק שאלות, כרטיסי משימות, קלפי לימוד, טריוויה משפחתית ועוד.': 'Round or rectangular cards with a photo and text on each card, a custom back, ready to print. Fits any game you invent: question games, task cards, flash cards, family trivia and more.',

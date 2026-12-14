@@ -156,6 +156,7 @@ ITZ_I18N.add('fr', {
   "ספל קרמיקה לבן 300 מ\"ל עם תמונה וכיתוב שעוטפים אותו מסביב. רואים אותו בתלת־ממד לפני שמזמינים. ההדפסה לא יורדת בשטיפה.": "Une tasse blanche en céramique de 300 ml avec une photo et un texte tout autour. Voyez-la en 3D avant de commander. L’impression ne part pas au lavage.",
   "מתנה לסבא וסבתא, למורה, ליום הולדת": "Un cadeau pour les grands-parents, une maîtresse, un anniversaire",
   "36 ₪ לספל": "36 ₪ la tasse",
+  "מ-45 ₪ לספל": "À partir de 45 ₪ la tasse",
   "עצבו ספל ←": "Créer une tasse →",
   "✏️ משחק שלא ברשימה? מחולל קלפים חופשי": "✏️ Votre jeu n’est pas dans la liste ? Créateur de cartes libre",
   "קלפים עגולים או מלבניים עם תמונה וכיתוב על כל קלף, גב בעיצוב אישי, ומוכן להדפסה. מתאים לכל משחק שאתם ממציאים: משחק שאלות, כרטיסי משימות, קלפי לימוד, טריוויה משפחתית ועוד.": "Des cartes rondes ou rectangulaires avec une photo et un texte sur chaque carte, un dos personnalisé, prêtes à imprimer. Pour tout jeu que vous inventez : jeux de questions, cartes de défis, cartes-images, quiz familial et plus.",
