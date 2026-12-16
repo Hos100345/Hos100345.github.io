@@ -150,7 +150,7 @@ ITZ_I18N.add('fr', {
   "חולצה מודפסת אישית": "T-shirt imprimé personnalisé",
   "חולצה לבנה עם תמונה וכיתוב — מקדימה, ואפשר גם על הגב. שרוול קצר או ארוך, ילדים מגיל 2 עד 16 ומבוגרים S עד 3XL. ההדפסה נכנסת לתוך הבד ולא יורדת בכביסה.": "Un t-shirt blanc avec une photo et un texte — devant, et aussi derrière si vous voulez. Manches courtes ou longues, enfants de 2 à 16 ans et adultes du S au 3XL. L’impression pénètre le tissu et ne part pas au lavage.",
   "ליום הולדת, לטיול שנתי, לאירוע משפחתי ולקבוצה": "Pour anniversaires, sorties scolaires, fêtes de famille et groupes",
-  "100 ₪ לחולצה · עם הדפסה גם על הגב 120 ₪": "100 ₪ le t-shirt · avec impression au dos 120 ₪",
+  "50 ₪ לחולצה · עם הדפסה גם על הגב 60 ₪": "50 ₪ le t-shirt · avec impression au dos 60 ₪",
   "עצבו חולצה ←": "Créer un t-shirt →",
   "ספל עם התמונה שלכם": "Une tasse avec votre photo",
   "ספל קרמיקה לבן 300 מ\"ל עם תמונה וכיתוב שעוטפים אותו מסביב. רואים אותו בתלת־ממד לפני שמזמינים. ההדפסה לא יורדת בשטיפה.": "Une tasse blanche en céramique de 300 ml avec une photo et un texte tout autour. Voyez-la en 3D avant de commander. L’impression ne part pas au lavage.",
