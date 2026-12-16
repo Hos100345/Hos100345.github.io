@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="../js/i18n.js?v=21" data-dicts="site,store,studio"></script>
+<script src="../js/i18n.js?v=23" data-dicts="site,store,studio"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>סטודיו משחקים ומדבקות מהתמונות שלכם — זיכרון, רביעיות, דומינו, פאזל | הושעיה</title>
 <meta name="description" content="מעצבים בעצמכם משחקים מודפסים מהתמונות שלכם: משחק זיכרון, רביעיות, דומינו, קלפים, פאזל וקוביות, ומדבקות שם. מורידים להדפסה או מזמינים מודפס וחתוך.">
@@ -556,6 +556,10 @@ body.focus-min .cart-top{gap:5px;padding:.4rem .8rem}body.focus-min .cart-top[hi
 .cacts{display:flex;gap:6px;flex-wrap:wrap}.cacts button{min-height:44px;padding:0 12px;border:1.5px solid var(--line);background:#fff;border-radius:999px;font:inherit;font-size:.85rem;cursor:pointer;color:var(--navy)}
 .cundo{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--c-bg);border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;margin:0 0 8px}
 .cdone li{padding:6px 0;border-bottom:1px solid var(--line)}.ctot{font-size:.9rem;font-weight:600}
+.fpv{display:grid;gap:6px;justify-items:center}.fpv-h{font-weight:700;margin:0}.fpv-nav{display:flex;gap:10px;align-items:center}.fpv-nav .btn{padding:4px 14px}
+.shipbox{border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:grid;gap:4px}.shipbox legend{font-weight:700;padding:0 4px}.shipbox label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.shipbox label small{color:#64748b}.shipaddr{display:grid;gap:6px;margin-top:4px}.shipaddr[hidden]{display:none}
+.pvok{display:flex;gap:8px;align-items:flex-start;font-weight:600;cursor:pointer}.hint.tot{font-weight:700}.paydone{font-weight:700;font-size:1.05rem}
+.opay{display:grid;gap:2px;margin:4px 0;padding:6px 8px;border-radius:8px;background:#F8FAFC}.opay .ok{color:#15803d;font-weight:700}.opay .err{color:#b91c1c;font-weight:700}
 .oview{display:flex;gap:6px;flex-wrap:wrap}.oview button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:.85rem;color:var(--navy)}.oview button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:transparent;font-weight:700}
 .oitem details.omore>summary{cursor:pointer;font-size:.8rem;color:var(--navy);width:max-content;padding:4px 2px}.oitem details.omore[open]>summary{margin-bottom:6px}.oitem .acts button.del{color:#B91C1C;border-color:#FCA5A5}
 .ocard{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px;font-size:.88rem}
@@ -629,7 +633,7 @@ body.focus-min .cart-top{gap:5px;padding:.4rem .8rem}body.focus-min .cart-top[hi
 <script>
 const NETS={"d4":{"faces":4,"sides":3,"pos":[[[1.2247,0.9659],[0.2588,1.2247],[0.5176,0.2588]],[[0,2.1907],[0.2588,1.2247],[0.9659,1.9319]],[[0.9659,1.9319],[0.2588,1.2247],[1.2247,0.9659]],[[1.2247,0.9659],[0.5176,0.2588],[1.4836,0]]],"tabs":[{"e":[[0.2588,1.2247],[0.5176,0.2588]],"f":0,"d":0.28,"t":0.25},{"e":[[0.9659,1.9319],[0,2.1907]],"f":1,"d":0.28,"t":0.25},{"e":[[1.2247,0.9659],[0.9659,1.9319]],"f":2,"d":0.28,"t":0.25}],"cuts":[[[0,2.1907],[0.2588,1.2247]],[[0.5176,0.2588],[1.4836,0]],[[1.4836,0],[1.2247,0.9659]]],"folds":[[[1.2247,0.9659],[0.2588,1.2247]],[[0.5176,0.2588],[1.2247,0.9659]],[[0.2588,1.2247],[0.9659,1.9319]]],"w":1.4836,"h":2.3964,"opp":[-1,-1,-1,-1],"maxEdge":104.3},"d6":{"faces":6,"sides":4,"pos":[[[1.1953,4.1008],[0.2557,3.7588],[0.5977,2.8191],[1.5374,3.1611]],[[0,1.5374],[0.342,0.5977],[1.2817,0.9397],[0.9397,1.8794]],[[1.2817,0.9397],[1.6237,0],[2.5634,0.342],[2.2214,1.2817]],[[1.5374,3.1611],[0.5977,2.8191],[0.9397,1.8794],[1.8794,2.2214]],[[2.8191,2.5634],[2.4771,3.5031],[1.5374,3.1611],[1.8794,2.2214]],[[0.9397,1.8794],[1.2817,0.9397],[2.2214,1.2817],[1.8794,2.2214]]],"tabs":[{"e":[[1.1953,4.1008],[0.2557,3.7588]],"f":0,"d":0.28,"t":0.25},{"e":[[0.2557,3.7588],[0.5977,2.8191]],"f":0,"d":0.28,"t":0.25},{"e":[[1.5374,3.1611],[1.1953,4.1008]],"f":0,"d":0.28,"t":0.25},{"e":[[0.342,0.5977],[1.2817,0.9397]],"f":1,"d":0.28,"t":0.25},{"e":[[0.9397,1.8794],[0,1.5374]],"f":1,"d":0.28,"t":0.25},{"e":[[2.5634,0.342],[2.2214,1.2817]],"f":2,"d":0.28,"t":0.25},{"e":[[1.8794,2.2214],[2.8191,2.5634]],"f":4,"d":0.28,"t":0.25}],"cuts":[[[1.6237,0],[2.5634,0.342]],[[0,1.5374],[0.342,0.5977]],[[2.4771,3.5031],[1.5374,3.1611]],[[1.2817,0.9397],[1.6237,0]],[[0.5977,2.8191],[0.9397,1.8794]],[[2.8191,2.5634],[2.4771,3.5031]],[[2.2214,1.2817],[1.8794,2.2214]]],"folds":[[[0.5977,2.8191],[1.5374,3.1611]],[[1.2817,0.9397],[0.9397,1.8794]],[[2.2214,1.2817],[1.2817,0.9397]],[[0.9397,1.8794],[1.8794,2.2214]],[[1.8794,2.2214],[1.5374,3.1611]]],"w":2.8191,"h":4.2784,"opp":[5,4,3,2,1,0],"maxEdge":58.4},"d8":{"faces":8,"sides":3,"pos":[[[0.684,1.172],[1.3268,1.9381],[0.342,2.1117]],[[0.342,2.1117],[1.3268,1.9381],[0.9848,2.8778]],[[1.6688,0.9984],[1.3268,1.9381],[0.684,1.172]],[[0.9848,2.8778],[1.3268,1.9381],[1.9696,2.7041]],[[0.0413,0.406],[1.0261,0.2323],[0.684,1.172]],[[0.9848,2.8778],[0,3.0514],[0.342,2.1117]],[[0.684,1.172],[1.0261,0.2323],[1.6688,0.9984]],[[1.6688,0.9984],[1.0261,0.2323],[2.0109,0.0587]]],"tabs":[{"e":[[0.342,2.1117],[0.684,1.172]],"f":0,"d":0.28,"t":0.25},{"e":[[1.6688,0.9984],[1.3268,1.9381]],"f":2,"d":0.28,"t":0.25},{"e":[[1.9696,2.7041],[0.9848,2.8778]],"f":3,"d":0.28,"t":0.25},{"e":[[0.0413,0.406],[1.0261,0.2323]],"f":4,"d":0.28,"t":0.25},{"e":[[0.9848,2.8778],[0,3.0514]],"f":5,"d":0.28,"t":0.25}],"cuts":[[[0.684,1.172],[0.0413,0.406]],[[1.3268,1.9381],[1.9696,2.7041]],[[2.0109,0.0587],[1.6688,0.9984]],[[0,3.0514],[0.342,2.1117]],[[1.0261,0.2323],[2.0109,0.0587]]],"folds":[[[0.684,1.172],[1.3268,1.9381]],[[1.3268,1.9381],[0.342,2.1117]],[[1.3268,1.9381],[0.9848,2.8778]],[[0.9848,2.8778],[0.342,2.1117]],[[0.684,1.172],[1.6688,0.9984]],[[1.0261,0.2323],[0.684,1.172]],[[1.0261,0.2323],[1.6688,0.9984]]],"w":2.0109,"h":3.2837,"opp":[7,6,5,4,3,2,1,0],"maxEdge":76.1},"d12":{"faces":12,"sides":5,"pos":[[[2.9967,3.8222],[3.0491,4.8209],[2.1155,5.1792],[1.4862,4.4021],[2.0308,3.5634]],[[3.1337,6.4367],[2.1678,6.1778],[2.1155,5.1792],[3.0491,4.8209],[3.6784,5.598]],[[0.5526,4.7604],[1.4862,4.4021],[2.1155,5.1792],[1.5708,6.0179],[0.6049,5.7591]],[[3.5414,2.9836],[2.9967,3.8222],[2.0308,3.5634],[1.9785,2.5648],[2.912,2.2064]],[[1.0125,2.306],[1.9785,2.5648],[2.0308,3.5634],[1.0972,3.9218],[0.4679,3.1446]],[[3.5414,2.9836],[4.5073,3.2424],[4.5596,4.241],[3.626,4.5994],[2.9967,3.8222]],[[3.7631,7.2138],[3.1337,6.4367],[3.6784,5.598],[4.6443,5.8568],[4.6966,6.8554]],[[4.4226,1.6266],[4.4749,2.6252],[3.5414,2.9836],[2.912,2.2064],[3.4567,1.3677]],[[1.3491,1.7876],[0.3832,1.5288],[0.3309,0.5302],[1.2645,0.1718],[1.8938,0.949]],[[0.6896,7.3749],[0.0603,6.5977],[0.6049,5.7591],[1.5708,6.0179],[1.6232,7.0165]],[[2.912,2.2064],[1.9785,2.5648],[1.3491,1.7876],[1.8938,0.949],[2.8597,1.2078]],[[3.4043,0.3691],[4.3379,0.0107],[4.9672,0.7879],[4.4226,1.6266],[3.4567,1.3677]]],"tabs":[{"e":[[2.9967,3.8222],[3.0491,4.8209]],"f":0,"d":0.22,"t":0.3},{"e":[[1.4862,4.4021],[2.0308,3.5634]],"f":0,"d":0.22,"t":0.3},{"e":[[3.1337,6.4367],[2.1678,6.1778]],"f":1,"d":0.28,"t":0.25},{"e":[[2.1678,6.1778],[2.1155,5.1792]],"f":1,"d":0.22,"t":0.3},{"e":[[3.0491,4.8209],[3.6784,5.598]],"f":1,"d":0.28,"t":0.25},{"e":[[0.5526,4.7604],[1.4862,4.4021]],"f":2,"d":0.28,"t":0.25},{"e":[[0.6049,5.7591],[0.5526,4.7604]],"f":2,"d":0.28,"t":0.25},{"e":[[1.0125,2.306],[1.9785,2.5648]],"f":4,"d":0.22,"t":0.3},{"e":[[0.4679,3.1446],[1.0125,2.306]],"f":4,"d":0.28,"t":0.25},{"e":[[3.5414,2.9836],[4.5073,3.2424]],"f":5,"d":0.22,"t":0.3},{"e":[[4.5073,3.2424],[4.5596,4.241]],"f":5,"d":0.28,"t":0.25},{"e":[[3.7631,7.2138],[3.1337,6.4367]],"f":6,"d":0.28,"t":0.25},{"e":[[4.6443,5.8568],[4.6966,6.8554]],"f":6,"d":0.28,"t":0.25},{"e":[[4.6966,6.8554],[3.7631,7.2138]],"f":6,"d":0.28,"t":0.25},{"e":[[2.912,2.2064],[3.4567,1.3677]],"f":7,"d":0.22,"t":0.3},{"e":[[0.3309,0.5302],[1.2645,0.1718]],"f":8,"d":0.28,"t":0.25},{"e":[[1.2645,0.1718],[1.8938,0.949]],"f":8,"d":0.28,"t":0.25},{"e":[[0.6896,7.3749],[0.0603,6.5977]],"f":9,"d":0.28,"t":0.25},{"e":[[1.8938,0.949],[2.8597,1.2078]],"f":10,"d":0.28,"t":0.25}],"cuts":[[[3.626,4.5994],[2.9967,3.8222]],[[2.0308,3.5634],[1.0972,3.9218]],[[1.5708,6.0179],[1.6232,7.0165]],[[2.1155,5.1792],[1.5708,6.0179]],[[4.5596,4.241],[3.626,4.5994]],[[1.0972,3.9218],[0.4679,3.1446]],[[0.3832,1.5288],[0.3309,0.5302]],[[1.9785,2.5648],[1.3491,1.7876]],[[1.3491,1.7876],[0.3832,1.5288]],[[4.4749,2.6252],[3.5414,2.9836]],[[3.6784,5.598],[4.6443,5.8568]],[[1.6232,7.0165],[0.6896,7.3749]],[[4.4226,1.6266],[4.4749,2.6252]],[[4.9672,0.7879],[4.4226,1.6266]],[[2.8597,1.2078],[2.912,2.2064]],[[0.0603,6.5977],[0.6049,5.7591]],[[3.4043,0.3691],[4.3379,0.0107]],[[4.3379,0.0107],[4.9672,0.7879]],[[3.4567,1.3677],[3.4043,0.3691]]],"folds":[[[3.0491,4.8209],[2.1155,5.1792]],[[2.1155,5.1792],[1.4862,4.4021]],[[2.0308,3.5634],[2.9967,3.8222]],[[3.6784,5.598],[3.1337,6.4367]],[[1.5708,6.0179],[0.6049,5.7591]],[[3.5414,2.9836],[2.9967,3.8222]],[[2.0308,3.5634],[1.9785,2.5648]],[[1.9785,2.5648],[2.912,2.2064]],[[2.912,2.2064],[3.5414,2.9836]],[[3.4567,1.3677],[4.4226,1.6266]],[[1.8938,0.949],[1.3491,1.7876]]],"w":4.9672,"h":7.3856,"opp":[11,10,7,9,6,8,4,2,5,3,1,0],"maxEdge":33.6},"d20":{"faces":20,"sides":3,"pos":[[[2.0234,2.2854],[1.0386,2.1117],[1.6814,1.3457]],[[1.6814,1.3457],[1.0386,2.1117],[0.6966,1.172]],[[1.3806,3.0514],[1.0386,2.1117],[2.0234,2.2854]],[[0.7378,3.8175],[0.3958,2.8778],[1.3806,3.0514]],[[0.6966,1.172],[1.0386,2.1117],[0.0538,1.9381]],[[2.0234,2.2854],[1.6814,1.3457],[2.6662,1.5193]],[[2.6662,1.5193],[1.6814,1.3457],[2.3242,0.5796]],[[1.3394,0.406],[1.6814,1.3457],[0.6966,1.172]],[[2.3654,3.2251],[2.0234,2.2854],[3.0082,2.459]],[[1.3806,3.0514],[2.0234,2.2854],[2.3654,3.2251]],[[2.6662,1.5193],[2.3242,0.5796],[3.309,0.7533]],[[0.3546,0.2323],[1.3394,0.406],[0.6966,1.172]],[[2.7075,4.1648],[3.0495,5.1044],[2.0647,4.9308]],[[2.7075,4.1648],[2.3654,3.2251],[3.3502,3.3987]],[[1.3806,3.0514],[2.3654,3.2251],[1.7226,3.9911]],[[1.7226,3.9911],[2.3654,3.2251],[2.7075,4.1648]],[[0.7378,3.8175],[1.3806,3.0514],[1.7226,3.9911]],[[1.0799,4.7571],[0.095,4.5835],[0.7378,3.8175]],[[1.0799,4.7571],[0.7378,3.8175],[1.7226,3.9911]],[[1.7226,3.9911],[2.7075,4.1648],[2.0647,4.9308]]],"tabs":[{"e":[[1.3806,3.0514],[1.0386,2.1117]],"f":2,"d":0.28,"t":0.25},{"e":[[0.7378,3.8175],[0.3958,2.8778]],"f":3,"d":0.28,"t":0.25},{"e":[[0.0538,1.9381],[0.6966,1.172]],"f":4,"d":0.28,"t":0.25},{"e":[[2.6662,1.5193],[2.0234,2.2854]],"f":5,"d":0.28,"t":0.25},{"e":[[1.6814,1.3457],[2.3242,0.5796]],"f":6,"d":0.28,"t":0.25},{"e":[[3.0082,2.459],[2.3654,3.2251]],"f":8,"d":0.28,"t":0.25},{"e":[[2.3242,0.5796],[3.309,0.7533]],"f":10,"d":0.28,"t":0.25},{"e":[[3.309,0.7533],[2.6662,1.5193]],"f":10,"d":0.28,"t":0.25},{"e":[[0.3546,0.2323],[1.3394,0.406]],"f":11,"d":0.28,"t":0.25},{"e":[[0.6966,1.172],[0.3546,0.2323]],"f":11,"d":0.28,"t":0.25},{"e":[[1.7226,3.9911],[1.0799,4.7571]],"f":18,"d":0.28,"t":0.25}],"cuts":[[[0.3958,2.8778],[1.3806,3.0514]],[[1.0386,2.1117],[0.0538,1.9381]],[[0.095,4.5835],[0.7378,3.8175]],[[2.0234,2.2854],[3.0082,2.459]],[[1.3394,0.406],[1.6814,1.3457]],[[2.3654,3.2251],[3.3502,3.3987]],[[2.7075,4.1648],[3.0495,5.1044]],[[3.3502,3.3987],[2.7075,4.1648]],[[3.0495,5.1044],[2.0647,4.9308]],[[1.0799,4.7571],[0.095,4.5835]],[[2.0647,4.9308],[1.7226,3.9911]]],"folds":[[[2.0234,2.2854],[1.0386,2.1117]],[[1.0386,2.1117],[1.6814,1.3457]],[[1.6814,1.3457],[2.0234,2.2854]],[[1.0386,2.1117],[0.6966,1.172]],[[0.6966,1.172],[1.6814,1.3457]],[[2.0234,2.2854],[1.3806,3.0514]],[[1.3806,3.0514],[0.7378,3.8175]],[[1.6814,1.3457],[2.6662,1.5193]],[[2.3242,0.5796],[2.6662,1.5193]],[[0.6966,1.172],[1.3394,0.406]],[[2.3654,3.2251],[2.0234,2.2854]],[[2.3654,3.2251],[1.3806,3.0514]],[[2.0647,4.9308],[2.7075,4.1648]],[[2.7075,4.1648],[2.3654,3.2251]],[[2.3654,3.2251],[1.7226,3.9911]],[[1.7226,3.9911],[1.3806,3.0514]],[[2.7075,4.1648],[1.7226,3.9911]],[[1.7226,3.9911],[0.7378,3.8175]],[[0.7378,3.8175],[1.0799,4.7571]]],"w":3.3628,"h":5.1044,"opp":[19,15,12,10,13,18,16,14,17,11,3,9,2,4,7,1,6,8,5,0],"maxEdge":49}};
 'use strict';
-const VERSION='studio-v2.78';
+const VERSION='studio-v2.84';
 // ═══════════ קבצים משותפים מהריפו (פונטים, עיצובי גב) ═══════════
 // נעוץ לקומיט ספציפי — שינוי בריפו לא ישבור את הקובץ הזה בלי שנעדכן כאן במכוון.
 const SHARED_COMMIT='f196a73a41a063231ba207a4296395f889aac265';
@@ -3893,15 +3897,13 @@ function phPrintSec(f){if(!isAdmin)return null;const P=PH.pr||(PH.pr={sz:{},pick
     if(!P.mat){msg.textContent='⚠ בוחרים על מה מדפיסים (לפי זה נבחרת המדפסת).';mat.focus();return;}
     if(!window.jspdf){msg.textContent='⚠ ספריית ה-PDF לא נטענה — צריך חיבור לאינטרנט';return;}
     const w=Math.max(10,Math.min(2000,getW(f)*10)),h=w*ar,n=P.n,label=((f.name||'תמונה').replace(/\.[^.]+$/,'')).slice(0,40);
-    go.disabled=true;msg.textContent='שולח לתור…';
+    go.disabled=true;msg.textContent='מכין…';
+    /* S-293: דרך "🧻 בדיקה לפני הדפסה" (כמו בשאר המוצרים) — רואים את הגליל, אפשר לבטל או להשאיר לפעם הבאה. PRESS: גדול מהמכבש → מוקטן (לא בספלים) */
     try{const e=phEd(f);if(pfSpecial(e.filter))await loadPF();
       const src=phRender(f,e,Math.min(4000,Math.round(Math.max(w,h)/25.4*300))),c=document.createElement('canvas');c.width=src.width;c.height=src.height;
       const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0);
-      const pdf=new jspdf.jsPDF({unit:'mm',format:[w,h],orientation:w>h?'landscape':'portrait'});pdf.addImage(c.toDataURL('image/jpeg',.95),'JPEG',0,0,w,h,undefined,'FAST');c.width=c.height=0;
-      const path='batch/'+new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')+'-photo-'+Math.random().toString(36).slice(2,8)+'.pdf';
-      const {error:ue}=await withTimeout(sb.storage.from('studio-orders').upload(path,pdf.output('blob'),{contentType:'application/pdf',upsert:false}),60000,'timeout');if(ue)throw new Error('העלאה: '+ue.message);
-      const {error:je}=await withTimeout(sb.from('print_jobs').insert({file:path,code:'✋ '+label+' · '+(w/10).toFixed(1)+'×'+(h/10).toFixed(1)+' ס"מ',material:P.mat,order_ids:[],copies:n}),20000,'timeout');if(je)throw new Error(je.message);
-      msg.textContent='';toast('🖨️ נכנס לתור: '+label+(n>1?' ×'+n:''));}
+      const one=pjPiece({c,w,h},{press:P.mat!=='ceramic',free:true,tag:label}),code='✋ '+label+' · '+(w/10).toFixed(1)+'×'+(h/10).toFixed(1)+' ס"מ';
+      msg.textContent='';await pjQueueRolls(Array.from({length:n},()=>({...one,code,oid:null,mat:P.mat})),[]);}
     catch(err){console.error(err);msg.textContent='⚠ '+(err.message==='timeout'?'השליחה לוקחת יותר מדי זמן — בדקו את החיבור ונסו שוב':err.message);}
     finally{go.disabled=false;}}}},'🖨️ לשלוח לשרשרת ההדפסה');
   // כמה תמונות יחד: מסמנים, וכולן נכנסות לגליל אחד (כמו הזמנות לקוחות — pjQueueRolls), כל אחת בגודל שנבחר לה
@@ -3912,7 +3914,7 @@ function phPrintSec(f){if(!isAdmin)return null;const P=PH.pr||(PH.pr={sz:{},pick
       const sel=PH.images.filter(g=>P.pick[phId(g)]);if(!sel.length){msg.textContent='⚠ קודם מסמנים תמונות.';return;}
       if(!P.mat){msg.textContent='⚠ בוחרים על מה מדפיסים (לפי זה נבחרת המדפסת).';mat.focus();return;}
       const items=[];for(const g of sel){const e=phEd(g);if(pfSpecial(e.filter))await loadPF();const w=getW(g)*10,h=w*arOf(g),src=phRender(g,e,Math.min(4000,Math.round(Math.max(w,h)/25.4*300)));
-        for(let j=0;j<P.n;j++)items.push({c:src,w,h,code:'✋ '+((g.name||'תמונה').replace(/\.[^.]+$/,'')).slice(0,20),oid:null,mat:P.mat});}
+        const one=pjPiece({c:src,w,h},{press:P.mat!=='ceramic',free:true,tag:(g.name||'תמונה').slice(0,20)});for(let j=0;j<P.n;j++)items.push({...one,code:'✋ '+((g.name||'תמונה').replace(/\.[^.]+$/,'')).slice(0,20),oid:null,mat:P.mat});}
       const fail=[];await pjQueueRolls(items,fail);}}},'🧻 לשלוח את המסומנות יחד'))):null;
   return sec('🖨️ גודל הדפסה ושליחה להדפסה',true,
     el('div',{class:'inline'},el('span',{},'↔️ רוחב'),wi,el('span',{},'↕️ גובה'),hi,el('span',{},'ס"מ')),
@@ -5502,7 +5504,7 @@ function shBarBtn(){const st=SH.step||1;if(st<4)shGo(st+1);else shConfirm();} //
 const SUBL3D_IDS=new Set(["7318-4", "7331-3", "7331-2", "7318-7", "7324-1", "7324-2", "7324-4", "7324-5", "7622", "7410-13", "7410-16", "7410-14", "7410-11", "7410-23", "7410-22", "7410-24", "7410-25", "7410-32", "7410-33", "8501", "8517", "8672", "8671", "8678", "7611", "6442","8724-3","8514","8503-1","8510","8714-1","8714-3","8715-1","8706-1","8703-2","8703-1","8582","8589","8360-4","6452","6458","6424","8022-3","6101-H20","8707-3","9172-1","8670-1","8381","8609","9608","7603","apron-p","7602","7410-17","7413","wood-stand","7309-1","7326-1","8585","8360-1","6451","6443","6422","6101-R20","6115-1","6115-2","8310-4","8310-3","8201","6111","9613","9609","9802-4","8193","7175-11","7362-5","7363-5","7307-4","7300-2","7331","8714-2","7402-2"]); /* S-131: המתנות מזיקית עם תמונה נקייה — js/print-fit.js */let sbView='edit';const sbV=()=>sbView==='3d'&&!sb3dOk()?'edit':sbView;const SB3={st:null,key:'',t:0,p:null};
 const sb3dOk=()=>SUBL3D_IDS.has(SB.item)&&(!NO3D||stOn()); /* S-276: בלי WebGL — רק למעמד יש הדמיה קבועה */
 function loadScriptOnce(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error(src));document.head.append(s);});}
-function loadSubl3d(){return SB3.p||(SB3.p=loadThree().then(()=>window.PRINTFIT?0:loadScriptOnce('../js/print-fit.js?v=8')).then(()=>window.SUBL3D?0:new Promise((ok,no)=>{const s=document.createElement('script');s.src='../js/subl-3d.js?v=17';s.onload=ok;s.onerror=()=>{SB3.p=null;no(new Error('subl3d'));};document.head.append(s);})));}
+function loadSubl3d(){return SB3.p||(SB3.p=loadThree().then(()=>window.PRINTFIT?0:loadScriptOnce('../js/print-fit.js?v=8')).then(()=>window.SUBL3D?0:new Promise((ok,no)=>{const s=document.createElement('script');s.src='../js/subl-3d.js?v=18';s.onload=ok;s.onerror=()=>{SB3.p=null;no(new Error('subl3d'));};document.head.append(s);})));}
 function sbArt(w,h,side){if(side==null)return null;const it=subItem();if(side==='back'&&!(it.two&&SB.both))return null;const B=it.bleed||0,pp=Math.min(12,1400/Math.max(it.w+2*B,it.h+2*B)),c=document.createElement('canvas');c.width=Math.round((it.w+2*B)*pp);c.height=Math.round((it.h+2*B)*pp);const x=c.getContext('2d');x.scale(pp,pp);x.translate(B,B);subArt(x,it,B);return c;} // S-242: bleed — קנבס עם השוליים (מעמד: ה-UV של החזית ממופה עליו)
 function sb3dShow(){const box=document.getElementById('sb3d');if(NO3D){stFallback();return;}loadSubl3d().then(()=>{if(!SB3.st){try{SB3.st=SUBL3D.stage(box,{keep:true});}catch(e){if(!stFallback())no3d(e);return;}let dn=null;box.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY};});box.addEventListener('pointerup',e=>{if(dn&&box.classList.contains('inset')&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6){sbView='3d';showStage();drawPagebar();}dn=null;});}sb3dUpdate();}).catch(()=>{if(stFallback())return;box.textContent='לא הצלחתי לטעון את התלת־ממד — בדקו חיבור ונסו שוב';});}
 function sb3dUpdate(){if(SB3.fb){stFallback();return;}if(!SB3.st)return;sgEnsure();const st=stOn()?stPre()+':'+(stPre()>=0&&ST_IMG[stPre()+(stEn()?'en':'')]&&ST_IMG[stPre()+(stEn()?'en':'')].ok?1:0)+':'+stBgN()+':'+(stBgN()>=0&&ST_IMG['b'+stBgN()]&&ST_IMG['b'+stBgN()].ok?1:0):'',sig=[SB.item,SB.variant,SB.bg,SB.bgt,BG_N,SB.both,JSON.stringify(SB.layers),(SB.img||[]).map(phId).join(','),st,DECO_N].join('|');if(sig===SB3.key)return;
@@ -5702,22 +5704,22 @@ Admin.adminOnly=true;
 const SUB_CATS=[['mugs','🍵 ספלים ובקבוקים'],['photo','🖼️ תמונות ומסגרות'],['wood','🪵 עץ ומתכת'],['bags','👜 תיקים'],['home','🏠 בית ומטבח'],['kids','🎒 לילדים'],['coasters','☕ תחתיות'],['openers','🍾 פותחנים'],['other','🚗 רכב וזכוכית']];
 const SUB_ITEMS=[
   // ── S-99 (29/10/2026): המוצרים שהוזמנו מזיקית ("עדכון הזמנה לזיקית") — פתוח ללקוחות, הצעת מחיר. שטח ההדפסה במ"מ מהקטלוג.
-  {id:'8724-3',cat:'mugs',name:'ספל אמייל ענק 700 מ"ל עם מכסה',w:200,h:70,shape:'rect',two:false,mug:true,time:360,temp:200,cost:'24',size:'גובה 10 · קוטר 9.5',color:'לבן',note:'עטיפת פרו 360 שנ\''},
+  {id:'8724-3',cat:'mugs',name:'ספל אמייל ענק 700 מ"ל עם מכסה',w:200,h:70,pm:'metal',shape:'rect',two:false,mug:true,time:360,temp:200,cost:'24',size:'גובה 10 · קוטר 9.5',color:'לבן',note:'עטיפת פרו 360 שנ\''},
   {id:'8514',cat:'mugs',name:'ספל נאון',variants:[['8514-3','כתום','#FF6A1F'],['8514-4','צהוב','#FFD60A'],['8514-5','ירוק','#3DBE4E']],w:200,h:95,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'6',size:'300 מ"ל',color:'לבן + נאון',note:'צבע הפנים והידית לפי המלאי'},
   {id:'8503-1',cat:'mugs',name:'ספל פלא שחור — ההדפסה מתגלה בחום',w:190,h:80,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'8',size:'300 מ"ל',color:'שחור',note:'ההדפסה נראית רק עם משקה חם'},
   {id:'8510',cat:'mugs',name:'ספל לבן עם כפית',variants:[['8510-1','כחול','#2B5FD9'],['8510-2','תכלת','#5BC0EB'],['8510-3','אדום','#E03131'],['8510-4','ורוד','#F06595']],w:200,h:95,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'7',size:'300 מ"ל',color:'לבן',note:'צבע הכפית לפי המלאי'},
-  {id:'8714-1',cat:'mugs',name:'האג מאג טרמי (לבן)',w:200,h:90,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'19',size:'גובה 12 · קוטר 8',color:'לבן',note:''},
-  {id:'8714-2',cat:'mugs',name:'האג מאג טרמי — פנינה נוצצים',w:200,h:90,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'24',size:'גובה 12 · קוטר 8',color:'פנינה',note:''},
-  {id:'8714-3',cat:'mugs',name:'גביע יין נירוסטה',variants:[['8714-3','לבן','#FDFDFB'],['8714-4','כסף','#C9CDD3']],w:200,h:70,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'39',size:'קוטר 8.5',color:'לבן',note:''},
-  {id:'8715-1',cat:'mugs',name:'מגה מאג טרמי עם קשית 600 מ"ל',w:220,h:210,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'29',size:'600 מ"ל',color:'לבן',note:'גובה ההדפסה לפי המכבש'},
-  {id:'8706-1',cat:'mugs',name:'ספל נירוסטה טרמי 400 מ"ל',variants:[['8706-1','לבן','#FDFDFB'],['8706-2','כסף','#C9CDD3']],w:200,h:90,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'19',size:'גובה 16.4 · קוטר 8.2',color:'לבן',note:''},
-  {id:'8703-2',dia:72,cat:'mugs',name:'בקבוק אלומיניום 600 מ"ל (פקק + שאקל)',w:200,h:110,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'9',size:'קוטר 7.2',color:'לבן',note:''},
-  {id:'8703-1',dia:72,cat:'mugs',name:'בקבוק אלומיניום 600 מ"ל עם קשית',w:200,h:110,shape:'rect',two:false,mug:true,time:180,temp:200,cost:'13',size:'קוטר 7.2',color:'לבן',note:''},
+  {id:'8714-1',cat:'mugs',name:'האג מאג טרמי (לבן)',w:200,h:90,pm:'metal',shape:'rect',two:false,mug:true,time:45,temp:185,cost:'19',size:'גובה 12 · קוטר 8',color:'לבן',note:'עטיפת פרו: 90 שנ\''},
+  {id:'8714-2',cat:'mugs',name:'האג מאג טרמי — פנינה נוצצים',w:200,h:90,pm:'metal',shape:'rect',two:false,mug:true,time:35,temp:175,cost:'24',size:'גובה 12 · קוטר 8',color:'פנינה',note:'עטיפת פרו: 70 שנ\''},
+  {id:'8714-3',cat:'mugs',name:'גביע יין נירוסטה',variants:[['8714-3','לבן','#FDFDFB'],['8714-4','כסף','#C9CDD3']],w:200,h:70,shape:'rect',two:false,mug:true,time:45,temp:185,cost:'39',size:'קוטר 8.5',color:'לבן',note:'עטיפת פרו: 90 שנ\''},
+  {id:'8715-1',cat:'mugs',name:'מגה מאג טרמי עם קשית 600 מ"ל',w:220,h:210,pm:'metal',shape:'rect',two:false,mug:true,time:45,temp:185,cost:'29',size:'600 מ"ל',color:'לבן',note:'גובה ההדפסה לפי המכבש · עטיפת פרו: 90 שנ\''},
+  {id:'8706-1',cat:'mugs',name:'ספל נירוסטה טרמי 400 מ"ל',variants:[['8706-1','לבן','#FDFDFB'],['8706-2','כסף','#C9CDD3']],w:200,h:90,shape:'rect',two:false,mug:true,time:45,temp:185,cost:'19',size:'גובה 16.4 · קוטר 8.2',color:'לבן',note:'עטיפת פרו: 90 שנ\''},
+  {id:'8703-2',dia:72,cat:'mugs',name:'בקבוק אלומיניום 600 מ"ל (פקק + שאקל)',w:200,h:110,shape:'rect',two:false,mug:true,time:45,temp:185,cost:'9',size:'קוטר 7.2',color:'לבן',note:'עטיפת פרו: 90 שנ\''},
+  {id:'8703-1',dia:72,cat:'mugs',name:'בקבוק אלומיניום 600 מ"ל עם קשית',w:200,h:110,shape:'rect',two:false,mug:true,time:45,temp:185,cost:'13',size:'קוטר 7.2',color:'לבן',note:'עטיפת פרו: 90 שנ\''},
   {id:'8589',cat:'photo',name:'אבן בזלת לב 20×20',w:200,h:200,shape:'heart',two:false,time:300,temp:200,cost:'19',size:'20×20',color:'שחור',note:'שטח ההדפסה לפי האבן'},
   {id:'8582',cat:'photo',name:'אבן בזלת 22×12',w:100,h:200,shape:'rounded',two:false,time:300,temp:200,cost:'12',size:'22×12',color:'שחור',note:'שטח ההדפסה לפי האבן'},
   {id:'8585',cat:'photo',name:'אבן בזלת 30×20',w:280,h:180,shape:'rounded',two:false,time:300,temp:200,cost:'19',size:'30×20',color:'שחור',note:''},
-  {id:'8360-1',cat:'photo',name:'תמונה מעץ עם רגל ניקל (קטן)',w:150,h:100,shape:'rect',two:false,time:60,temp:200,cost:'10',size:'15×10',color:'לבן',note:''},
-  {id:'8360-4',cat:'photo',name:'תמונה מעץ עם רגל ניקל (גדול)',w:150,h:200,shape:'rect',two:false,time:60,temp:200,cost:'16',size:'20×15',color:'לבן',note:''},
+  {id:'8360-1',cat:'photo',name:'תמונה מעץ עם רגל ניקל (קטן)',w:150,h:100,pm:'wood',shape:'rect',two:false,time:60,temp:190,cost:'10',size:'15×10',color:'לבן',note:''},
+  {id:'8360-4',cat:'photo',name:'תמונה מעץ עם רגל ניקל (גדול)',w:150,h:200,pm:'wood',shape:'rect',two:false,time:60,temp:190,cost:'16',size:'20×15',color:'לבן',note:''},
   {id:'8193',cat:'photo',name:'מעמד אקריל לשתי תמונות 10×15',w:150,h:80,shape:'rect',two:true,time:60,temp:200,cost:'18',size:'10×15 ×2',color:'לבן',note:'שתי תמונות — אותו עיצוב או שניים'},
   {id:'6452',cat:'photo',name:'זכוכית דקה 23×18 עם מעמד יהלום',w:230,h:180,shape:'rect',two:false,time:240,temp:180,cost:'12',size:'23×18',color:'לבן',note:'⚠ הדפסה ללא מראה',noMirror:true},
   {id:'6451',cat:'photo',name:'זכוכית דקה 30×16 עם מעמד יהלום',w:300,h:160,shape:'rect',two:false,time:240,temp:180,cost:'24',size:'30×16',color:'לבן',note:'⚠ הדפסה ללא מראה',noMirror:true},
@@ -5733,30 +5735,30 @@ const SUB_ITEMS=[
   {id:'8310-4',cat:'wood',name:'מפתח ברכה FAMILY (3 מתלים)',w:110,h:110,shape:'circle',two:false,time:60,temp:200,cost:'39',size:'38×15 · עיגול 11',color:'שחור',note:''},
   {id:'8310-3',cat:'wood',name:'מפתח ברכה WELCOME (3 מתלים)',w:110,h:110,shape:'circle',two:false,time:60,temp:200,cost:'39',size:'38×15 · עיגול 11',color:'שחור',note:''},
   {id:'8201',cat:'wood',name:'שלט עץ דק לדלת',w:200,h:110,shape:'rounded',two:false,time:60,temp:200,cost:'5',size:'כ-20×11',color:'עץ',note:'9 צורות — הצורה המדויקת לפי המלאי'},
-  {id:'8707-3',cat:'wood',name:'קופסת מתכת עגולה 15 ס"מ',w:150,h:150,shape:'circle',two:false,time:60,temp:200,cost:'13',size:'קוטר 15',color:'כסף',note:''},
-  {id:'9172-1',cat:'wood',name:'צמיד אלומיניום לבן 3.5 ס"מ',w:180,h:35,shape:'rect',two:false,time:60,temp:200,cost:'4.8',size:'18×3.5',color:'לבן',note:''},
+  {id:'8707-3',cat:'wood',name:'קופסת מתכת עגולה 15 ס"מ',w:150,h:150,shape:'circle',two:false,time:55,temp:185,cost:'13',size:'קוטר 15',color:'כסף',note:''},
+  {id:'9172-1',cat:'wood',name:'צמיד אלומיניום לבן 3.5 ס"מ',w:165,h:35,shape:'rect',two:false,time:55,temp:185,cost:'4.8',size:'16.5×3.5',color:'לבן',note:''},
   {id:'6111',cat:'wood',name:'ספרה מעץ עם רגל ניקל',w:210,h:297,shape:'rect',two:false,time:60,temp:200,cost:'21',size:'A4',color:'עץ לבן',note:'הספרה לפי המלאי (1, 2, 3)'},
-  {id:'9613',cat:'wood',name:'דיסק און קי 16GB מעץ מואר',w:36,h:36,shape:'circle',two:false,time:60,temp:200,cost:'29',size:'3.7×7 · עיגול 3.6',color:'עץ',note:''},
-  {id:'9609',cat:'wood',name:'סוללת גיבוי 5000mAh עם תמונה',w:60,h:105,shape:'rounded',two:false,time:60,temp:200,cost:'60',size:'6.3×10.9',color:'שחור',note:''},
-  {id:'8670-1',cat:'home',name:'מברשת שיער עם תמונה',w:65,h:105,shape:'rounded',two:false,time:60,temp:200,cost:'12',size:'6.5×10.5',color:'לבן',note:''},
+  {id:'9613',cat:'wood',name:'דיסק און קי 16GB מעץ מואר',w:36,h:36,shape:'circle',two:false,time:60,temp:190,cost:'29',size:'3.7×7 · עיגול 3.6',color:'עץ',note:''},
+  {id:'9609',cat:'wood',pm:'glass_back',name:'סוללת גיבוי 5000mAh עם תמונה',w:60,h:105,shape:'rounded',two:false,time:60,temp:200,cost:'60',size:'6.3×10.9',color:'שחור',note:'⚠ הדפסה ללא מראה — על מלבן זכוכית',noMirror:true},
+  {id:'8670-1',cat:'home',name:'מברשת שיער עם תמונה',w:65,h:105,pm:'metal',shape:'rounded',two:false,time:55,temp:200,cost:'12',size:'6.5×10.5',color:'לבן',note:''},
   {id:'9802-4',cat:'photo',name:'מלבן שלג עם תמונה 16×11',w:150,h:100,shape:'rect',two:false,time:0,temp:0,cost:'12',size:'16×11 · תמונה 15×10',color:'שקוף',note:'תמונה מודפסת על נייר ונכנסת פנימה'},
-  {id:'8381',cat:'photo',name:'מגנט עץ 10×15',w:100,h:150,shape:'rect',two:false,time:60,temp:200,cost:'6',size:'10×15',color:'לבן',note:''},
+  {id:'8381',cat:'photo',name:'מגנט עץ 10×15',w:100,h:150,pm:'wood',shape:'rect',two:false,time:60,temp:200,cost:'6',size:'10×15',color:'לבן',note:''},
   {id:'8609',cat:'photo',name:'תמונה מעור עם מעמד 20×25',w:200,h:250,shape:'rect',two:false,time:60,temp:200,cost:'10',size:'20×25',color:'לבן',note:''},
   {id:'9608',cat:'home',name:'משקל זכוכית דיגיטלי 26×26',w:260,h:260,shape:'rounded',two:false,time:240,temp:180,cost:'48',size:'26×26',color:'לבן',note:'⚠ הדפסה ללא מראה',noMirror:true},
-  {id:'7402-2',cat:'home',name:'פד לעכבר מרובע',w:230,h:190,shape:'rounded',two:false,time:40,temp:200,cost:'4 (מעל 100: 3.5 · מעל 600: 2.9)',size:'23×19 · עובי 4 מ"מ',color:'לבן, גב גומי שחור',note:'הדפסה מלאה · בכפולות של 10',unit:['פד','פדים']}, /* S-281: unit = שם היחידה בכלי "הרבה מהר" */
-  {id:'7602',cat:'home',name:'סינר ילד 45×34',w:330,h:440,shape:'apron',two:false,time:45,temp:200,cost:'6',size:'45×34',color:'לבן',note:''},
-  {id:'apron-p',cat:'home',name:'סינר סגול עם כיס להדפסה',w:180,h:255,shape:'rect',two:false,time:45,temp:200,cost:'',size:'18×25.5',color:'סגול, כיס לבן',note:'מדפיסים רק על הכיס הלבן'}, /* S-226 */
-  {id:'7603',cat:'home',name:'סינר מבוגר 58×79',w:570,h:777,shape:'apron',two:false,time:45,temp:200,cost:'9',size:'58×79',color:'לבן',note:'גדול מדף A3'},
-  {id:'7410-17',cat:'home',name:'ראנר שולחן פשתן 32×120',w:1200,h:320,shape:'rect',two:false,time:60,temp:200,cost:'14',size:'32×120',color:'פשתן בז\'',note:'גדול מדף A3'},
-  {id:'7413',cat:'home',name:'שטיחון כניסה 75×45',w:560,h:250,shape:'rect',two:false,time:60,temp:200,cost:'33',size:'45×75 · הדפסה 25×56',color:'לבן על גומי שחור',note:'גדול מדף A3'},
-  {id:'7175-11',cat:'home',name:'ציפה לכרית כיסא 40×40',w:400,h:400,shape:'rect',two:false,time:60,temp:200,cost:'12',size:'40×40',color:'לבן',note:'גדול מדף A3'},
-  {id:'7362-5',cat:'home',name:'אריזת מתנה פשתן 10×15',w:100,h:150,shape:'rect',two:false,time:60,temp:200,cost:'1.8',size:'10×15',color:'פשתן בז\'',note:''},
-  {id:'7363-5',cat:'home',name:'אריזת מתנה פשתן 15×20',w:150,h:200,shape:'rect',two:false,time:60,temp:200,cost:'2.25',size:'15×20',color:'פשתן בז\'',note:''},
-  {id:'7315-9',cat:'bags',name:'תיק קניות קנווס עם תחתית',w:240,h:500,shape:'rect',two:true,time:45,temp:200,cost:'24',size:'40×52',color:'אופוויט',note:'גדול מדף A3'},
-  {id:'7307-4',cat:'bags',name:'תיק שרוכים בד 40×33',w:330,h:400,shape:'rect',two:true,time:45,temp:200,cost:'7',size:'40×33',color:'לבן',note:''},
-  {id:'7309-1',cat:'kids',name:'תיק גב לגן עם קלפה',variants:[['7309-r','אדום','#C62A24'],['7309-1','ורוד','#D9849A'],['7309-m','פוקסיה','#D63384'],['7309-2','כחול כהה','#3A3F55'],['7309-3','אפור','#8A8D93']],w:235,h:190,shape:'rounded',two:false,time:45,temp:200,cost:'20',size:'הדפסה 23.5×19',color:'אדום / ורוד / פוקסיה / כחול כהה / אפור',note:''},
+  {id:'7402-2',cat:'home',name:'פד לעכבר מרובע',w:230,h:190,pm:'fabric',shape:'rounded',two:false,time:40,temp:200,cost:'4 (מעל 100: 3.5 · מעל 600: 2.9)',size:'23×19 · עובי 4 מ"מ',color:'לבן, גב גומי שחור',note:'הדפסה מלאה · בכפולות של 10',unit:['פד','פדים']}, /* S-281: unit = שם היחידה בכלי "הרבה מהר" */
+  {id:'7602',cat:'home',name:'סינר ילד 45×34',w:330,h:440,pm:'fabric',shape:'apron',two:false,time:45,temp:200,cost:'6',size:'45×34',color:'לבן',note:''},
+  {id:'apron-p',cat:'home',name:'סינר סגול עם כיס להדפסה',w:180,h:255,pm:'fabric',shape:'rect',two:false,time:45,temp:200,cost:'',size:'18×25.5',color:'סגול, כיס לבן',note:'מדפיסים רק על הכיס הלבן'}, /* S-226 */
+  {id:'7603',cat:'home',name:'סינר מבוגר 58×79',w:570,h:777,pm:'fabric',shape:'apron',two:false,time:45,temp:200,cost:'9',size:'58×79',color:'לבן',note:'גדול מדף A3'},
+  {id:'7410-17',cat:'home',name:'ראנר שולחן פשתן 32×120',w:1200,h:320,pm:'fabric',shape:'rect',two:false,time:60,temp:200,cost:'14',size:'32×120',color:'פשתן בז\'',note:'גדול מדף A3'},
+  {id:'7413',cat:'home',name:'שטיחון כניסה 75×45',w:560,h:250,pm:'fabric',shape:'rect',two:false,time:60,temp:200,cost:'33',size:'45×75 · הדפסה 25×56',color:'לבן על גומי שחור',note:'גדול מדף A3'},
+  {id:'7175-11',cat:'home',name:'ציפה לכרית כיסא 40×40',w:400,h:400,pm:'fabric',shape:'rect',two:false,time:60,temp:200,cost:'12',size:'40×40',color:'לבן',note:'גדול מדף A3'},
+  {id:'7362-5',cat:'home',name:'אריזת מתנה פשתן 10×15',w:100,h:150,pm:'fabric',shape:'rect',two:false,time:60,temp:200,cost:'1.8',size:'10×15',color:'פשתן בז\'',note:''},
+  {id:'7363-5',cat:'home',name:'אריזת מתנה פשתן 15×20',w:150,h:200,pm:'fabric',shape:'rect',two:false,time:60,temp:200,cost:'2.25',size:'15×20',color:'פשתן בז\'',note:''},
+  {id:'7315-9',cat:'bags',name:'תיק קניות קנווס עם תחתית',w:240,h:500,shape:'rect',two:true,time:60,temp:200,cost:'24',size:'40×52',color:'אופוויט',note:'גדול מדף A3'},
+  {id:'7307-4',cat:'bags',name:'תיק שרוכים בד 40×33',w:330,h:400,shape:'rect',two:true,time:30,temp:200,cost:'7',size:'40×33',color:'לבן',note:''},
+  {id:'7309-1',cat:'kids',name:'תיק גב לגן עם קלפה',variants:[['7309-r','אדום','#C62A24'],['7309-1','ורוד','#D9849A'],['7309-m','פוקסיה','#D63384'],['7309-2','כחול כהה','#3A3F55'],['7309-3','אפור','#8A8D93']],w:235,h:190,shape:'rounded',two:false,time:30,temp:200,cost:'20',size:'הדפסה 23.5×19',color:'אדום / ורוד / פוקסיה / כחול כהה / אפור',note:''},
   {id:'7300-2',cat:'bags',name:'כיסוי למזוודה M',w:530,h:730,shape:'rounded',two:true,time:45,temp:200,cost:'29',size:'53×73',color:'לבן',note:'גדול מדף A3'},
-  {id:'7326-1',cat:'kids',name:'קלמר 3 תאים עם קלפה',variants:[['7326-5','ירוק','#6BD84A'],['7326-1','כחול','#2F6FD6'],['7326-2','ורוד','#F06AA6'],['7326-3','אדום','#D6332B'],['7326-6','ג׳ינס','#5A7397']],w:198,h:118,shape:'rounded',two:false,time:45,temp:200,cost:'10',size:'21.5×14.5×7',color:'ירוק / כחול / ורוד / אדום / ג׳ינס',note:''},
+  {id:'7326-1',cat:'kids',name:'קלמר 3 תאים עם קלפה',variants:[['7326-5','ירוק','#6BD84A'],['7326-1','כחול','#2F6FD6'],['7326-2','ורוד','#F06AA6'],['7326-3','אדום','#D6332B'],['7326-6','ג׳ינס','#5A7397']],w:198,h:118,shape:'rounded',two:false,time:30,temp:200,cost:'10',size:'21.5×14.5×7',color:'ירוק / כחול / ורוד / אדום / ג׳ינס',note:''},
   {id:'7331',cat:'kids',name:'קלמר דו־צדדי בד',w:200,h:125,shape:'rounded',two:true,time:60,temp:200,cost:'9',size:'23×14.5',color:'אופוויט',note:''},
   {id:'7318-4',cat:'bags',name:'תיק איפור בד קנבס',w:220,h:170,shape:'rounded',two:true,time:45,temp:200,cost:'9 (מעל 30: 8 · מעל 100: 7.5)',size:'25×17.5',color:'אופוויט',note:'לחץ חזק'},
   {id:'7331-3',cat:'bags',name:'תיק איפור פשתן עם רצועה',w:200,h:135,shape:'rounded',two:true,time:60,temp:200,cost:'9 (מעל 200: 8.5)',size:'23×16.5',color:'אופוויט',note:'לחץ חזק'},
@@ -5766,11 +5768,11 @@ const SUB_ITEMS=[
   {id:'7324-2',cat:'bags',name:'תיק אלבד לבן 40×33×8 (ידיות ארוכות)',w:400,h:330,shape:'rect',two:false,time:45,temp:200,cost:'4.5 (מעל 50: 4 · מעל 200: 3.5)',size:'40×33×8',color:'לבן',note:'לחץ חזק · נמכר בכפולות של 10'},
   {id:'7324-4',cat:'bags',name:'תיק אלבד לבן 40×33 (שטוח)',w:400,h:330,shape:'rect',two:false,time:45,temp:200,cost:'3.2 (מעל 50: 2.6 · מעל 200: 2.2)',size:'40×33',color:'לבן',note:'לחץ חזק · נמכר בכפולות של 10'},
   {id:'7324-5',cat:'bags',name:'תיק אלבד לבן 32×39.5 (ידית חתוכה)',w:320,h:395,shape:'rect',two:false,time:45,temp:200,cost:'2.8 (מעל 50: 2.4 · מעל 200: 1.8)',size:'32×39.5',color:'לבן',note:'לחץ חזק · נמכר בכפולות של 10'},
-  {id:'7622',cat:'home',name:'כפפת מטבח לתנור',w:170,h:277,shape:'mitt',two:false,time:40,temp:190,cost:'7',size:'27.7×17',color:'לבן / כסף',note:'לחץ חזק'},
-  {id:'7410-13',cat:'home',name:'פלייסמנט פשתן שכבה אחת',w:400,h:305,shape:'rect',two:false,time:60,temp:200,cost:'6',size:'40×30.5',color:'אופוויט',note:'לחץ חזק'},
-  {id:'7410-16',cat:'home',name:'פלייסמנט פשתן עגול (דו־צדדי)',w:340,h:340,shape:'circle',two:true,time:60,temp:200,cost:'10',size:'קוטר 34',color:'אופוויט',note:'לחץ חזק · בד פשתן עבה'},
-  {id:'7410-14',cat:'home',name:'פלייסמנט קנבס עם תפר גימור',w:395,h:305,shape:'rounded',two:true,time:60,temp:200,cost:'8',size:'39.5×30.5',color:'לבן עם תפר שחור',note:'לחץ חזק'},
-  {id:'7410-11',cat:'home',name:'פלייסמנט קנבס עבה',w:400,h:300,shape:'rect',two:true,time:45,temp:200,cost:'9',size:'40×30',color:'אופוויט',note:'לחץ חזק'},
+  {id:'7622',cat:'home',name:'כפפת מטבח לתנור',w:170,h:277,pm:'fabric',shape:'mitt',two:false,time:40,temp:190,cost:'7',size:'27.7×17',color:'לבן / כסף',note:'לחץ חזק'},
+  {id:'7410-13',cat:'home',name:'פלייסמנט פשתן שכבה אחת',w:400,h:305,pm:'fabric',shape:'rect',two:false,time:60,temp:200,cost:'6',size:'40×30.5',color:'אופוויט',note:'לחץ חזק'},
+  {id:'7410-16',cat:'home',name:'פלייסמנט פשתן עגול (דו־צדדי)',w:340,h:340,pm:'fabric',shape:'circle',two:true,time:60,temp:200,cost:'10',size:'קוטר 34',color:'אופוויט',note:'לחץ חזק · בד פשתן עבה'},
+  {id:'7410-14',cat:'home',name:'פלייסמנט קנבס עם תפר גימור',w:395,h:305,pm:'fabric',shape:'rounded',two:true,time:60,temp:200,cost:'8',size:'39.5×30.5',color:'לבן עם תפר שחור',note:'לחץ חזק'},
+  {id:'7410-11',cat:'home',name:'פלייסמנט קנבס עבה',w:400,h:300,pm:'fabric',shape:'rect',two:true,time:45,temp:200,cost:'9',size:'40×30',color:'אופוויט',note:'לחץ חזק'},
   {id:'7410-23',cat:'coasters',name:'תחתית פשתן 10×10 (שתי שכבות)',w:100,h:100,shape:'rect',two:true,time:60,temp:200,cost:'2',size:'10×10',color:'אופוויט',note:'לחץ חזק'},
   {id:'7410-22',cat:'coasters',name:'תחתית פשתן עם גב בז\'',w:100,h:100,shape:'rect',two:false,time:60,temp:200,cost:'2',size:'10×10',color:'אופוויט, גב בז\'',note:'לחץ חזק'},
   {id:'7410-24',cat:'coasters',name:'תחתית קנבס עם תפר גימור',w:108,h:108,shape:'rounded',two:true,time:60,temp:200,cost:'2.5',size:'10.8×10.8',color:'לבן',note:'לחץ חזק'},
@@ -5782,7 +5784,7 @@ const SUB_ITEMS=[
   {id:'8672',cat:'openers',name:'פותחן בקבוקים מוארך בציפוי עור',variants:[['8672-1','לבן','#F7F5F0'],['8672-3','טורקיז','#4FB3B0']],w:100,h:40,shape:'rounded',two:true,time:60,temp:200,cost:'8',size:'18×4',color:'לבן / טורקיז',note:''},
   {id:'8671',cat:'openers',name:'פותחן מחזיק מפתחות בציפוי עור',variants:[['8671-1','לבן','#F7F5F0'],['8671-3','טורקיז','#4FB3B0']],w:30,h:30,shape:'rounded',two:true,time:60,temp:200,cost:'6',size:'5.1×3',color:'לבן / טורקיז',note:''},
   {id:'8678',cat:'openers',name:'פותחן מלבני בציפוי עור',variants:[['8678-1','לבן','#F7F5F0'],['8678-3','טורקיז','#4FB3B0']],w:55,h:55,shape:'rounded',two:true,time:60,temp:200,cost:'8',size:'9.5×5.5',color:'לבן / טורקיז',note:''},
-  {id:'7611',cat:'other',name:'וילון צד לרכב — זוג',w:430,h:365,shape:'oval',two:false,pair:true,time:30,temp:200,cost:'3 לזוג',size:'43×36.5',color:'לבן',note:'כולל מדבקות ואקום'},
+  {id:'7611',cat:'other',name:'וילון צד לרכב — זוג',w:430,h:365,pm:'fabric',shape:'oval',two:false,pair:true,time:30,temp:200,cost:'3 לזוג',size:'43×36.5',color:'לבן',note:'כולל מדבקות ואקום'},
   /* S-242: מעמד טלפון מעץ — מוצר שלנו (לייזר + סובלימציה), לא מזיקית. מחיר ועובי למכירה ממתינים לאישור הושעיה — אין שורה ב-BLANK_PRICE = הצעת מחיר */
   {id:'wood-stand',cat:'wood',name:'מעמד טלפון מעץ בעיצוב אישי',w:82.5,h:174.6,shape:'stand',stand:true,bleed:30,two:false,time:60,temp:200,cost:'',size:'8.25×17.46',color:'עץ',note:'עץ 3 מ"מ'},
   {id:'6442',cat:'other',name:'זכוכית דקה 13×18 עם מעמד יהלום',w:180,h:130,shape:'rect',two:false,time:240,temp:180,cost:'9',size:'13×18',color:'לבן',note:'⚠ הדפסה ללא מראה',noMirror:true}];
@@ -6076,7 +6078,7 @@ function mgAddText(){mgSnap();const M=mugType(),n=mgNewText('כיתוב');if(mgT
 const capHe=()=>!window.ITZ_I18N||ITZ_I18N.lang==='he';
 function capBtn(L,pid){return capHe()?el('button',{type:'button',class:'btn ghost capbtn',on:{click:()=>ideasOpen(pid,{tab:'cap',layer:L})}},'💡 רעיונות לכיתוב'):null;}
 // S-228: 💡 אין לכם רעיון? רעיונות מוכנים — עיצובים מספריית העיצובים + הכיתובים, לפי "למי המתנה". הקוד ב-studio/ideas.js, נטען בלחיצה (יחד עם captions.js).
-function ideasBtn(pid){return capHe()?el('button',{type:'button',class:'btn idbtn',on:{click:()=>ideasOpen(pid,{mode:'des'})}},'🖼️ עיצובים מוכנים'):null;}
+function ideasBtn(pid){return capHe()&&!MIKDASH?el('button',{type:'button',class:'btn idbtn',on:{click:()=>ideasOpen(pid,{mode:'des'})}},'🖼️ עיצובים מוכנים'):null;}
 // S-265: ✍️ רעיונות לכיתוב — כפתור נפרד (בקשת הושעיה 7/12). בוחרים כיתוב → רואים אותו בכל הפונטים → לוחצים על אחד
 function capIdeasBtn(pid){return capHe()?el('button',{type:'button',class:'btn idbtn',on:{click:()=>ideasOpen(pid,{tab:'cap'})}},'✍️ רעיונות לכיתוב'):null;}
 // S-267: רעיונות במחזיקים — כיתוב = שכבת טקסט חדשה; עיצוב/תמונה = תמונה + שכבת תמונה בגודל המחזיק
@@ -6210,7 +6212,7 @@ function bgOpen(O,pid,tab){const old=document.getElementById('bgModal');if(old)o
           body.append(el('p',{class:'hint'},'רקע שלם עם מקום באמצע לתמונה ולכיתוב שלכם.'),...srch(L.bgs,b=>{
             const li=tile(b.t+(b.p?' · פסטל':''),()=>{},cur==='i:'+b.n,()=>{toastStay('⏳ מביא את הרקע…');bgImg(b.n,set_).p.then(()=>{toastDone();set('i:'+b.n,true);});}),cv=li.querySelector('canvas');
             const th=new Image();th.onload=()=>{const x=cv.getContext('2d'),s=Math.max(cv.width/th.width,cv.height/th.height);x.drawImage(th,(cv.width-th.width*s)/2,(cv.height-th.height*s)/2,th.width*s,th.height*s);};th.src='bgs/t/'+b.n+'.webp?v=1';return li;},el('ul',{class:'idgrid bggrid'})));
-          if(capHe())body.append(el('button',{type:'button',class:'btn ghost',on:{click:()=>{close();ideasOpen(pid,{mode:'des'});}}},'🖼️ עוד עיצובים מוכנים מהספרייה'));}
+          if(capHe()&&!MIKDASH)body.append(el('button',{type:'button',class:'btn ghost',on:{click:()=>{close();ideasOpen(pid,{mode:'des'});}}},'🖼️ עוד עיצובים מוכנים מהספרייה'));}
         else{body.append(el('p',{class:'hint'},'לוחצים על קישוט והוא עולה על המוצר. אפשר להזיז, להגדיל ולסובב, ולהוסיף כמה שרוצים.'),
           ...srch(L.deco,d=>el('li',{},el('button',{type:'button','aria-label':capHe()?d.t:'קישוט',on:{click:()=>{close();bgAddDeco(pid,d);}}},el('span',{class:'ph'},el('img',{src:'deco/'+d.n+'.webp?v=1',alt:'',loading:'lazy',decoding:'async'})),capHe()?el('span',{class:'tt'},d.t):null)),el('ul',{class:'idgrid bggrid deco'})));}})
       .catch(()=>{if(my!==seq)return;body.innerHTML='';body.append(el('p',{class:'hint'},'⚠ לא הצלחתי לטעון — בדקו את האינטרנט.'),el('button',{type:'button',class:'btn ghost',on:{click:paint}},'🔄 נסו שוב'));});}}
@@ -6228,7 +6230,7 @@ function bgAddDeco(pid,d){const src='deco/'+d.n,D=decoImg(src);
   (D?D.p:Promise.resolve()).then(()=>{rebuild();toast(capHe()?'✓ '+d.t+' על המוצר — אפשר להזיז ולהגדיל':'✓ הקישוט על המוצר — אפשר להזיז ולהגדיל');});}
 // S-224: ⚡ הרבה מוצרים מהר (מנהל) — הקוד ב-studio/bulk.js, נטען רק בלחיצה. מחליף רק את הספל/המתנה לרגע הציור, כמו sublBatch.
 function bulkOpen(pid){if(!isAdmin)return;const go=()=>window.bulkWin.open(pid);if(window.bulkWin)return go();
-  toastStay('פותח…');withTimeout(loadScript('bulk.js?v=4'),15000,'bulk').then(()=>{toastDone();go();}).catch(()=>{toastDone();toast('לא הצלחתי לפתוח — בדקו את החיבור לאינטרנט ונסו שוב');});}
+  toastStay('פותח…');withTimeout(loadScript('bulk.js?v=5'),15000,'bulk').then(()=>{toastDone();go();}).catch(()=>{toastDone();toast('לא הצלחתי לפתוח — בדקו את החיבור לאינטרנט ונסו שוב');});}
 const bulkSec=pid=>isAdmin?sec('🔒 ⚡ הרבה '+(pid==='mug'?'ספלים':(subItem().unit||[0,'מוצרים'])[1])+' מהר',false,el('p',{class:'hint'},'שופכים הרבה תמונות, בוחרים סגנון לכל אחת, ויוצא קובץ גליל אחד (או ישר למדפסת).'),
   el('button',{type:'button',class:'btn gold',on:{click:()=>bulkOpen(pid)}},'⚡ לפתוח')):null;
 const Mug={id:'mug',wz:true,label:'☕ ספל',
@@ -8225,7 +8227,7 @@ rerender=()=>{if(SUBL.busy)return;cancelAnimationFrame(_raf);_raf=requestAnimati
   if(curPage>=built.pages.length)curPage=0;renderHow();sizeCanvas();if(cur.id!=='ad'&&cur.id!=='cutf')drawPreview();showStage(); /* S-206: בעורכים הקנבס של הדף מוסתר */drawPagebar();updateOrderBtn();updateExportBtns();save();});};
 rebuild=()=>{if(SUBL.busy)return;if(AD_LIB&&cur===Ad&&!adLocked())setTimeout(adLibLoad,0);if(LIB_PEND)setTimeout(libPendLoad,0);syncShareUrl();document.body.classList.toggle('wz',isWz());const y=ctrls.scrollTop,wy=window.scrollY;ctrls.innerHTML='';
   const _items=[].concat(cur.panel()).flat().filter(Boolean);
-  ctrls.append(...(isWz()?[]:[el('p',{class:'intro'},cur.intro)]),...(!cur.wz&&AUTO_WZ.has(cur.id)?autoWz(cur.id,_items):_items),...(wzEarly()?[]:[shopSection()]).filter(Boolean),...(!['admin','ocr'].includes(cur.id)&&!(cur.id==='ad'&&(adLocked()||adTabbed()&&AD_TAB!=='out'))&&!wzEarly()?[saveLoadSection()]:[]),el('div',{class:'foot'},installBtn(),(isAdmin||!(wasAdmin()||/[?&]admin\b/.test(location.search)))?'':el('button',{type:'button',on:{click:openLogin}},'כניסת מנהל')));ctrls.scrollTop=y;window.scrollTo(0,wy);rerender();};
+  ctrls.append(...(isWz()?[]:[el('p',{class:'intro'},cur.intro)]),...(!cur.wz&&AUTO_WZ.has(cur.id)?autoWz(cur.id,_items):_items),...(wzEarly()?[]:[shopSection()]).filter(Boolean),...(!['admin','ocr'].includes(cur.id)&&!(cur.id==='ad'&&(adLocked()||adTabbed()&&AD_TAB!=='out'))&&!wzEarly()?[saveLoadSection()]:[]),el('div',{class:'foot'},installBtn(),(isAdmin||!admEntryOk())?'':el('button',{type:'button',on:{click:openLogin}},'כניסת מנהל')));ctrls.scrollTop=y;window.scrollTo(0,wy);rerender();};
 // S-165: מחזיקי מפתחות — בתצוגה רק מחזיק אחד בדו־ממד (לא דף ההדפסה). SE.kidIdx = איזה שם מוצג
 /* S-216: שלב "עיצוב" במחזיקי מפתחות — העורך (#seCv) עובר מההגדרות לתצוגה שלמעלה. קודם היו שניים: תצוגה למעלה ועורך גדול למטה שתפס את הגלילה */
 function kcStageEditor(){const st=cv.parentElement,on=cur.id==='keychains'&&!!WZ.keychains&&WZ.keychains.step===1,inC=document.querySelector('.controls #seCv'),old=st.querySelector('#seCv.instage');
@@ -8663,9 +8665,44 @@ if(sb)withTimeout(sb.from('site_products').select('key').eq('enabled',false),800
   const was=[...PROD_OFF].sort().join(',');PROD_OFF=new Set(off);if(was===off.slice().sort().join(','))return;
   try{if(prodOffGuard()){buildTabs();rebuild();}else buildTabs();}catch(e){}}).catch(()=>{});
 function physicalSheets(b){return b.pages.filter(p=>p.kind==='front').length;}
-function priceFor(id,b){if(id==='keychains')return kcPrice(kcCount(),KC.shape);if(id==='subl')return Math.max(1,Math.min(200,SB.qty|0||1))*(BLANK_PRICE['subl-'+SB.item]||0);if(id==='mug')return (MG.qty|0||1)*(BLANK_PRICE['mug-'+MG.type]||0);if(id==='tshirt'){shOrderInit();const q=SH.order.reduce((a,r)=>a+(r.qty|0),0);return q*(BLANK_PRICE[shSideUsed('front')&&shSideUsed('back')?'tshirt-both':'tshirt-front']||0);}const k=blankKey(id);if(k&&BLANK_PRICE[k]>0)return BLANK_PRICE[k];return id==='puzzle'?PRICE.puzzle:Math.max(PRICE_MIN[id]||0,PRICE[id]*physicalSheets(b));} // S-84: לא פחות ממחיר המינימום של המוצר
+function priceFor(id,b){if(LINK_PRODS.includes(id)&&b){const n=cardCount(b);if(n)return deckPrice(n);}if(id==='keychains')return kcPrice(kcCount(),KC.shape);if(id==='subl')return Math.max(1,Math.min(200,SB.qty|0||1))*(BLANK_PRICE['subl-'+SB.item]||0);if(id==='mug')return (MG.qty|0||1)*(BLANK_PRICE['mug-'+MG.type]||0);if(id==='tshirt'){shOrderInit();const q=SH.order.reduce((a,r)=>a+(r.qty|0),0);return q*(BLANK_PRICE[shSideUsed('front')&&shSideUsed('back')?'tshirt-both':'tshirt-front']||0);}const k=blankKey(id);if(k&&BLANK_PRICE[k]>0)return BLANK_PRICE[k];return id==='puzzle'?PRICE.puzzle:Math.max(PRICE_MIN[id]||0,PRICE[id]*physicalSheets(b));} // S-84: לא פחות ממחיר המינימום של המוצר
 // S-37: הדפסה בבית. חינם: קוביות, וזיכרון בלי גב. השאר 10 ₪ — נפתח כשיהיה לינק תשלום (HOME_PAY_URL), עד אז הכפתור מוסתר.
 const HOME_PRICE=10,HOME_PAY_URL='https://mrng.to/2QJStnFmbJ';   // לינק Morning קבוע (productId 61739b91…) — S-38
+// S-290: קלפים, זיכרון ורביעיות — משלמים מיד בלינק פתוח של Morning (אותו לינק של הדפסות מאצ'טו, matchito_pay_links), כמו במאצ'טו:
+// תצוגה סופית של כל הדפים + אישור, משלוח או איסוף, ואחרי השמירה כפתור תשלום עם הסכום המדויק ואותו טלפון. רק הזמנה בודדת (לא סל).
+// המחיר והמשלוח נקבעים בשרת (create_studio_order + studio_ship_price); התשלום מסומן בשרת (mpo_mark_paid), וההתראה יוצאת רק אחרי התשלום.
+const LINK_PRODS=['cards','memory','quartets'],STUDIO_SHIP={pickup:0,registered:30,express:70};
+const SHIP_HE={pickup:'איסוף עצמי',registered:'דואר רשום',express:'שליח עד הדלת'};
+// הושעיה 13/12: מחירים זהים להדפסת מאצ'טו (printOrderPrice) — מחיר לחפיסה לפי מספר הקלפים. השרת מחשב אותו דבר (studio_deck_price)
+const deckPrice=n=>n>57?110:n>31?80:70,cardCount=b=>b.pages.filter(p=>p.kind==='front').reduce((a,p)=>a+(p.placed||[]).length,0);
+const linkPay=price=>LINK_PRODS.includes(cur.id)&&!isQuote()&&!cartEditing()&&price>0;
+let ORD_DEEP=null; // S-290: ?order=ST-xxxx מההתראה — פותח את ההזמנה בפאנל המנהל
+// תצוגה סופית: מדפדפים בכל דפי ההזמנה (קלפים וגב) לפני השליחה
+function finalPreview(b){const n=b.pages.length,cv=document.createElement('canvas');cv.width=420;cv.height=594;cv.className='prev';cv.setAttribute('role','img');
+  let i=0;const lab=el('span',{class:'hint','aria-live':'polite'}),
+    pb=el('button',{type:'button',class:'btn ghost','aria-label':'הדף הקודם'},'→'),nb=el('button',{type:'button',class:'btn ghost','aria-label':'הדף הבא'},'←');
+  const show=()=>{const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);drawPage(x,b.pages[i],2,{print:true});
+    lab.textContent='דף '+(i+1)+' מתוך '+n;cv.setAttribute('aria-label','תצוגת דף '+(i+1)+' מתוך '+n);pb.disabled=i===0;nb.disabled=i===n-1;};
+  pb.onclick=()=>{if(i>0){i--;show();}};nb.onclick=()=>{if(i<n-1){i++;show();}};show();
+  return el('div',{class:'fpv'},el('p',{class:'fpv-h'},'👀 תצוגה סופית לפני הדפסה — עברו על כל הדפים'),cv,n>1?el('div',{class:'fpv-nav'},pb,lab,nb):lab);}
+function shipBox(onChange){const box=el('fieldset',{class:'shipbox'},el('legend',{},'איך לקבל את ההזמנה?'));let del='pickup';
+  const opts=[['pickup','איסוף עצמי','נתאם איתכם בוואטסאפ איפה ומתי'],['registered','דואר רשום עד הבית','כמה ימי עסקים, עם מספר מעקב'],['express','⚡ שליח עד הדלת','יום עסקים אחד אחרי שההזמנה מוכנה']];
+  const city=el('input',{type:'text',placeholder:'יישוב',autocomplete:'address-level2'}),street=el('input',{type:'text',placeholder:'רחוב',autocomplete:'address-line1'}),
+    house=el('input',{type:'text',placeholder:'מספר בית',inputmode:'numeric'}),apt=el('input',{type:'text',placeholder:'כניסה, קומה, דירה (לא חובה)'}),
+    zip=el('input',{type:'text',placeholder:'מיקוד — 7 ספרות (לא חובה)',inputmode:'numeric',dir:'ltr'});
+  const addr=el('div',{class:'shipaddr',hidden:''},city,street,house,apt,zip);
+  opts.forEach(([v,t,sub])=>{const r=el('input',{type:'radio',name:'stShip',value:v});if(v===del)r.checked=true;
+    r.onchange=()=>{del=v;addr.hidden=v==='pickup';onChange(STUDIO_SHIP[v]);};
+    box.append(el('label',{},r,el('span',{},el('b',{},t),' '+(STUDIO_SHIP[v]?'+'+STUDIO_SHIP[v]+' ₪':'חינם'),el('br'),el('small',{},sub))));});
+  box.append(addr);
+  box.get=()=>{if(del==='pickup')return{delivery:del};const z=zip.value.replace(/\D/g,'');
+    if(city.value.trim().length<2||street.value.trim().length<2||!house.value.trim())return{error:'למשלוח צריך יישוב, רחוב ומספר בית'};
+    if(z&&z.length!==7)return{error:'מיקוד הוא 7 ספרות — אפשר גם להשאיר ריק'};
+    return{delivery:del,address:{city:city.value.trim(),street:street.value.trim(),house_no:house.value.trim(),apartment:apt.value.trim(),zip:z}};};
+  return box;}
+// אחרי שההזמנה נשמרה: כפתור תשלום עם הסכום המדויק. בלי לינק פעיל → null (וחוזרים למסך הוואטסאפ הרגיל)
+async function payLinkUrl(){if(!sb)return null;try{const {data,error}=await withTimeout(sb.from('matchito_pay_links').select('url').eq('is_active',true).order('created_at',{ascending:false}).limit(1).maybeSingle(),8000,'timeout');
+  if(error||!data||!/^https:\/\/(mrng\.to|pages\.greeninvoice\.co\.il)\//.test(data.url||''))return null;return data.url;}catch(e){console.warn('pay link',e);return null;}}
 function homeFree(){return cur.id==='dice'||(cur.id==='memory'&&!MM.backs);}
 function homeAvail(){return cur.id!=='admin'&&cur.id!=='keychains'&&cur.id!=='subl'&&cur.id!=='mug'&&!(isDlOnly())&&!blankKey()&&!(cur.id==='snakes'&&window.SN_MIKDASH)&&(homeFree()||!!HOME_PAY_URL);} // S-168: אפשר להציע "מדפיסים בבית"
 function updateHomeBtn(){const show=isAdmin&&cur.id!=='admin'&&cur.id!=='keychains'&&cur.id!=='subl'&&!(isDlOnly())&&!blankKey()&&(!HOW_OK.has(cur.id)||G.how==='home')&&(homeFree()||!!HOME_PAY_URL); // S-168: ללקוח — רק בתוך חלון ההזמנה // S-69: מוצר מוכן לסובלימציה — אין הדפסה בבית
@@ -8726,7 +8763,7 @@ const PD_ROOT={stickers:'ST',cards:'CD',memory:'MM',quartets:'QT',domino:'DM',di
 function productDesign(){const snap=snapshot(),map=PD_ROOT,st=snap[map[cur.id]];
   if(cur.id==='keychains'&&st){st.qty=kcCount();} // S-154: השרת מחשב מחיר לפי הכמות והצורה
   if(cur.id==='tshirt'&&st){shOrderInit();st.order=SH.order;st.backUsed=shSideUsed('front')&&shSideUsed('back');} // S-85: השרת מחשב מחיר = סך החולצות × (קדימה / קדימה+גב)
-  return{product:cur.id,version:VERSION,settings:snap.G,state:st};}
+  return{product:cur.id,version:VERSION,settings:snap.G,state:st,cards:LINK_PRODS.includes(cur.id)?cardCount(cur.build()):undefined};} // S-290: מספר הקלפים — השרת קובע לפיו את המחיר
 const ERR={upload_timeout:'ההעלאה איטית מדי — בדקו את החיבור לאינטרנט ונסו שוב',invalid_qty:'צריך לפחות חולצה אחת ברשימה',invalid_phone:'מספר הטלפון לא תקין',rate_limited:'נשלחו יותר מדי הזמנות מהטלפון הזה היום. אפשר לפנות בוואטסאפ.',design_too_large:'העיצוב גדול מדי לשליחה',invalid_sheets:'מספר הדפים לא נתמך (עד 40)',files_missing:'העלאת הקבצים לא הושלמה — נסו שוב',network:'בעיית תקשורת — נסו שוב',build_timeout:'הכנת הקבצים לוקחת יותר מדי זמן — נסו שוב',invalid_items:'אפשר עד 10 מוצרים בהזמנה אחת',invalid_product:'אחד המוצרים בסל עוד לא זמין להזמנה — הסירו אותו ונסו שוב',cart_unsupported:'עוד אי אפשר לשלוח כמה מוצרים בבת אחת. הסל נשמר — אפשר לשלוח כל מוצר בנפרד (✏️ עריכה ואז "שלח הזמנה"), או לכתוב לנו בוואטסאפ'};
 // S-84: קוד הנחה — "🎟️ יש לי קוד הנחה" נפתח לשדה ו"החל". השרת בודק (check_studio_coupon) ושוב בזמן ההזמנה — המחיר הסופי תמיד מהשרת
 function couponBox(price,onSet){const inp=el('input',{type:'text',dir:'ltr',autocomplete:'off',autocapitalize:'characters',placeholder:'קוד','aria-label':'קוד הנחה',style:'text-transform:uppercase'}),msg=el('p',{class:'hint','aria-live':'polite'});
@@ -8759,12 +8796,18 @@ function openOrder(){if(pzHomeOnly())return homeOrderView();CART.view='';
   const saved=(()=>{try{return JSON.parse(localStorage.getItem('studio.customer')||'{}');}catch(e){return{};}})();
   const name=el('input',{type:'text',placeholder:'שם',autocomplete:'name',value:saved.name||''}),phone=el('input',{type:'tel',placeholder:'טלפון',autocomplete:'tel',inputmode:'tel',dir:'ltr',value:saved.phone||''}),note=el('textarea',{rows:2,placeholder:'הערה (לא חובה)'});
   const ed=cartEditing(),err=el('p',{class:'err'}),send=el('button',{type:'button',class:ed?'btn ghost':'btn gold'},'שלח הזמנה'),addB=el('button',{type:'button',class:ed?'btn gold':'btn ghost'},ed?'✓ עדכון הפריט בסל':'🛒 הוסף לסל'),priceBox=el('div',{class:'price','aria-live':'polite'},isQuote()?'הצעת מחיר':'');
-  const showPrice=pct=>{priceBox.innerHTML='';if(pct>0)priceBox.append(el('s',{class:'was'},price+' ₪'),' '+Math.round(price*(100-pct)/100)+' ₪',el('small',{class:'off'},' (−'+pct+'%'+(pct===SALE.pct?' '+SALE.title:'')+')'));else priceBox.textContent=price+' ₪';};if(!isQuote())showPrice(SALE.pct); // S-139: מבצע כללי — קוד הנחה לא מצטבר, מוצג הגבוה מהשניים (כמו בשרת)
+  const lp=linkPay(price);let pctNow=SALE.pct,ship=0;const totLine=el('p',{class:'hint tot','aria-live':'polite'}); // S-290
+  const updTot=()=>{const p=pctNow>0?Math.round(price*(100-pctNow)/100):price;totLine.textContent=lp?(ship?'סה״כ לתשלום עם משלוח: '+(p+ship)+' ₪':'סה״כ לתשלום: '+p+' ₪'):'';};
+  const showPrice=pct=>{pctNow=pct;updTot();priceBox.innerHTML='';if(pct>0)priceBox.append(el('s',{class:'was'},price+' ₪'),' '+Math.round(price*(100-pct)/100)+' ₪',el('small',{class:'off'},' (−'+pct+'%'+(pct===SALE.pct?' '+SALE.title:'')+')'));else priceBox.textContent=price+' ₪';};if(!isQuote())showPrice(SALE.pct); // S-139: מבצע כללי — קוד הנחה לא מצטבר, מוצג הגבוה מהשניים (כמו בשרת)
   let coupon='';const cpBox=isQuote()?null:couponBox(price,(code,pct)=>{coupon=code;showPrice(Math.max(code?pct:0,SALE.pct));});
-  oBody().innerHTML='';oBody().append(...[orderChooser(false),el('img',{class:'prev',src:onWhite(prev).toDataURL('image/jpeg',.8),alt:'תצוגת הדף הראשון'}),
-    priceBox,cpBox,el('p',{class:'hint'},isQuote()?'נחזור אליכם עם מחיר, משלוח או איסוף וזמן הכנה. משלמים רק אחרי שאישרתם.':'זה מחיר ההדפסה. נחזור אליכם לאישור סופי — משלוח או איסוף וזמן הכנה. משלמים רק אחרי שאישרתם.'),el('p',{class:'hint'},orderLine(b)),
-    name,phone,note,termsLine(),err,send,addB].filter(Boolean)); // S-188: בלי "null" (orderChooser/cpBox ריקים בספל, מחזיקים והצעת מחיר)
-  send.onclick=()=>submitOrder({name:name.value.trim(),phone:phone.value.trim(),note:note.value.trim(),coupon},send,err);addB.onclick=()=>cartAdd(addB,err); // S-188
+  const sbx=lp?shipBox(v=>{ship=v;updTot();}):null,pvOk=el('input',{type:'checkbox'}),okL=lp?el('label',{class:'pvok'},pvOk,el('span',{},'בדקתי את כל הקלפים ואת הגב — ככה אני רוצה את ההדפסה')):null;
+  oBody().innerHTML='';oBody().append(...[orderChooser(false),lp?finalPreview(b):el('img',{class:'prev',src:onWhite(prev).toDataURL('image/jpeg',.8),alt:'תצוגת הדף הראשון'}),
+    priceBox,cpBox,sbx,totLine,lp?el('p',{class:'hint qty'},'📦 מזמינים כמות ורוצים הנחה? ',el('a',{href:`https://wa.me/${ORDER_WA}?text=${encodeURIComponent('שלום הושעיה, אני רוצה להזמין כמות של '+cur.label+' ואשמח לשמוע על הנחה.')}`,target:'_blank',rel:'noopener'},'כתבו לנו בוואטסאפ')):null, // S-290: הושעיה 13/12
+    el('p',{class:'hint'},lp?'אחרי השליחה משלמים בלינק תשלום מאובטח, ואנחנו מתחילים להכין.':isQuote()?'נחזור אליכם עם מחיר, משלוח או איסוף וזמן הכנה. משלמים רק אחרי שאישרתם.':'זה מחיר ההדפסה. נחזור אליכם לאישור סופי — משלוח או איסוף וזמן הכנה. משלמים רק אחרי שאישרתם.'),el('p',{class:'hint'},orderLine(b)),
+    name,phone,note,okL,termsLine(),err,send,addB].filter(Boolean)); // S-188: בלי "null" (orderChooser/cpBox ריקים בספל, מחזיקים והצעת מחיר)
+  updTot();
+  send.onclick=()=>{let pay=null;if(lp){if(!pvOk.checked){err.textContent='סמנו שבדקתם את כל הקלפים ואת הגב';return;}const g=sbx.get();if(g.error){err.textContent=g.error;return;}pay=Object.assign({flow:'link',preview_ok:true},g);} // S-290
+    submitOrder({name:name.value.trim(),phone:phone.value.trim(),note:note.value.trim(),coupon,pay},send,err);};addB.onclick=()=>cartAdd(addB,err); // S-188
   document.getElementById('orderTitle').textContent='שליחת הזמנה';oModal().hidden=false;document.body.style.overflow='hidden';
 }
 async function putSigned(url,blob){const fd=new FormData();fd.append('cacheControl','3600');fd.append('',blob);
@@ -8793,7 +8836,7 @@ async function submitOrder(c,btn,err){
   try{
     step('מכין קבצים…');const {pdfBlob,pvBlob,cutBlob,cutExt,nSheets,summary}=await buildOrderFiles();
     step('שולח…');
-    const r=await fetch(ORDER_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create',name:c.name,phone:c.phone,note:c.note,coupon:c.coupon||'',product:cur.id,sheets:nSheets,design:productDesign(),summary,cutExt})});
+    const r=await fetch(ORDER_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create',name:c.name,phone:c.phone,note:c.note,coupon:c.coupon||'',product:cur.id,sheets:nSheets,design:c.pay?Object.assign(productDesign(),{pay:c.pay}):productDesign(),summary,cutExt})});
     const j=await r.json().catch(()=>null);if(!j||!j.ok)throw new Error((j&&j.error)||'network');
     step('מעלה את הקבצים…');
     await withTimeout(putSigned(j.uploads['print.pdf'],new Blob([pdfBlob],{type:'application/pdf'})),120000,'upload_timeout');await withTimeout(putSigned(j.uploads['preview.jpg'],pvBlob),60000,'upload_timeout');
@@ -8802,6 +8845,16 @@ async function submitOrder(c,btn,err){
     if(j.uploads['design.zip']&&window.JSZip){step('מעלה את העיצוב…');try{const {blob}=await withTimeout(designZipBlob(),30000,'zip');await withTimeout(putSigned(j.uploads['design.zip'],new Blob([blob],{type:'application/zip'})),60000,'upload');}catch(e){console.warn('design.zip',e);}}
     const f=await fetch(ORDER_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'finalize',id:j.id,code:j.code})}).then(x=>x.json()).catch(()=>null);
     if(!f||!f.ok)throw new Error((f&&f.error)||'files_missing');
+    if(c.pay&&j.price>0){const url=await payLinkUrl(); // S-290: ההזמנה נשמרה — נשאר רק לשלם
+      if(url){const sh=STUDIO_SHIP[c.pay.delivery]||0,amount=j.price+sh,parts=['הדפסה '+j.price+' ₪'];if(sh)parts.push(SHIP_HE[c.pay.delivery]+' '+sh+' ₪');
+        const wa2=`שלום הושעיה, שלחתי הזמנה מהסטודיו. מספר הזמנה: ${j.code}. ${cur.label}, ${amount} ₪.`;
+        oBody().innerHTML='';document.getElementById('orderTitle').textContent='נשאר רק לשלם';
+        oBody().append(el('p',{class:'paydone'},'✅ ההזמנה נשמרה! נשאר רק לשלם, ואנחנו מתחילים להכין.'),el('p',{class:'hint'},'מספר הזמנה'),el('div',{class:'big',dir:'ltr'},j.code),
+          el('a',{class:'btn gold',style:'text-align:center;text-decoration:none',href:url,target:'_blank',rel:'noopener'},'💳 לתשלום — להקליד '+amount+' ₪'),
+          el('p',{class:'hint'},'בדף התשלום מקלידים בדיוק '+amount+' ₪ ('+parts.join(' + ')+'), וכותבים את אותו מספר טלפון ('+c.phone+'), כדי שנזהה את ההזמנה שלכם.'),
+          el('a',{class:'btn ghost',style:'text-align:center;text-decoration:none',href:`https://wa.me/${ORDER_WA}?text=${encodeURIComponent(wa2)}`,target:'_blank',rel:'noopener'},'💬 שאלה? כתבו לנו בוואטסאפ'),
+          el('button',{type:'button',class:'btn ghost',on:{click:closeOrder}},'חזרה לעיצוב'));
+        return;}}
     const wa=`שלום הושעיה, שלחתי הזמנה מהסטודיו. מספר הזמנה: ${j.code}. ${cur.label}${isQuote()?' — אשמח להצעת מחיר.':', '+j.price+' ₪'+(j.coupon?' (קוד הנחה '+j.coupon+')':'')+'.'}`;
     oBody().innerHTML='';document.getElementById('orderTitle').textContent='ההזמנה התקבלה';
     oBody().append(...[el('p',{class:'hint'},'מספר הזמנה'),el('div',{class:'big',dir:'ltr'},j.code),el('div',{class:'price'},isQuote()?'נחזור עם הצעת מחיר':[j.price_before?el('s',{class:'was'},j.price_before+' ₪'):null,' '+j.price+' ₪'].filter(Boolean)),j.coupon?el('p',{class:'hint'},'🎟️ קוד ההנחה '+j.coupon+' הופעל'):null,
@@ -8986,7 +9039,9 @@ function setAdmin(on){isAdmin=on;updateAdmTop();document.body.classList.toggle('
   if(!on&&cur.adminOnly)cur=Stickers;if(on&&_pendTab){cur=_pendTab;_pendTab=null;}prodOffGuard();buildTabs();rebuild();}
 function openLogin(){const i=document.getElementById('loginEmail');try{if(!i.value)i.value=localStorage.getItem('studio_login_email')||'';}catch(e){}document.getElementById('loginMsg').textContent='';document.getElementById('loginModal').hidden=false;i.focus();}
 const wasAdmin=()=>{try{return !!localStorage.getItem('studio_was_admin');}catch(e){return false;}};
-let _authChecked=false;function updateAdmTop(){const b=document.getElementById('admTop');if(b)b.hidden=isAdmin||!_authChecked||!(wasAdmin()||/[?&]admin\b/.test(location.search));} // S-257
+let _authChecked=false;function updateAdmTop(){const b=document.getElementById('admTop');if(b)b.hidden=isAdmin||!_authChecked||!admEntryOk();} // S-257
+// S-291 (בקשת הושעיה 14/12): כניסת מנהל רק בסטודיו הכללי — לא כשנכנסים מהחנות למוצר (?p=) ולא בחנות המקדש
+const admEntryOk=()=>!FOCUS&&!MIKDASH&&(wasAdmin()||/[?&]admin\b/.test(location.search));
 async function sendLogin(){const em=document.getElementById('loginEmail').value.trim(),msg=document.getElementById('loginMsg');if(!sb){msg.textContent='החיבור לשרת לא נטען';return;}if(!em){msg.textContent='כותבים מייל';return;}try{localStorage.setItem('studio_login_email',em);}catch(e){}
   const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.href.split('#')[0]}});
   msg.textContent=error?(error.status===429||/rate|seconds/i.test(error.message||'')?'נשלח כבר קישור לפני רגע — חכו דקה ונסו שוב, או השתמשו בקישור האחרון שהגיע':'לא ניתן לשלוח קישור לכתובת הזו')
@@ -9065,7 +9120,8 @@ function manualOrderForm(reload){
 // חומר לכל הזמנה — לכל חומר מדפסת קבועה משלה ב-Windows (פרופיל החומר + מראה בדרייבר). S-287: זכוכית מהגב = הקובץ הפוך פעם אחת (sublPiecesNow), הדרייבר הופך כמו תמיד.
 const PJ_MAT={wood:'🪵 עץ',metal:'🔩 מתכת',glass:'🥃 זכוכית',glass_back:'🪟 זכוכית מהגב',ceramic:'☕ ספלים',fabric:'👕 בד',other:'📦 אחר'};
 function pjMatNow(){const id=cur&&cur.id,it=id==='subl'&&typeof subItem==='function'?subItem():null,n=it?(it.name||'')+' '+(it.color||''):'';
-  if(id==='tshirt')return'fabric';if(it&&it.noMirror)return'glass_back';if(/זכוכית/.test(n))return'glass';if(/מתכת|אלומיניום|פח|מגנט|נירוסטה|ברזל/.test(n))return'metal';
+  if(id==='tshirt')return'fabric';if(it&&it.noMirror)return'glass_back';if(it&&it.pm)return it.pm; // S-292: חומר מפורש לפי קטלוג זיקית (האג מאג/מגה מאג נירוסטה ≠ ספל קרמיקה)
+  if(it&&['bags','kids','coasters'].includes(it.cat))return'fabric';if(/זכוכית/.test(n))return'glass';if(/מתכת|אלומיניום|פח|מגנט|נירוסטה|ברזל/.test(n))return'metal';
   if(id==='mug'||(it&&(it.mug||it.cat==='mugs')))return'ceramic';if((it&&it.cat==='wood')||['puzzle','domino','tangram','ludo','keychains'].includes(id))return'wood';return'other';}
 // גליל לכל חומר: אריזה (3 ס"מ בין תמונות) → PDF בגודל אמיתי → studio-orders/batch/ → עבודה בתור עם ההזמנות שבתוכה
 // S-237: העיצוב שעל המסך (מנהל) → ישר לשרשרת ההדפסה, בחומר הנכון. אותה אריזה ואותו PDF כמו הזמנות (pjQueueRolls), בלי מראה (הדרייבר הופך).
@@ -9352,6 +9408,8 @@ function ordersSection(){
     const {data:all,error}=await sb.from('studio_orders').select('*').order('created_at',{ascending:false}).limit(200);
     list.innerHTML='';sel.clear();ksel.clear();selUpd();if(error){list.append(el('p',{class:'err'},'שגיאה בטעינה: '+error.message));return;}
     // S-222: פתוחות / גמורות / הכול. שום הזמנה לא נמחקת מהמאגר בלי לחיצה על 🗑 ואישור
+    const deep=ORD_DEEP&&all.find(x=>x.code===ORD_DEEP);if(ORD_DEEP){ORD_DEEP=null;try{const u=new URL(location.href);u.searchParams.delete('order');history.replaceState(null,'',u.pathname+u.search);}catch(x){}if(!deep)toast('ההזמנה לא נמצאה');}
+    if(deep&&view!=='all'&&(view==='open')!==ordOpen(deep))view='all'; // S-290: נכנסו מההתראה — ההזמנה חייבת להופיע
     const cnt={open:all.filter(ordOpen).length,closed:all.filter(o=>!ordOpen(o)).length,all:all.length};
     viewBar.innerHTML='';viewBar.append(...[['open','📋 פתוחות'],['closed','📦 גמורות'],['all','הכול']].map(([v,t])=>el('button',{type:'button','aria-pressed':String(view===v),on:{click:()=>{view=v;try{localStorage.setItem('studio_ord_view',v);}catch(x){}load();}}},t+' ('+cnt[v]+')')));
     const data=view==='all'?all:all.filter(o=>view==='open'?ordOpen(o):!ordOpen(o));
@@ -9367,9 +9425,11 @@ function ordersSection(){
       return el('div',{class:'oitem'},
         el('div',{class:'top'},el('b',{dir:'ltr'},o.code),el('span',{},PROD_HE[o.product]||o.product),el('span',{class:'st '+o.status},STATUS_HE[o.status]||o.status),o.paid?el('span',{class:'st done'},'שולם'):null,
           el('span',{class:'hint',style:'margin-inline-start:auto'},d.toLocaleDateString('he-IL')+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}))),
-        el('div',{},(o.customer_name||'ללא שם')+' · ',el('a',{href:'tel:'+o.customer_phone,dir:'ltr'},o.customer_phone),' · '+o.sheets+' דפים · '+o.price_ils+' ₪'),
+        el('div',{},(o.customer_name||'ללא שם')+' · ',el('a',{href:'tel:'+o.customer_phone,dir:'ltr'},o.customer_phone),' · '+o.sheets+' דפים · '+o.price_ils+' ₪'+(o.shipping_ils?' + משלוח '+o.shipping_ils+' ₪':'')),
         o.summary?el('div',{class:'hint'},o.summary):null,o.customer_note?el('div',{},'💬 '+o.customer_note):null,
-        el('div',{class:'acts'},(o.files||[]).includes('design.zip')?el('button',{type:'button',class:'open',on:{click:()=>{pvClose();openOrderDesign(o);}}},'✏️ פתח בסטודיו'):null,o.product==='keychains'&&(o.files||[]).includes('design.zip')?[el('button',{type:'button',class:'open',on:{click:()=>kcMerge([o])}},'🔑 דף שבלונה')]:null,o.product==='puzzle'&&(o.files||[]).includes('design.zip')?el('button',{type:'button',class:'open',on:{click:()=>pzCustomerSend(o)}},'🧩 תמונה ללקוח'):null,sublOrderOk(o)?[el('button',{type:'button',class:'open',on:{click:()=>o.product==='puzzle'?openOrderDesign(o,true):sublBatch([o])}},'🖨️ קובץ סובלימציה')]:null,
+        o.pay_flow==='link'?ordPayInfo(o):null, // S-290
+        el('div',{class:'acts'},o.pay_flow==='link'&&o.status!=='done'?el('button',{type:'button',class:'open',on:{click:()=>upd({status:'done',printed:true})}},'✅ הודפס'):null, /* S-290: יורד מ"פתוחות", לא נמחק */
+          (o.files||[]).includes('design.zip')?el('button',{type:'button',class:'open',on:{click:()=>{pvClose();openOrderDesign(o);}}},'✏️ פתח בסטודיו'):null,o.product==='keychains'&&(o.files||[]).includes('design.zip')?[el('button',{type:'button',class:'open',on:{click:()=>kcMerge([o])}},'🔑 דף שבלונה')]:null,o.product==='puzzle'&&(o.files||[]).includes('design.zip')?el('button',{type:'button',class:'open',on:{click:()=>pzCustomerSend(o)}},'🧩 תמונה ללקוח'):null,sublOrderOk(o)?[el('button',{type:'button',class:'open',on:{click:()=>o.product==='puzzle'?openOrderDesign(o,true):sublBatch([o])}},'🖨️ קובץ סובלימציה')]:null,
           (o.files||[]).includes('print.pdf')&&!['cancelled','uploading'].includes(o.status)?el('button',{type:'button',class:'open',on:{click:async()=>{if(await sublBatch([o],{queue:true}))load();}}},o.status==='done'?'🖨️ להדפיס שוב':'🖨️ לאשר ולהדפיס'):null, /* S-209: נבנה מחדש מהעיצוב, בלי מראה, עם החומר */
           el('a',{href:`https://wa.me/972${o.customer_phone.slice(1)}?text=${encodeURIComponent('שלום, לגבי הזמנה '+o.code)}`,target:'_blank',rel:'noopener'},'וואטסאפ')),
         // S-222: פעולות פחות שכיחות — מקופלות, כדי שכל הזמנה תהיה קצרה
@@ -9387,8 +9447,8 @@ function ordersSection(){
       return el('div',{class:'ocard'},el('button',{type:'button',class:'ocard-main','aria-label':'לפתוח את הזמנה '+o.code+' בגדול',on:{click:()=>big(o)}},
           th?el('img',{src:th,alt:'',loading:'lazy',class:'ocard-th'}):el('span',{class:'ocard-th','aria-hidden':'true'},'📦'),
           el('span',{class:'ocard-t'},el('span',{class:'ocard-l1'},el('b',{dir:'ltr'},o.code),' '+(PROD_HE[o.product]||o.product)),
-            el('span',{class:'ocard-l2'},(o.customer_name||'ללא שם')+' · '+o.price_ils+' ₪ · '+d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}))),
-          el('span',{class:'ocard-st'},el('span',{class:'st '+o.status},STATUS_HE[o.status]||o.status),o.paid?el('span',{class:'st done'},'שולם'):null)),
+            el('span',{class:'ocard-l2'},(o.customer_name||'ללא שם')+' · '+((o.price_ils|0)+(o.shipping_ils|0))+' ₪ · '+d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}))),
+          el('span',{class:'ocard-st'},el('span',{class:'st '+o.status},STATUS_HE[o.status]||o.status),o.paid?el('span',{class:'st done'},'שולם'):o.pay_flow==='link'?el('span',{class:'st uploading'},o.pay_issue?'⚠️ תשלום לא תואם':'⏳ לא שולם'):null)),
         chk.length?el('div',{class:'ocard-chk'},...chk):null);};
     // בגדול: הפרטים והפעולות (כמו קודם) + קובץ ההדפסה מצויר. פעולה שמרעננת את הרשימה מרעננת גם את הפרטים בחלון.
     const big=o=>{const det=el('div',{class:'ordbig-det'},row(o)),files=o.files||[];
@@ -9408,7 +9468,7 @@ function ordersSection(){
     const seen=new Set();data.forEach(o=>{if(!o.cart_code){list.append(card(o));return;}if(seen.has(o.cart_code))return;seen.add(o.cart_code);
       const g=data.filter(x=>x.cart_code===o.cart_code),tot=g.reduce((a,x)=>a+(x.price_ils|0),0);
       list.append(el('div',{class:'ocart',role:'group','aria-label':'סל '+o.cart_code},el('div',{class:'ocart-h'},'🛒 סל ',el('span',{dir:'ltr'},o.cart_code),' · '+g.length+(g.length===1?' מוצר':' מוצרים')+' · '+tot+' ₪ · '+(o.customer_name||'ללא שם')),...g.map(card)));});
-    _ordRefresh();};
+    _ordRefresh();if(deep){list.scrollIntoView({block:'start'});big(deep);}};
   load();
   return sec('הזמנות מהסטודיו',true,el('div',{class:'inline'},el('button',{type:'button',class:'btn ghost',on:{click:load}},'רענון'),
     el('button',{type:'button',class:'btn ghost',on:{click:async()=>{await sb.auth.signOut();setAdmin(false);}}},'יציאה')),
@@ -9416,6 +9476,13 @@ function ordersSection(){
     viewBar,qBtn,rollBtn,kcBtn,list,manualOrderForm(load));
 }
 // S-222: הזמנה "פתוחה" = חדשה או בעבודה, ולא בארכיון. העלאה שלא הושלמה — פתוחה רק ביום הראשון.
+// S-290: הזמנה עם תשלום בלינק — משלוח, אישור התצוגה ומצב התשלום
+function ordPayInfo(o){const a=o.ship_address||{},tot=(o.price_ils|0)+(o.shipping_ils|0);
+  const addr=o.delivery&&o.delivery!=='pickup'?' — '+[a.street&&(a.street+' '+(a.house_no||'')),a.apartment,a.city,a.zip].filter(Boolean).join(', '):'';
+  return el('div',{class:'opay'},el('div',{},'🚚 '+(SHIP_HE[o.delivery]||'איסוף עצמי')+(o.shipping_ils?' ('+o.shipping_ils+' ₪)':'')+addr),
+    el('div',{},o.preview_ok?'👀 הלקוח אישר את התצוגה הסופית':'👀 בלי אישור תצוגה'),
+    o.paid?el('div',{class:'ok'},'💳 שולם '+(o.paid_amount!=null?o.paid_amount:tot)+' ₪'+(o.paid_at?' · '+new Date(o.paid_at).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'')):el('div',{},'⏳ ממתין לתשלום של '+tot+' ₪'),
+    o.pay_issue?el('div',{class:'err'},'⚠️ '+o.pay_issue):null);}
 function ordOpen(o){if(o.archived)return false;if(['new','in_progress'].includes(o.status))return true;
   return o.status==='uploading'&&Date.now()-new Date(o.created_at).getTime()<864e5;}
 // S-222: מחיקה לתמיד — ההזמנה והקבצים שלה. אחרי אזהרה בלבד.
@@ -9441,7 +9508,7 @@ async function ordDelete(o,reload){
   if(MIKDASH){Blessing.intro='🕍 מדבקת ברכה של המקדש: בוחרים תמונה של בית המקדש מהמאגר, בוחרים פסוק, פונט וגודל — ומורידים PDF מוכן להדפסה.';}
   if(MIKDASH){Bingo.label='בינגו המקדש';Bingo.intro='🎯 בינגו המקדש: לוחות עם כלי המקדש, ביכורים, קורבנות ובגדי הכהן הגדול — כל לוח שונה, ויש קלפי קריאה לגזירה. מתאים לכיתה, לגן ולשולחן השבת.';}
   const q0=new URLSearchParams(location.search);makeStates();restore();if(MIKDASH){qtMkInit();mmMkInit();bgMkInit();dmMkInit();giftMkInit();v3Page=false;}blApplyUrl();v3InitInline();try{const q=new URLSearchParams(location.search);if(q.get('p')==='ludo'&&['all','pieces','board'].includes(q.get('what')))LD.what=q.get('what');
-    if(q.get('p')==='subl'&&q.get('item')){const si=SUB_ITEMS.find(i=>i.id===q.get('item'));if(si){SB.item=si.id;SB.cat=si.cat;SB.mirror=false;SB.picked=true;}}}catch(e){}if(FOCUS)cur=FOCUS;else if(q0.has('home')&&cur===Ad)cur=Stickers;if(cur.adminOnly){if(cur.id!=='admin')_pendTab=cur;cur=Stickers;}prodOffGuard();
+    if(q.get('p')==='subl'&&q.get('item')){const si=SUB_ITEMS.find(i=>i.id===q.get('item'));if(si){SB.item=si.id;SB.cat=si.cat;SB.mirror=false;SB.picked=true;}}}catch(e){}if(FOCUS)cur=FOCUS;else if(q0.has('home')&&cur===Ad)cur=Stickers;if(cur.adminOnly){if(cur.id!=='admin')_pendTab=cur;cur=Stickers;}{const oc=q0.get('order');if(oc&&/^ST-\d{4,}$/.test(oc)){ORD_DEEP=oc;_pendTab=Admin;}}prodOffGuard(); // S-290: מההתראה על תשלום
   buildTabs();sizeCanvas();rebuild();
   if(cuUsesIco())loadCardIcons().then(()=>rebuild()).catch(()=>{});
   loadImages().then(n=>{if(n){rebuild();toast(n===1?'התמונה שלכם נטענה מחדש':n+' תמונות נטענו מחדש');}});
