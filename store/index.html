@@ -405,7 +405,7 @@
   <p class="psub">מעצבים בטלפון, אנחנו מדפיסים ושולחים.</p>
   <a class="btn pcta" href="#gift-pick">בואו נעצב מתנה</a>
   <nav class="hub" id="gift-pick" aria-label="מתנות" style="scroll-margin-top:140px">
-    <a href="../studio/?p=tshirt" class="new"><img src="../images/games/tshirt.webp" alt="חולצה לבנה עם הדפסת בלונים צבעוניים והכיתוב יום הולדת שמח" width="800" height="600" loading="lazy"><i>👕</i><b>🆕 חולצה עם התמונה שלכם</b><em class="price">100 ₪</em><span>מעצבים, רואים בתלת־ממד ומזמינים — שרוול קצר או ארוך, כל המידות</span></a>
+    <a href="../studio/?p=tshirt" class="new"><img src="../images/games/tshirt.webp" alt="חולצה לבנה עם הדפסת בלונים צבעוניים והכיתוב יום הולדת שמח" width="800" height="600" loading="lazy"><i>👕</i><b>🆕 חולצה עם התמונה שלכם</b><em class="price" data-bp="tshirt-front">50 ₪</em><span>מעצבים, רואים בתלת־ממד ומזמינים — שרוול קצר או ארוך, כל המידות</span></a>
     <a href="../studio/?p=mug" class="new"><img src="../images/games/mug.webp" alt="ספל לבן עם הדפסת בלונים צבעוניים והכיתוב סבתא" width="800" height="600" loading="lazy"><i>☕</i><b>🆕 ספל עם התמונה שלכם</b><em class="price">מ-45 ₪</em><span>תמונה וכיתוב מסביב לספל — רואים בתלת־ממד ומזמינים</span></a>
     <a href="../studio/?p=subl&amp;item=wood-stand" class="new"><img src="../images/games/wood-stand.webp" alt="מעמד טלפון מעץ עם הדפסה צבעונית" width="800" height="600" loading="lazy"><i>📱</i><b>🆕 מעמד טלפון מעץ</b><em class="price">30 ₪</em><span>עם שם, תמונה ורקע לבחירה — רואים בתלת־ממד ומזמינים</span></a>
     <a href="../studio/?p=subl&amp;item=7309-1" class="new"><img src="../images/games/backpack-kids.webp" alt="תיק גב אדום לגן עם קלפה לבנה מודפסת: חלל, שבתאי וטיל" width="800" height="600" loading="lazy"><i>🎒</i><b>🆕 תיק גב לגן</b><em class="price">89 ₪</em><span>תמונה ושם על הקלפה — רואים בתלת־ממד ומזמינים</span></a>
@@ -1344,5 +1344,14 @@ const GAMES=[
   addEventListener('pageshow',function(e){if(e.persisted){show(idx());fromDb();}});})();</script>
 <script src="../js/products-off.js?v=2"></script>
 <script src="../js/share-link.js?v=1"></script>
+<script>
+/* W-95: מחיר מוצר מוכן מהשרת (studio_blank_prices) — <em data-bp="key">. הטקסט בקובץ = גיבוי כשאין רשת. */
+(function(){var els=document.querySelectorAll('[data-bp]');if(!els.length||!window.fetch)return;
+  var C={url:'https://sccivxenkyzxolpraexf.supabase.co',key:'sb_publishable_Ctloh48bIY2Lxm_YmTiSGA_1ADr5FDz'},ctl=window.AbortController?new AbortController():null;
+  if(ctl)setTimeout(function(){ctl.abort();},8000);
+  fetch(C.url+'/rest/v1/studio_blank_prices?select=key,price',{headers:{apikey:C.key,Authorization:'Bearer '+C.key},signal:ctl?ctl.signal:undefined})
+    .then(function(r){return r.ok?r.json():[];}).then(function(rows){var m={};(rows||[]).forEach(function(r){if(r.price>0)m[r.key]=r.price;});
+      for(var i=0;i<els.length;i++){var v=m[els[i].getAttribute('data-bp')];if(v)els[i].textContent=els[i].textContent.replace(/\d+/,v);}}).catch(function(){});})();
+</script>
 </body>
 </html>
