@@ -91,7 +91,7 @@ function paint(){if(!win)return;const sc=win.querySelector('.obody'),top=sc?sc.s
   const foot=el('div',{class:'bkfoot'},sum,el('span',{style:'flex:1'}),
     BK.tiles.length?el('button',{type:'button',class:'btn ghost',on:{click:()=>{if(confirmClear())paint();}}},'🧹 לנקות הכול'):null,
     el('button',{type:'button',class:'btn gold',disabled:BK.tiles.length?undefined:'',on:{click:()=>makeRolls(false)}},'⬇️ קובץ לגליל'),
-    el('button',{type:'button',class:'btn',disabled:BK.tiles.length&&sb?undefined:'',on:{click:()=>makeRolls(true)}},'🖨️ לשרשרת ההדפסה'));
+    el('button',{type:'button',class:'btn',disabled:BK.tiles.length&&sb?undefined:'',on:{click:()=>queueReview()}},'🖨️ לשלוח לשרשרת ההדפסה'));
   win.append(el('div',{class:'fsheet'},head,body,foot));win.hidden=false;const nb=win.querySelector('.obody');if(nb)nb.scrollTop=top;redrawAll();}
 function confirmClear(){if(!BK.tiles.length)return false;if(!window.confirm('למחוק את כל '+BK.tiles.length+' התמונות מהחלון?'))return false;BK.tiles=[];return true;}
 function upSum(){const s=win&&win.querySelector('#bkSum');if(s)s.textContent=sumText();}
@@ -147,5 +147,25 @@ async function makeRolls(queue){if(!BK.tiles.length||SUBL.busy)return;if(queue&&
   if(files.length===1){download(files[0].b,files[0].name);toast('הקובץ ירד ✓ '+files[0].label+tail);return;}
   sublFilesWin(files,sumText()+tail);}
 
-window.bulkWin={open,close,paint,addFiles,tileState,withTile,makeRolls};
+// S-293 (בקשת הושעיה 16/12): לשרשרת ההדפסה דרך "🧻 בדיקה לפני הדפסה" — כמו בשאר המוצרים.
+// כל כרטיס מצויר פעם אחת ב-sublPiecesNow (אותו מסלול של "🖨️ להדפיס עכשיו": PRINT_POLICY, גלישה/לבן/סימנים, PRESS), וכל העותקים שלו חולקים את הקנבס.
+// הרבה כרטיסים שונים = הרבה קנבסים בגודל אמיתי בזיכרון — מעל BK_REVIEW_MAX נשארים במסלול הישיר (גליל-גליל, בלי בדיקה).
+const BK_REVIEW_MAX=40;
+async function queueReview(){if(!BK.tiles.length||SUBL.busy)return;if(!window.jspdf){toast('ספריית ה-PDF לא נטענה — צריך חיבור לאינטרנט');return;}
+  if(BK.tiles.length>BK_REVIEW_MAX){toast('יותר מ-'+BK_REVIEW_MAX+' תמונות — שולח ישר, בלי חלון הבדיקה');return makeRolls(true);}
+  const fonts=new Set([BK.font]);BK.tiles.forEach(t=>{if(t.style==='tpl')(rootOf().layers||[]).forEach(L=>{if(L.k==='text')fonts.add(L.font);});});
+  await Promise.all([...fonts].map(f=>loadFont(f)));await document.fonts.ready;
+  const mir0=SUBL.mirror,items=[],fail=[],name=prodName();SUBL.mirror=false; /* לתור — בלי מראה: הדרייבר הופך לבד */
+  sublBusy(true,'מכין '+totalQty()+' '+unitOf(totalQty())+' לבדיקה…');
+  try{for(let i=0;i<BK.tiles.length;i++){const t=BK.tiles[i];
+      try{const r=withTile(t,()=>{const p=sublPiecesNow();return p&&{p,mat:pjMatNow()};});if(!r||!r.p.length)throw new Error('empty');
+        r.p.forEach(x=>items.push({...x,code:'⚡ '+name+' '+(i+1)+(t.text?' · '+t.text.slice(0,14):''),oid:null,mat:r.mat}));}
+      catch(e){console.error('bulk queue',e);fail.push('תמונה '+(i+1));}
+      if(i%4===3)await new Promise(r=>setTimeout(r,0));}}
+  finally{SUBL.mirror=mir0;sublBusy(false);}
+  if(!items.length){toast('לא הצלחתי להכין'+(fail.length?': '+fail.join(', '):''));return;}
+  if(fail.length)toast('⚠ לא נכנסו: '+fail.join(', '));
+  await pjQueueRolls(items,fail);}
+
+window.bulkWin={open,close,paint,addFiles,tileState,withTile,makeRolls,queueReview};
 })();
