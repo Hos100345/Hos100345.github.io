@@ -160,7 +160,7 @@ ITZ_I18N.add('en', {
   'חולצה מודפסת אישית': 'Custom printed T-shirt',
   'חולצה לבנה עם תמונה וכיתוב — מקדימה, ואפשר גם על הגב. שרוול קצר או ארוך, ילדים מגיל 2 עד 16 ומבוגרים S עד 3XL. ההדפסה נכנסת לתוך הבד ולא יורדת בכביסה.': 'A white T-shirt with a photo and text — on the front, and on the back too if you like. Short or long sleeves, kids ages 2–16 and adults S to 3XL. The print goes into the fabric and doesn’t wash out.',
   'ליום הולדת, לטיול שנתי, לאירוע משפחתי ולקבוצה': 'For birthdays, school trips, family events and groups',
-  '100 ₪ לחולצה · עם הדפסה גם על הגב 120 ₪': '100 ₪ per shirt · with a back print too 120 ₪',
+  '50 ₪ לחולצה · עם הדפסה גם על הגב 60 ₪': '50 ₪ per shirt · with a back print too 60 ₪',
   'עצבו חולצה ←': 'Design a T-shirt →',
   'ספל עם התמונה שלכם': 'A mug with your photo',
   'ספל קרמיקה לבן 300 מ"ל עם תמונה וכיתוב שעוטפים אותו מסביב. רואים אותו בתלת־ממד לפני שמזמינים. ההדפסה לא יורדת בשטיפה.': 'A white 300 ml ceramic mug with a photo and text wrapped all around it. See it in 3D before you order. The print doesn’t wash off.',
