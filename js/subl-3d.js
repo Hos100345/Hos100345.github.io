@@ -47,7 +47,7 @@
     '8714-1': { kind: 'mug', name: 'האג מאג טרמי', w: 200, h: 90, mh: 120, r: 40, top: 43, metal: true, lid: 'clear', hr: .24 },
     '8714-3': { kind: 'vessel', style: 'goblet', colors: { '8714-3': ['לבן', '#FDFDFB'], '8714-4': ['כסף', '#C9CDD3'] }, name: 'גביע יין נירוסטה', w: 200, h: 70, r: 30, top: 36, bh: 100, stem: 70, metal: true },
     '8715-1': { kind: 'vessel', style: 'mega', name: 'מגה מאג טרמי עם קשית', w: 220, h: 210, r: 42, top: 46, bh: 215, metal: true },
-    '8706-1': { kind: 'mug', name: 'ספל טרמי נירוסטה', colors: { '8706-1': ['לבן', '#FDFDFB'], '8706-2': ['כסף', '#C9CDD3', { body: '#C9CDD3' }] }, w: 200, h: 90, mh: 164, r: 38, top: 42, metal: true, inner: '#D9DCDF', handle: '#1A1A1A', hr: .2, hy: 8 },
+    '8706-1': { kind: 'mug', name: 'ספל טרמי נירוסטה', colors: { '8706-1': ['לבן', '#FDFDFB'], '8706-2': ['כסף', '#C9CDD3', { body: '#C9CDD3' }] }, w: 200, h: 90, mh: 164, r: 41, top: 42.5, metal: true, inner: '#D9DCDF', handle: '#1A1A1A', step: { up: 104, waist: 31, trans: 13, foot: 19, footR: 32, foot2: '#1A1A1A', hTop: 15, hBot: 94, hOut: 36 } }, // S-294: כמו הצילום — חלק עליון להדפסה, מדרגה פנימה, רגל גומי שחורה, ידית D
     '8703-2': { kind: 'vessel', style: 'bottle', name: 'בקבוק אלומיניום 600 מ״ל', w: 200, h: 110, r: 36, bh: 170, neck: 14, metal: true },
     '8703-1': { kind: 'vessel', style: 'bottle-straw', name: 'בקבוק עם קשית', w: 200, h: 110, r: 36, bh: 165, neck: 22, metal: true },
     '8582': { kind: 'panel', name: 'אבן בזלת 12×22', w: 100, h: 200, bw: 120, bh: 220, t: 10, shape: 'stone', mat: 'stone', base: '#F4F4F2', stand: 'clear', gloss: .5 },
@@ -413,9 +413,10 @@
   /* ספל: גליל + ידית טורוס. S-132 — פרמטרים לכל ספלי זיקית: body/inner/handle (צבעים), matte (ספל פלא סאטן), metal (נירוסטה),
    * rimColor (אמייל — שפה שחורה), lid: 'dome' (אמייל/טרמי) | 'clear' (האג-מאג), spoon (צבע כפית בחריץ הידית), taper (טרמי צר למטה) */
   function buildMug(it, art, opt) {
-    const TH = T(), G = new TH.Group(), C = 2 * PI * it.r, pp = 6, c = cv(C * pp, it.mh * pp), x = c.getContext('2d');
     const vr = (it.colors && opt && opt.color && it.colors[opt.color]) || null;   // S-133: וריאנט צבע מהמלאי (מק"ט-בן)
     if (vr) it = Object.assign({}, it, vr[2] || {});
+    if (it.step) return buildStepMug(it, art);
+    const TH = T(), G = new TH.Group(), C = 2 * PI * it.r, pp = 6, c = cv(C * pp, it.mh * pp), x = c.getContext('2d');
     const bodyCol = it.body || '#FDFDFB', metal = !!it.metal, matte = !!it.matte;
     x.fillStyle = bodyCol; x.fillRect(0, 0, c.width, c.height); x.scale(pp, pp);
     const y0 = (it.mh - it.h) / 2, pr = art(it.w, it.h, 'front'), o0 = C * .75 - it.w / 2;
@@ -448,6 +449,40 @@
       const bowl = new TH.Mesh(new TH.SphereGeometry(10, 32, 24), sm); bowl.scale.set(1, 1.35, .42); bowl.position.set(sx + 4, it.mh * .29 + 13, 0); bowl.rotation.y = PI / 2; bowl.rotation.x = -.15;
       G.add(stem, bowl);
     }
+    G.rotation.y = PI / 2; // ההדפסה (מול הידית) — מול המצלמה
+    const wrap = new TH.Group(); wrap.add(G); return { group: wrap, spin: 'full' };
+  }
+
+  /* S-294: ספל טרמי נירוסטה 8706 — כמו המוצר האמיתי: חלק עליון ישר (רק בו ההדפסה), מדרגה שנכנסת פנימה, חלק תחתון צר,
+   * רגל גומי שחורה, ידית D שחורה מחוברת לחלק העליון. מידות מהצילום (images/games/zikit/thermo.webp, גובה 164 מ"מ). */
+  function buildStepMug(it, art) {
+    const TH = T(), G = new TH.Group(), S = it.step, H = it.mh, yTop = H / 2, upH = S.up, yUp = yTop - upH;
+    const C = 2 * PI * it.r, pp = 6, c = cv(C * pp, upH * pp), x = c.getContext('2d');
+    const bodyCol = it.body || '#FDFDFB';
+    x.fillStyle = bodyCol; x.fillRect(0, 0, c.width, c.height); x.scale(pp, pp);
+    const y0 = (upH - it.h) / 2, pr = art(it.w, it.h, 'front'), o0 = C * .75 - it.w / 2;   // ההדפסה ממורכזת בחלק העליון בלבד
+    [o0, o0 - C].forEach(off => x.drawImage(pr, off, y0, it.w, it.h));
+    const phys = (o) => new TH.MeshPhysicalMaterial(Object.assign({ roughness: .28, metalness: .35, clearcoat: .8, clearcoatRoughness: .15 }, o));
+    const up = new TH.Mesh(new TH.CylinderGeometry(it.top, it.r, upH, 96, 1, true), phys({ map: tex(c) })); up.position.y = yTop - upH / 2; G.add(up);
+    // המדרגה והחלק התחתון: פרופיל סיבוב (רדיוס, גובה) — עיקול חלק פנימה ואז ישר עד הרגל
+    const yFoot = -yTop + S.foot, prof = [];
+    for (let i = 0; i <= 16; i++) { const t = i / 16, e = t * t * (3 - 2 * t); prof.push(new TH.Vector2(it.r + (S.waist - it.r) * e, yUp - S.trans * t)); }
+    prof.push(new TH.Vector2(S.waist + .4, yFoot + 1));
+    const low = new TH.Mesh(new TH.LatheGeometry(prof.reverse(), 96), phys({ color: new TH.Color(bodyCol), side: TH.DoubleSide })); G.add(low);
+    // רגל גומי שחורה עם שפה מעוגלת
+    const rub = new TH.MeshStandardMaterial({ color: new TH.Color(S.foot2).multiplyScalar(.5), roughness: .85 });
+    const fp = [new TH.Vector2(0.01, -yTop), new TH.Vector2(S.footR - 2.5, -yTop), new TH.Vector2(S.footR - .6, -yTop + .8), new TH.Vector2(S.footR, -yTop + 3), new TH.Vector2(S.footR, yFoot - 1), new TH.Vector2(S.footR - 1, yFoot + .2), new TH.Vector2(S.waist - .5, yFoot + .4)];
+    G.add(new TH.Mesh(new TH.LatheGeometry(fp, 96), rub));
+    // פנים נירוסטה + שפה
+    const innerCol = new TH.Color(it.inner || '#D9DCDF');
+    const inner = new TH.Mesh(new TH.CylinderGeometry(it.top - 2.5, it.r - 2.5, upH - 2, 96, 1, true), new TH.MeshPhysicalMaterial({ color: innerCol, roughness: .25, metalness: .6, side: TH.BackSide, clearcoat: .6 })); inner.position.y = yTop - upH / 2 - 1; G.add(inner);
+    const bi = new TH.Mesh(new TH.CircleGeometry(it.r - 2.5, 64), new TH.MeshPhysicalMaterial({ color: innerCol.clone().multiplyScalar(.9), roughness: .3, metalness: .6 })); bi.rotation.x = -PI / 2; bi.position.y = yUp + 1; G.add(bi);
+    const rim = new TH.Mesh(new TH.TorusGeometry(it.top - 1.2, 1.3, 12, 96), new TH.MeshPhysicalMaterial({ color: innerCol, roughness: .2, metalness: .8 })); rim.rotation.x = PI / 2; rim.position.y = yTop; G.add(rim);
+    // ידית D שחורה: צינור לאורך מלבן מעוגל, הקצוות נכנסים לגוף
+    const hT = yTop - S.hTop, hB = yTop - S.hBot, xi = it.r - 4, xo = it.r + S.hOut - 6, rc = 11, P = [];
+    const arc = (cx, cy, a0, a1) => { for (let i = 0; i <= 6; i++) { const a = a0 + (a1 - a0) * i / 6; P.push([cx + rc * Math.cos(a), cy + rc * Math.sin(a)]); } };
+    P.push([xi, hT]); arc(xo - rc, hT - rc, PI / 2, 0); arc(xo - rc, hB + rc, 0, -PI / 2); P.push([xi, hB]);
+    const hd = tube(P.map(([a, b]) => [a, -b]), 7, rub, false); hd.material = new TH.MeshPhysicalMaterial({ color: new TH.Color(it.handle || '#1A1A1A').multiplyScalar(.55), roughness: .5, clearcoat: .25, clearcoatRoughness: .4 }); hd.scale.z = 1.4; G.add(hd);
     G.rotation.y = PI / 2; // ההדפסה (מול הידית) — מול המצלמה
     const wrap = new TH.Group(); wrap.add(G); return { group: wrap, spin: 'full' };
   }
