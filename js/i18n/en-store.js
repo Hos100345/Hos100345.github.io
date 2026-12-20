@@ -329,4 +329,8 @@ ITZ_I18N.add('en', {
   "כיסוי למזוודה 24״": "Suitcase cover 24″",
   "53×73 ס״מ · הדפסה מלאה, שני הצדדים": "53×73 cm · full print, both sides",
   "40×33 ס״מ · הדפסה מלאה": "40×33 cm · full print",
+  /* S-298: וילון צד לרכב */
+  "זוג וילונות צד לרכב עם שוליים שחורים והדפסה: נמר, טוקן וכוכבים והכיתוב נוסעים בכיף": "A pair of car side window shades with black edges, printed with a tiger, a toucan, stars and a Hebrew caption",
+  "🆕 וילון צד לרכב — זוג": "🆕 Car side window shade — pair",
+  "⁦43×36.5⁩ ס״מ — תמונה ושם לילדים במושב האחורי, רואים בתלת־ממד": "43×36.5 cm — a photo and a name for the kids in the back seat, see it in 3D",
 });

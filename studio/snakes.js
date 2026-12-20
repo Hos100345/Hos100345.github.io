@@ -217,13 +217,13 @@ function sqRow(q,i){const pal=PALS[A.pal]||PALS.navy,col=q.color||(q.key==='t'?p
  <label>מה קורה<select data-f="type">${Object.entries(RULES).map(([v,t])=>`<option value="${v}" ${r.type===v?'selected':''}>${t}</option>`).join('')}</select></label>
  ${['ask','task','fwd','back'].includes(r.type)?`<label>${r.type==='back'?'כמה אחורה':r.type==='ask'?'נכון: קדימה':'כמה קדימה'}<input type="number" min="0" max="12" value="${r.n}" data-f="n"></label>`:''}
  ${r.type==='ask'?`<label>טעות: אחורה<input type="number" min="0" max="12" value="${r.back||0}" data-f="back"></label>`:''}
- ${q.key==='q'||q.key==='t'?'':`<label>צבע<input type="color" value="${q.color||col}" data-f="color"></label><label>תמונה<input type="file" accept="image/*" data-f="img"></label>`}
+ ${q.key==='q'||q.key==='t'?'':`<label>צבע<input type="color" value="${q.color||col}" data-f="color"></label><label>תמונה<input type="file" accept="image/*,application/pdf,.pdf" data-f="img"></label>`}
  </div>${q.key==='q'||q.key==='t'?'':`<div class="lbl">סמל</div><div class="icons">${['star','gem_stone','blue_circle','knot','wrapped_gift','balloon','game_die','crown','snake','ladder','playground_slide','rocket','lion','tropical_fish','lollipop','sun'].map(f=>`<button class="ico ${q.icon===f?'on':''}" data-icon="${f}" aria-label="${f}"><img src="${FLI(f)}" alt=""></button>`).join('')}</div><div class="sqgrid">`}
  </div><div class="hint">${ruleText(r)}${q.img?' · עם תמונה':''}</div></div>`;}
 function bindSq(root){root.querySelectorAll('.sqrow').forEach(row=>{const q=A.sq[+row.dataset.i];if(!q)return;
    row.querySelector('.sqname').oninput=e=>{q.name=e.target.value;if(mode==='result')renderStats();};
    row.querySelectorAll('[data-f]').forEach(inp=>{const f=inp.dataset.f;
-     if(f==='img'){inp.onchange=e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{q.img=rd.result;sqRefresh(root);};rd.readAsDataURL(fl);};return;}
+     if(f==='img'){inp.onchange=e=>{const fl=e.target.files[0];if(!fl)return;snFileURL(fl,u=>{q.img=u;sqRefresh(root);});};return;}
      inp.oninput=e=>{const v=e.target.value;if(f==='count')q.count=Math.max(1,Math.min(12,+v||1));else if(f==='n')q.rule.n=+v||0;else if(f==='back')q.rule.back=+v||0;else if(f==='sym')q.sym=v||'★';else if(f==='color')q.color=v;
        if(f==='type'){q.rule.type=v;if((v==='ask'||v==='task'||v==='fwd'||v==='back')&&!q.rule.n)q.rule.n=3;sqRefresh(root);return;}
        if(f==='sym'||f==='color'){row.style.setProperty('--c',q.color||'');const ic=row.querySelector('.sqic');if(ic&&!q.img)ic.textContent=q.sym;}
@@ -235,7 +235,10 @@ function sqSpecials(){return A.sq.map(q=>({key:q.key,count:q.count,fw:['ask','ta
 function sqRules(){const m={};A.sq.forEach(q=>{m[q.key]={type:q.rule.type,n:q.rule.n,back:q.rule.back||0};});return m;}
 function sqOf(key){return A.sq.find(q=>q.key===key);}
 function opt(k,[v,t,s]){return `<button class="opt ${A[k]==v?'on':''}" data-k="${k}" data-v="${v}"><span class="ic">${String(t)[0]}</span><span>${t}${s?`<small>${s}</small>`:''}</span></button>`;}
-function loadImg(e,cb){const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{A.photoURL=rd.result;cb&&cb();if($('#bd')&&mode==='result')draw();};rd.readAsDataURL(f);}
+// S-300: גם PDF — הדף הראשון נכנס כתמונה דרך readImages של הסטודיו
+function snFileURL(f,cb){if((/\.pdf$/i.test(f.name||'')||/pdf/i.test(f.type||''))&&window.readImages){window.readImages([f],1,2000).then(a=>{const g=a[0]&&a[0].img;if(g&&g.toDataURL)cb(g.toDataURL('image/jpeg',.9));});return;}
+ const rd=new FileReader();rd.onload=()=>cb(rd.result);rd.readAsDataURL(f);}
+function loadImg(e,cb){const f=e.target.files[0];if(!f)return;snFileURL(f,u=>{A.photoURL=u;cb&&cb();if($('#bd')&&mode==='result')draw();});}
 function decoList(){return String(A.deco||'').split(',').map(x=>x.trim()).filter(Boolean);}
 function styleBody(withPreview){return `<div class="lbl">ערכות מוכנות (לחיצה אחת קובעת צבעים, סולמות ומה יורד)</div><div class="seg" data-k="preset">${PRESETS.map(([id,t,pal])=>`<button data-v="${id}" class="${A.pal===pal&&PRESETS.find(p=>p[0]===id)[3]===A.down&&PRESETS.find(p=>p[0]===id)[4]===A.ladder?'on':''}"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${PALS[pal].l};margin-left:4px;vertical-align:-1px"></i><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${PALS[pal].d};margin-left:6px;vertical-align:-1px"></i>${t}</button>`).join('')}</div>
  ${A.art?`<div class="lbl">איורים מצוירים</div><div class="seg" data-k="artOn"><button data-v="1" class="${A.art?'on':''}">עם האיורים של ${PRESETS.find(p=>p[0]===A.art)?.[1]||''}</button><button data-v="0">בלי</button></div>`:''}
@@ -279,7 +282,7 @@ function renderResult(){const app=$('#app');
  <div class="ups"><button class="up ${A.sq.some(q=>q.key==='q'||q.key==='t')?'on':''}" id="upCards"><img src="${FLI('red_question_mark')}" alt=""><span>${A.cards.length?'הקלפים ('+A.cards.length+')':'קלפים: שאלות ומשימות'}</span></button><button class="up ${A.sq.some(q=>q.key!=='q'&&q.key!=='t')?'on':''}" id="upSq"><img src="${FLI('gem_stone')}" alt=""><span>משבצות משלכם</span></button><button class="up ${A.photo!=='none'?'on':''}" id="upPhoto"><img src="${FLI('sun')}" alt=""><span>תמונה על הלוח</span></button><button class="up" id="upNum"><img src="${FLI('blue_circle')}" alt="" onerror="this.style.display='none'"><span>המספרים ורקע המספרים</span></button><button class="up ${A.dice==='two'||A.end!=='over'?'on':''}" id="upDice"><img src="${FLI('game_die')}" alt=""><span>קוביות וסיום</span></button></div>
  <div id="st"></div>
  <details id="dSq"><summary>⭐ משבצות משלכם</summary>${sqBody()}</details>
- <details id="dPhoto"><summary>📷 תמונה על הלוח</summary><div class="seg" data-k="photo">${[['none','בלי'],['full','על כל הלוח'],['mid','באמצע']].map(([v,t])=>`<button data-v="${v}" class="${A.photo===v?'on':''}">${t}</button>`).join('')}</div><input type="file" id="img2" accept="image/*">
+ <details id="dPhoto"><summary>📷 תמונה על הלוח</summary><div class="seg" data-k="photo">${[['none','בלי'],['full','על כל הלוח'],['mid','באמצע']].map(([v,t])=>`<button data-v="${v}" class="${A.photo===v?'on':''}">${t}</button>`).join('')}</div><input type="file" id="img2" accept="image/*,application/pdf,.pdf">
   <div class="row" id="markRow" hidden><button class="btn" id="mark">סמנו איפה הפנים</button><button class="btn" id="clearKeep">נקו סימון</button></div></details>
  <details id="dNum"><summary>🔢 המספרים</summary>${numBody(false)}</details>
  <details id="dDice"><summary>🎲 קוביות וסיום</summary><div class="lbl">קוביות</div>${chips('dice',[['one','קובייה אחת'],['two','שתי קוביות']])}<div class="lbl">איך מנצחים</div>${chips('end',A.dice==='two'?[['over','עובר את הסוף = ניצח'],['bounce','עובר קופץ אחורה']]:[['over','עובר את הסוף = ניצח'],['exact','בדיוק לסוף'],['bounce','עובר קופץ אחורה']])}<p class="hint">${A.dice==='two'?'בשתי קוביות אין "בדיוק לסוף": מי שעומד משבצת לפני הסוף לא יוכל לסיים.':'שתי קוביות = משחק כפול מהיר, ונחיתה על חבל פחות שכיחה.'}</p></details>

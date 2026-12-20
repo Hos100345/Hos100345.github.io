@@ -38,7 +38,7 @@
     '8672': { kind: 'opener', name: 'פותחן מוארך בציפוי עור', w: 100, h: 40, style: 'long' },
     '8671': { kind: 'opener', name: 'פותחן מחזיק מפתחות', w: 30, h: 30, style: 'key' },
     '8678': { kind: 'opener', name: 'פותחן מלבני', w: 55, h: 55, style: 'rect' },
-    '7611': { kind: 'shade', name: 'וילון צד לרכב — זוג', w: 430, h: 365 },
+    '7611': { kind: 'shade', name: 'וילון צד לרכב — זוג', w: 430, h: 365, r: 95, pw: 380, ph: 325, pr: 60 }, // S-298: מלבן מעוגל כמו הווילון האמיתי; ההדפסה 38×32.5 במרכז (המכבש 38×38)
     // S-131: המתנות מזיקית עם תמונה נקייה (js/print-fit.js) — ההדפסה מולבשת בקוד על שטח ההדפסה האמיתי, כרטיס עם עובי במקום מודל
     '8724-3': { kind: 'mug', name: 'ספל אמייל ענק עם מכסה', w: 200, h: 70, mh: 100, r: 47, top: 48, rimColor: '#1A1A1A', lid: 'dome', knob: '#1A1A1A', hr: .26, ht: 5 },
     '8514': { kind: 'mug', name: 'ספל נאון', w: 200, h: 95, mh: 98, r: 40, top: 40, inner: '#FF6A1F', handle: '#FF6A1F', colors: { '8514-3': ['כתום', '#FF6A1F', { inner: '#FF6A1F', handle: '#FF6A1F' }], '8514-4': ['צהוב', '#FFD60A', { inner: '#FFD60A', handle: '#FFD60A' }], '8514-5': ['ירוק', '#3DBE4E', { inner: '#3DBE4E', handle: '#3DBE4E' }] } },
@@ -98,6 +98,7 @@
     // S-283: כיסוי למזוודה 24״ (זיקית 7300-2) — קטלוג: 53×73 (הבד), לבן, הדפסה מלאה דו־צדדית. מולבש על מזוודה ~44×66×26 עם ידיות דרך פתחים וגלגלים
     '7300-2': { kind: 'suitcase', name: 'כיסוי למזוודה 24״', w: 530, h: 730, bw: 440, bh: 660, d: 250, base: '#FAFAF7', two: true },
     '7331': { kind: 'pouch', name: 'קלמר דו־צדדי בד', bw: 230, bh: 145, w: 200, h: 125, fabric: 'canvas', base: '#F4EFE4', two: true },
+    '8519': { kind: 'mug', name: 'עציץ קרמיקה', w: 243, h: 100, mh: 100, r: 32.5, top: 45, full: true, noHandle: true }, // S-297: עציץ קוני — ההדפסה מסביב לכל הגוף (הקובץ לגליל = קשת, studio coneWarp)
     '8714-2': { kind: 'mug', name: 'האג מאג טרמי פנינה', w: 200, h: 90, mh: 120, r: 40, top: 43, metal: true, lid: 'clear', hr: .24, body: '#F4F1EC' },
     // S-281: פד לעכבר מרובע (זיקית 7402-2) — קטלוג: 23×19, עובי 4 מ"מ, הדפסה מלאה, בד לבן על גב גומי שחור
     '7402-2': { kind: 'mat', name: 'פד לעכבר מרובע', w: 230, h: 190, shape: 'rounded', fabric: 'canvas', base: '#FFFFFF', t: 4, back: '#1A1A1A' },
@@ -420,7 +421,8 @@
     const bodyCol = it.body || '#FDFDFB', metal = !!it.metal, matte = !!it.matte;
     x.fillStyle = bodyCol; x.fillRect(0, 0, c.width, c.height); x.scale(pp, pp);
     const y0 = (it.mh - it.h) / 2, pr = art(it.w, it.h, 'front'), o0 = C * .75 - it.w / 2;
-    [o0, o0 - C].forEach(off => x.drawImage(pr, off, y0, it.w, it.h));
+    if (it.full) [C * .25, C * .25 - C].forEach(off => x.drawImage(pr, off, y0, C, it.h));   // S-297: עציץ — העיצוב עוטף את כל ההיקף (u = זווית, כמו הקשת המודפסת)
+    else [o0, o0 - C].forEach(off => x.drawImage(pr, off, y0, it.w, it.h));
     const phys = (o) => new TH.MeshPhysicalMaterial(Object.assign(matte ? { roughness: .55, clearcoat: .15, clearcoatRoughness: .5 } : metal ? { roughness: .28, metalness: .35, clearcoat: .8, clearcoatRoughness: .15 } : { roughness: .2, clearcoat: 1, clearcoatRoughness: .1 }, o));
     const side = phys({ map: tex(c) });
     const solid = phys({ color: new TH.Color(it.handle || bodyCol) });
@@ -431,7 +433,7 @@
     const rimMat = it.rimColor ? phys({ color: new TH.Color(it.rimColor) }) : phys({ color: new TH.Color(it.inner && !it.lid ? it.inner : bodyCol) });
     const rim = new TH.Mesh(new TH.TorusGeometry(it.top - 1.5, it.rimColor ? 2.2 : 1.6, 12, 96), rimMat); rim.rotation.x = PI / 2; rim.position.y = it.mh / 2; G.add(rim);
     const base = new TH.Mesh(new TH.CircleGeometry(it.r, 64), phys({ color: new TH.Color(bodyCol) })); base.rotation.x = PI / 2; base.position.y = -it.mh / 2; G.add(base);
-    const R = it.mh * (it.hr || .29), arc = PI * 1.3, hd = new TH.Mesh(new TH.TorusGeometry(R, it.ht || 5.5, 20, 48, arc), solid); hd.rotation.z = -arc / 2; hd.position.set(it.r + R * .42, it.hy || 2, 0); G.add(hd);
+    const R = it.mh * (it.hr || .29), arc = PI * 1.3, hd = new TH.Mesh(new TH.TorusGeometry(R, it.ht || 5.5, 20, 48, arc), solid); hd.rotation.z = -arc / 2; hd.position.set(it.r + R * .42, it.hy || 2, 0); if (!it.noHandle) G.add(hd);
     if (it.lid === 'dome') {   // מכסה כיפה (אמייל / טרמי)
       const lc = new TH.Color(it.lidColor || bodyCol), lm = phys({ color: lc });
       const dome = new TH.Mesh(new TH.SphereGeometry(it.top + 1, 64, 24, 0, PI * 2, 0, PI * .42), lm); dome.scale.y = .45; dome.position.y = it.mh / 2 + 1; G.add(dome);
@@ -521,13 +523,14 @@
   }
 
   function buildShade(it, art) {
-    const TH = T(), G = new TH.Group(), w = it.w, h = it.h, P = ellipsePts(w / 2, h / 2, 120);
+    const TH = T(), G = new TH.Group(), w = it.w, h = it.h, P = it.r ? roundRectPts(w, h, it.r, 14) : ellipsePts(w / 2, h / 2, 120);
+    const pw = it.pw || w, ph = it.ph || h, PC = it.pr ? roundRectPts(pw, ph, it.pr, 12) : P; // S-298: ההדפסה בשטח שנכנס במכבש, במרכז הרשת
     const frame = new TH.MeshStandardMaterial({ color: 0x1B1B1D, roughness: .5 });
     [-1, 1].forEach(s => {
-      const g = new TH.Group(), c = faceCanvas(w, h, '#FFFFFF', art(w, h, 'front'), w, h, 'mesh', { weave: .5, clip: P, pp: 3 });
+      const g = new TH.Group(), c = faceCanvas(w, h, '#FFFFFF', art(pw, ph, 'front'), pw, ph, 'mesh', { weave: .5, clip: PC, pp: 3 });
       const mask = cv(w * 2, h * 2), mx = mask.getContext('2d'); mx.fillStyle = '#000'; mx.fillRect(0, 0, mask.width, mask.height); mx.scale(2, 2); mx.translate(w / 2, h / 2); mx.fillStyle = '#fff'; pathOf(mx, P); mx.fill();
       const panel = new TH.Mesh(new TH.PlaneGeometry(w, h), new TH.MeshStandardMaterial({ map: tex(c), alphaMap: tex(mask, false), transparent: true, opacity: .88, roughness: .8, side: TH.DoubleSide, depthWrite: false }));
-      g.add(panel); g.add(tube(resample(P, 160), 2.6, frame));
+      g.add(panel); g.add(tube(resample(P, 160), it.r ? 5 : 2.6, frame)); // שוליים שחורים רחבים כמו בווילון האמיתי
       [-1, 1].forEach(k => { const cup = new TH.Mesh(new TH.CylinderGeometry(9, 12, 6, 24), new TH.MeshPhysicalMaterial({ color: 0xE6F2F7, roughness: .1, transparent: true, opacity: .55, clearcoat: 1 })); cup.rotation.x = PI / 2; cup.position.set(k * w * .28, h * .43, 3); g.add(cup); });
       g.position.x = s * (w / 2 + 12); g.rotation.y = -s * .12; G.add(g);
     });

@@ -317,4 +317,8 @@ ITZ_I18N.add('fr', {
   "כיסוי למזוודה 24״": "Housse de valise 24″",
   "53×73 ס״מ · הדפסה מלאה, שני הצדדים": "53×73 cm · impression complète, des deux côtés",
   "40×33 ס״מ · הדפסה מלאה": "40×33 cm · impression complète",
+  /* S-298: וילון צד לרכב */
+  "זוג וילונות צד לרכב עם שוליים שחורים והדפסה: נמר, טוקן וכוכבים והכיתוב נוסעים בכיף": "Une paire de pare-soleil de vitre latérale à bord noir, imprimés d’un tigre, d’un toucan, d’étoiles et d’une légende en hébreu",
+  "🆕 וילון צד לרכב — זוג": "🆕 Pare-soleil de vitre latérale — paire",
+  "⁦43×36.5⁩ ס״מ — תמונה ושם לילדים במושב האחורי, רואים בתלת־ממד": "43×36.5 cm — une photo et un prénom pour les enfants à l’arrière, en 3D",
 });
