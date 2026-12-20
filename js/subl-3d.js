@@ -38,7 +38,7 @@
     '8672': { kind: 'opener', name: 'פותחן מוארך בציפוי עור', w: 100, h: 40, style: 'long' },
     '8671': { kind: 'opener', name: 'פותחן מחזיק מפתחות', w: 30, h: 30, style: 'key' },
     '8678': { kind: 'opener', name: 'פותחן מלבני', w: 55, h: 55, style: 'rect' },
-    '7611': { kind: 'shade', name: 'וילון צד לרכב — זוג', w: 430, h: 365 },
+    '7611': { kind: 'shade', name: 'וילון צד לרכב — זוג', w: 430, h: 365, r: 95, pw: 380, ph: 325, pr: 60 }, // S-298: מלבן מעוגל כמו הווילון האמיתי; ההדפסה 38×32.5 במרכז (המכבש 38×38)
     // S-131: המתנות מזיקית עם תמונה נקייה (js/print-fit.js) — ההדפסה מולבשת בקוד על שטח ההדפסה האמיתי, כרטיס עם עובי במקום מודל
     '8724-3': { kind: 'mug', name: 'ספל אמייל ענק עם מכסה', w: 200, h: 70, mh: 100, r: 47, top: 48, rimColor: '#1A1A1A', lid: 'dome', knob: '#1A1A1A', hr: .26, ht: 5 },
     '8514': { kind: 'mug', name: 'ספל נאון', w: 200, h: 95, mh: 98, r: 40, top: 40, inner: '#FF6A1F', handle: '#FF6A1F', colors: { '8514-3': ['כתום', '#FF6A1F', { inner: '#FF6A1F', handle: '#FF6A1F' }], '8514-4': ['צהוב', '#FFD60A', { inner: '#FFD60A', handle: '#FFD60A' }], '8514-5': ['ירוק', '#3DBE4E', { inner: '#3DBE4E', handle: '#3DBE4E' }] } },
@@ -523,13 +523,14 @@
   }
 
   function buildShade(it, art) {
-    const TH = T(), G = new TH.Group(), w = it.w, h = it.h, P = ellipsePts(w / 2, h / 2, 120);
+    const TH = T(), G = new TH.Group(), w = it.w, h = it.h, P = it.r ? roundRectPts(w, h, it.r, 14) : ellipsePts(w / 2, h / 2, 120);
+    const pw = it.pw || w, ph = it.ph || h, PC = it.pr ? roundRectPts(pw, ph, it.pr, 12) : P; // S-298: ההדפסה בשטח שנכנס במכבש, במרכז הרשת
     const frame = new TH.MeshStandardMaterial({ color: 0x1B1B1D, roughness: .5 });
     [-1, 1].forEach(s => {
-      const g = new TH.Group(), c = faceCanvas(w, h, '#FFFFFF', art(w, h, 'front'), w, h, 'mesh', { weave: .5, clip: P, pp: 3 });
+      const g = new TH.Group(), c = faceCanvas(w, h, '#FFFFFF', art(pw, ph, 'front'), pw, ph, 'mesh', { weave: .5, clip: PC, pp: 3 });
       const mask = cv(w * 2, h * 2), mx = mask.getContext('2d'); mx.fillStyle = '#000'; mx.fillRect(0, 0, mask.width, mask.height); mx.scale(2, 2); mx.translate(w / 2, h / 2); mx.fillStyle = '#fff'; pathOf(mx, P); mx.fill();
       const panel = new TH.Mesh(new TH.PlaneGeometry(w, h), new TH.MeshStandardMaterial({ map: tex(c), alphaMap: tex(mask, false), transparent: true, opacity: .88, roughness: .8, side: TH.DoubleSide, depthWrite: false }));
-      g.add(panel); g.add(tube(resample(P, 160), 2.6, frame));
+      g.add(panel); g.add(tube(resample(P, 160), it.r ? 5 : 2.6, frame)); // שוליים שחורים רחבים כמו בווילון האמיתי
       [-1, 1].forEach(k => { const cup = new TH.Mesh(new TH.CylinderGeometry(9, 12, 6, 24), new TH.MeshPhysicalMaterial({ color: 0xE6F2F7, roughness: .1, transparent: true, opacity: .55, clearcoat: 1 })); cup.rotation.x = PI / 2; cup.position.set(k * w * .28, h * .43, 3); g.add(cup); });
       g.position.x = s * (w / 2 + 12); g.rotation.y = -s * .12; G.add(g);
     });
