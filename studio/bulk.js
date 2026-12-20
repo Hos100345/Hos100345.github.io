@@ -69,7 +69,7 @@ function sumText(){const n=totalQty();return BK.tiles.length?BK.tiles.length+(BK
 function segOf(get,set,list){return el('div',{class:'seg',role:'group'},...list.map(([v,t])=>el('button',{type:'button','aria-pressed':String(get()===v),on:{click:e=>{set(v);[...e.currentTarget.parentNode.children].forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)));}}},t)));}
 
 function paint(){if(!win)return;const sc=win.querySelector('.obody'),top=sc?sc.scrollTop:0;win.innerHTML='';
-  const inp=el('input',{type:'file',accept:'image/*',multiple:'',hidden:'','aria-label':'בחירת תמונות',on:{change:async e=>{await addFiles(e.target.files);e.target.value='';}}});
+  const inp=el('input',{type:'file',accept:'image/*,application/pdf,.pdf',multiple:'',hidden:'','aria-label':'בחירת תמונות',on:{change:async e=>{await addFiles(e.target.files);e.target.value='';}}});
   const sum=el('b',{id:'bkSum','aria-live':'polite'},sumText());
   const fonts=(typeof fontList==='function'?fontList():[]).slice(0,60);
   const fontSel=el('select',{'aria-label':'פונט לכיתובים',on:{change:e=>{BK.font=e.target.value;loadFont(BK.font);document.fonts.ready.then(redrawAll);}}},...(fonts.length?fonts:[{f:BK.font,he:BK.font}]).map(r=>el('option',{value:r.f,selected:r.f===fam(BK.font)?'':undefined},r.he||r.f)));
