@@ -1503,4 +1503,7 @@ ITZ_I18N.add('fr', {
   "⚪ עיגול": "⚪ Cercle",
   "השם: {0}": "Prénom : {0}",
   "טקסט: {0}": "Texte : {0}",
+  /* S-298 */
+  "לבן, שוליים שחורים": "Blanc, bord noir",
+  "כולל מדבקות ואקום · שטח ההדפסה 38×32.5 — נכנס במכבש 38×38 ובגליל": "Ventouses incluses · zone d’impression 38×32.5 — tient dans la presse 38×38 et le rouleau",
 });

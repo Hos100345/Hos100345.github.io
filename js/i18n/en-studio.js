@@ -1521,4 +1521,7 @@ ITZ_I18N.add('en', {
   "⚪ עיגול": "⚪ Circle",
   "השם: {0}": "Name: {0}",
   "טקסט: {0}": "Text: {0}",
+  /* S-298 */
+  "לבן, שוליים שחורים": "White, black edge",
+  "כולל מדבקות ואקום · שטח ההדפסה 38×32.5 — נכנס במכבש 38×38 ובגליל": "Includes suction cups · print area 38×32.5 — fits the 38×38 press and the roll",
 });
