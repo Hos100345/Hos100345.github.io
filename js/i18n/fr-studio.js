@@ -1452,6 +1452,15 @@ ITZ_I18N.add('fr', {
   "📷 העלאת תמונה": "📷 Ajouter une photo",
   "✏️ להתחיל מעיצוב ריק": "✏️ Partir d’un design vierge",
   "עוד אין עיצובים מוכנים לחנות המקדש": "Pas encore de modèles prêts pour la boutique du Temple",
+  /* S-295: רקעי מטבח מג׳מיני */
+  "ירקות טריים": "Légumes frais",
+  "עשבי תיבול": "Herbes aromatiques",
+  "כלי מטבח": "Ustensiles de cuisine",
+  "לימונים וזיתים": "Citrons et olives",
+  "אריחי מטבח כחולים": "Carreaux bleus",
+  "לחם ומאפים": "Pain et viennoiseries",
+  "פירות קיץ": "Fruits d’été",
+  "עץ ומפת משבצות": "Bois et nappe à carreaux",
   /* חיפוש באגים 13/12 (S-289): עורך המוצר אחרי בחירה מהספרייה — הודעות, כפתורי שכבות ותוויות שנשארו בעברית */
   "⏳ טוען את העיצוב מהספרייה…": "⏳ Chargement du design depuis la bibliothèque…",
   "⏳ מביא את העיצוב…": "⏳ Récupération du design…",
