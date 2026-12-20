@@ -319,4 +319,21 @@ await t('W-91 import_en: אסימון/מנהל, מזהה קצר, list לפי ש�
   await call(db, { action: 'admin_delete', id: b2.j.id }, { jwt: 'tok.admin.x' });
   assert.equal(db.files.size, 0, 'מחיקה מוחקת גם את האנגלית');
 });
+await t('W-98 נושאים ומומלצים: סינון לפי נושא, ⭐ ראשונים, תגיות פנימיות לא נחשפות', async () => {
+  const db = fakeDb();
+  const mk = (i, tags, avg = 0) => ({ id: `00000000-0000-4000-8000-00000000001${i}`, created_at: `2026-11-2${i}T00:00:00Z`, title: 'c' + i, category: 'כוסות', status: 'approved', asset_path: `approved/c${i}.png`, rating_avg: avg, rating_count: 1, tags });
+  db.tables.design_library.push(
+    mk(1, { 'נושא:משפחה': 1, 'סימון:מומלץ': 1, 'אמא': 2 }), mk(2, { 'נושא:משפחה': 1 }, 5), mk(3, { 'נושא:קפה ובוקר טוב': 1 }), mk(4, {}, 4),
+  );
+  let r = await call(db, { action: 'list' });
+  assert.deepEqual(r.j.items.map((x) => x.title), ['c1', 'c4', 'c3', 'c2'], 'מומלץ ראשון, אחר כך החדשים');
+  assert.deepEqual(r.j.topics, { 'משפחה': 2, 'קפה ובוקר טוב': 1 });
+  assert.deepEqual(r.j.items[0].tags, { 'אמא': 2 }, 'נושא/סימון לא מוצגים כתגיות');
+  assert.deepEqual(r.j.items[0].topics, ['משפחה']); assert.equal(r.j.items[0].star, true); assert.equal(r.j.items[1].star, false);
+  r = await call(db, { action: 'list', topic: 'משפחה' });
+  assert.deepEqual(r.j.items.map((x) => x.title), ['c1', 'c2']); assert.equal(r.j.total, 2);
+  r = await call(db, { action: 'list', sort: 'top' }); assert.deepEqual(r.j.items.map((x) => x.title), ['c1', 'c2', 'c4', 'c3']);
+  r = await call(db, { action: 'list', size: 1, page: 1 }); assert.deepEqual(r.j.items.map((x) => x.title), ['c4']); assert.equal(r.j.more, true);
+  r = await call(db, { action: 'list', topic: 'אין כזה' }); assert.deepEqual(r.j.items, []); assert.equal(r.j.more, false);
+});
 console.log(`\n${n} בדיקות עברו.`);

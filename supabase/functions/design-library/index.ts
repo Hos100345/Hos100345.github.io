@@ -11,9 +11,9 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 export const BUCKET = "design-library";
-export const CATS = ["כוסות", "בקבוקים", "מזוזות", "תמונות", "מחזיקי מפתחות", "מעמדי טלפון", "חולצות", "סינרים", "מגנטים", "פאזלים ומשחקים", "מתנות לבית", "רקעים", "אחר", "קטלוג"]; // W-86: קטגוריה לכל מוצר (בקשת הושעיה 6/12). "קטלוג" — מגרסה 3
+export const CATS = ["כוסות", "עציצים", "בקבוקים", "מזוזות", "תמונות", "מחזיקי מפתחות", "מעמדי טלפון", "חולצות", "סינרים", "מגנטים", "פאזלים ומשחקים", "מתנות לבית", "רקעים", "אחר", "קטלוג"]; // W-86: קטגוריה לכל מוצר (בקשת הושעיה 6/12). "קטלוג" — מגרסה 3
 // W-87: לאילו מוצרים עיצוב מתאים (fits) ולאיזה קהל — ניחוש בטריגר design_library_fit, מנהל מתקן. רקעים = כל המוצרים
-export const PRODUCTS = ["כוסות", "בקבוקים", "מזוזות", "תמונות", "מחזיקי מפתחות", "מעמדי טלפון", "חולצות", "סינרים", "מגנטים", "פאזלים ומשחקים", "מתנות לבית", "תיקים", "ילקוטים וקלמרים", "מטבח ותחתיות"];
+export const PRODUCTS = ["כוסות", "עציצים", "בקבוקים", "מזוזות", "תמונות", "מחזיקי מפתחות", "מעמדי טלפון", "חולצות", "סינרים", "מגנטים", "פאזלים ומשחקים", "מתנות לבית", "תיקים", "ילקוטים וקלמרים", "מטבח ותחתיות"];
 export const AUDIENCES = ["kids", "adults", "all"];
 export const LIMITS = { uploadsPerCodeHour: 30, uploadsPerDay: 300, ratesPerHour: 60, badCodes15m: 20, tagsPerHour: 300 };
 export const MAX_IMAGE = 10 * 1024 * 1024;
@@ -153,9 +153,21 @@ async function sign(db: any, rows: any[], withCut = false) {
 const pub = (r: any) => ({
   id: r.id, created_at: r.created_at, title: r.title || "", category: r.category, contributor: r.contributor || "",
   rating_avg: Number(r.rating_avg) || 0, rating_count: r.rating_count || 0, width: r.width || null, height: r.height || null,
-  url: r.url, thumb: r.thumb, tags: (r.tags && typeof r.tags === "object") ? r.tags : {},
+  url: r.url, thumb: r.thumb, tags: publicTags(r.tags), topics: topicsOf(r.tags), star: isStar(r.tags),
   fits: Array.isArray(r.fits) ? r.fits : [], audience: r.audience || "all", lang: r.lang || "he", has_en: !!r.asset_path_en,
 });
+// W-98: תגיות פנימיות של המנהל — "נושא:<שם>" (כפתורי נושא בספרייה) ו"סימון:מומלץ" (⭐ — מוצגים ראשונים).
+//   הן לא מוצגות ללקוחות כתגיות; הלקוח מקבל topics (רשימת נושאים) ו-star.
+export const TOPIC_PREFIX = "נושא:", STAR_TAG = "סימון:מומלץ";
+const tagKeys = (t: any): string[] => (t && typeof t === "object" && !Array.isArray(t)) ? Object.keys(t) : [];
+export const isInternalTag = (k: string) => k.includes(":");
+export function publicTags(t: any): Record<string, number> {
+  const o: Record<string, number> = {};
+  for (const k of tagKeys(t)) if (!isInternalTag(k)) o[k] = t[k];
+  return o;
+}
+export const topicsOf = (t: any) => tagKeys(t).filter((k) => k.startsWith(TOPIC_PREFIX)).map((k) => k.slice(TOPIC_PREFIX.length)).filter(Boolean);
+export const isStar = (t: any) => tagKeys(t).includes(STAR_TAG);
 // W-76: תיוג — "בן", "בת", "בוס"… בלי # ובלי סימנים, עד 24 תווים
 export function cleanTag(s: unknown): string {
   return cleanText(s, 40).replace(/^#+/, "").replace(/[<>"'`{}\[\]\\]/g, "").trim().slice(0, 24);
@@ -199,18 +211,36 @@ export async function handle(req: Request, db: any, env: (k: string) => string |
         return json({ items: (await sign(db, [langRow(data, wantsEn(body.lang))])).map(pub), more: false });
       }
       const en = wantsEn(body.lang);
-      let q = db.from(T).select(PUBLIC_COLS).eq("status", "approved");
+      // W-98: קודם רשימה קלה של כל המתאימים (מזהה + מה שצריך למיון), ואז רק העמוד המבוקש במלואו.
+      //   כך אפשר לסנן לפי נושא ולשים את המומלצים (⭐) ראשונים — מה ש-PostgREST לא יודע לעשות על jsonb.
+      let q = db.from(T).select("id,created_at,rating_avg,rating_count,tags,asset_path_en").eq("status", "approved");
       if (body.category && CATS.includes(body.category)) q = q.eq("category", body.category);
       if (body.product && PRODUCTS.includes(body.product)) q = q.contains("fits", [body.product]); // W-87
       if (body.audience === "kids" || body.audience === "adults") q = q.in("audience", [body.audience, "all"]);
-      if (en) q = q.order("has_en", { ascending: false }); // W-91: באנגלית — עיצובים באנגלית קודם
-      q = body.sort === "top"
-        ? q.order("rating_avg", { ascending: false }).order("rating_count", { ascending: false }).order("created_at", { ascending: false })
-        : q.order("created_at", { ascending: false });
-      const { data, error } = await q.range(page * size, page * size + size); // size+1 שורות — כדי לדעת אם יש עוד
+      const { data, error } = await q.limit(5000);
       if (error) throw new Error(error.message);
-      const rows = (data || []) as any[];
-      const out: any = { items: (await sign(db, rows.slice(0, size).map((r) => langRow(r, en)))).map(pub), more: rows.length > size };
+      let meta = (data || []) as any[];
+      const topics: Record<string, number> = {};
+      for (const r of meta) for (const t of topicsOf(r.tags)) topics[t] = (topics[t] || 0) + 1;
+      const topic = typeof body.topic === "string" ? cleanTag(body.topic) : "";
+      if (topic) meta = meta.filter((r) => topicsOf(r.tags).includes(topic));
+      const top = body.sort === "top", ts = (r: any) => Date.parse(r.created_at) || 0;
+      meta.sort((a, b) =>
+        (en ? (+!!b.asset_path_en) - (+!!a.asset_path_en) : 0) || // W-91: באנגלית — עיצובים באנגלית קודם
+        (+isStar(b.tags)) - (+isStar(a.tags)) || // W-98: מומלצים ראשונים
+        (top ? (Number(b.rating_avg) || 0) - (Number(a.rating_avg) || 0) || (b.rating_count || 0) - (a.rating_count || 0) : 0) ||
+        ts(b) - ts(a));
+      const ids = meta.slice(page * size, page * size + size).map((r) => r.id);
+      let rows: any[] = [];
+      if (ids.length) {
+        const { data: full, error: fe } = await db.from(T).select(PUBLIC_COLS).in("id", ids);
+        if (fe) throw new Error(fe.message);
+        const by: Record<string, any> = {};
+        for (const r of full || []) by[r.id] = r;
+        rows = ids.map((id) => by[id]).filter(Boolean);
+      }
+      const out: any = { items: (await sign(db, rows.map((r) => langRow(r, en)))).map(pub), more: meta.length > (page + 1) * size, total: meta.length };
+      if (page === 0) out.topics = topics;
       if (page === 0) {
         const { data: cs } = await db.from(T).select("category").eq("status", "approved").limit(5000);
         const cats: Record<string, number> = {};

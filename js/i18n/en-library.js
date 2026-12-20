@@ -130,4 +130,14 @@ ITZ_I18N.add('en', {
   "תמונה {0} — לא נשלחה": "Image {0} — not sent",
   /* W-91: עיצוב בלי תאום באנגלית — במקום התיאור העברי */
   "עיצוב": "Design",
+  /* W-98: נושאים, מומלצים, עציצים */
+  "🪴 עציצים": "🪴 Planters",
+  "עציצים": "Planters",
+  "סינון לפי נושא": "Filter by theme",
+  "כל הנושאים": "All themes",
+  "👪 משפחה": "👪 Family",
+  "☕ קפה ובוקר טוב": "☕ Coffee & good morning",
+  "😄 הומור לבית ולעבודה": "😄 Humor for home & work",
+  "🖼️ תמונה בלי כיתוב": "🖼️ Picture, no caption",
+  "⭐ מומלץ": "⭐ Recommended",
 });

@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <script src="../js/i18n.js?v=25" data-dicts="site,library"></script>
+  <script src="../js/i18n.js?v=26" data-dicts="site,library"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ספריית העיצובים | עיצובישי</title>
   <meta name="description" content="ספריית העיצובים של עיצובישי — כוסות, מזוזות, תמונות ומחזיקי מפתחות. מדרגים את מה שאוהבים ומוסיפים עיצובים משלכם.">
@@ -76,6 +76,11 @@
     .ph{display:block;aspect-ratio:1;background:repeating-conic-gradient(#f3f8fc 0% 25%,#fff 0% 50%) 50%/20px 20px;position:relative}
     .ph img{width:100%;height:100%;object-fit:contain}
     .card .tt{display:block;padding:var(--sp-2) var(--sp-3) 0;font-weight:700;font-size:var(--fs-sm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--c-text)}
+    .topics{margin-top:var(--sp-2)}
+    .topics[hidden]{display:none}
+    @media (max-width:640px){.topics{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 2 * var(--sp-4));margin-inline:calc(-1 * var(--sp-4));padding:4px var(--sp-4);scrollbar-width:none}.topics::-webkit-scrollbar{display:none}.topics .chip{flex:none}}
+    .card .ph{position:relative}
+    .card .rec{position:absolute;top:var(--sp-2);inset-inline-start:var(--sp-2);background:var(--c-surface);color:var(--c-text);border:1px solid var(--c-line);border-radius:var(--r-pill);padding:2px var(--sp-2);font-size:var(--fs-xs);font-weight:700;box-shadow:var(--sh-1)}
     .card .rt{display:block;padding:0 var(--sp-3) var(--sp-2);font-size:var(--fs-xs);color:var(--c-muted)}
     .stars-s{color:var(--c-warn);letter-spacing:1px}
     .skel{border-radius:var(--r-md);aspect-ratio:.82;background:linear-gradient(90deg,var(--c-surface),var(--c-primary-soft),var(--c-surface));background-size:200% 100%;animation:sk 1.2s infinite linear}
@@ -231,6 +236,7 @@
     <h2 id="libTitle" class="sr-only">העיצובים</h2>
     <div class="tools">
       <div class="chips" id="chips" role="group" aria-label="סינון לפי מוצר"></div>
+      <div class="chips topics" id="topics" role="group" aria-label="סינון לפי נושא" hidden></div>
       <div class="seg" id="audSeg" role="group" aria-label="למי">
         <button type="button" data-aud="" aria-pressed="true">👪 לכולם</button>
         <button type="button" data-aud="kids" aria-pressed="false">🧒 לילדים</button>
@@ -424,10 +430,10 @@
 'use strict';
 var CFG=window.SUPABASE_CONFIG||{};
 var FN=window.DL_ENDPOINT||((CFG.url||'')+'/functions/v1/design-library');
-var CATS=['כוסות','בקבוקים','מזוזות','תמונות','מחזיקי מפתחות','מעמדי טלפון','חולצות','סינרים','מגנטים','פאזלים ומשחקים','מתנות לבית','רקעים','אחר'];
-var ICON={'כוסות':'☕','בקבוקים':'🍶','מזוזות':'📜','תמונות':'🖼️','מחזיקי מפתחות':'🔑','מעמדי טלפון':'📱','חולצות':'👕','סינרים':'🧑‍🍳','מגנטים':'🧲','פאזלים ומשחקים':'🧩','מתנות לבית':'🏠','רקעים':'🎨','אחר':'✨'};
+var CATS=['כוסות','עציצים','בקבוקים','מזוזות','תמונות','מחזיקי מפתחות','מעמדי טלפון','חולצות','סינרים','מגנטים','פאזלים ומשחקים','מתנות לבית','רקעים','אחר'];
+var ICON={'כוסות':'☕','עציצים':'🪴','בקבוקים':'🍶','מזוזות':'📜','תמונות':'🖼️','מחזיקי מפתחות':'🔑','מעמדי טלפון':'📱','חולצות':'👕','סינרים':'🧑‍🍳','מגנטים':'🧲','פאזלים ומשחקים':'🧩','מתנות לבית':'🏠','רקעים':'🎨','אחר':'✨'};
 // W-87: ספרייה חכמה — לאילו מוצרים עיצוב מתאים ולאיזה קהל (השרת מנחש, מנהל מתקן). רקעים מתאימים לכל המוצרים
-var PRODUCTS=['כוסות','בקבוקים','מזוזות','תמונות','מחזיקי מפתחות','מעמדי טלפון','חולצות','סינרים','מגנטים','פאזלים ומשחקים','מתנות לבית','תיקים','ילקוטים וקלמרים','מטבח ותחתיות'];
+var PRODUCTS=['כוסות','עציצים','בקבוקים','מזוזות','תמונות','מחזיקי מפתחות','מעמדי טלפון','חולצות','סינרים','מגנטים','פאזלים ומשחקים','מתנות לבית','תיקים','ילקוטים וקלמרים','מטבח ותחתיות'];
 ICON['תיקים']='👜';ICON['ילקוטים וקלמרים']='🎒';ICON['מטבח ותחתיות']='🍳';
 var AUD={kids:'🧒 לילדים',adults:'🧑 למבוגרים',all:'👪 לכולם'};
 var MAX=10*1024*1024;
@@ -478,7 +484,18 @@ addEventListener('online',function(){netState();if(!LIB.items.length)loadLib(tru
 addEventListener('offline',netState);netState();
 
 // ════════ הספרייה ════════
-var LIB={cat:'',prod:'',aud:'',sort:'new',page:0,items:[],more:false,busy:false,cats:null,byId:{}};
+var LIB={cat:'',prod:'',aud:'',topic:'',topics:null,sort:'new',page:0,items:[],more:false,busy:false,cats:null,byId:{}};
+// W-98: נושאים (תגיות פנימיות "נושא:…" של המנהל). השרת מחזיר כמה עיצובים יש בכל נושא לפי הסינון הנוכחי; מציגים נושא עם 2 עיצובים ומעלה.
+var TOPIC_ORDER=['משפחה','קפה ובוקר טוב','הומור לבית ולעבודה'],TOPIC_ICON={'משפחה':'👪','קפה ובוקר טוב':'☕','הומור לבית ולעבודה':'😄','תמונה בלי כיתוב':'🖼️'};
+function drawTopics(){
+  var c=$('topics');c.textContent='';var t=LIB.topics||{};
+  var ks=Object.keys(t).filter(function(k){return t[k]>=2||k===LIB.topic;}).sort(function(a,b){var ia=TOPIC_ORDER.indexOf(a),ib=TOPIC_ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||t[b]-t[a];});
+  c.hidden=ks.length<2;if(c.hidden)return;
+  [''].concat(ks).forEach(function(k){var on=LIB.topic===k;
+    var b=el('button',{type:'button',class:'chip','aria-pressed':String(on)},[k?(TOPIC_ICON[k]||'🏷️')+' '+k+' ':'כל הנושאים']);
+    if(k)b.appendChild(el('small',{text:'('+t[k]+')'}));
+    b.addEventListener('click',function(){if(on)return;LIB.topic=k;drawTopics();syncUrl();loadLib(true);});c.appendChild(b);});
+}
 function drawChips(){
   // W-87: הצ'יפים = מוצרים. "ספל" מראה כל מה שמתאים לספל (כולל רקעים). "רקעים" = רק רקעים
   var c=$('chips');c.textContent='';
@@ -489,7 +506,7 @@ function drawChips(){
     var b=el('button',{type:'button',class:'chip','aria-pressed':String(on)},[(o[1]?ICON[o[1]]+' '+o[1]:'הכול')+' ']);
     if(!o[0]&&all!=null)b.appendChild(el('small',{text:'('+all+')'}));
     if(o[0]==='c'&&LIB.cats)b.appendChild(el('small',{text:'('+(LIB.cats[o[1]]||0)+')'}));
-    b.addEventListener('click',function(){if(on)return;LIB.prod=o[0]==='p'?o[1]:'';LIB.cat=o[0]==='c'?o[1]:'';drawChips();syncUrl();loadLib(true);});
+    b.addEventListener('click',function(){if(on)return;LIB.prod=o[0]==='p'?o[1]:'';LIB.cat=o[0]==='c'?o[1]:'';LIB.topic='';drawChips();syncUrl();loadLib(true);});
     c.appendChild(b);
   });
 }
@@ -498,7 +515,7 @@ document.querySelectorAll('#audSeg button').forEach(function(b){
   b.addEventListener('click',function(){if(LIB.aud===b.dataset.aud)return;LIB.aud=b.dataset.aud;drawAud();syncUrl();loadLib(true);});
 });
 // קישור שאפשר לשתף: ?p=מוצר&a=kids|adults (בלי פרטים אישיים)
-function syncUrl(){if(cur&&!$('dlgView').hidden)return;var u=new URLSearchParams();if(LIB.prod)u.set('p',LIB.prod);if(LIB.cat)u.set('c',LIB.cat);if(LIB.aud)u.set('a',LIB.aud);
+function syncUrl(){if(cur&&!$('dlgView').hidden)return;var u=new URLSearchParams();if(LIB.prod)u.set('p',LIB.prod);if(LIB.cat)u.set('c',LIB.cat);if(LIB.aud)u.set('a',LIB.aud);if(LIB.topic)u.set('t',LIB.topic);
   try{history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''));}catch(e){}}
 function fitText(it){var f=(it.fits||[]).filter(function(p){return PRODUCTS.indexOf(p)>=0;});
   if(!f.length)return '';
@@ -539,6 +556,7 @@ document.querySelectorAll('.seg [data-sort]').forEach(function(b){
 function cardOf(it){
   var b=el('button',{type:'button',class:'card'});
   var ph=el('span',{class:'ph'},[imgWithFallback(it.thumb,it.url,'')]);
+  if(it.star)ph.appendChild(el('span',{class:'rec',text:'⭐ מומלץ'}));
   b.appendChild(ph);
   b.appendChild(el('span',{class:'tt',text:ttl(it)}));
   b.appendChild(el('span',{class:'sr-only',text:' · '+it.category+' · '+ratingLabel(it)}));
@@ -567,11 +585,12 @@ function loadLib(reset){
   if(reset){LIB.page=0;LIB.items=[];LIB.more=false;skeleton();}
   var my=++libSeq;LIB.busy=true;$('grid').setAttribute('aria-busy','true');$('moreBtn').disabled=true;
   say($('libMsg'),reset?'טוען עיצובים…':'טוען עוד…');
-  return api({action:'list',lang:LQ,sort:LIB.sort,category:LIB.cat||undefined,product:LIB.prod||undefined,audience:LIB.aud||undefined,page:LIB.page,size:24}).then(function(j){
+  return api({action:'list',lang:LQ,sort:LIB.sort,category:LIB.cat||undefined,product:LIB.prod||undefined,audience:LIB.aud||undefined,topic:LIB.topic||undefined,page:LIB.page,size:24}).then(function(j){
     if(my!==libSeq)return;
     (j.items||[]).forEach(function(it){LIB.byId[it.id]=it;});
     LIB.items=LIB.items.concat(j.items||[]);LIB.more=!!j.more;LIB.page++;
     if(j.cats){LIB.cats=j.cats;drawChips();}
+    if(j.topics){LIB.topics=j.topics;drawTopics();}
     drawGrid();
     say($('libMsg'),LIB.items.length?(LIB.items.length+' עיצובים'+(LIB.more?' — ויש עוד':'')):'');
   },function(e){
@@ -597,7 +616,7 @@ function drawStars(){
 }
 // W-92 (חיפוש באגים 8/12): "עצבו בעצמכם" פתח את עורך הפרסומת שמבקש קוד — גם אחרי סינון "בקבוקים".
 // עכשיו: המוצר שסיננו (או הסוג של העיצוב, או המוצר הראשון שמתאים לו) → העורך של המוצר הזה עם העיצוב עליו. אין עורך מתאים → ספל.
-var STUDIO_OF={'כוסות':'p=mug','בקבוקים':'p=subl&item=8703-1','מחזיקי מפתחות':'p=keychains','מעמדי טלפון':'p=subl&item=wood-stand','חולצות':'p=tshirt',
+var STUDIO_OF={'כוסות':'p=mug','עציצים':'p=subl&item=8519','בקבוקים':'p=subl&item=8703-1','מחזיקי מפתחות':'p=keychains','מעמדי טלפון':'p=subl&item=wood-stand','חולצות':'p=tshirt',
   'סינרים':'p=subl&item=7603','מגנטים':'p=subl&item=8381','תמונות':'p=subl&item=8360-1','מתנות לבית':'p=subl&item=7175-11','תיקים':'p=subl&item=7315-9',
   'ילקוטים וקלמרים':'p=subl&item=7309-1','מטבח ותחתיות':'p=subl&item=7410-13'};
 function studioHref(it){var fits=Array.isArray(it.fits)?it.fits:[],k=[LIB.prod,it.category].concat(fits).filter(function(x){return x&&STUDIO_OF[x];})[0];
@@ -1132,6 +1151,7 @@ $('copyTxt').addEventListener('click',function(){
 var QP=new URLSearchParams(location.search);
 if(PRODUCTS.indexOf(QP.get('p'))>=0)LIB.prod=QP.get('p');else if(CATS.indexOf(QP.get('c'))>=0)LIB.cat=QP.get('c');
 if(AUD[QP.get('a')]&&QP.get('a')!=='all')LIB.aud=QP.get('a');
+if(QP.get('t'))LIB.topic=String(QP.get('t')).slice(0,24);
 drawChips();drawAud();drawCats();
 var deep=(QP.get('d')||'');
 loadLib(true).then(function(){
