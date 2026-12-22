@@ -130,10 +130,9 @@ async function makeRolls(queue){if(!BK.tiles.length||SUBL.busy)return;if(queue&&
           const ok=g.slots.filter(q=>q.c);if(!ok.length)continue;
           const label=(PJ_MAT[mat]||mat)+(P.parts.length>1?' · חלק '+(k+1):'')+' · '+ok.length+(isMugPid()?' ספלים':' יחידות')+' · '+sw/10+'×'+(+(g.ph/10).toFixed(1))+' ס"מ';
           const name=`${mat}-quick-${stamp}-${ok.length}x-${paper}-${sw/10}x${+(g.ph/10).toFixed(1)}cm${P.parts.length>1?'-part'+(k+1):''}.jpg`;
-          if(queue){const cv=sublRollCanvas(sw,g.ph,ok);if(!cv){fail.push(label+' (גדול מדי)');continue;}
-            const pdf=new jspdf.jsPDF({unit:'mm',format:[sw,g.ph],orientation:sw>g.ph?'landscape':'portrait'});pdf.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,sw,g.ph,undefined,'FAST');cv.width=cv.height=0;
-            const path=`batch/${new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')}-quick-${mat}${P.parts.length>1?'-'+(k+1):''}.pdf`;
-            const{error:ue}=await withTimeout(sb.storage.from('studio-orders').upload(path,pdf.output('blob'),{contentType:'application/pdf',upsert:true}),60000,'timeout');if(ue)throw new Error('העלאה: '+ue.message);
+          if(queue){const Q=sublQueuePdf(sw,g.ph,ok);if(!Q){fail.push(label+' (גדול מדי)');continue;}
+            const path=`batch/${new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')}-quick-${mat}${P.parts.length>1?'-'+(k+1):''}-w${Q.w}.pdf`;
+            const{error:ue}=await withTimeout(sb.storage.from('studio-orders').upload(path,Q.blob,{contentType:'application/pdf',upsert:true}),60000,'timeout');if(ue)throw new Error('העלאה: '+ue.message);
             const{error:je}=await withTimeout(sb.from('print_jobs').insert({file:path,code:'מהיר '+ok.length+(isMugPid()?' ספלים':' יחידות')+' · '+sw/10+'×'+(g.ph/10).toFixed(0)+' ס"מ',material:mat,order_ids:[],copies:1}),20000,'timeout');if(je)throw new Error(je.message);
             sent.push(label);}
           else{const b=await sublRollJPG(sw,g.ph,ok,name,true);if(b)files.push({b,name,label});else fail.push(label+' (גדול מדי)');}}
