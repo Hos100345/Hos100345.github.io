@@ -63,6 +63,7 @@ function paint(){if(!win)return;const sc=win.querySelector('.obody'),top=sc?sc.s
     el('div',{class:'shwgrid'},ST.tiles.map(card)));
   const foot=el('div',{class:'shwfoot'},el('b',{role:'status',id:'shwSum'},n?n+(n===1?' הדפסה':' הדפסות'):'עוד אין תמונות'),el('span',{style:'flex:1'}),
     el('button',{type:'button',class:'btn ghost',disabled:n?undefined:'',on:{click:()=>out(false)}},'⬇️ קובץ לגליל'),
+    el('button',{type:'button',class:'btn',disabled:n&&sb?undefined:'',on:{click:()=>save()}},'📋 לשמור את כולן בהזמנות'),
     el('button',{type:'button',class:'btn gold',disabled:n&&sb?undefined:'',on:{click:()=>out(true)}},'🖨️ לשלוח להדפסה'));
   win.append(el('div',{class:'fsheet'},el('div',{class:'fhead'},el('h2',{},'⚡ הרבה חולצות מהר'),el('span',{style:'flex:1'}),B('✕',close,'סגירה')),body,foot));body.scrollTop=top;}
 
@@ -101,5 +102,18 @@ async function out(queue){if(!count()||SUBL.busy)return;if(queue&&!window.jspdf)
   finally{SUBL.mirror=mir0;sublBusy(false);}
   if(queue)await pjQueueRolls(items,[]);else await sublBatch([],{items});}
 
-window.shirtsWin={open,close,add,paint,rowW,out,st:ST};
+/* S-306: "📋 לשמור את כולן בהזמנות" — הזמנה לכל תמונה ולכל גודל הדפסה (מידות עם אותו רוחב יחד, חוץ מחזה: שם המקום תלוי במידה), כדי שבהזמנה תהיה מידה אחת ברורה.
+   ה-SH וה-cur מוחלפים בזמן השמירה (מסך "שומר…" חוסם נגיעות) ומוחזרים בסוף. */
+function orderState(t,g,f){const w=g.w,size=g.rows[0].size,z=SH_TONES.melange.sizes,tone=SH.tone==='melange'&&g.rows.every(r=>z.includes(r.size))?'melange':'white';
+  const st=Object.assign({},SH,shSideDefaults(),{tone,img:[f],v:3,step:4,mirror:false,side:'front',alt:shSideDefaults(),size,sleeve:'short',order:g.rows.map(r=>({size:r.size,sleeve:'short',qty:r.qty})),osel:0,iw:w});delete st._ws;
+  if(t.place==='chest')withSize(size,()=>{const S=shSpot();st.ix=S.cx-w/2;st.iy=S.cy;});
+  if(w<30){const top=st.iy!=null?st.iy:withSize(size,()=>shSpot().my);st.img=[];st.xi=[f];st.ex=[{id:shXId(),k:'img',src:phId(f),x:st.ix!=null?st.ix+w/2:0,y:top+w*t.p.ar/2,w,rot:0}];st.ix=st.iy=null;} /* התמונה הראשית לא יורדת מתחת ל-3 ס"מ, תוספת כן */
+  return st;}
+function groups(t){const m=new Map();t.rows.forEach(r=>{const w=Math.round(Math.min(SH_MAX.w,rowW(t,r),SH_MAX.h/t.p.ar)*10)/10,k=t.place==='chest'?w+'|'+r.size:String(w);if(!m.has(k))m.set(k,{w,rows:[]});m.get(k).rows.push(r);});return[...m.values()];} // עורך החולצה וקובץ ה-A3: עד 29.7×40
+function saveJobs(){return ST.tiles.flatMap((t,i)=>groups(t).map(g=>({tile:t,sig:JSON.stringify([phId(t.f),t.place,SH.tone,g.w,g.rows.map(r=>[r.size,r.qty])]),name:'תמונה '+(i+1)+' · '+g.rows.map(r=>szName(r.size)).join(', ')+' · '+cm(g.w)+' ס"מ',
+  run:async name=>{const a=fullArt(t.f),f={id:newImgId(),img:a,name:t.f.name||'',edited:canvasHasAlpha(a)},keep=SH,c0=cur;SH=orderState(t,g,f);cur=PRODUCTS.find(x=>x.id==='tshirt');
+    try{return await pjSaveNow(name,{root:'SH',live:false});}finally{SH=keep;cur=c0;a.width=a.height=0;}}})));}
+async function save(){if(count())await pjSaveMany(saveJobs(),'חולצות לכיתה');}
+
+window.shirtsWin={save,saveJobs,orderState,groups,open,close,add,paint,rowW,out,st:ST};
 })();

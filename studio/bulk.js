@@ -91,6 +91,7 @@ function paint(){if(!win)return;const sc=win.querySelector('.obody'),top=sc?sc.s
   const foot=el('div',{class:'bkfoot'},sum,el('span',{style:'flex:1'}),
     BK.tiles.length?el('button',{type:'button',class:'btn ghost',on:{click:()=>{if(confirmClear())paint();}}},'🧹 לנקות הכול'):null,
     el('button',{type:'button',class:'btn gold',disabled:BK.tiles.length?undefined:'',on:{click:()=>makeRolls(false)}},'⬇️ קובץ לגליל'),
+    el('button',{type:'button',class:'btn',disabled:BK.tiles.length&&sb?undefined:'',on:{click:()=>save()}},'📋 לשמור את כולם בהזמנות'),
     el('button',{type:'button',class:'btn',disabled:BK.tiles.length&&sb?undefined:'',on:{click:()=>queueReview()}},'🖨️ לשלוח לשרשרת ההדפסה'));
   win.append(el('div',{class:'fsheet'},head,body,foot));win.hidden=false;const nb=win.querySelector('.obody');if(nb)nb.scrollTop=top;redrawAll();}
 function confirmClear(){if(!BK.tiles.length)return false;if(!window.confirm('למחוק את כל '+BK.tiles.length+' התמונות מהחלון?'))return false;BK.tiles=[];return true;}
@@ -166,5 +167,15 @@ async function queueReview(){if(!BK.tiles.length||SUBL.busy)return;if(!window.js
   if(fail.length)toast('⚠ לא נכנסו: '+fail.join(', '));
   await pjQueueRolls(items,fail);}
 
-window.bulkWin={open,close,paint,addFiles,tileState,withTile,makeRolls,queueReview};
+// S-306 (בקשת הושעיה 22/12): "📋 לשמור את כולם בהזמנות" — הזמנה לכל כרטיס, עם הכמות שלו. שם מסמנים כמה → גליל אחד.
+// MG/SB ו-cur מוחלפים בזמן השמירה (מסך "שומר…" חוסם נגיעות) ומוחזרים בסוף. התמונה של ההזמנה = הכרטיס עצמו (לא התלת־ממד שעל המסך).
+function saveJobs(){const mug=isMugPid(),name=prodName(),type=mug?MG.type:SB.item+'|'+(SB.variant||'');
+  return BK.tiles.map((t,i)=>({tile:t,name:name+' '+(i+1)+(t.text?' · '+t.text.slice(0,14):''),sig:JSON.stringify([type,phId(t.f),t.style,t.text,t.qty,t.z,t.dx,t.dy,BK.font,BK.color,BK.outline,t.style==='tpl'?rootOf().layers:0]),
+    run:async nm=>{const cv=document.createElement('canvas');cv.width=1000;drawTile(t,cv);const pv=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85));
+      const st=tileState(t),keep=mug?MG:SB,c0=cur;if(mug)MG=st;else SB=st;cur=PRODUCTS.find(x=>x.id===BK.pid);
+      try{return await pjSaveNow(nm,{root:mug?'MG':'SB',pv,live:false});}finally{if(mug)MG=keep;else SB=keep;cur=c0;}}}));}
+async function save(){if(!BK.tiles.length)return;const fonts=new Set([BK.font]);BK.tiles.forEach(t=>{if(t.style==='tpl')(rootOf().layers||[]).forEach(L=>{if(L.k==='text')fonts.add(L.font);});});
+  await Promise.all([...fonts].map(f=>loadFont(f)));await document.fonts.ready;await pjSaveMany(saveJobs(),isMugPid()?'ספלים לבית ספר':'מתנות לצוות');}
+
+window.bulkWin={save,saveJobs,open,close,paint,addFiles,tileState,withTile,makeRolls,queueReview};
 })();
