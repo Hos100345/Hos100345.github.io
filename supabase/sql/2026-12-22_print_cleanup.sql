@@ -1,4 +1,4 @@
--- S-306: מחיקה אוטומטית של קבצי הדפסה (studio-orders/batch/) שבועיים אחרי שהעבודה הסתיימה.
+-- S-308: מחיקה אוטומטית של קבצי הדפסה (studio-orders/batch/) שבועיים אחרי שהעבודה הסתיימה.
 -- ⛔ לא נמחקים לעולם: batch/hold/ (לפעם הבאה), עבודות בתור/בהורדה/ממתינות/שנכשלו, וקבצי ההזמנות עצמן ({order_id}/...).
 -- הבחירה כאן (service_role בלבד); המחיקה עצמה דרך Storage API ב-Edge Function print-cleanup (מחיקה ב-SQL משאירה את הקובץ באחסון).
 alter table public.print_jobs add column if not exists file_deleted_at timestamptz;

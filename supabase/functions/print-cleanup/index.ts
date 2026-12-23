@@ -1,4 +1,4 @@
-// print-cleanup (S-306): מוחק קבצי הדפסה מ-studio-orders/batch/ שבועיים אחרי שהעבודה הסתיימה. רץ פעם ביום מ-pg_cron.
+// print-cleanup (S-308): מוחק קבצי הדפסה מ-studio-orders/batch/ שבועיים אחרי שהעבודה הסתיימה. רץ פעם ביום מ-pg_cron.
 // מה מותר למחוק נקבע רק ב-SQL (print_cleanup_claim) — אין כאן שום קלט מהקורא.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
