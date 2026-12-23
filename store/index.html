@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <script src="../js/i18n.js?v=25" data-dicts="site,store"></script>
+  <script src="../js/i18n.js?v=28" data-dicts="site,store"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>משחק עיצובישי | הושעיה</title>
   <meta name="description" content="משחקים אישיים מהתמונות שלכם: זיכרון, פאזל, מצא את הזהה ועוד — לשחק בטלפון או להזמין מודפס.">
@@ -343,6 +343,21 @@
     .zk-info .ghost{background:#F1F5F9;color:var(--text);border:0}
     .zk-x{position:absolute;top:.6rem;left:.6rem;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:var(--sh);font-size:1.1rem;cursor:pointer;z-index:2}
     @media(max-width:640px){.zk-box{grid-template-columns:1fr;max-height:96vh}.zk-media{padding:.7rem}.zk-media canvas{max-width:300px}.zk-info{padding:1rem 1rem 1.2rem}}
+    /* S-309: חלון בחירת פותחן — הכול נכנס במסך טלפון בלי גלילה */
+    .op-modal{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.62);display:flex;align-items:center;justify-content:center;padding:12px}.op-modal[hidden]{display:none}
+    .op-box{background:var(--bg,#fff);border-radius:1.4rem;width:100%;max-width:980px;max-height:calc(100dvh - 24px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 70px rgba(15,23,42,.4)}
+    .op-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.6rem .9rem .3rem}.op-head h2{margin:0;font-size:1.25rem}
+    .op-x{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:#F1F5F9;color:inherit;font-size:1.1rem;cursor:pointer}
+    .op-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;padding:.5rem .9rem 1rem;overflow:auto}
+    .op-grid a{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:inherit;background:#fff;border:2px solid var(--gold);border-radius:var(--r);padding:.4rem .4rem .5rem;min-height:0}
+    .op-grid a:hover,.op-grid a:focus-visible{border-color:var(--indigo);outline:none;box-shadow:0 0 0 3px rgba(79,70,229,.25)}.op-grid a:active{transform:scale(.97)}
+    .op-grid img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:calc(var(--r) - 5px)}
+    .op-grid b{font-weight:900;font-size:1rem;line-height:1.2;margin-top:.3rem}.op-grid span{font-size:.82rem;color:var(--muted);line-height:1.25}
+    .op-dots{display:flex;gap:4px;margin-top:.2rem}.op-dots u{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.28);text-decoration:none}
+    @media(max-width:640px){.op-modal{padding:0}.op-box{border-radius:0;height:100dvh;max-height:none}.op-head{padding:.3rem .8rem 0}.op-grid{flex:1;min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,minmax(118px,1fr));gap:.45rem;padding:.3rem .6rem .6rem}
+      .op-grid a{padding:.25rem .25rem .3rem}.op-grid img{flex:1 1 0;min-height:0;aspect-ratio:auto;object-fit:contain;background:#F2F0EB}.op-grid b{font-size:.98rem;margin-top:.15rem}.op-grid span{font-size:.8rem}.op-dots{margin-top:.1rem}}
+    @media(max-width:640px) and (max-height:640px){.op-grid{grid-template-rows:repeat(4,minmax(104px,1fr))}.op-grid a{display:grid;grid-template-columns:52% 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:.3rem;justify-items:start;text-align:start}
+      .op-grid img{grid-row:1/5;height:100%;object-fit:contain;background:#F2F0EB}.op-grid b{grid-row:1;grid-column:2;align-self:end;font-size:.92rem;margin:0}.op-grid span{grid-column:2;font-size:.75rem}.op-dots{grid-column:2;align-self:start}}
   </style>
 </head>
 <body>
@@ -414,6 +429,7 @@
     <a href="../studio/?p=subl&amp;item=7300-2" class="new"><img src="../images/games/suitcase-cover.webp" alt="מזוודה עם כיסוי לבן מודפס: העולם מחכה לנו ומפת עולם" width="800" height="600" loading="lazy"><i>🧳</i><b>🆕 כיסוי למזוודה</b><em class="price">119 ₪</em><span>מזוודה בינונית 24״ — מזהים אותה מיד על המסוע</span></a>
     <a href="../studio/?p=subl&amp;item=7402-2" class="new"><img src="../images/games/mouse-pad.webp?v=2" alt="פד לעכבר מרובע עם הדפסה של הרים ויער בצבעי מים" width="800" height="600" loading="lazy"><i>🖱️</i><b>🆕 פד לעכבר</b><em class="price">29 ₪</em><span>23×19 ס״מ — תמונה ושם על כל הפד, רואים בתלת־ממד</span></a>
     <a href="../studio/?p=subl&amp;item=7611" class="new"><img src="../images/games/car-shade.webp" alt="זוג וילונות צד לרכב עם שוליים שחורים והדפסה: נמר, טוקן וכוכבים והכיתוב נוסעים בכיף" width="800" height="600" loading="lazy"><i>🚗</i><b>🆕 וילון צד לרכב — זוג</b><em class="price">30 ₪</em><span>⁦43×36.5⁩ ס״מ — תמונה ושם לילדים במושב האחורי, רואים בתלת־ממד</span></a>
+    <a href="#openers" class="new" id="op-card" aria-haspopup="dialog"><img src="../images/games/openers.webp" alt="כל פותחני הבקבוקים: עור בארבעה צבעים, מתכת, בקבוק, אטב מגנט ופקק מגנט" width="800" height="600" loading="lazy"><i>🍾</i><b>🆕 פותחני בקבוקים</b><span>8 סוגים — בוחרים אחד ומוסיפים תמונה ושם</span></a>
     <a href="../studio/?p=keychains" class="new"><img src="../images/games/keychains.webp" alt="חמישה מחזיקי מפתחות מעץ עם הדפסה: לבבות עם תמונת ילדה, השם נועה ופרחים, מלבן עם תמונת משפחה ועיגול עם השם איתי" width="800" height="600" loading="lazy"><i>🔑</i><b>🆕 מחזיק מפתחות עם העיצוב שלכם</b><em class="price">15 ₪ · מ-12 ב-10 ₪</em><span>מחזיק עץ בצורת לב, מלבן או עיגול — שם או תמונה, ומזמינים</span></a>
     <a href="../studio/?p=photo"><i>✨</i><b>הסרת רקע ועריכת תמונות</b><span>רקע יורד בלחיצה, חיתוך, אור וצבע ופילטרים — ומורידים</span></a>
     <a href="../studio/?p=stickers"><i>🏷️</i><b>מדבקות שם</b><span>לספרים, למחברות ולקלמר</span></a>
@@ -481,6 +497,23 @@
     <h1 id="g-title"></h1>
   </div>
   <div id="g-body"></div>
+</div>
+
+<!-- S-309: בחירת פותחן בקבוקים. הכתובת #openers פותחת, "חזרה" בטלפון סוגרת. בלי מחיר (הושעיה 23/12) -->
+<div class="op-modal" id="op-modal" role="dialog" aria-modal="true" aria-labelledby="op-title" hidden>
+  <div class="op-box">
+    <div class="op-head"><h2 id="op-title">🍾 איזה פותחן בא לכם?</h2><button type="button" class="op-x" aria-label="סגירה">✕</button></div>
+    <div class="op-grid">
+      <a href="../studio/?p=subl&amp;item=8671"><img src="../images/games/openers/8671.webp" alt="" width="800" height="600" loading="lazy"><b>מחזיק מפתחות</b><span>⁦5×3⁩ ס״מ · עור</span><i class="op-dots" role="img" aria-label="צבעים: לבן, ורוד עתיק, טורקיז, חום בהיר"><u style="background:#F7F5F0"></u><u style="background:#E0707C"></u><u style="background:#3E9A8E"></u><u style="background:#C98A4B"></u></i></a>
+      <a href="../studio/?p=subl&amp;item=8672"><img src="../images/games/openers/8672.webp" alt="" width="800" height="600" loading="lazy"><b>ארוך</b><span>⁦18×4⁩ ס״מ · עור</span><i class="op-dots" role="img" aria-label="צבעים: לבן, ורוד עתיק, טורקיז, חום בהיר"><u style="background:#F7F5F0"></u><u style="background:#E0707C"></u><u style="background:#3E9A8E"></u><u style="background:#C98A4B"></u></i></a>
+      <a href="../studio/?p=subl&amp;item=8678"><img src="../images/games/openers/8678.webp" alt="" width="800" height="600" loading="lazy"><b>מלבני</b><span>⁦9.5×5.5⁩ ס״מ · עור</span><i class="op-dots" role="img" aria-label="צבעים: לבן, טורקיז, חום בהיר"><u style="background:#F7F5F0"></u><u style="background:#3E9A8E"></u><u style="background:#C98A4B"></u></i></a>
+      <a href="../studio/?p=subl&amp;item=8705-1"><img src="../images/games/openers/8705-1.webp" alt="" width="800" height="600" loading="lazy"><b>בצורת בקבוק</b><span>⁦14×3.7⁩ ס״מ · מתכת</span><i class="op-dots" role="img" aria-label="צבעים: כסף"><u style="background:#D9DBDE"></u></i></a>
+      <a href="../studio/?p=subl&amp;item=8705-2"><img src="../images/games/openers/8705-2.webp" alt="" width="800" height="600" loading="lazy"><b>מלבני ממתכת</b><span>⁦8.5×5.5⁩ ס״מ · מתכת</span><i class="op-dots" role="img" aria-label="צבעים: לבן"><u style="background:#F7F5F0"></u></i></a>
+      <a href="../studio/?p=subl&amp;item=8705-3"><img src="../images/games/openers/8705-3.webp" alt="" width="800" height="600" loading="lazy"><b>ארוך ממתכת</b><span>⁦17.5×4⁩ ס״מ · מתכת</span><i class="op-dots" role="img" aria-label="צבעים: כסף"><u style="background:#D9DBDE"></u></i></a>
+      <a href="../studio/?p=subl&amp;item=8705-4"><img src="../images/games/openers/8705-4.webp" alt="" width="800" height="600" loading="lazy"><b>אטב עם מגנט</b><span>⁦8×5.5⁩ ס״מ · למקרר</span><i class="op-dots" role="img" aria-label="צבעים: שחור"><u style="background:#232325"></u></i></a>
+      <a href="../studio/?p=subl&amp;item=8705-5"><img src="../images/games/openers/8705-5.webp" alt="" width="800" height="600" loading="lazy"><b>פקק עם מגנט</b><span>קוטר 8 ס״מ · למקרר</span><i class="op-dots" role="img" aria-label="צבעים: שחור"><u style="background:#232325"></u></i></a>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1325,7 +1358,7 @@ const GAMES=[
     if(tabs){var b=document.createElement('button');b.type='button';b.className='sale-strip';b.textContent='🕎 '+s.percent+'% הנחה על הכול · עד '+until.replace(/^יום /,'');b.addEventListener('click',function(){open(s,until)});tabs.parentNode.insertBefore(b,tabs);}
     try{window.dispatchEvent(new Event('hsale'));}catch(e){}
     var k='games.sale.seen.'+s.id,seen=false;try{seen=!!localStorage.getItem(k);}catch(e){}
-    if(!seen)setTimeout(function(){var zk=document.querySelector('.zk-modal');if(zk&&!zk.hidden)return;open(s,until);try{localStorage.setItem(k,'1');}catch(e){}},1200);
+    if(!seen)setTimeout(function(){var zk=document.querySelector('.zk-modal:not([hidden]),.op-modal:not([hidden])');if(zk)return;open(s,until);try{localStorage.setItem(k,'1');}catch(e){}},1200);
   }).catch(function(){});
 })();
 </script>
@@ -1343,6 +1376,23 @@ const GAMES=[
   show(idx());fromDb();
   addEventListener('storage',function(e){if(e.key==='studio.cart')show(idx());});
   addEventListener('pageshow',function(e){if(e.persisted){show(idx());fromDb();}});})();</script>
+<script>
+/* S-309: 🍾 פותחני בקבוקים — חלון הבחירה. הכתובת היא המצב (#openers), לכן כפתור "חזרה" סוגר וקישור ישיר פותח */
+(function(){
+  var m=document.getElementById('op-modal'),back=null,mine=false;if(!m)return;
+  function tab(){var t=document.getElementById('tab-gifts');if(t&&t.getAttribute('aria-selected')!=='true')t.click();}
+  function sync(){var on=location.hash==='#openers';if(on===!m.hidden)return;
+    if(on){tab();if(location.hash!=='#openers')history.replaceState(history.state,'','#openers');back=document.activeElement;m.hidden=false;document.body.style.overflow='hidden';m.querySelector('.op-x').focus();}
+    else{m.hidden=true;document.body.style.overflow='';var c=document.getElementById('op-card');(back&&back!==document.body&&back.focus?back:c).focus();mine=false;}}
+  function close(){if(mine)history.back();else{history.replaceState(null,'','#gifts');sync();}}
+  document.getElementById('op-card').addEventListener('click',function(){mine=true;});
+  m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.op-x'))close();});
+  document.addEventListener('keydown',function(e){if(m.hidden)return;if(e.key==='Escape'){close();return;}if(e.key!=='Tab')return;
+    var f=[].slice.call(m.querySelectorAll('a,button')).filter(function(x){return x.offsetParent;}),a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}});
+  window.addEventListener('hashchange',sync);sync();
+})();
+</script>
 <script src="../js/products-off.js?v=2"></script>
 <script src="../js/share-link.js?v=1"></script>
 <script>
