@@ -35,9 +35,15 @@
     '7410-33': { kind: 'coaster', name: 'תחתית פשתן עבה מרובעת', w: 106, h: 106, shape: 'rect', fabric: 'linen', base: '#F6F2EA', t: 5 , two: true },
     '8501': { kind: 'mug', name: 'ספל קלאסי', w: 200, h: 95, mh: 98, r: 40, top: 40 },
     '8517': { kind: 'mug', name: 'ספל בעיצוב חדש', w: 200, h: 80, mh: 95, r: 41, top: 43 },
-    '8672': { kind: 'opener', name: 'פותחן מוארך בציפוי עור', w: 100, h: 40, style: 'long' },
-    '8671': { kind: 'opener', name: 'פותחן מחזיק מפתחות', w: 30, h: 30, style: 'key' },
-    '8678': { kind: 'opener', name: 'פותחן מלבני', w: 55, h: 55, style: 'rect' },
+    // S-309: פותחנים — הצורה והפתחים מ-js/openers.js (OPENERS), המידות מהקטלוג
+    '8672': { kind: 'opener', name: 'פותחן מוארך בציפוי עור', w: 40, h: 100, two: true },
+    '8671': { kind: 'opener', name: 'פותחן מחזיק מפתחות', w: 30, h: 30, two: true },
+    '8678': { kind: 'opener', name: 'פותחן מלבני', w: 55, h: 55, two: true },
+    '8705-1': { kind: 'opener', name: 'פותחן מתכת בצורת בקבוק', w: 37, h: 142, two: true },
+    '8705-2': { kind: 'opener', name: 'פותחן מתכת מלבני', w: 55, h: 85, two: true },
+    '8705-3': { kind: 'opener', name: 'פותחן מתכת מוארך', w: 40, h: 175, two: true },
+    '8705-4': { kind: 'opener', name: 'פותחן מגנט עם אטב', w: 50, h: 50 },
+    '8705-5': { kind: 'opener', name: 'פותחן מגנט בצורת פקק', w: 50, h: 50 },
     '7611': { kind: 'shade', name: 'וילון צד לרכב — זוג', w: 430, h: 365, r: 95, pw: 380, ph: 325, pr: 60 }, // S-298: מלבן מעוגל כמו הווילון האמיתי; ההדפסה 38×32.5 במרכז (המכבש 38×38)
     // S-131: המתנות מזיקית עם תמונה נקייה (js/print-fit.js) — ההדפסה מולבשת בקוד על שטח ההדפסה האמיתי, כרטיס עם עובי במקום מודל
     '8724-3': { kind: 'mug', name: 'ספל אמייל ענק עם מכסה', w: 200, h: 70, mh: 100, r: 47, top: 48, rimColor: '#1A1A1A', lid: 'dome', knob: '#1A1A1A', hr: .26, ht: 5 },
@@ -108,7 +114,7 @@
     '7326-1': { kind: 'backpack', name: 'קלמר 3 תאים עם קלפה', w: 198, h: 118, bw: 215, bh: 145, d: 70, bv: 14, rr: 20, ftop: 20, fw: 211, base: '#6BD84A', flap: '#26282B', loop: true, colors: { '7326-5': ['ירוק', '#6BD84A'], '7326-1': ['כחול', '#2F6FD6'], '7326-2': ['ורוד', '#F06AA6'], '7326-3': ['אדום', '#D6332B'], '7326-6': ['ג׳ינס', '#5A7397'] } },
   };
   const SRC = (document.currentScript && document.currentScript.src) || W.location.href;
-  const LEATHER = { white: ['לבן', '#F7F5F0'], pink: ['ורוד עתיק', '#D9A3A8'], turq: ['טורקיז', '#4FB3B0'], tan: ['חום בהיר', '#C49A6C'] };
+  const LEATHER = { white: ['לבן', '#F7F5F0'], pink: ['ורוד עתיק', '#E0707C'], turq: ['טורקיז', '#3E9A8E'], tan: ['חום בהיר', '#C98A4B'] };
 
   /* ───────── עזרים ───────── */
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -489,37 +495,46 @@
     const wrap = new TH.Group(); wrap.add(G); return { group: wrap, spin: 'full' };
   }
 
-  function buildOpener(it, art, opt) {
-    const TH = T(), G = new TH.Group(), col = (opt.color && /-3$/.test(opt.color) ? LEATHER.turq : LEATHER[opt.leather] || LEATHER.white)[1]; // S-246: 8672-3/8671-3/8678-3 = טורקיז (קטלוג)
-    const steel = new TH.MeshStandardMaterial({ color: 0xD4D6D9, metalness: 1, roughness: .22 });
-    const leatherSide = new TH.MeshPhysicalMaterial({ color: col, roughness: .55, bumpMap: bumpTex('leather', 20, 100, 100), bumpScale: .5, clearcoat: .3 });
-    const face = (pw, ph, P) => capFace(P, null, new TH.MeshPhysicalMaterial({ map: tex(faceCanvas(pw, ph, col, art(it.w, it.h, 'front'), it.w, it.h, 'leather', { weave: .18, pp: 16 })), roughness: .5, clearcoat: .35, bumpMap: bumpTex('leather', 20, pw, ph), bumpScale: .4 }), 0);
-    if (it.style === 'long') {
-      // גוף עור 130×40 עם ראש פלדה מעוגל ופתח
-      const L = 130, Hh = 40, t = 7, P = roundRectPts(L, Hh, 12, 8);
-      const body = slab(P, t, leatherSide, { bevel: 1 }); body.position.x = -25; G.add(body);
-      const f = face(L, Hh, P); f.position.set(-25, 0, t / 2 + 1.05); G.add(f);
-      const outer = new TH.Shape(); outer.absarc(0, 0, 26, -PI * .62, PI * .62, false); outer.lineTo(-6, 16); outer.lineTo(-6, -16); outer.closePath();
-      const hole = new TH.Path(); hole.absellipse(4, 0, 10, 13, 0, PI * 2, false, 0); outer.holes.push(hole);
-      const head = new TH.Mesh(new TH.ExtrudeGeometry(outer, { depth: 3.5, bevelEnabled: true, bevelThickness: .6, bevelSize: .6, bevelSegments: 2, curveSegments: 40 }), steel);
-      head.position.set(46, 0, -1.75); G.add(head);
-    } else if (it.style === 'key') {
-      const P = roundRectPts(30, 30, 8, 8), t = 6, body = slab(P, t, leatherSide, { bevel: .8 }); G.add(body);
-      const f = face(30, 30, P); f.position.z = t / 2 + .85; G.add(f);
-      const s = new TH.Shape(); s.moveTo(-11, -15); s.lineTo(11, -15); s.lineTo(11, -26); s.absarc(0, -26, 11, 0, -PI, true); s.closePath();
-      const h2 = new TH.Path(); h2.absellipse(0, -27, 6, 4.5, 0, PI * 2, false, 0); s.holes.push(h2);
-      const head = new TH.Mesh(new TH.ExtrudeGeometry(s, { depth: 2.5, bevelEnabled: true, bevelThickness: .4, bevelSize: .4, bevelSegments: 2 }), steel); head.position.z = -1.25; G.add(head);
-      const link = new TH.Mesh(new TH.TorusGeometry(4, 1, 8, 20), steel); link.position.set(0, 18, 0); link.rotation.y = PI / 2; G.add(link);
-      const ring = new TH.Mesh(new TH.TorusGeometry(13, 1.3, 10, 48), steel); ring.position.set(0, 34, 0); ring.rotation.y = .5; G.add(ring);
+  /* S-309: פותחני בקבוקים לפי הקטלוג. הדיו שקוף (multiply): לבן בעיצוב = צבע העור / המתכת, כמו בסובלימציה אמיתית */
+  function buildOpener(it, art, opt, id) {
+    const TH = T(), G = new TH.Group(), O = W.OPENERS[id], mm = P => P.map(p => [p[0] - O.bw / 2, p[1] - O.bh / 2]), t = O.t;
+    const col = O.mat === 'leather' ? (/-2$/.test(opt.color) ? LEATHER.pink : /-3$/.test(opt.color) ? LEATHER.turq : /-5$/.test(opt.color) ? LEATHER.tan : LEATHER.white)[1] : O.mat === 'silver' ? '#D9DBDE' : '#FFFFFF';
+    const steel = new TH.MeshStandardMaterial({ color: 0xA9ACB0, metalness: 1, roughness: .3 }), black = new TH.MeshPhysicalMaterial({ color: 0x09090A, roughness: .6 });
+    const shape = (P, hs) => { const s = shapeOf(mm(P)); (hs || []).forEach(H => { const h = new TH.Path(); mm(H).forEach((q, i) => i ? h.lineTo(q[0], -q[1]) : h.moveTo(q[0], -q[1])); h.closePath(); s.holes.push(h); }); return s; };
+    const solid = (P, hs, d, mat, z, bv) => { const g = new TH.ExtrudeGeometry(shape(P, hs), { depth: d, bevelEnabled: !!bv, bevelThickness: bv || 0, bevelSize: bv || 0, bevelOffset: -(bv || 0), bevelSegments: 3, curveSegments: 24 }), m = new TH.Mesh(g, mat); m.position.z = z; G.add(m); return m; };
+    const faceP = O.face.map(p => [p[0] + O.px, p[1] + O.py]);
+    const paint = side => { const pp = 12, c = cv(it.w * pp, it.h * pp), x = c.getContext('2d'), a = art(it.w, it.h, side); x.fillStyle = col; x.fillRect(0, 0, c.width, c.height);
+      if (a) { x.globalCompositeOperation = 'multiply'; x.drawImage(a, 0, 0, c.width, c.height); x.globalCompositeOperation = 'source-over'; }
+      if (O.mat === 'leather') { x.save(); x.scale(pp, pp); const n = O.face.map(p => [it.w / 2 + (p[0] - it.w / 2) * (1 - 3 / it.w), it.h / 2 + (p[1] - it.h / 2) * (1 - 3 / it.h)]);
+        x.strokeStyle = 'rgba(245,238,225,.9)'; if (col === LEATHER.white[1]) x.strokeStyle = 'rgba(190,184,172,.9)'; x.lineWidth = .45; x.setLineDash([2, 1.1]); pathOf(x, n); x.stroke(); x.setLineDash([]);
+        if (O.hole) { x.fillStyle = '#6E6E6E'; x.beginPath(); x.arc(O.hole[0], O.hole[1], O.hole[2], 0, 7); x.fill(); } x.restore(); fabricize(c, 'leather', pp, .16); }
+      return c; };
+    const print = (side, z, hs) => { const back = z < 0, g = new TH.ShapeGeometry(shape(faceP, hs), 24), A = g.attributes.position, uv = g.attributes.uv;
+      for (let i = 0; i < A.count; i++) { const u = (A.getX(i) + O.bw / 2 - O.px) / it.w, v = (-A.getY(i) + O.bh / 2 - O.py) / it.h; uv.setXY(i, back ? 1 - u : u, 1 - v); } // מאחור — ההדפסה נקראת ישר
+      const o = { color: 0xC4C4C4, map: tex(paint(side)), roughness: O.mat === 'leather' ? .55 : .3, clearcoat: O.mat === 'leather' ? 0 : .3, side: back ? TH.BackSide : TH.FrontSide };
+      if (O.mat === 'leather') { o.bumpMap = bumpTex('leather', 20, it.w, it.h); o.bumpScale = .35; }
+      if (O.mat === 'silver') { o.clearcoat = .4; }
+      const m = new TH.Mesh(g, new TH.MeshPhysicalMaterial(o)); m.position.z = z; G.add(m); };
+    if (O.mat === 'leather') {
+      solid(O.out, O.holes, 2.2, steel, -1.1, .3);
+      const skin = new TH.MeshPhysicalMaterial({ color: new TH.Color(col).multiplyScalar(.75), roughness: .7 }); solid(faceP, null, t - 1, skin, -(t - 1) / 2, .5);
+      print('front', t / 2 + .06); print('back', -t / 2 - .06);
+    } else if (O.mat !== 'black') {
+      solid(O.out, O.holes, t - .6, O.mat === 'silver' ? steel : new TH.MeshPhysicalMaterial({ color: 0xCFD0D2, roughness: .3, clearcoat: .5 }), -(t - .6) / 2, .3);
+      print('front', t / 2 + .06, O.holes); print('back', -t / 2 - .06, O.holes);
     } else {
-      // פלטת פלדה 95×55 עם פתח, ופנים עור מרובע 55×55
-      const s = new TH.Shape(); const pts = roundRectPts(95, 55, 9, 8); pts.forEach((q, i) => i ? s.lineTo(q[0], -q[1]) : s.moveTo(q[0], -q[1])); s.closePath();
-      const h2 = new TH.Path(); h2.moveTo(-40, 8); h2.lineTo(-28, 8); h2.absarc(-28, 0, 8, PI / 2, -PI / 2, true); h2.lineTo(-40, -8); h2.closePath(); s.holes.push(h2);
-      const plate = new TH.Mesh(new TH.ExtrudeGeometry(s, { depth: 2.5, bevelEnabled: true, bevelThickness: .5, bevelSize: .5, bevelSegments: 2, curveSegments: 24 }), steel); plate.position.z = -1.25; G.add(plate);
-      const P = roundRectPts(55, 55, 7, 8), pad = slab(P, 3, leatherSide, { bevel: .6 }); pad.position.set(18, 0, 3); G.add(pad);
-      const f = face(55, 55, P); f.position.set(18, 0, 5.15); G.add(f);
+      const cx = O.px + it.w / 2, cy = O.py + it.h / 2, ring = (r, w, z, mat) => { const m = new TH.Mesh(new TH.TorusGeometry(r, w, 12, 90), mat); m.position.set(cx - O.bw / 2, O.bh / 2 - cy, z); G.add(m); };
+      solid(O.out, null, t - 2, black, -(t - 2) / 2, .9);
+      ring(it.w / 2 + 1, 1, t / 2 + .1, black); if (O.rim) ring(O.rim, 1.6, t / 2 - .4, black);
+      if (O.ribs) [6, 12, 18].forEach(y => { const r = new TH.Mesh(new TH.BoxGeometry(27, 1.3, 1.2), black); r.position.set(0, O.bh / 2 - y, t / 2 + .3); G.add(r); });
+      print('front', t / 2 + .12); // דיסקית האלומיניום
+      const z = -t / 2 - .1, add = (g, mat, x, y, rx) => { const m = new TH.Mesh(g, mat); if (rx) m.rotation.x = PI / 2; m.position.set(x, y, z); G.add(m); }; // הגב: פתח הפתיחה והמגנט
+      const by = O.bh / 2 - cy, dark = new TH.MeshStandardMaterial({ color: 0x050505, roughness: .9 });
+      const eye = new TH.Mesh(new TH.TorusGeometry(9.5, 1.4, 12, 48), steel); eye.scale.set(1.25, .85, 1); eye.position.set(cx - O.bw / 2, by + (O.ribs ? 7 : 0), z); G.add(eye);
+      const pit = new TH.Mesh(new TH.CircleGeometry(9.5, 40), dark); pit.rotation.y = PI; pit.scale.set(1.25, .85, 1); pit.position.set(cx - O.bw / 2, by + (O.ribs ? 7 : 0), z - .2); G.add(pit);
+      if (O.ribs) add(new TH.CylinderGeometry(10, 10, 1, 40), steel, 0, by - 15, 1); else { add(new TH.CylinderGeometry(6, 6, 1, 32), steel, 0, by + 24, 1); add(new TH.CylinderGeometry(6, 6, 1, 32), steel, 0, by - 24, 1); }
     }
-    return { group: G, spin: 'sway', tilt: -.15 };
+    return { group: G, spin: 'sway', tilt: 0 };
   }
 
   function buildShade(it, art) {
@@ -887,7 +902,7 @@
 
   function build(id, art, opt = {}) {
     const it = ITEMS[id]; if (!it) throw new Error('subl-3d: unknown ' + id);
-    const r = BUILD[it.kind](it, art || sampleArt, opt);
+    const r = BUILD[it.kind](it, art || sampleArt, opt, id);
     r.item = it; return r;
   }
   function fit(group, size = 1.8) {

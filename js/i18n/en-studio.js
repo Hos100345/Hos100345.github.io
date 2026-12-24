@@ -1530,4 +1530,17 @@ ITZ_I18N.add('en', {
   /* S-298 */
   "לבן, שוליים שחורים": "White, black edge",
   "כולל מדבקות ואקום · שטח ההדפסה 38×32.5 — נכנס במכבש 38×38 ובגליל": "Includes suction cups · print area 38×32.5 — fits the 38×38 press and the roll",
+  /* S-309: פותחני בקבוקים */
+  "פותחן מתכת בצורת בקבוק": "Bottle-shaped metal opener",
+  "פותחן מתכת מלבני": "Rectangular metal opener",
+  "פותחן מתכת מוארך": "Long metal opener",
+  "פותחן מגנט עם אטב": "Magnetic clip opener",
+  "פותחן מגנט בצורת פקק": "Magnetic cap-shaped opener",
+  "הלבן בעיצוב לא מודפס — רואים שם את צבע העור": "White in the design is not printed — the leather color shows there",
+  "הלבן בעיצוב לא מודפס — רואים שם את צבע המתכת": "White in the design is not printed — the metal color shows there",
+  "מגיע עם דיסקית אלומיניום": "Comes with an aluminium disc",
+  "ורוד עתיק": "Antique pink",
+  "חום בהיר": "Light brown",
+  "צבעים: לבן / ורוד עתיק / טורקיז / חום בהיר": "Colors: white / antique pink / turquoise / light brown",
+  "צבעים: לבן / טורקיז / חום בהיר": "Colors: white / turquoise / light brown",
 });

@@ -1512,4 +1512,17 @@ ITZ_I18N.add('fr', {
   /* S-298 */
   "לבן, שוליים שחורים": "Blanc, bord noir",
   "כולל מדבקות ואקום · שטח ההדפסה 38×32.5 — נכנס במכבש 38×38 ובגליל": "Ventouses incluses · zone d’impression 38×32.5 — tient dans la presse 38×38 et le rouleau",
+  /* S-309: פותחני בקבוקים */
+  "פותחן מתכת בצורת בקבוק": "Décapsuleur en métal en forme de bouteille",
+  "פותחן מתכת מלבני": "Décapsuleur rectangulaire en métal",
+  "פותחן מתכת מוארך": "Long décapsuleur en métal",
+  "פותחן מגנט עם אטב": "Décapsuleur pince aimantée",
+  "פותחן מגנט בצורת פקק": "Décapsuleur aimanté en forme de capsule",
+  "הלבן בעיצוב לא מודפס — רואים שם את צבע העור": "Le blanc du dessin n'est pas imprimé — on y voit la couleur du cuir",
+  "הלבן בעיצוב לא מודפס — רואים שם את צבע המתכת": "Le blanc du dessin n'est pas imprimé — on y voit la couleur du métal",
+  "מגיע עם דיסקית אלומיניום": "Livré avec un disque en aluminium",
+  "ורוד עתיק": "Vieux rose",
+  "חום בהיר": "Marron clair",
+  "צבעים: לבן / ורוד עתיק / טורקיז / חום בהיר": "Couleurs : blanc / vieux rose / turquoise / marron clair",
+  "צבעים: לבן / טורקיז / חום בהיר": "Couleurs : blanc / turquoise / marron clair",
 });
