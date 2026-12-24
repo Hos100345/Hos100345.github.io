@@ -630,7 +630,7 @@ ITZ_I18N.add('en', {
   "את המידה כותבים בהזמנה": "Write the size in the order",
   "ההדפסה בחלק הרחב": "The print is on the wide part",
   "ההדפסה על החולצה": "The print is on the T-shirt",
-  "עוד 187 מוצרים — לפי סוג": "187 more products — by type",
+  "עוד מתנות — לפי סוג": "More gifts — by type",
   "בוחרים סוג, בוחרים מוצר ומעצבים. אפשר לשלוח לנו, ונחזור עם מחיר.": "Pick a type, pick a product and design it. Send it to us and we'll reply with a price.",
   "צבע בפנים, זכוכית, אמייל, בירה וקופת חיסכון": "Coloured inside, glass, enamel, beer and a money box",
   "עם קשית, מגה מאג ופנדה לילדים": "With a straw, mega mug and a kids' panda",

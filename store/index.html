@@ -362,7 +362,7 @@
     @media(max-width:640px) and (max-height:640px){.op-grid{grid-template-rows:repeat(4,minmax(104px,1fr))}.op-grid a{display:grid;grid-template-columns:52% 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:.3rem;justify-items:start;text-align:start}
       .op-grid img{grid-row:1/5;height:100%;object-fit:contain;background:#F2F0EB}.op-grid b{grid-row:1;grid-column:2;align-self:end;font-size:.92rem;margin:0}.op-grid span{grid-column:2;font-size:.75rem}.op-dots{grid-column:2;align-self:start}}
     /* S-310: קבוצות המתנות — הרבה כרטיסים, לכן גוללים (ולא "הכול במסך אחד" כמו הפותחנים) */
-    .op-grid.gm-grid{grid-auto-rows:max-content}.gm-grid .gm-n{font-weight:800;color:#7C2D12}.gm-wait{grid-column:1/-1;text-align:center;padding:2rem 1rem}
+    .hub a[hidden]{display:none}.op-grid.gm-grid{grid-auto-rows:max-content}.gm-grid .gm-n{font-weight:800;color:#7C2D12}.gm-wait{grid-column:1/-1;text-align:center;padding:2rem 1rem}
     @media(max-width:640px){.op-grid.gm-grid{grid-template-columns:1fr 1fr;grid-template-rows:none;align-content:start}.op-grid.gm-grid a{display:flex;align-items:center;text-align:center}.op-grid.gm-grid img{flex:none;height:auto;aspect-ratio:4/3;object-fit:cover}}
   </style>
 </head>
@@ -441,8 +441,9 @@
     <a href="../studio/?p=stickers"><i>🏷️</i><b>מדבקות שם</b><span>לספרים, למחברות ולקלמר</span></a>
     <a href="../studio/?p=blessing"><i>🌄</i><b>מדבקת ברכה · עיצוב למתנה</b><span>נוף בצבעי מים ופסוק או ברכה — מדבקה להדפסה, או על ספל ומתנה</span></a>
   </nav>
-  <!-- S-310: שאר הקטלוג — 17 קבוצות. כל כרטיס פותח חלון בחירה שנבנה מ-js/gift-catalog.js -->
-  <h2 class="ptitle" id="gift-all" style="scroll-margin-top:140px">עוד 187 מוצרים — לפי סוג</h2>
+  <!-- S-311: מוסתר עד שיש מוצר עם live=true בטבלה site_gifts (המנהל מעלה מהסטודיו: "מחכה להעלאה על האתר"). S-310: שאר הקטלוג — 17 קבוצות. כל כרטיס פותח חלון בחירה שנבנה מ-js/gift-catalog.js -->
+  <div id="gift-more" hidden>
+  <h2 class="ptitle" id="gift-all" style="scroll-margin-top:140px">עוד מתנות — לפי סוג</h2>
   <p class="psub">בוחרים סוג, בוחרים מוצר ומעצבים. אפשר לשלוח לנו, ונחזור עם מחיר.</p>
   <nav class="hub" aria-labelledby="gift-all">
     <a href="#gifts-mugs" data-gg aria-haspopup="dialog"><img src="../images/games/gifts/mug-inner.webp" alt="ספל לבן עם ידית כחולה והכיתוב Life Is Beautiful" width="560" height="420" loading="lazy"><i>☕</i><b>ספלים וכוסות</b><span>צבע בפנים, זכוכית, אמייל, בירה וקופת חיסכון</span></a>
@@ -463,6 +464,7 @@
     <a href="#gifts-car" data-gg aria-haspopup="dialog"><img src="../images/games/gifts/carsign.webp" alt="שלט לרכב עם ציור הרים" width="560" height="420" loading="lazy"><i>🚗</i><b>רכב, כלבים וקישוט לבית</b><span>ריחן, שלט לרכב, בנדנה ומטריה</span></a>
     <a href="#gifts-toys" data-gg aria-haspopup="dialog"><img src="../images/games/gifts/teddy.webp" alt="דובי תכלת עם חולצה מודפסת" width="560" height="420" loading="lazy"><i>🧸</i><b>דובים וצעצועים</b><span>דובי, בובות, כדור שלג ופאזל</span></a>
   </nav>
+  </div>
   <h2 class="ptitle" id="zk-title">כל המתנות — עם המחיר, ורואים איך ההדפסה יושבת</h2>
   <p class="psub">לוחצים על מוצר: רואים אותו נקי ועם התמונה שלכם בדיוק בשטח ההדפסה, ומשם מעצבים.</p>
   <div id="zk-grid" class="zk-grid" aria-labelledby="zk-title"></div>
@@ -1430,9 +1432,21 @@ const GAMES=[
 })();
 /* S-310: 🎁 חלון הבחירה של קבוצת מתנות. הרשימה נטענת בפתיחה הראשונה בלבד; מחיר מופיע רק למוצר שיש לו מחיר בשרת */
 (function(){
-  var m=document.getElementById('gm-modal'),grid=document.getElementById('gm-grid'),title=document.getElementById('gm-title'),box=m.querySelector('.op-box'),back=null,mine=false,open='',load=null;
+  var m=document.getElementById('gm-modal'),grid=document.getElementById('gm-grid'),title=document.getElementById('gm-title'),box=m.querySelector('.op-box'),back=null,mine=false,open='',load=null,live=null,ask=null;
+  var isLive=function(f){return !!live&&live.indexOf(f.id)>=0;};
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function catalog(){return load||(load=new Promise(function(ok,no){if(window.GIFTS){ok();return;}var s=document.createElement('script'),t=setTimeout(function(){no();},15000);s.src='../js/gift-catalog.js?v=1';s.onload=function(){clearTimeout(t);ok();};s.onerror=no;document.head.append(s);}).catch(function(){load=null;throw 0;}));}
+  /* S-311: רק מוצרים שהמנהל העלה (site_gifts.live) נראים ללקוח. אין תשובה מהשרת ואין זיכרון = לא מראים כלום */
+  function getLive(){return ask||(ask=new Promise(function(done){var ctl=window.AbortController?new AbortController():null,key='sb_publishable_Ctloh48bIY2Lxm_YmTiSGA_1ADr5FDz';setTimeout(function(){if(ctl)ctl.abort();},8000);
+    fetch('https://sccivxenkyzxolpraexf.supabase.co/rest/v1/site_gifts?select=fam&live=eq.true',{headers:{apikey:key,Authorization:'Bearer '+key},signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.json();})
+      .then(function(a){live=a.map(function(x){return x.fam;});try{localStorage.setItem('site_gifts_live',JSON.stringify(live));}catch(e){}done();},
+        function(){try{live=JSON.parse(localStorage.getItem('site_gifts_live')||'[]');}catch(e){}if(!Array.isArray(live))live=[];done();});}));}
+  function hub(){if(!live.length)return;catalog().then(function(){var any=false;
+    document.querySelectorAll('a[data-gg]').forEach(function(a){var g=GIFTS.groups.find(function(q){return '#gifts-'+q.id===a.getAttribute('href');}),on=g?g.fams.filter(isLive):[],im=a.querySelector('img'),sp=a.querySelector('span');
+      a.hidden=!on.length;if(!on.length)return;any=true;if(on.length===g.fams.length)return;
+      if(!on.some(function(f){return im.getAttribute('src').indexOf('/'+f.id+'.webp')>0;})){im.src='../images/games/gifts/'+on[0].id+'.webp';im.alt=on[0].name;}
+      sp.replaceChildren();on.slice(0,3).forEach(function(f,i){if(i)sp.append(document.createTextNode(' · '));sp.append(document.createTextNode(f.name));});});
+    document.getElementById('gift-more').hidden=!any;},function(){});}
   function card(f){
     var its=f.items.map(function(id){return GIFTS.items.find(function(i){return i.id===id;});}),a=el('a'),im=el('img'),n=f.items.length,P=(window.BLANK_PRICES||{}),pr=f.items.map(function(id){return P['subl-'+id];}).filter(Boolean),cols=[];
     a.href='../studio/?p=subl&item='+encodeURIComponent(f.items[0]);im.src='../images/games/gifts/'+f.id+'.webp';im.alt='';im.width=560;im.height=420;im.loading='lazy';a.append(im);
@@ -1442,7 +1456,7 @@ const GAMES=[
     if(cols.length>1){var d=el('i','op-dots');d.setAttribute('role','img');d.setAttribute('aria-label',cols.length+' צבעים');cols.slice(0,12).forEach(function(c){var u=el('u');u.style.background=c[2];d.append(u);});a.append(d);}
     return a;}
   function wait(t){grid.replaceChildren(el('p','gm-wait',t));}
-  function fill(id){title.textContent='';wait('רגע, טוענים…');catalog().then(function(){if(open!==id)return;var g=GIFTS.groups.find(function(q){return q.id===id;});if(!g){close();return;}title.textContent=g.icon+' '+g.name;grid.replaceChildren.apply(grid,g.fams.map(card));grid.scrollTop=0;},function(){if(open===id)wait('לא הצלחנו לטעון. בדקו את האינטרנט ונסו שוב.');});}
+  function fill(id){title.textContent='';wait('רגע, טוענים…');Promise.all([catalog(),getLive()]).then(function(){if(open!==id)return;var g=GIFTS.groups.find(function(q){return q.id===id;});var on=g?g.fams.filter(isLive):[];if(!on.length){close();return;}title.textContent=g.icon+' '+g.name;grid.replaceChildren.apply(grid,on.map(card));grid.scrollTop=0;},function(){if(open===id)wait('לא הצלחנו לטעון. בדקו את האינטרנט ונסו שוב.');});}
   function sync(){var q=/^#gifts-([a-z]+)$/.exec(location.hash),id=q?q[1]:'';if(id===open)return;
     if(id){var t=document.getElementById('tab-gifts');if(!open)back=document.activeElement;if(t&&t.getAttribute('aria-selected')!=='true')t.click();if(location.hash!=='#gifts-'+id)history.replaceState(history.state,'','#gifts-'+id);open=id;m.hidden=false;document.body.style.overflow='hidden';fill(id);m.querySelector('.op-x').focus();}
     else{var c=document.querySelector('a[data-gg][href="#gifts-'+open+'"]');open='';m.hidden=true;document.body.style.overflow='';(back&&back!==document.body&&back.focus?back:c||document.body).focus();mine=false;}}
@@ -1451,7 +1465,7 @@ const GAMES=[
   m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.op-x'))close();});
   document.addEventListener('keydown',function(e){if(m.hidden)return;if(e.key==='Escape'){close();return;}if(e.key!=='Tab')return;
     var f=box.querySelectorAll('a,button'),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}});
-  window.addEventListener('hashchange',sync);window.addEventListener('blank-prices',function(){if(open)fill(open);});sync();
+  window.addEventListener('hashchange',sync);window.addEventListener('blank-prices',function(){if(open)fill(open);});getLive().then(hub);sync();
 })();
 </script>
 <script src="../js/products-off.js?v=2"></script>
