@@ -2,6 +2,15 @@
  * Same keys as en-studio.js. Loaded with fr-site.js + fr-store.js. Not translated on purpose: same list as en-studio.js.
  * A new string in en-studio.js = add it here too (otherwise it shows in Hebrew in French). */
 ITZ_I18N.add('fr', {
+  "מדפיסים על קרטון: הלוח בשני דפים שמחברים, והחיילים נחתכים.": "Imprimez sur du carton : le plateau tient sur deux feuilles à assembler, et les pions se découpent.",
+  "גודל הריבוע (מ\"מ)": "Taille du carré (mm)",
+  "🪵 מוכן, מודפס אצלנו": "🪵 Prêt, imprimé par nous",
+  "🪵 טנגרם עץ מוכן 20×20": "🪵 Tangram en bois prêt 20×20",
+  "📐 גודל הטנגרם": "📐 Taille du tangram",
+  "גודל הטנגרם": "Taille du tangram",
+  "מדפיסים על דף עבה או קרטון וחותכים לאורך הקווים.": "Imprimez sur du papier épais ou du carton et découpez le long des lignes.",
+  "לוח בשני חלקים של 13×26.5 ס\"מ ו-16 חיילים של 3×5 ס\"מ.": "Un plateau en deux parties de 13×26,5 cm et 16 pions de 3×5 cm.",
+  "דומינו עץ: 28 אבנים — 7 תמונות בדיוק. על המכסה של הקופסה (14×5.5 ס\"מ) כותרת ו-7 התמונות.": "Dominos en bois : 28 dominos — exactement 7 photos. Sur le couvercle de la boîte (14×5,5 cm), un titre et les 7 photos.",
   "שלח הזמנה · {0} ₪ (−{1}%)": "Envoyer la commande · {0} ₪ (−{1} %)",
   "שלח הזמנה · {0} ₪": "Envoyer la commande · {0} ₪",
   "⁦{0}⁩ מתוך {1}": "⁦{0}⁩ sur {1}",
@@ -605,7 +614,7 @@ ITZ_I18N.add('fr', {
   "🖨️ על מה מדפיסים": "🖨️ Sur quoi imprimer",
   "🪵 לוח לודו מוכן 8805 (26×26.5)": "🪵 Plateau de petits chevaux prêt 8805 (26×26,5)",
   "✂️ דף A4 — אני גוזר": "✂️ Page A4 — je découpe moi-même",
-  "הלוח שלם, 26×26.5 ס\"מ על דף A3, לסובלימציה על לוח הלודו של זיקית. הקלפים 63×88 בדפים נפרדים.": "Le plateau entier, 26×26,5 cm sur une feuille A3, pour la sublimation sur l’ébauche de petits chevaux. Les cartes 63×88 sur des pages séparées.",
+  "הלוח שלם, 26×26.5 ס\"מ על דף A3, על לוח לודו מוכן. הקלפים 63×88 בדפים נפרדים.": "Le plateau entier, 26×26,5 cm sur une feuille A3, pour la sublimation sur l’ébauche de petits chevaux. Les cartes 63×88 sur des pages séparées.",
   "<0>המטרה: </0>להגיע ראשונים ל-100.": "<0>But : </0>être le premier à atteindre 100.",
   "<0>משחקים: </0>מטילים קובייה ומתקדמים. תחתית סולם — מטפסים לראשו. ראש חבל — יורדים לסופו.": "<0>Jeu : </0>lancez le dé et avancez. Au pied d’une échelle — montez en haut. En haut d’une corde — glissez jusqu’à son extrémité.",
   "<0>סיום: </0>מי שעובר את הסוף ניצח.": "<0>Fin : </0>celui qui franchit l’arrivée gagne.",

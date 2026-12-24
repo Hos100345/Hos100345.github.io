@@ -8,12 +8,14 @@
   var KEY = 'site_products_off', C = window.SUPABASE_CONFIG || { url: 'https://sccivxenkyzxolpraexf.supabase.co', anonKey: 'sb_publishable_Ctloh48bIY2Lxm_YmTiSGA_1ADr5FDz' };
   function cached() { try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function prodOf(href) {
+    var g = /#gifts-([a-z]+)$/.exec(href || ''); // W-105: קישור לחלון בחירה בחנות (store/#gifts-puzzle) — כבוי כשהמוצר עצמו כבוי; mugs/bottles יש בהם כמה מוצרים
+    if (g) return g[1] === 'mugs' || g[1] === 'bottles' ? null : g[1];
     try { var u = new URL(href, location.href); if (!/\/studio\/?$/.test(u.pathname.replace(/index\.html$/, ''))) return null; if (u.searchParams.has('cart')) return null; return u.searchParams.get('p'); } catch (e) { return null; }
   }
   function apply(off) {
     var set = {}; off.forEach(function (k) { set[k] = 1; });
     window.SITE_PRODUCTS_OFF = off.slice();
-    document.querySelectorAll('a[href*="studio/"]').forEach(function (a) {
+    document.querySelectorAll('a[href*="studio/"],a[href*="#gifts-"]').forEach(function (a) {
       var p = prodOf(a.getAttribute('href')); if (!p) return;
       var box = a.closest('.offer-card,[data-product-card]') || a, is = !!set[p];
       if (is) { box.style.display = 'none'; box.setAttribute('data-off', ''); }
