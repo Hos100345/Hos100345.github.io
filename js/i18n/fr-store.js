@@ -6,6 +6,7 @@
 ITZ_I18N.add('fr', {
   "הדמיה": "Illustration",
   "מ-{0} ₪ במקום {1} ₪": "à partir de {0} ₪ (au lieu de {1} ₪)",
+  "מ-{0} ₪ עד {1} ₪": "De {0} ₪ à {1} ₪",
   "{0} ₪ במקום {1} ₪": "{0} ₪ (au lieu de {1} ₪)",
   "הדפסה {0} ס״מ": "Zone d’impression {0} cm",
   "רוחב {0} ס״מ": "Largeur {0} cm",
@@ -325,6 +326,7 @@ ITZ_I18N.add('fr', {
   "כל פותחני הבקבוקים: עור בארבעה צבעים, מתכת, בקבוק, אטב מגנט ופקק מגנט": "Tous les décapsuleurs : cuir en quatre couleurs, métal, forme de bouteille, pince aimantée et capsule aimantée",
   "🆕 פותחני בקבוקים": "🆕 Décapsuleurs",
   "8 סוגים — בוחרים אחד ומוסיפים תמונה ושם": "8 modèles — choisissez-en un et ajoutez une photo et un prénom",
+  "כרגע אין במלאי": "En rupture de stock pour le moment",
   "🍾 איזה פותחן בא לכם?": "🍾 Quel décapsuleur vous plaît ?",
   "מחזיק מפתחות": "Porte-clés",
   "ארוך": "Long",
