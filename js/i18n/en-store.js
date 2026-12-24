@@ -1,6 +1,31 @@
 /* Itzuvishi — English dictionary: the store (store/index.html, js/zikit-products.js, js/showcase-3d.js).
  * Glossary: see the top of js/i18n/en-site.js. Specific patterns come first (the first match wins). */
 ITZ_I18N.add('en', {
+  /* W-103: ספלים ובקבוקים */
+  "שלושה ספלים מודפסים: ספל פלא שחור, ספל כתום וספל עם כפית אדומה": "Three printed mugs: a black magic mug, an orange mug and a mug with a red spoon",
+  "7 סוגים, גם ספל פלא וספל עם כפית": "7 kinds, including a magic mug and a mug with a spoon",
+  "שלושה מוצרים מודפסים: בקבוק עם קשית, ספל טרמי ובקבוק עם פקק": "Three printed products: a bottle with a straw, a thermal mug and a bottle with a cap",
+  "🆕 בקבוקים ותרמוסים": "🆕 Bottles and flasks",
+  "🥤 בקבוקים ותרמוסים": "🥤 Bottles and flasks",
+  "6 סוגים — בוחרים אחד ומוסיפים תמונה ושם": "6 kinds — pick one and add a photo and a name",
+  "ספל פלא": "Magic mug",
+  "שחור, התמונה מופיעה כשמוזגים משקה חם": "Black, the picture appears when you pour a hot drink",
+  "הכפית יושבת בתוך הידית": "The spoon sits inside the handle",
+  "ספל אמייל ענק": "Giant enamel mug",
+  "700 מ״ל, עם מכסה": "700 ml, with a lid",
+  "גביע יין מנירוסטה": "Stainless steel wine goblet",
+  "עם מכסה שקוף": "With a clear lid",
+  "אלומיניום, 600 מ״ל": "Aluminium, 600 ml",
+  "בקבוק עם פקק": "Bottle with a cap",
+  "אלומיניום, 600 מ״ל, עם וו לתיק": "Aluminium, 600 ml, with a clip for a bag",
+  "ספל טרמי לרכב": "Thermal travel mug",
+  "נירוסטה, 400 מ״ל": "Stainless steel, 400 ml",
+  "ספל טרמי עם מכסה שקוף": "Thermal mug with a clear lid",
+  "שומר על חום ועל קור": "Keeps drinks hot or cold",
+  "ספל טרמי נוצץ": "Sparkling thermal mug",
+  "צבע פנינה, עם מכסה שקוף": "Pearl colour, with a clear lid",
+  "כוס ענקית עם קשית": "Giant tumbler with a straw",
+  "600 מ״ל, שומרת על חום ועל קור": "600 ml, keeps drinks hot or cold",
   'הדמיה': 'Illustration',
   /* patterns */
   'מ-{0} ₪ במקום {1} ₪': 'from {0} ₪ (was {1} ₪)',
