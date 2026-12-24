@@ -4,6 +4,7 @@ ITZ_I18N.add('en', {
   'הדמיה': 'Illustration',
   /* patterns */
   'מ-{0} ₪ במקום {1} ₪': 'from {0} ₪ (was {1} ₪)',
+  "מ-{0} ₪ עד {1} ₪": "From {0} ₪ to {1} ₪",
   '{0} ₪ במקום {1} ₪': '{0} ₪ (was {1} ₪)',
   'הדפסה {0} ס״מ': 'Print area {0} cm',
   'רוחב {0} ס״מ': 'Width {0} cm',
@@ -337,6 +338,7 @@ ITZ_I18N.add('en', {
   "כל פותחני הבקבוקים: עור בארבעה צבעים, מתכת, בקבוק, אטב מגנט ופקק מגנט": "All the bottle openers: leather in four colors, metal, bottle shape, magnetic clip and magnetic cap",
   "🆕 פותחני בקבוקים": "🆕 Bottle openers",
   "8 סוגים — בוחרים אחד ומוסיפים תמונה ושם": "8 kinds — pick one and add a photo and a name",
+  "כרגע אין במלאי": "Out of stock right now",
   "🍾 איזה פותחן בא לכם?": "🍾 Which opener would you like?",
   "מחזיק מפתחות": "Keychain",
   "ארוך": "Long",
