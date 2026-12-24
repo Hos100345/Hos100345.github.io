@@ -5,7 +5,7 @@
  */
 ITZ_I18N.add('fr', {
   /* W-103: ספלים ובקבוקים */
-  "שלושה ספלים מודפסים: ספל פלא שחור, ספל כתום וספל עם כפית אדומה": "Trois mugs imprimés : un mug magique noir, un orange et un avec une cuillère rouge",
+  "שלושה ספלים מודפסים: ספל פלא שחור, ספל כתום וספל עם כפית כחולה": "Trois mugs imprimés : un mug magique noir, un orange et un avec une cuillère bleue",
   "7 סוגים, גם ספל פלא וספל עם כפית": "7 modèles, dont un mug magique et un mug avec cuillère",
   "שלושה מוצרים מודפסים: בקבוק עם קשית, ספל טרמי ובקבוק עם פקק": "Trois produits imprimés : une gourde avec paille, un mug isotherme et une gourde avec bouchon",
   "🆕 בקבוקים ותרמוסים": "🆕 Gourdes et thermos",
@@ -84,7 +84,7 @@ ITZ_I18N.add('fr', {
   "משחק זיכרון מתמונות": "Un memory photo",
   "משחק זיכרון": "Memory",
   "משחקי קלפים אישיים מהתמונות שלכם — מצא את הזהה עם פרצופי המשפחה, משחק זיכרון ורביעיות": "Jeux de cartes personnels avec vos photos — Trouve la paire avec les visages de la famille, memory et 7 familles",
-  "חולצה לבנה עם הדפסת בלונים צבעוניים והכיתוב יום הולדת שמח": "Un t-shirt blanc avec une impression de ballons colorés et les mots Happy Birthday",
+  "חולצה לבנה עם הדפסה: ילד מחייך, קשת וכדור הארץ": "Un t-shirt blanc imprimé : un garçon souriant, un arc-en-ciel et la Terre",
   "ספל לבן עם הדפסת בלונים צבעוניים והכיתוב סבתא": "Une tasse blanche avec une impression de ballons colorés et le mot Mamie",
   "זוגות מהתמונות שלכם": "Des paires avec vos photos",
   "משחק רביעיות אישי": "Un jeu des 7 familles personnel",
@@ -152,7 +152,6 @@ ITZ_I18N.add('fr', {
   "🕯️ ראנר שולחן פשתן": "🕯️ Chemin de table en lin",
   "🚪 שטיחון כניסה": "🚪 Paillasson",
   "🎁 אריזת מתנה מבד": "🎁 Emballage cadeau en tissu",
-  "חולצה לבנה עם הדפסת בלונים צבעוניים": "Un t-shirt blanc avec une impression de ballons colorés",
   "רואים בתלת־ממד לפני ההזמנה": "Voyez-le en 3D avant de commander",
   "מתנה עם התמונה שלכם": "Un cadeau avec votre photo",
   "מעצבים בטלפון, אנחנו מדפיסים ושולחים.": "Vous créez sur votre téléphone, nous imprimons et livrons.",
@@ -332,19 +331,19 @@ ITZ_I18N.add('fr', {
   "🆕 קלמר עם קלפה": "🆕 Trousse à rabat",
   "תמונה ושם על הקלפה — 5 צבעים, רואים בתלת־ממד": "Une photo et un prénom sur le rabat — 5 couleurs, en 3D",
   /* S-283: תיק שרוכים, כיסוי מזוודה, תמונות חדשות */
-  "קלמר ירוק עם קלפה שחורה ולוח לבן מודפס: ילד מחייך, קשת וכדור הארץ": "Trousse verte à rabat noir avec un panneau blanc imprimé : un garçon souriant, un arc-en-ciel et la Terre",
-  "פד לעכבר מרובע עם הדפסה של הרים ויער בצבעי מים": "Tapis de souris carré imprimé de montagnes et d'une forêt à l'aquarelle",
-  "תיק שרוכים לבן מבד עם הדפסה: ההרפתקה מחכה לנו, הרים ונהר": "Sac à cordon en tissu blanc imprimé de montagnes, d'une rivière et d'une phrase en hébreu",
+  "שני קלמרים מודפסים: ורוד עם תמונת ילדה וירוק עם ציור ילד מחייך": "Deux trousses imprimées : une rose avec la photo d’une fille et une verte avec un garçon souriant",
+  "פד לעכבר מרובע עם תמונה של ילד על חוף הים": "Un tapis de souris rectangulaire avec la photo d’un garçon à la plage",
+  "תיק שרוכים לבן מבד עם תמונת ילדה, קשת ועננים": "Un sac à cordons blanc en tissu avec la photo d’une fille, un arc-en-ciel et des nuages",
   "🆕 תיק שרוכים מבד": "🆕 Sac à cordon en tissu",
   "40×33 ס״מ — הדפסה על כל התיק, לגן, לחוג ולטיול": "40×33 cm — impression sur tout le sac, pour la crèche, les activités et les sorties",
-  "מזוודה עם כיסוי לבן מודפס: העולם מחכה לנו ומפת עולם": "Une valise avec une housse blanche imprimée : une carte du monde et une phrase en hébreu",
+  "שתי מזוודות עם כיסוי מודפס: אחת עם תמונות מטיולים ואחת עם שם": "Deux valises avec housse imprimée : l’une avec des photos de voyage, l’autre avec un prénom",
   "🆕 כיסוי למזוודה": "🆕 Housse de valise",
   "מזוודה בינונית 24״ — מזהים אותה מיד על המסוע": "Valise moyenne 24″ — on la repère tout de suite sur le tapis",
   "כיסוי למזוודה 24״": "Housse de valise 24″",
   "53×73 ס״מ · הדפסה מלאה, שני הצדדים": "53×73 cm · impression complète, des deux côtés",
   "40×33 ס״מ · הדפסה מלאה": "40×33 cm · impression complète",
   /* S-298: וילון צד לרכב */
-  "זוג וילונות צד לרכב עם שוליים שחורים והדפסה: נמר, טוקן וכוכבים והכיתוב נוסעים בכיף": "Une paire de pare-soleil de vitre latérale à bord noir, imprimés d’un tigre, d’un toucan, d’étoiles et d’une légende en hébreu",
+  "זוג וילונות צד לרכב עם שוליים שחורים, על אחד מהם תמונת משפחה": "Une paire de pare-soleil latéraux à bord noir, l’un avec une photo de famille",
   "🆕 וילון צד לרכב — זוג": "🆕 Pare-soleil de vitre latérale — paire",
   "⁦43×36.5⁩ ס״מ — תמונה ושם לילדים במושב האחורי, רואים בתלת־ממד": "43×36.5 cm — une photo et un prénom pour les enfants à l’arrière, en 3D",
   /* W-102: כל הדגמים של אותו מוצר בחלון אחד */

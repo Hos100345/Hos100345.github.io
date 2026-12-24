@@ -2,7 +2,8 @@
  * Glossary: see the top of js/i18n/en-site.js. Specific patterns come first (the first match wins). */
 ITZ_I18N.add('en', {
   /* W-103: ספלים ובקבוקים */
-  "שלושה ספלים מודפסים: ספל פלא שחור, ספל כתום וספל עם כפית אדומה": "Three printed mugs: a black magic mug, an orange mug and a mug with a red spoon",
+  "חולצה לבנה עם הדפסה: ילד מחייך, קשת וכדור הארץ": "A white T-shirt printed with a smiling boy, a rainbow and a globe",
+  "שלושה ספלים מודפסים: ספל פלא שחור, ספל כתום וספל עם כפית כחולה": "Three printed mugs: a black magic mug, an orange mug and a mug with a blue spoon",
   "7 סוגים, גם ספל פלא וספל עם כפית": "7 kinds, including a magic mug and a mug with a spoon",
   "שלושה מוצרים מודפסים: בקבוק עם קשית, ספל טרמי ובקבוק עם פקק": "Three printed products: a bottle with a straw, a thermal mug and a bottle with a cap",
   "🆕 בקבוקים ותרמוסים": "🆕 Bottles and flasks",
@@ -344,19 +345,19 @@ ITZ_I18N.add('en', {
   "🆕 קלמר עם קלפה": "🆕 Pencil case with a flap",
   "תמונה ושם על הקלפה — 5 צבעים, רואים בתלת־ממד": "A photo and name on the flap — 5 colors, see it in 3D",
   /* S-283: תיק שרוכים, כיסוי מזוודה, תמונות חדשות */
-  "קלמר ירוק עם קלפה שחורה ולוח לבן מודפס: ילד מחייך, קשת וכדור הארץ": "Green pencil case with a black flap and a white printed panel: a smiling boy, a rainbow and the Earth",
-  "פד לעכבר מרובע עם הדפסה של הרים ויער בצבעי מים": "A square mouse pad printed with watercolor mountains and a forest",
-  "תיק שרוכים לבן מבד עם הדפסה: ההרפתקה מחכה לנו, הרים ונהר": "A white fabric drawstring bag printed with mountains, a river and a Hebrew caption",
+  "שני קלמרים מודפסים: ורוד עם תמונת ילדה וירוק עם ציור ילד מחייך": "Two printed pencil cases: a pink one with a girl’s photo and a green one with a smiling boy",
+  "פד לעכבר מרובע עם תמונה של ילד על חוף הים": "A rectangular mouse pad with a photo of a boy at the beach",
+  "תיק שרוכים לבן מבד עם תמונת ילדה, קשת ועננים": "A white fabric drawstring bag with a girl’s photo, a rainbow and clouds",
   "🆕 תיק שרוכים מבד": "🆕 Fabric drawstring bag",
   "40×33 ס״מ — הדפסה על כל התיק, לגן, לחוג ולטיול": "40×33 cm — print on the whole bag, for preschool, clubs and trips",
-  "מזוודה עם כיסוי לבן מודפס: העולם מחכה לנו ומפת עולם": "A suitcase with a white printed cover: a world map and a Hebrew caption",
+  "שתי מזוודות עם כיסוי מודפס: אחת עם תמונות מטיולים ואחת עם שם": "Two suitcases with printed covers: one with travel photos and one with a name",
   "🆕 כיסוי למזוודה": "🆕 Suitcase cover",
   "מזוודה בינונית 24״ — מזהים אותה מיד על המסוע": "Medium 24″ suitcase — spot it right away on the carousel",
   "כיסוי למזוודה 24״": "Suitcase cover 24″",
   "53×73 ס״מ · הדפסה מלאה, שני הצדדים": "53×73 cm · full print, both sides",
   "40×33 ס״מ · הדפסה מלאה": "40×33 cm · full print",
   /* S-298: וילון צד לרכב */
-  "זוג וילונות צד לרכב עם שוליים שחורים והדפסה: נמר, טוקן וכוכבים והכיתוב נוסעים בכיף": "A pair of car side window shades with black edges, printed with a tiger, a toucan, stars and a Hebrew caption",
+  "זוג וילונות צד לרכב עם שוליים שחורים, על אחד מהם תמונת משפחה": "A pair of car side shades with black edges, one with a family photo",
   "🆕 וילון צד לרכב — זוג": "🆕 Car side window shade — pair",
   "⁦43×36.5⁩ ס״מ — תמונה ושם לילדים במושב האחורי, רואים בתלת־ממד": "43×36.5 cm — a photo and a name for the kids in the back seat, see it in 3D",
   /* W-102: כל הדגמים של אותו מוצר בחלון אחד */
