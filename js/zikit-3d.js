@@ -185,12 +185,14 @@
    * התמונה מהקטלוג נחתכה מהרקע (rembg) ונשמרה ב-images/games/zikit/<key>.webp עם שקיפות. כאן היא הופכת ל"כרטיס" עם עובי:
    * שכבת החזית = התמונה; מאחוריה 6 שכבות כהות יותר בהיסט קטן = עובי שנראה כשמסתובבים; צל רך על הרצפה. אחד לאחד עם הקטלוג מהחזית.
    * מוצר שהתמונה שלו בקטלוג חלשה (קטנה/דהויה) נשאר כמודל שנבנה בקוד (BUILD). ── */
-  var PHOTO = ['scale','magnet','bracelet','apron','mug-spoon','thermo','mug-neon','mug-magic','hugmug','enamel','backpack','basalt','basalt-heart','board','bottle-straw','bottle','carcurtain','clock','crystal','cushion','doormat','doorsign','drawstring','glass-mirror','glass','hairbrush','instagram','keyhanger','leather','makeup','megamug','mug-color','mug-metal','pencil','powerbank','runner','snow','tin','tote','usb','wine','woodnum','woodphoto','woodshape'];
+  var PHOTO = ['shirt-photo','mug-photo','puzzle-photo','scale','magnet','bracelet','apron','mug-spoon','thermo','mug-neon','mug-magic','hugmug','enamel','backpack','basalt','basalt-heart','board','bottle-straw','bottle','carcurtain','clock','crystal','cushion','doormat','doorsign','drawstring','glass-mirror','glass','hairbrush','instagram','keyhanger','leather','makeup','megamug','mug-color','mug-metal','pencil','powerbank','runner','snow','tin','tote','usb','wine','woodnum','woodphoto','woodshape'];
+  // S-315: בבמה מוצגים הספלים והבקבוקים עם הדפסה (<key>-p.webp); הצילום הריק נשאר ל-print-fit
+  var PRINTED = ['mug-neon', 'mug-magic', 'mug-spoon', 'enamel', 'hugmug', 'wine', 'megamug', 'thermo', 'bottle', 'bottle-straw'];
   function photoCard(key) {
     var Tt = T(), g = new Tt.Group(), loader = new Tt.TextureLoader(); g.userData.flat = true;
     var geo = new Tt.PlaneGeometry(2, 2);
     // עד שהתמונה נטענת — כלום (לא ריבוע לבן)
-    loader.load('../images/games/zikit/' + key + '.webp', function (t) {
+    loader.load('../images/games/zikit/' + key + (PRINTED.indexOf(key) >= 0 ? '-p' : '') + '.webp', function (t) {
       if (Tt.sRGBEncoding) t.encoding = Tt.sRGBEncoding; t.anisotropy = 4;
       var w = t.image.width, h = t.image.height, s = 2.2 / Math.max(w, h), W = w * s, H = h * s;
       geo.dispose(); geo = new Tt.PlaneGeometry(W, H);
@@ -203,10 +205,10 @@
   }
   PHOTO.forEach(function (k) { S.register(k, function () { return photoCard(k); }); });
 
-  /* G-48: בקרוסלה — תמונות (דו־ממד) לכל המתנות; המודלים התלת־ממדיים מהסטודיו נשארים רק לעריכה. רק חולצה וספל קלאסי תלת־ממד (הושעיה, 10/11) */
+  /* G-48: בקרוסלה — תמונות (דו־ממד) לכל המתנות; המודלים התלת־ממדיים מהסטודיו נשארים רק לעריכה. S-315 (24/12): גם חולצה, ספל ופאזל הם צילומים — תלת־ממד רק בעורך */
 
   /* ── הרשימה לבמה: מפתח → שם לתגית, מק"ט, קישור לעיצוב. המחירים ללקוח עוד לא נקבעו (כלל 125) → בלי מחיר, הצעת מחיר ──
-   * שלושת הראשונים (חולצה, ספל, פאזל) כבר קיימים ב-showcase-3d.js. */
+   * שלושת הראשונים (חולצה, ספל, פאזל) כתובים ב-store/index.html (data-items) כצילומים: shirt-photo, mug-photo, puzzle-photo. */
   window.ZIKIT = [
     ['mug-neon', '☕ ספל נאון', '8514', '../studio/?p=mug'],
     ['mug-magic', '🪄 ספל פלא — ההדפסה מתגלה בחום', '8503-1', '../studio/?p=mug'],
