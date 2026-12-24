@@ -1,7 +1,7 @@
 /* Itzuvishi — French dictionary: the full gift catalogue (js/gift-catalog.js: names, sizes, colours, notes) and its windows in the store and the studio (S-310).
  * A new product in the catalogue = its Hebrew texts here too, in all three languages. */
 ITZ_I18N.add('fr', {
-  "ספלים וכוסות": "Mugs et tasses",
+  "כוסות וספלים": "Mugs et tasses",
   "ספל עם צבע בפנים": "Mug à intérieur coloré",
   "לבן בחוץ, צבע בפנים ובידית": "Blanc dehors, intérieur et anse colorés",
   "ספל לאטה": "Mug à latte",
@@ -666,7 +666,6 @@ ITZ_I18N.add('fr', {
   "דובי תכלת עם חולצה מודפסת": "Ourson bleu clair avec t-shirt imprimé",
   "{0} סוגים וגדלים": "{0} types et tailles",
   "{0} צבעים": "{0} couleurs",
-  "מ-{0} ₪": "dès {0} ₪",
   "רגע, טוענים…": "Un instant, chargement…",
   "לא הצלחנו לטעון. בדקו את האינטרנט ונסו שוב.": "Échec du chargement. Vérifiez votre connexion et réessayez.",
   "סגירה": "Fermer",
@@ -674,7 +673,7 @@ ITZ_I18N.add('fr', {
   "גודל / סוג": "Taille / type",
   "מק\"ט {0}": "Article {0}",
   "מק\"ט {0} · הדפסה {1} ס\"מ": "Article {0} · impression {1} cm",
-  "☕ ספלים וכוסות": "☕ Mugs et tasses",
+  "☕ כוסות וספלים": "☕ Mugs et tasses",
   "🥤 תרמוסים ובקבוקים": "🥤 Thermos et gourdes",
   "🪵 תמונות על עץ": "🪵 Photos sur bois",
   "🖼️ מסגרות": "🖼️ Cadres",

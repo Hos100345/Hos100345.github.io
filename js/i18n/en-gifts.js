@@ -1,7 +1,7 @@
 /* Itzuvishi — English dictionary: the full gift catalogue (js/gift-catalog.js: names, sizes, colours, notes) and its windows in the store and the studio (S-310).
  * A new product in the catalogue = its Hebrew texts here too, in all three languages. */
 ITZ_I18N.add('en', {
-  "ספלים וכוסות": "Mugs and cups",
+  "כוסות וספלים": "Mugs and cups",
   "ספל עם צבע בפנים": "Mug with a coloured inside",
   "לבן בחוץ, צבע בפנים ובידית": "White outside, coloured inside and handle",
   "ספל לאטה": "Latte mug",
@@ -666,7 +666,6 @@ ITZ_I18N.add('en', {
   "דובי תכלת עם חולצה מודפסת": "Light blue teddy with a printed T-shirt",
   "{0} סוגים וגדלים": "{0} types and sizes",
   "{0} צבעים": "{0} colours",
-  "מ-{0} ₪": "from {0} ₪",
   "רגע, טוענים…": "One moment, loading…",
   "לא הצלחנו לטעון. בדקו את האינטרנט ונסו שוב.": "Could not load. Check your internet and try again.",
   "סגירה": "Close",
@@ -674,7 +673,7 @@ ITZ_I18N.add('en', {
   "גודל / סוג": "Size / type",
   "מק\"ט {0}": "Item {0}",
   "מק\"ט {0} · הדפסה {1} ס\"מ": "Item {0} · print {1} cm",
-  "☕ ספלים וכוסות": "☕ Mugs and cups",
+  "☕ כוסות וספלים": "☕ Mugs and cups",
   "🥤 תרמוסים ובקבוקים": "🥤 Flasks and bottles",
   "🪵 תמונות על עץ": "🪵 Pictures on wood",
   "🖼️ מסגרות": "🖼️ Frames",

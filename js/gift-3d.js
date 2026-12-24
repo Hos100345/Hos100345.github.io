@@ -8,7 +8,7 @@
 (function (W) {
   'use strict';
   const S3 = W.SUBL3D, C = W.GIFTS; if (!S3 || !C || S3.gifts) return; S3.gifts = true;
-  const { cv, tex, faceCanvas, fabricize, bumpTex, woodTex, pillowPair, slab, capFace, shapeOf, tube, resample, ribbon, roundRectPts, ellipsePts, noise, hash, clamp, pathOf, ppFor } = S3.kit;
+  const { earHandle, cv, tex, faceCanvas, fabricize, bumpTex, woodTex, pillowPair, slab, capFace, shapeOf, tube, resample, ribbon, roundRectPts, ellipsePts, noise, hash, clamp, pathOf, ppFor } = S3.kit;
   const PI = Math.PI, T = () => W.THREE;
   const pts = (s, w, h) => C.pts(s, w, h).map(([x, y]) => [x - w / 2, y - h / 2]);
   const phys = o => new (T().MeshPhysicalMaterial)(o);
@@ -144,7 +144,7 @@
       const [k, R, hy, ht, hc] = it.hd, hm = phys({ ...O, transparent: m === 'frost', color: new TH.Color(hc || col) }), x0 = rAt(hy) - 2; let P;
       if (k === 'heart') { P = []; for (let i = 0; i <= 40; i++) { const t = PI * i / 40 * 2, x = 16 * Math.pow(Math.sin(t), 3), y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t); P.push(v3(x0 + R * .92 + (y - 2) / 17 * R * -1, hy - H / 2 + x / 17 * R, 0)); } P.pop(); back.add(wire(P, ht, hm, true)); }
       else if (k === 'D') { P = [v3(x0, R, 0), v3(x0 + R * .55, R, 0), v3(x0 + R * .85, R * .62, 0), v3(x0 + R * .85, -R * .62, 0), v3(x0 + R * .55, -R, 0), v3(x0, -R, 0)].map(v => v.setY(v.y + hy - H / 2)); back.add(wire(P, ht, hm)); }
-      else { P = []; for (let i = 0; i <= 20; i++) { const a = PI * .62 - i / 20 * PI * 1.24; P.push(v3(x0 + R * .3 + R * Math.cos(a), hy - H / 2 + R * 1.05 * Math.sin(a), 0)); } back.add(wire(P, ht, hm)); }
+      else back.add(earHandle(y => rAt(y + H / 2), R * 1.2, R * 1.1, hy - H / 2 + 1, ht * .8, hm));
     }
     (it.add || []).forEach(([pf, c, mk]) => G.add(mesh(new TH.LatheGeometry(pf.map(p => new TH.Vector2(Math.max(.01, p[0]), p[1] - H / 2)), 80), Object.assign(mat(mk || 'plastic', c), { side: TH.DoubleSide }))));
     (it.balls || []).forEach(([x, y, z, r, c, k]) => { const o = mesh(new TH.SphereGeometry(r, 28, 20), mat('gloss', c), x, y - H / 2, z); if (k) o.scale.set(...k); G.add(o); });

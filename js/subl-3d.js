@@ -47,7 +47,7 @@
     '7611': { kind: 'shade', name: 'וילון צד לרכב — זוג', w: 430, h: 365, r: 95, pw: 380, ph: 325, pr: 60 }, // S-298: מלבן מעוגל כמו הווילון האמיתי; ההדפסה 38×32.5 במרכז (המכבש 38×38)
     // S-131: המתנות מזיקית עם תמונה נקייה (js/print-fit.js) — ההדפסה מולבשת בקוד על שטח ההדפסה האמיתי, כרטיס עם עובי במקום מודל
     '8724-3': { kind: 'mug', name: 'ספל אמייל ענק עם מכסה', w: 200, h: 70, mh: 100, r: 47, top: 48, rimColor: '#1A1A1A', lid: 'dome', knob: '#1A1A1A', hr: .26, ht: 5 },
-    '8514': { kind: 'mug', name: 'ספל נאון', w: 200, h: 95, mh: 98, r: 40, top: 40, inner: '#FF6A1F', handle: '#FF6A1F', colors: { '8514-3': ['כתום', '#FF6A1F', { inner: '#FF6A1F', handle: '#FF6A1F' }], '8514-4': ['צהוב', '#FFD60A', { inner: '#FFD60A', handle: '#FFD60A' }], '8514-5': ['ירוק', '#3DBE4E', { inner: '#3DBE4E', handle: '#3DBE4E' }] } },
+    '8514': { kind: 'mug', name: 'ספל ניאון', w: 200, h: 95, mh: 98, r: 40, top: 40, inner: '#FF6A1F', handle: '#FF6A1F', colors: { '8514-3': ['כתום', '#FF6A1F', { inner: '#FF6A1F', handle: '#FF6A1F' }], '8514-4': ['צהוב', '#FFD60A', { inner: '#FFD60A', handle: '#FFD60A' }], '8514-5': ['ירוק', '#3DBE4E', { inner: '#3DBE4E', handle: '#3DBE4E' }] } },
     '8503-1': { kind: 'mug', name: 'ספל פלא שחור סאטן', w: 190, h: 80, mh: 98, r: 40, top: 40, body: '#1C1C1E', inner: '#111', handle: '#1C1C1E', matte: true },
     '8510': { kind: 'mug', name: 'ספל עם כפית', w: 200, h: 95, mh: 98, r: 40, top: 40, spoon: '#2B5FD9', colors: { '8510-1': ['כחול', '#2B5FD9', { spoon: '#2B5FD9' }], '8510-2': ['תכלת', '#5BC0EB', { spoon: '#5BC0EB' }], '8510-3': ['אדום', '#E03131', { spoon: '#E03131' }], '8510-4': ['ורוד', '#F06595', { spoon: '#F06595' }] } },
     '8714-1': { kind: 'mug', name: 'האג מאג טרמי', w: 200, h: 90, mh: 120, r: 40, top: 43, metal: true, lid: 'clear', hr: .24 },
@@ -248,6 +248,13 @@
     return m;
   }
   /* צינור לאורך קו (תפר/פספול/שפה) */
+  /* S-313: ידית ספל כמו במוצר האמיתי — "אוזן" מוארכת שמתחברת לדופן בזווית ישרה, חתך סגלגל (לא טבעת עגולה).
+   * rAt(y) = רדיוס הספל בגובה y · hh = חצי גובה הידית · out = כמה היא בולטת · hy = מרכז הגובה · t = חצי עובי */
+  function earHandle(rAt, hh, out, hy, t, mat) {
+    const TH = T(), P = [], N = 32;
+    for (let i = 0; i <= N; i++) { const a = PI / 2 - i / N * PI, y = hy + hh * Math.sin(a), y0 = hy + hh * Math.sign(Math.sin(a)) * Math.pow(Math.abs(Math.sin(a)), 1.1); P.push(new TH.Vector3(rAt(y) - 2.5 + (out + 2.5) * Math.pow(Math.max(0, Math.cos(a)), .8), y0, 0)); }
+    const g = new TH.TubeGeometry(new TH.CatmullRomCurve3(P), 72, t, 20, false), o = new TH.Mesh(g, mat); o.scale.z = 1.45; return o;
+  }
   function tube(P, r, mat, closed = true, z = 0) {
     const TH = T(), pts = P.map(([x, y]) => new TH.Vector3(x, -y, z)), c = new TH.CatmullRomCurve3(pts, closed, 'centripetal');
     return new TH.Mesh(new TH.TubeGeometry(c, Math.max(32, P.length * 4), r, 10, closed), mat);
@@ -439,7 +446,7 @@
     const rimMat = it.rimColor ? phys({ color: new TH.Color(it.rimColor) }) : phys({ color: new TH.Color(it.inner && !it.lid ? it.inner : bodyCol) });
     const rim = new TH.Mesh(new TH.TorusGeometry(it.top - 1.5, it.rimColor ? 2.2 : 1.6, 12, 96), rimMat); rim.rotation.x = PI / 2; rim.position.y = it.mh / 2; G.add(rim);
     const base = new TH.Mesh(new TH.CircleGeometry(it.r, 64), phys({ color: new TH.Color(bodyCol) })); base.rotation.x = PI / 2; base.position.y = -it.mh / 2; G.add(base);
-    const R = it.mh * (it.hr || .29), arc = PI * 1.3, hd = new TH.Mesh(new TH.TorusGeometry(R, it.ht || 5.5, 20, 48, arc), solid); hd.rotation.z = -arc / 2; hd.position.set(it.r + R * .42, it.hy || 2, 0); if (!it.noHandle) G.add(hd);
+    const R = it.mh * (it.hr || .29), hd = earHandle(y => it.r + (it.top - it.r) * (y / it.mh + .5), R * 1.17, R * 1.06, it.hy || 2, (it.ht || 5.5) * .8, solid); if (!it.noHandle) G.add(hd);
     if (it.lid === 'dome') {   // מכסה כיפה (אמייל / טרמי)
       const lc = new TH.Color(it.lidColor || bodyCol), lm = phys({ color: lc });
       const dome = new TH.Mesh(new TH.SphereGeometry(it.top + 1, 64, 24, 0, PI * 2, 0, PI * .42), lm); dome.scale.y = .45; dome.position.y = it.mh / 2 + 1; G.add(dome);
@@ -901,9 +908,12 @@
   // S-310: build מעביר id כפרמטר רביעי, ו-buildFlat קורא אותו כ-showBack — פדים ופלייסמנטים הראו את הגב במקום את ההדפסה
   const BUILD = { drawstring: buildDrawstring, suitcase: buildSuitcase, backpack: buildBackpack, stand: buildStand, pouch: buildPouch, tote: buildTote, diecut: buildDiecut, mitt: buildMitt, mat: (it, art, opt) => buildFlat(it, art, opt), coaster: (it, art, opt) => buildFlat(it, art, opt), mug: buildMug, opener: buildOpener, shade: buildShade, glass: buildGlass, photo: buildPhoto, panel: buildPanel, vessel: buildVessel, tin: buildTin, cuff: buildCuff, brush: buildBrush, apron: buildApron, doormat: buildDoormat };
 
+  const LIN = new Set(['mug']);
   function build(id, art, opt = {}) {
     const it = ITEMS[id]; if (!it) throw new Error('subl-3d: unknown ' + id);
     const r = BUILD[it.kind](it, art || sampleArt, opt, id);
+    if (LIN.has(it.kind)) r.group.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { // S-313: הצבעים נכתבו כצבעי מסך והציור לינארי — בלי ההמרה כתום יוצא צהבהב ושחור יוצא אפור
+      if (!m.color || m.userData.lin || (m.transparent && m.opacity < .6)) return; m.userData.lin = true; m.color.convertSRGBToLinear(); if (m.metalness <= .3) { m.userData.env = .25; if (Math.min(m.color.r, m.color.g, m.color.b) > .85) m.color.multiplyScalar(.94); } }); });
     r.item = it; return r;
   }
   function fit(group, size = 1.8) {
@@ -1001,6 +1011,6 @@
   }
 
   /* S-310: הכלים הפנימיים — בשביל js/gift-3d.js (קטלוג המתנות) */
-  const kit = { cv, tex, faceCanvas, fabricize, bumpTex, woodTex, pillowPair, slab, capFace, shapeOf, tube, resample, ribbon, roundRectPts, ellipsePts, noise, hash, clamp, pathOf, ppFor };
+  const kit = { earHandle, cv, tex, faceCanvas, fabricize, bumpTex, woodTex, pillowPair, slab, capFace, shapeOf, tube, resample, ribbon, roundRectPts, ellipsePts, noise, hash, clamp, pathOf, ppFor };
   W.SUBL3D = { ITEMS, LEATHER, BUILD, kit, build, fit, stage, sampleArt, photoArt, prep };
 })(window);
