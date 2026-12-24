@@ -192,7 +192,7 @@
     var Tt = T(), g = new Tt.Group(), loader = new Tt.TextureLoader(); g.userData.flat = true;
     var geo = new Tt.PlaneGeometry(2, 2);
     // עד שהתמונה נטענת — כלום (לא ריבוע לבן)
-    loader.load('../images/games/zikit/' + key + (PRINTED.indexOf(key) >= 0 ? '-p' : '') + '.webp', function (t) {
+    loader.load('../images/games/zikit/' + key + (PRINTED.indexOf(key) >= 0 ? '-p.webp?v=2' : '.webp'), function (t) {
       if (Tt.sRGBEncoding) t.encoding = Tt.sRGBEncoding; t.anisotropy = 4;
       var w = t.image.width, h = t.image.height, s = 2.2 / Math.max(w, h), W = w * s, H = h * s;
       geo.dispose(); geo = new Tt.PlaneGeometry(W, H);
