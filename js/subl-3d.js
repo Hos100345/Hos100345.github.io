@@ -394,10 +394,10 @@
     const TH = T(), G = new TH.Group(), w = it.w, h = it.h, P = mittPts(w, h);
     const cuff = 46;
     const face = side => faceCanvas(w, h, '#FAF9F6', side ? art(w, h, side) : null, w, h, 'quilt', { weave: .28,
-      after: x => { x.fillStyle = 'rgba(0,0,0,.07)'; x.fillRect(0, h - cuff, w, cuff); x.strokeStyle = 'rgba(80,80,80,.35)'; x.setLineDash([2.5, 2]); x.lineWidth = .8; x.beginPath(); x.moveTo(0, h - cuff); x.lineTo(w, h - cuff); x.stroke(); } });
+      after: x => { x.fillStyle = 'rgba(0,0,0,.07)'; x.fillRect(0, h - cuff, w, cuff); x.strokeStyle = 'rgba(80,80,80,.35)'; x.setLineDash([2.5, 2]); x.lineWidth = .8; x.beginPath(); x.moveTo(0, h - cuff); x.lineTo(w, h - cuff); x.stroke(); if (it.hem) { x.setLineDash([]); x.fillStyle = it.hem; x.fillRect(0, h - 9, w, 9); } } });
     G.add(pillowPair(P, { depth: 20, soft: 40, wrinkle: 1.2, kind: 'quilt', front: face('front'), back: face(null), mat: { rep: 30, bump: .9 }, pipe: 3, pipeColor: 0xD8D6D0 }));
     // לולאת תלייה
-    const loop = new TH.Mesh(new TH.TorusGeometry(14, 3, 8, 24, PI), new TH.MeshPhysicalMaterial({ color: 0xD8D6D0, roughness: .9 }));
+    const loop = new TH.Mesh(new TH.TorusGeometry(14, 3, 8, 24, PI), new TH.MeshPhysicalMaterial({ color: it.hem || 0xD8D6D0, roughness: .9 }));
     loop.rotation.z = PI; loop.position.set(-w / 2 + 18, -h / 2 - 0, 0); G.add(loop);
     return { group: G, spin: 'full' };
   }
@@ -692,7 +692,7 @@
   /* צמיד אלומיניום פתוח — ההדפסה עוטפת את החוץ */
   function buildCuff(it, art) {
     const TH = T(), G = new TH.Group(), r = it.r, hh = it.h, span = PI * 1.55, C = span * r, pp = 8, c = cv(C * pp, hh * pp), x = c.getContext('2d');
-    x.fillStyle = '#FDFDFB'; x.fillRect(0, 0, c.width, c.height); x.scale(pp, pp); x.drawImage(art(it.w, it.h, 'front'), (C - it.w) / 2, 0, it.w, it.h);
+    x.fillStyle = it.base || '#FDFDFB'; x.fillRect(0, 0, c.width, c.height); x.scale(pp, pp); x.drawImage(art(it.w, it.h, 'front'), (C - it.w) / 2, 0, it.w, it.h);
     const outer = new TH.Mesh(new TH.CylinderGeometry(r, r, hh, 96, 1, true, -span / 2 + PI, span), PHYS(TH, { map: tex(c), roughness: .25, metalness: .35, clearcoat: .9 })); G.add(outer);
     const inner = new TH.Mesh(new TH.CylinderGeometry(r - 1.5, r - 1.5, hh, 96, 1, true, -span / 2 + PI, span), PHYS(TH, { color: 0xE3E5E8, roughness: .3, metalness: .8, side: TH.BackSide })); G.add(inner);
     const edgeM = PHYS(TH, { color: 0xF2F3F4, roughness: .3, metalness: .6 });

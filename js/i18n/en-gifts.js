@@ -1,6 +1,14 @@
 /* Itzuvishi — English dictionary: the full gift catalogue (js/gift-catalog.js: names, sizes, colours, notes) and its windows in the store and the studio (S-310).
  * A new product in the catalogue = its Hebrew texts here too, in all three languages. */
 ITZ_I18N.add('en', {
+  "כוס גבוהה עם מכסה וקשית": "Tall cup with a lid and straw",
+  "עם חור באמצע, אפשר להפוך לשעון": "With a hole in the middle, can become a clock",
+  "LOVE עם לב": "LOVE with a heart",
+  "שרוך זהב": "gold cord",
+  "ההדפסה על הכובע": "The print is on the hood",
+  "מסגרת עץ רחבה": "Wide wooden frame",
+  "חלקה, עם שוליים מעוגלים": "Smooth, with rounded edges",
+  "חום אדמדם": "reddish brown",
   "כוסות וספלים": "Mugs and cups",
   "ספל עם צבע בפנים": "Mug with a coloured inside",
   "לבן בחוץ, צבע בפנים ובידית": "White outside, coloured inside and handle",
@@ -656,7 +664,7 @@ ITZ_I18N.add('en', {
   "גביע זהב על בסיס שחור": "Gold trophy on a black base",
   "שעון קיר שחור עם שקיעה במרכז": "Black wall clock with a sunset in the middle",
   "קופסה לתכשיט עם הדפסה על המכסה": "Jewellery box with a printed lid",
-  "מנעול זהב בצורת לב עם תמונה": "Gold heart-shaped lock with a picture",
+  "מנעול כסף בצורת לב עם תמונה": "Silver heart-shaped lock with a picture",
   "תחתית בד לסיר עם פרח": "Fabric pot mat with a flower",
   "מגבת עטיפה לתינוק עם קפוצ׳ון ורוד": "Baby towel with a pink hood",
   "כרית עם פינות ירוקות וציור הרים": "Pillow with green corners and a mountain painting",

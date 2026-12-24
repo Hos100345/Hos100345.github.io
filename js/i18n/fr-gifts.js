@@ -1,6 +1,14 @@
 /* Itzuvishi — French dictionary: the full gift catalogue (js/gift-catalog.js: names, sizes, colours, notes) and its windows in the store and the studio (S-310).
  * A new product in the catalogue = its Hebrew texts here too, in all three languages. */
 ITZ_I18N.add('fr', {
+  "כוס גבוהה עם מכסה וקשית": "Grand gobelet avec couvercle et paille",
+  "עם חור באמצע, אפשר להפוך לשעון": "Avec un trou au centre, peut devenir une horloge",
+  "LOVE עם לב": "LOVE avec un cœur",
+  "שרוך זהב": "cordon doré",
+  "ההדפסה על הכובע": "L’impression est sur la capuche",
+  "מסגרת עץ רחבה": "Cadre large en bois",
+  "חלקה, עם שוליים מעוגלים": "Lisse, aux bords arrondis",
+  "חום אדמדם": "brun rouge",
   "כוסות וספלים": "Mugs et tasses",
   "ספל עם צבע בפנים": "Mug à intérieur coloré",
   "לבן בחוץ, צבע בפנים ובידית": "Blanc dehors, intérieur et anse colorés",
@@ -656,7 +664,7 @@ ITZ_I18N.add('fr', {
   "גביע זהב על בסיס שחור": "Coupe dorée sur socle noir",
   "שעון קיר שחור עם שקיעה במרכז": "Horloge murale noire avec un coucher de soleil",
   "קופסה לתכשיט עם הדפסה על המכסה": "Boîte à bijou au couvercle imprimé",
-  "מנעול זהב בצורת לב עם תמונה": "Cadenas doré en cœur avec photo",
+  "מנעול כסף בצורת לב עם תמונה": "Cadenas argenté en cœur avec photo",
   "תחתית בד לסיר עם פרח": "Dessous de plat en tissu avec une fleur",
   "מגבת עטיפה לתינוק עם קפוצ׳ון ורוד": "Cape de bain à capuche rose",
   "כרית עם פינות ירוקות וציור הרים": "Coussin aux coins verts avec des montagnes",
