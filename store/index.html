@@ -1435,7 +1435,7 @@ const GAMES=[
   var m=document.getElementById('gm-modal'),grid=document.getElementById('gm-grid'),title=document.getElementById('gm-title'),box=m.querySelector('.op-box'),back=null,mine=false,open='',load=null,live=null,ask=null;
   var isLive=function(f){return !!live&&live.indexOf(f.id)>=0;};
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
-  function catalog(){return load||(load=new Promise(function(ok,no){if(window.GIFTS){ok();return;}var s=document.createElement('script'),t=setTimeout(function(){no();},15000);s.src='../js/gift-catalog.js?v=1';s.onload=function(){clearTimeout(t);ok();};s.onerror=no;document.head.append(s);}).catch(function(){load=null;throw 0;}));}
+  function catalog(){return load||(load=new Promise(function(ok,no){if(window.GIFTS){ok();return;}var s=document.createElement('script'),t=setTimeout(function(){no();},15000);s.src='../js/gift-catalog.js?v=2';s.onload=function(){clearTimeout(t);ok();};s.onerror=no;document.head.append(s);}).catch(function(){load=null;throw 0;}));}
   /* S-311: רק מוצרים שהמנהל העלה (site_gifts.live) נראים ללקוח. אין תשובה מהשרת ואין זיכרון = לא מראים כלום */
   function getLive(){return ask||(ask=new Promise(function(done){var ctl=window.AbortController?new AbortController():null,key='sb_publishable_Ctloh48bIY2Lxm_YmTiSGA_1ADr5FDz';setTimeout(function(){if(ctl)ctl.abort();},8000);
     fetch('https://sccivxenkyzxolpraexf.supabase.co/rest/v1/site_gifts?select=fam&live=eq.true',{headers:{apikey:key,Authorization:'Bearer '+key},signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.json();})
