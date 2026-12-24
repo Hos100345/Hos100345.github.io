@@ -46,9 +46,9 @@
     '8705-5': { kind: 'opener', name: 'פותחן מגנט בצורת פקק', w: 50, h: 50 },
     '7611': { kind: 'shade', name: 'וילון צד לרכב — זוג', w: 430, h: 365, r: 95, pw: 380, ph: 325, pr: 60 }, // S-298: מלבן מעוגל כמו הווילון האמיתי; ההדפסה 38×32.5 במרכז (המכבש 38×38)
     // S-131: המתנות מזיקית עם תמונה נקייה (js/print-fit.js) — ההדפסה מולבשת בקוד על שטח ההדפסה האמיתי, כרטיס עם עובי במקום מודל
-    '8724-3': { kind: 'mug', name: 'ספל אמייל ענק עם מכסה', w: 200, h: 70, mh: 100, r: 47, top: 48, rimColor: '#1A1A1A', lid: 'dome', knob: '#1A1A1A', hr: .26, ht: 5 },
-    '8514': { kind: 'mug', name: 'ספל נאון', w: 200, h: 95, mh: 98, r: 40, top: 40, inner: '#FF6A1F', handle: '#FF6A1F', colors: { '8514-3': ['כתום', '#FF6A1F', { inner: '#FF6A1F', handle: '#FF6A1F' }], '8514-4': ['צהוב', '#FFD60A', { inner: '#FFD60A', handle: '#FFD60A' }], '8514-5': ['ירוק', '#3DBE4E', { inner: '#3DBE4E', handle: '#3DBE4E' }] } },
-    '8503-1': { kind: 'mug', name: 'ספל פלא שחור סאטן', w: 190, h: 80, mh: 98, r: 40, top: 40, body: '#1C1C1E', inner: '#111', handle: '#1C1C1E', matte: true },
+    '8724-3': { kind: 'mug', name: 'ספל אמייל ענק עם מכסה', w: 200, h: 70, mh: 100, r: 47, top: 48, rimColor: '#1A1A1A', lid: 'dome', knob: '#FBFBF9', hr: .26, ht: 5 },
+    '8514': { kind: 'mug', name: 'ספל ניאון', w: 200, h: 95, mh: 98, r: 40, top: 40, inner: '#FF6A1F', handle: '#FF6A1F', colors: { '8514-3': ['כתום', '#FF6A1F', { inner: '#FF6A1F', handle: '#FF6A1F' }], '8514-4': ['צהוב', '#FFD60A', { inner: '#FFD60A', handle: '#FFD60A' }], '8514-5': ['ירוק', '#3DBE4E', { inner: '#3DBE4E', handle: '#3DBE4E' }] } },
+    '8503-1': { kind: 'mug', name: 'ספל פלא שחור סאטן', w: 190, h: 80, mh: 98, r: 40, top: 40, body: '#1C1C1E', inner: '#F2F2EE', handle: '#1C1C1E', matte: true },
     '8510': { kind: 'mug', name: 'ספל עם כפית', w: 200, h: 95, mh: 98, r: 40, top: 40, spoon: '#2B5FD9', colors: { '8510-1': ['כחול', '#2B5FD9', { spoon: '#2B5FD9' }], '8510-2': ['תכלת', '#5BC0EB', { spoon: '#5BC0EB' }], '8510-3': ['אדום', '#E03131', { spoon: '#E03131' }], '8510-4': ['ורוד', '#F06595', { spoon: '#F06595' }] } },
     '8714-1': { kind: 'mug', name: 'האג מאג טרמי', w: 200, h: 90, mh: 120, r: 40, top: 43, metal: true, lid: 'clear', hr: .24 },
     '8714-3': { kind: 'vessel', style: 'goblet', colors: { '8714-3': ['לבן', '#FDFDFB'], '8714-4': ['כסף', '#C9CDD3'] }, name: 'גביע יין נירוסטה', w: 200, h: 70, r: 30, top: 36, bh: 100, stem: 70, metal: true },
@@ -248,6 +248,13 @@
     return m;
   }
   /* צינור לאורך קו (תפר/פספול/שפה) */
+  /* S-313: ידית ספל כמו במוצר האמיתי — "אוזן" מוארכת שמתחברת לדופן בזווית ישרה, חתך סגלגל (לא טבעת עגולה).
+   * rAt(y) = רדיוס הספל בגובה y · hh = חצי גובה הידית · out = כמה היא בולטת · hy = מרכז הגובה · t = חצי עובי */
+  function earHandle(rAt, hh, out, hy, t, mat) {
+    const TH = T(), P = [], N = 32;
+    for (let i = 0; i <= N; i++) { const a = PI / 2 - i / N * PI, y = hy + hh * Math.sin(a), y0 = hy + hh * Math.sign(Math.sin(a)) * Math.pow(Math.abs(Math.sin(a)), 1.1); P.push(new TH.Vector3(rAt(y) - 2.5 + (out + 2.5) * Math.pow(Math.max(0, Math.cos(a)), .8), y0, 0)); }
+    const g = new TH.TubeGeometry(new TH.CatmullRomCurve3(P), 72, t, 20, false), o = new TH.Mesh(g, mat); o.scale.z = 1.45; return o;
+  }
   function tube(P, r, mat, closed = true, z = 0) {
     const TH = T(), pts = P.map(([x, y]) => new TH.Vector3(x, -y, z)), c = new TH.CatmullRomCurve3(pts, closed, 'centripetal');
     return new TH.Mesh(new TH.TubeGeometry(c, Math.max(32, P.length * 4), r, 10, closed), mat);
@@ -387,10 +394,10 @@
     const TH = T(), G = new TH.Group(), w = it.w, h = it.h, P = mittPts(w, h);
     const cuff = 46;
     const face = side => faceCanvas(w, h, '#FAF9F6', side ? art(w, h, side) : null, w, h, 'quilt', { weave: .28,
-      after: x => { x.fillStyle = 'rgba(0,0,0,.07)'; x.fillRect(0, h - cuff, w, cuff); x.strokeStyle = 'rgba(80,80,80,.35)'; x.setLineDash([2.5, 2]); x.lineWidth = .8; x.beginPath(); x.moveTo(0, h - cuff); x.lineTo(w, h - cuff); x.stroke(); } });
+      after: x => { x.fillStyle = 'rgba(0,0,0,.07)'; x.fillRect(0, h - cuff, w, cuff); x.strokeStyle = 'rgba(80,80,80,.35)'; x.setLineDash([2.5, 2]); x.lineWidth = .8; x.beginPath(); x.moveTo(0, h - cuff); x.lineTo(w, h - cuff); x.stroke(); if (it.hem) { x.setLineDash([]); x.fillStyle = it.hem; x.fillRect(0, h - 9, w, 9); } } });
     G.add(pillowPair(P, { depth: 20, soft: 40, wrinkle: 1.2, kind: 'quilt', front: face('front'), back: face(null), mat: { rep: 30, bump: .9 }, pipe: 3, pipeColor: 0xD8D6D0 }));
     // לולאת תלייה
-    const loop = new TH.Mesh(new TH.TorusGeometry(14, 3, 8, 24, PI), new TH.MeshPhysicalMaterial({ color: 0xD8D6D0, roughness: .9 }));
+    const loop = new TH.Mesh(new TH.TorusGeometry(14, 3, 8, 24, PI), new TH.MeshPhysicalMaterial({ color: it.hem || 0xD8D6D0, roughness: .9 }));
     loop.rotation.z = PI; loop.position.set(-w / 2 + 18, -h / 2 - 0, 0); G.add(loop);
     return { group: G, spin: 'full' };
   }
@@ -439,7 +446,7 @@
     const rimMat = it.rimColor ? phys({ color: new TH.Color(it.rimColor) }) : phys({ color: new TH.Color(it.inner && !it.lid ? it.inner : bodyCol) });
     const rim = new TH.Mesh(new TH.TorusGeometry(it.top - 1.5, it.rimColor ? 2.2 : 1.6, 12, 96), rimMat); rim.rotation.x = PI / 2; rim.position.y = it.mh / 2; G.add(rim);
     const base = new TH.Mesh(new TH.CircleGeometry(it.r, 64), phys({ color: new TH.Color(bodyCol) })); base.rotation.x = PI / 2; base.position.y = -it.mh / 2; G.add(base);
-    const R = it.mh * (it.hr || .29), arc = PI * 1.3, hd = new TH.Mesh(new TH.TorusGeometry(R, it.ht || 5.5, 20, 48, arc), solid); hd.rotation.z = -arc / 2; hd.position.set(it.r + R * .42, it.hy || 2, 0); if (!it.noHandle) G.add(hd);
+    const R = it.mh * (it.hr || .29), hd = earHandle(y => it.r + (it.top - it.r) * (y / it.mh + .5), R * 1.17, R * 1.06, it.hy || 2, (it.ht || 5.5) * .8, solid); if (!it.noHandle) G.add(hd);
     if (it.lid === 'dome') {   // מכסה כיפה (אמייל / טרמי)
       const lc = new TH.Color(it.lidColor || bodyCol), lm = phys({ color: lc });
       const dome = new TH.Mesh(new TH.SphereGeometry(it.top + 1, 64, 24, 0, PI * 2, 0, PI * .42), lm); dome.scale.y = .45; dome.position.y = it.mh / 2 + 1; G.add(dome);
@@ -685,7 +692,7 @@
   /* צמיד אלומיניום פתוח — ההדפסה עוטפת את החוץ */
   function buildCuff(it, art) {
     const TH = T(), G = new TH.Group(), r = it.r, hh = it.h, span = PI * 1.55, C = span * r, pp = 8, c = cv(C * pp, hh * pp), x = c.getContext('2d');
-    x.fillStyle = '#FDFDFB'; x.fillRect(0, 0, c.width, c.height); x.scale(pp, pp); x.drawImage(art(it.w, it.h, 'front'), (C - it.w) / 2, 0, it.w, it.h);
+    x.fillStyle = it.base || '#FDFDFB'; x.fillRect(0, 0, c.width, c.height); x.scale(pp, pp); x.drawImage(art(it.w, it.h, 'front'), (C - it.w) / 2, 0, it.w, it.h);
     const outer = new TH.Mesh(new TH.CylinderGeometry(r, r, hh, 96, 1, true, -span / 2 + PI, span), PHYS(TH, { map: tex(c), roughness: .25, metalness: .35, clearcoat: .9 })); G.add(outer);
     const inner = new TH.Mesh(new TH.CylinderGeometry(r - 1.5, r - 1.5, hh, 96, 1, true, -span / 2 + PI, span), PHYS(TH, { color: 0xE3E5E8, roughness: .3, metalness: .8, side: TH.BackSide })); G.add(inner);
     const edgeM = PHYS(TH, { color: 0xF2F3F4, roughness: .3, metalness: .6 });
@@ -901,9 +908,12 @@
   // S-310: build מעביר id כפרמטר רביעי, ו-buildFlat קורא אותו כ-showBack — פדים ופלייסמנטים הראו את הגב במקום את ההדפסה
   const BUILD = { drawstring: buildDrawstring, suitcase: buildSuitcase, backpack: buildBackpack, stand: buildStand, pouch: buildPouch, tote: buildTote, diecut: buildDiecut, mitt: buildMitt, mat: (it, art, opt) => buildFlat(it, art, opt), coaster: (it, art, opt) => buildFlat(it, art, opt), mug: buildMug, opener: buildOpener, shade: buildShade, glass: buildGlass, photo: buildPhoto, panel: buildPanel, vessel: buildVessel, tin: buildTin, cuff: buildCuff, brush: buildBrush, apron: buildApron, doormat: buildDoormat };
 
+  const LIN = new Set(['mug']);
   function build(id, art, opt = {}) {
     const it = ITEMS[id]; if (!it) throw new Error('subl-3d: unknown ' + id);
     const r = BUILD[it.kind](it, art || sampleArt, opt, id);
+    if (LIN.has(it.kind)) r.group.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { // S-313: הצבעים נכתבו כצבעי מסך והציור לינארי — בלי ההמרה כתום יוצא צהבהב ושחור יוצא אפור
+      if (!m.color || m.userData.lin || (m.transparent && m.opacity < .6)) return; m.userData.lin = true; m.color.convertSRGBToLinear(); if (m.metalness <= .3) { m.userData.env = .25; if (Math.min(m.color.r, m.color.g, m.color.b) > .85) m.color.multiplyScalar(.94); } }); });
     r.item = it; return r;
   }
   function fit(group, size = 1.8) {
@@ -1001,6 +1011,6 @@
   }
 
   /* S-310: הכלים הפנימיים — בשביל js/gift-3d.js (קטלוג המתנות) */
-  const kit = { cv, tex, faceCanvas, fabricize, bumpTex, woodTex, pillowPair, slab, capFace, shapeOf, tube, resample, ribbon, roundRectPts, ellipsePts, noise, hash, clamp, pathOf, ppFor };
+  const kit = { earHandle, cv, tex, faceCanvas, fabricize, bumpTex, woodTex, pillowPair, slab, capFace, shapeOf, tube, resample, ribbon, roundRectPts, ellipsePts, noise, hash, clamp, pathOf, ppFor };
   W.SUBL3D = { ITEMS, LEATHER, BUILD, kit, build, fit, stage, sampleArt, photoArt, prep };
 })(window);

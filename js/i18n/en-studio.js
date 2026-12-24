@@ -889,7 +889,7 @@ ITZ_I18N.add('en', {
   '✏️ להוסיף גם כיתוב': '✏️ Add text too',
 
   /* gift catalog — names */
-  'ספל נאון': 'Neon mug',
+  'ספל ניאון': 'Neon mug',
   'אבן בזלת 22×12': 'Slate stone 22×12',
   'אבן בזלת 30×20': 'Slate stone 30×20',
   'אבן בזלת לב 20×20': 'Heart slate stone 20×20',
@@ -993,7 +993,7 @@ ITZ_I18N.add('en', {
   'כסף / ורוד / שמפניה': 'Silver / pink / champagne',
   'כסף': 'Silver',
   'כתום': 'Orange',
-  'לבן + נאון': 'White + neon',
+  'לבן + ניאון': 'White + neon',
   'לבן / ורוד עתיק / טורקיז / חום בהיר': 'White / dusty pink / turquoise / light brown',
   'לבן / טורקיז / חום בהיר': 'White / turquoise / light brown',
   'לבן / כסף': 'White / silver',
