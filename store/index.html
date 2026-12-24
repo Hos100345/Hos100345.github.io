@@ -1405,7 +1405,10 @@ const GAMES=[
   if(ctl)setTimeout(function(){ctl.abort();},8000);
   fetch(C.url+'/rest/v1/studio_blank_prices?select=key,price',{headers:{apikey:C.key,Authorization:'Bearer '+C.key},signal:ctl?ctl.signal:undefined})
     .then(function(r){return r.ok?r.json():[];}).then(function(rows){var m={};(rows||[]).forEach(function(r){if(r.price>0)m[r.key]=r.price;});
-      for(var i=0;i<els.length;i++){var v=m[els[i].getAttribute('data-bp')];if(v)els[i].textContent=els[i].textContent.replace(/\d+/,v);}
+      for(var i=0;i<els.length;i++){var v=m[els[i].getAttribute('data-bp')];if(!v)continue;
+        // המבצע כבר צייר מחיר ישן מחוק — לא מוחקים לו את הקו
+        if(els[i].querySelector('s'))els[i].innerHTML='<s>'+(+v)+' ₪</s> '+window.HSALE.p(+v)+' ₪';
+        else els[i].textContent=els[i].textContent.replace(/\d+/,v);}
       // טווח "מ-X ₪ עד Y ₪" של כרטיס שמאחוריו כמה מוצרים: data-bp-range = תחיליות של מפתחות
       document.querySelectorAll('[data-bp-range]').forEach(function(el){var pre=el.getAttribute('data-bp-range').split(','),v=Object.keys(m).filter(function(k){return pre.some(function(p){return k.indexOf(p)===0;});}).map(function(k){return m[k];});
         if(!v.length||el.querySelector('s'))return;var t=[Math.min.apply(null,v),Math.max.apply(null,v)],i=0;el.textContent=el.textContent.replace(/\d+/g,function(d){return i<2?t[i++]:d;});});}).catch(function(){});})();
