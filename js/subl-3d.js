@@ -223,7 +223,7 @@
     for (let i = 0; i < A.count; i++) {
       const X = A.getX(i) + (x0 + x1) / 2, Y = -A.getY(i) + (y0 + y1) / 2, p = [X, Y], inside = pip(p, P), d = polyD(p, P);
       let z = 0;
-      if (inside) { const t = Math.min(1, d / o.soft); z = o.depth * Math.sqrt(1 - (1 - t) * (1 - t)); if (o.wrinkle) z += o.wrinkle * noise(X * .02, Y * .025) * Math.min(1, t * 3) + (o.ridge ? o.ridge(X, Y, t) : 0); }
+      if (inside) { const t = Math.min(1, d / o.soft); z = o.depth * Math.sqrt(1 - (1 - t) * (1 - t)); if (o.puff) { const u = Math.abs(A.getX(i)) / bw * 2, v = Math.abs(A.getY(i)) / bh * 2; z = Math.min(1, d / 6) * o.depth * Math.sqrt((1 - Math.pow(u, o.puff)) * (1 - Math.pow(v, o.puff))); } /* S-310: ניפוח חלק בלי קפלי אלכסון */ if (o.wrinkle) z += o.wrinkle * noise(X * .02, Y * .025) * Math.min(1, t * 3) + (o.ridge ? o.ridge(X, Y, t) : 0); }
       if (o.flatTop && Y < y0 + o.flatTop) z *= .25 + .75 * clamp((Y - y0) / o.flatTop, 0, 1);
       Z[i] = z; A.setXYZ(i, X, -Y, z);
     }
@@ -690,7 +690,7 @@
     const inner = new TH.Mesh(new TH.CylinderGeometry(r - 1.5, r - 1.5, hh, 96, 1, true, -span / 2 + PI, span), PHYS(TH, { color: 0xE3E5E8, roughness: .3, metalness: .8, side: TH.BackSide })); G.add(inner);
     const edgeM = PHYS(TH, { color: 0xF2F3F4, roughness: .3, metalness: .6 });
     [hh / 2, -hh / 2].forEach(y => { const e = new TH.Mesh(new TH.TorusGeometry(r - .75, .8, 8, 96, span), edgeM); e.rotation.x = PI / 2; e.rotation.z = -span / 2 + PI; e.position.y = y; G.add(e); });
-    const wrap = new TH.Group(); wrap.add(G); return { group: wrap, spin: 'full' };
+    G.rotation.y = PI; const wrap = new TH.Group(); wrap.add(G); return { group: wrap, spin: 'full' }; // ההדפסה מול העיניים, הפתח מאחור
   }
 
   /* מברשת שיער עם פלטת אלומיניום מודפסת על הגב */
@@ -898,7 +898,8 @@
     return { group: G, spin: 'full' };
   }
 
-  const BUILD = { drawstring: buildDrawstring, suitcase: buildSuitcase, backpack: buildBackpack, stand: buildStand, pouch: buildPouch, tote: buildTote, diecut: buildDiecut, mitt: buildMitt, mat: buildFlat, coaster: buildFlat, mug: buildMug, opener: buildOpener, shade: buildShade, glass: buildGlass, photo: buildPhoto, panel: buildPanel, vessel: buildVessel, tin: buildTin, cuff: buildCuff, brush: buildBrush, apron: buildApron, doormat: buildDoormat };
+  // S-310: build מעביר id כפרמטר רביעי, ו-buildFlat קורא אותו כ-showBack — פדים ופלייסמנטים הראו את הגב במקום את ההדפסה
+  const BUILD = { drawstring: buildDrawstring, suitcase: buildSuitcase, backpack: buildBackpack, stand: buildStand, pouch: buildPouch, tote: buildTote, diecut: buildDiecut, mitt: buildMitt, mat: (it, art, opt) => buildFlat(it, art, opt), coaster: (it, art, opt) => buildFlat(it, art, opt), mug: buildMug, opener: buildOpener, shade: buildShade, glass: buildGlass, photo: buildPhoto, panel: buildPanel, vessel: buildVessel, tin: buildTin, cuff: buildCuff, brush: buildBrush, apron: buildApron, doormat: buildDoormat };
 
   function build(id, art, opt = {}) {
     const it = ITEMS[id]; if (!it) throw new Error('subl-3d: unknown ' + id);
@@ -978,7 +979,7 @@
       const keep = o2.keepView && S.cur && S.cur.id === id; // S-242: החלפת עיצוב באותו מוצר — לא מאפסים את זווית הסיבוב
       const res = build(id, art, o2), inner = new TH.Group(); inner.add(res.group);
       // השתקפויות רק לחומרים מבריקים (פלדה, קרמיקה, זכוכית, גליטר) — בד נשאר מט, וצבעי ההדפסה לא נשטפים
-      res.group.traverse(n => { if (!n.material) return; [].concat(n.material).forEach(m => { if (m.metalness > .3 || m.clearcoat > 0 || m.transparent) { m.envMap = ENV; m.envMapIntensity = m.metalness > .3 ? 1 : .55; m.needsUpdate = true; } }); });
+      res.group.traverse(n => { if (!n.material) return; [].concat(n.material).forEach(m => { if (m.metalness > .3 || m.clearcoat > 0 || m.transparent) { m.envMap = ENV; m.envMapIntensity = m.userData.env || (m.metalness > .3 ? 1 : .55); m.needsUpdate = true; } }); });
       const b = new TH.Box3().setFromObject(res.group), c = new TH.Vector3(); b.getCenter(c); res.group.position.sub(c);
       inner.rotation.x = res.tilt || 0; const wrap = new TH.Group(); wrap.add(inner); holder.add(wrap);
       S.cur = { wrap, inner, res, id }; S.mode = res.spin; if (!keep) { S.ry = res.spin === 'full' ? -.5 : 0; S.t0 = performance.now(); } frame(); return res;
@@ -999,5 +1000,7 @@
     return S;
   }
 
-  W.SUBL3D = { ITEMS, LEATHER, build, fit, stage, sampleArt, photoArt, prep };
+  /* S-310: הכלים הפנימיים — בשביל js/gift-3d.js (קטלוג המתנות) */
+  const kit = { cv, tex, faceCanvas, fabricize, bumpTex, woodTex, pillowPair, slab, capFace, shapeOf, tube, resample, ribbon, roundRectPts, ellipsePts, noise, hash, clamp, pathOf, ppFor };
+  W.SUBL3D = { ITEMS, LEATHER, BUILD, kit, build, fit, stage, sampleArt, photoArt, prep };
 })(window);
