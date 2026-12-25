@@ -1527,6 +1527,15 @@ ITZ_I18N.add('en', {
   "📷 העלאת תמונה": "📷 Upload a photo",
   "✏️ להתחיל מעיצוב ריק": "✏️ Start from a blank design",
   "עוד אין עיצובים מוכנים לחנות המקדש": "No ready designs for the Temple store yet",
+  /* S-331: רקעי ספר ילדים מג׳מיני */
+  "תיק איפור": "Makeup bag",
+  "אבירים וטירה": "Knights and castle",
+  "נסיכות": "Princesses",
+  "דינוזאורים חמודים": "Cute dinosaurs",
+  "חיות הג׳ונגל": "Jungle animals",
+  "רכבת, מטוס ומשאית": "Train, plane and truck",
+  "יער קסום": "Magic forest",
+  "זר פרחים ולבבות": "Flowers and hearts",
   /* S-295: רקעי מטבח מג׳מיני */
   "ירקות טריים": "Fresh vegetables",
   "עשבי תיבול": "Herbs",
