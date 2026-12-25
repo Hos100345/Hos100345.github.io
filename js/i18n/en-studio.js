@@ -1645,6 +1645,10 @@ ITZ_I18N.add('en', {
   "הקלף חזר לעיצוב של כולם": "The card is back to the shared design",
   "קלפים עם שמות": "Name cards",
   /* S-323: contact + delivery page, cart */
+  "שולחים את ההזמנה שלכם": "Sending your order",
+  "חכו רגע ואל תסגרו את הדף. כשנסיים יופיע כאן: ✅ ההזמנה נשלחה": "Please wait and keep this page open. When it’s done you’ll see: ✅ Order sent",
+  "✅ ההזמנה נשלחה! אפשר לסגור את הדף.": "✅ Order sent! You can close this page.",
+  "כמה כבר נשלח": "How much has been sent",
   "המשך להזמנה": "Continue to order",
   "איך נדבר ואיך תקבלו?": "Contact and delivery",
   "→ חזרה למוצר": "← Back to the product",

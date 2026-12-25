@@ -1627,6 +1627,10 @@ ITZ_I18N.add('fr', {
   "הקלף חזר לעיצוב של כולם": "La carte a repris le design commun",
   "קלפים עם שמות": "Cartes avec prénoms",
   /* S-323: contact + delivery page, cart */
+  "שולחים את ההזמנה שלכם": "Envoi de votre commande",
+  "חכו רגע ואל תסגרו את הדף. כשנסיים יופיע כאן: ✅ ההזמנה נשלחה": "Patientez et ne fermez pas la page. À la fin, vous verrez : ✅ Commande envoyée",
+  "✅ ההזמנה נשלחה! אפשר לסגור את הדף.": "✅ Commande envoyée ! Vous pouvez fermer la page.",
+  "כמה כבר נשלח": "Progression de l’envoi",
   "המשך להזמנה": "Continuer la commande",
   "איך נדבר ואיך תקבלו?": "Contact et livraison",
   "→ חזרה למוצר": "← Retour au produit",
