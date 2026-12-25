@@ -344,7 +344,7 @@ $('dg-add').addEventListener('click',async()=>{
 });
 
 // ── מחירים ──
-const PRICE_HE=[['cards','🃏 קלפים / חפיסת מלחמה','לדף'],['memory','🧠 משחק זיכרון','לדף'],['quartets','👨‍👩‍👧‍👦 רביעיות','לדף'],['domino','🁫 דומינו','לדף'],['dice','🎲 קוביות','לדף'],['puzzle','🧩 פאזל','לפאזל'],['stickers','🏷️ מדבקות','לדף']];
+const PRICE_HE=[['cards','🃏 קלפים / חפיסת מלחמה','לדף'],['memory','🧠 משחק זיכרון','לדף'],['quartets','👨‍👩‍👧‍👦 רביעיות','לדף'],['bingo','🎯 בינגו','לדף'],['domino','🁫 דומינו','לדף'],['dice','🎲 קוביות','לדף'],['puzzle','🧩 פאזל','לפאזל'],['stickers','🏷️ מדבקות','לדף']];
 async function loadPrices(){
   const tb=$('price-rows');tb.innerHTML='<tr><td colspan="3" class="hint">טוען…</td></tr>';
   const{data,error}=await sb.from('studio_prices').select('product,per_sheet,min_price,updated_at');

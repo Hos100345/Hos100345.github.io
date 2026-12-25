@@ -479,7 +479,7 @@ window.Snakes={id:'snakes',printShop:false,adminOnly:false,label:'🪜 סולמ�
   if(A.cards.length){const pc=paginate(A.cards.map(snCardItem),{allowRot:false,label:'קלפים'});r.pages=r.pages.concat(pc.pages);}
   r.summary=(A.mode==='blank'?'לוח לודו 8805 שלם (A3) · ':'לוח 19×19 ס"מ על A4 · ')+(A.cards.length?A.cards.length+' קלפים':'בלי קלפים')+' · '+SIZES[A.size];return r;},
  panel(){snSync();if(MK)A.mode='diy';return[snHost(),
-  MK?null:sec('🖨️ על מה מדפיסים',false,seg(A,'mode',[['blank','🪵 לוח לודו מוכן 8805 (26×26.5)'],['diy','✂️ דף A4 — אני גוזר']]),
+  MK||(typeof picked==='function'&&picked('snakes'))?null:sec('🖨️ על מה מדפיסים',false,seg(A,'mode',[['blank','🪵 לוח לודו מוכן 8805 (26×26.5)'],['diy','✂️ דף A4 — אני גוזר']]),
    el('p',{class:'hint'},A.mode==='blank'?'הלוח שלם, 26×26.5 ס"מ על דף A3, לסובלימציה על לוח הלודו של זיקית. הקלפים 63×88 בדפים נפרדים.':'לוח 19×19 ס"מ על דף A4 אחד, והקלפים 63×88 בדפים נפרדים.'),
    A.cards.length?fontSel(A,'cardFont','פונט הקלפים',()=>(A.cards[0]||{}).text||'שאלה'):null,
    A.mode==='blank'&&isAdmin?[el('button',{type:'button',class:'btn gold',on:{click:()=>sublimationSheetsPDF([snFull()],'snakes-8805',{auto:true,mirror:false})}},'⬇️ קובץ לסובלימציה (הלוח)')]:null),
