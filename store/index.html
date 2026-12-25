@@ -19,13 +19,13 @@
        משמש כאן רק את "מצא את הזהה" (genDeck/drawCard…), כך שהקלף זהה למחולל. שינוי בו = להעלות ?v= כאן וב-sw.js. -->
   <script src="../js/play-engine.js?v=10"></script>
   <script>/* G-50: מבצע כללי (studio_sales). pct=0 עד שהשרת עונה; p = מחיר אחרי הנחה (אותו עיגול כמו בשרת); text = מחליף "N ₪" בכיתוב */
-  /* S-327: skip = מוצרים שלא במבצע (מהשרת). קובץ להדפסה בבית (item=home, ו-10 ₪ בכרטיסים של משחקים להדפסה) אף פעם לא במבצע. href = הקישור של הכרטיס, ממנו יודעים איזה מוצר */
+  /* S-328: skip = מוצרים שלא במבצע (מהשרת). קובץ להדפסה בבית (item=home, ו-10 ₪ בכרטיסים של משחקים להדפסה) אף פעם לא במבצע. href = הקישור של הכרטיס, ממנו יודעים איזה מוצר */
   window.HSALE={pct:0,title:'',skip:[],p:function(v,id){return this.pct>0&&v>0&&this.skip.indexOf(id)<0?Math.round(v*(100-this.pct)/100):v},
     at:function(v,href){var h=String(href||''),g=/#gifts-(\w+)/.exec(h),q=/[?&;]p=(\w+)/.exec(h);if(/item=home/.test(h)||(v===10&&g&&/^(domino|tangram|snakes|ludo|puzzle)$/.test(g[1])))return v;return this.p(v,g?(g[1]==='names'?'cards':g[1]):q?q[1]:'')},
     text:function(s,href){var t=this;return t.pct>0?String(s).replace(/(\d+) ₪/g,function(m,n){var v=t.at(+n,href);return v===+n?m:v+' ₪ במקום '+n+' ₪'}):s}};</script>
   <script src="../js/showcase-3d.js?v=14" defer></script>
-  <script src="../js/zikit-3d.js?v=12" defer></script>
-  <script src="../js/print-fit.js?v=9" defer></script>
+  <script src="../js/zikit-3d.js?v=13" defer></script>
+  <script src="../js/print-fit.js?v=10" defer></script>
   <script src="../js/zikit-products.js?v=4" defer></script>
   <style>
     /* S-174: הצבעים מגיעים מ-css/tokens.css (שפה עיצובית אחידה). השמות הישנים נשארים ככינויים כדי לא לשבור את הקוד */
@@ -430,7 +430,7 @@
   <a class="btn pcta" href="#gift-pick">בואו נעצב מתנה</a>
   <nav class="hub" id="gift-pick" aria-label="מתנות" style="scroll-margin-top:140px">
     <a href="../studio/?p=tshirt" class="new"><img src="../images/games/tshirt.webp?v=2" alt="חולצה לבנה עם הדפסה: ילד מחייך, קשת וכדור הארץ" width="800" height="600" loading="lazy"><i>👕</i><b>🆕 חולצה עם התמונה שלכם</b><em class="price" data-bp="tshirt-front">50 ₪</em><span>מעצבים, רואים בתלת־ממד ומזמינים — שרוול קצר או ארוך, כל המידות</span></a>
-    <a href="#gifts-mugs" data-gg class="new" aria-haspopup="dialog"><img src="../images/games/mugs.webp?v=4" alt="שלושה ספלים מודפסים: ספל פלא שחור, ספל כתום וספל עם כפית כחולה" width="800" height="600" loading="lazy"><i>☕</i><b>🆕 כוסות וספלים</b><em class="price" data-bp-range="mug-,subl-8514,subl-8503-1,subl-8510,subl-8724-3,subl-8714-3">מ-45 ₪ עד 119 ₪</em><span>7 סוגים, גם ספל פלא וספל עם כפית</span></a>
+    <a href="#gifts-mugs" data-gg class="new" aria-haspopup="dialog"><img src="../images/games/mugs.webp?v=5" alt="שלושה ספלים מודפסים: לבן, כתום וירוק" width="800" height="600" loading="lazy"><i>☕</i><b>🆕 כוסות וספלים</b><em class="price" data-bp-range="mug-,subl-8514,subl-8503-1,subl-8510,subl-8724-3,subl-8714-3">מ-45 ₪ עד 119 ₪</em><span>7 סוגים, גם ספל פלא וספל עם כפית</span></a>
     <a href="#gifts-bottles" data-gg class="new" aria-haspopup="dialog"><img src="../images/games/bottles.webp?v=2" alt="שלושה מוצרים מודפסים: בקבוק עם קשית, ספל טרמי ובקבוק עם פקק" width="800" height="600" loading="lazy"><i>🥤</i><b>🆕 בקבוקים ותרמוסים</b><em class="price" data-bp-range="subl-8703-1,subl-8703-2,subl-8706-1,subl-8714-1,subl-8714-2,subl-8715-1">מ-69 ₪ עד 99 ₪</em><span>6 סוגים — בוחרים אחד ומוסיפים תמונה ושם</span></a>
     <a href="../studio/?p=subl&amp;item=wood-stand" class="new"><img src="../images/games/wood-stand.webp?v=2" alt="מעמד טלפון מעץ עם הדפסה צבעונית" width="800" height="600" loading="lazy"><i>📱</i><b>🆕 מעמד טלפון מעץ</b><em class="price">30 ₪</em><span>עם שם, תמונה ורקע לבחירה — רואים בתלת־ממד ומזמינים</span></a>
     <a href="../studio/?p=subl&amp;item=7309-1" class="new"><img src="../images/games/backpack-kids.webp" alt="תיק גב אדום לגן עם קלפה לבנה מודפסת: חלל, שבתאי וטיל" width="800" height="600" loading="lazy"><i>🎒</i><b>🆕 תיק גב לגן</b><em class="price">89 ₪</em><span>תמונה ושם על הקלפה — רואים בתלת־ממד ומזמינים</span></a>
@@ -1394,7 +1394,7 @@ const GAMES=[
     var H=window.HSALE;H.pct=s.percent;H.title=s.title||'מבצע';H.skip=s.skip||[];
     var until='',end=new Date(s.ends_at),now=new Date(s.now||Date.now()),tz={timeZone:'Asia/Jerusalem'};
     try{until=end.toLocaleDateString('he-IL',tz)===now.toLocaleDateString('he-IL',tz)?'היום עד '+end.toLocaleTimeString('he-IL',{timeZone:'Asia/Jerusalem',hour:'2-digit',minute:'2-digit'}):'עד '+end.toLocaleDateString('he-IL',{timeZone:'Asia/Jerusalem',weekday:'long',day:'numeric',month:'numeric'});}catch(e){}
-    // S-327: המבצע נגמר גם בדף פתוח, לפי שעון השרת: טוענים מחדש והמחירים חוזרים
+    // S-328: המבצע נגמר גם בדף פתוח, לפי שעון השרת: טוענים מחדש והמחירים חוזרים
     var left=end-now,stop=Date.now()+left+1000;function over(){if(Date.now()>=stop&&!document.hidden)location.reload();}
     if(s.now&&left>0&&left<864e5){setTimeout(over,left+1100);document.addEventListener('visibilitychange',over);}
     document.querySelectorAll('.hub .price,.op-price').forEach(function(el){var t=el.textContent;if(/\d+ ₪/.test(t))el.innerHTML=t.replace(/(\d+) ₪/g,function(m,n){var a=el.closest('a'),v=H.at(+n,a&&a.getAttribute('href'));return v===+n?m:'<s>'+n+' ₪</s> '+v+' ₪';});});
@@ -1522,7 +1522,7 @@ const GAMES=[
     document.getElementById('gift-more').hidden=!any;},function(){});}
   function card(f){
     var fx=!!f.href,its=fx?[{variants:f.cols}]:f.items.map(function(id){return GIFTS.items.find(function(i){return i.id===id;});}),a=el('a'),im=el('img'),n=fx?1:f.items.length,P=(window.BLANK_PRICES||{}),ks=fx?f.keys:f.items.map(function(id){return 'subl-'+id;}),pr=ks.map(function(k){return P[k];}).filter(Boolean),cols=[];if(f.price||f.from)pr=[f.price||f.from];
-    a.href=fx?f.href:'../studio/?p=subl&item='+encodeURIComponent(f.items[0]);im.src=fx?'../images/games/'+f.img+'.webp?v=3':'../images/games/gifts/'+f.id+'.webp?v=3';im.alt='';im.width=560;im.height=420;im.loading='lazy';a.append(im);
+    a.href=fx?f.href:'../studio/?p=subl&item='+encodeURIComponent(f.items[0]);im.src=fx?'../images/games/'+f.img+'.webp?v=4':'../images/games/gifts/'+f.id+'.webp?v=3';im.alt='';im.width=560;im.height=420;im.loading='lazy';a.append(im);
     if(f.home!=null)a.append(el('em','op-price',f.home?f.home+' ₪':'חינם'));
     if(pr.length){var lo=Math.min.apply(null,pr);a.append(el('em','op-price',(Math.max.apply(null,pr)>lo||pr.length<ks.length||f.from?'מ-':'')+lo+' ₪'));var sl=window.HSALE?window.HSALE.p(lo,fx?f.p:'subl'):lo,pe=a.lastChild;if(sl!==lo)pe.innerHTML=pe.textContent.replace(lo+' ₪','<s>'+lo+' ₪</s> '+sl+' ₪');}
     a.append(el('b','',f.name),el('span','',f.desc));if(n>1)a.append(el('span','gm-n',n+' סוגים וגדלים'));
