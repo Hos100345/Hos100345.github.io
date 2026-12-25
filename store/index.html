@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <script src="../js/i18n.js?v=45" data-dicts="site,store,gifts"></script>
+  <script src="../js/i18n.js?v=46" data-dicts="site,store,gifts"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>משחק עיצובישי | הושעיה</title>
   <meta name="description" content="משחקים אישיים מהתמונות שלכם: זיכרון, פאזל, מצא את הזהה ועוד — לשחק בטלפון או להזמין מודפס.">
@@ -19,8 +19,11 @@
        משמש כאן רק את "מצא את הזהה" (genDeck/drawCard…), כך שהקלף זהה למחולל. שינוי בו = להעלות ?v= כאן וב-sw.js. -->
   <script src="../js/play-engine.js?v=10"></script>
   <script>/* G-50: מבצע כללי (studio_sales). pct=0 עד שהשרת עונה; p = מחיר אחרי הנחה (אותו עיגול כמו בשרת); text = מחליף "N ₪" בכיתוב */
-  window.HSALE={pct:0,title:'',p:function(v){return this.pct>0&&v>0?Math.round(v*(100-this.pct)/100):v},text:function(s){var t=this;return t.pct>0?String(s).replace(/(\d+) ₪/g,function(m,n){return t.p(+n)+' ₪ במקום '+n+' ₪'}):s}};</script>
-  <script src="../js/showcase-3d.js?v=13" defer></script>
+  /* S-328: skip = מוצרים שלא במבצע (מהשרת). קובץ להדפסה בבית (item=home, ו-10 ₪ בכרטיסים של משחקים להדפסה) אף פעם לא במבצע. href = הקישור של הכרטיס, ממנו יודעים איזה מוצר */
+  window.HSALE={pct:0,title:'',skip:[],p:function(v,id){return this.pct>0&&v>0&&this.skip.indexOf(id)<0?Math.round(v*(100-this.pct)/100):v},
+    at:function(v,href){var h=String(href||''),g=/#gifts-(\w+)/.exec(h),q=/[?&;]p=(\w+)/.exec(h);if(/item=home/.test(h)||(v===10&&g&&/^(domino|tangram|snakes|ludo|puzzle)$/.test(g[1])))return v;return this.p(v,g?(g[1]==='names'?'cards':g[1]):q?q[1]:'')},
+    text:function(s,href){var t=this;return t.pct>0?String(s).replace(/(\d+) ₪/g,function(m,n){var v=t.at(+n,href);return v===+n?m:v+' ₪ במקום '+n+' ₪'}):s}};</script>
+  <script src="../js/showcase-3d.js?v=14" defer></script>
   <script src="../js/zikit-3d.js?v=13" defer></script>
   <script src="../js/print-fit.js?v=10" defer></script>
   <script src="../js/zikit-products.js?v=4" defer></script>
@@ -1376,23 +1379,27 @@ const GAMES=[
   function open(s,until){
     if(!modal){
       modal=document.createElement('div');modal.className='sale-modal';modal.hidden=true;modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','sale-t');
-      modal.innerHTML='<div class="sale-box"><button type="button" class="sale-x" aria-label="סגירה">✕</button><div class="sale-ic" aria-hidden="true">🕎</div><h2 id="sale-t">מתנות לחנוכה עם התמונות שלכם</h2><div class="sale-big"></div><p class="sale-l1"></p><p class="sale-l2">צריכים את המתנה לפני סוף החג? בדקו איתנו זמינות לאיסוף.</p><p class="sale-sm">ההנחה כבר בתוך המחיר — לא צריך קוד.</p><button type="button" class="btn sale-go">🎁 לבחור מתנה</button></div>';
+      modal.innerHTML='<div class="sale-box"><button type="button" class="sale-x" aria-label="סגירה">✕</button><div class="sale-ic" aria-hidden="true">🎉</div><h2 id="sale-t">מתנות ומשחקים עם התמונות שלכם</h2><div class="sale-big"></div><p class="sale-l1"></p><p class="sale-l2"></p><p class="sale-sm">ההנחה כבר בתוך המחיר — לא צריך קוד.</p><button type="button" class="btn sale-go">🎁 לבחור מתנה</button></div>';
       document.body.appendChild(modal);
       modal.addEventListener('click',function(e){if(e.target===modal||e.target.classList.contains('sale-x'))close();});
       modal.querySelector('.sale-go').addEventListener('click',function(){close();var t=document.getElementById('tab-gifts');if(t)t.click();var p=document.getElementById('pan-gifts');if(p){p.style.scrollMarginTop='140px';p.scrollIntoView({block:'start',behavior:'smooth'});}});
       document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
     }
     modal.querySelector('.sale-big').textContent=s.percent+'% הנחה';
-    modal.querySelector('.sale-l1').textContent='על כל המשחקים והמתנות · עד '+until;
+    modal.querySelector('.sale-l1').textContent='למי שמזמין '+until;modal.querySelector('.sale-l2').textContent=(s.skip||[]).length?'לא כולל קלפים, זיכרון, רביעיות, מאצ׳טו וקובץ להדפסה בבית.':'לא כולל מאצ׳טו וקובץ להדפסה בבית.';
     last=document.activeElement;modal.hidden=false;document.body.style.overflow='hidden';modal.querySelector('.sale-go').focus();
   }
   fetch(URL_,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.json()}).then(function(s){
     if(!s||!s.ok||!(s.percent>0))return;
-    var H=window.HSALE;H.pct=s.percent;H.title=s.title||'מבצע';
-    var until='';try{until=new Date(s.ends_at).toLocaleDateString('he-IL',{timeZone:'Asia/Jerusalem',weekday:'long',day:'numeric',month:'numeric'});}catch(e){}
-    document.querySelectorAll('.hub .price,.op-price').forEach(function(el){var t=el.textContent;if(/\d+ ₪/.test(t))el.innerHTML=t.replace(/(\d+) ₪/g,function(m,n){return '<s>'+n+' ₪</s> '+H.p(+n)+' ₪';});});
+    var H=window.HSALE;H.pct=s.percent;H.title=s.title||'מבצע';H.skip=s.skip||[];
+    var until='',end=new Date(s.ends_at),now=new Date(s.now||Date.now()),tz={timeZone:'Asia/Jerusalem'};
+    try{until=end.toLocaleDateString('he-IL',tz)===now.toLocaleDateString('he-IL',tz)?'היום עד '+end.toLocaleTimeString('he-IL',{timeZone:'Asia/Jerusalem',hour:'2-digit',minute:'2-digit'}):'עד '+end.toLocaleDateString('he-IL',{timeZone:'Asia/Jerusalem',weekday:'long',day:'numeric',month:'numeric'});}catch(e){}
+    // S-328: המבצע נגמר גם בדף פתוח, לפי שעון השרת: טוענים מחדש והמחירים חוזרים
+    var left=end-now,stop=Date.now()+left+1000;function over(){if(Date.now()>=stop&&!document.hidden)location.reload();}
+    if(s.now&&left>0&&left<864e5){setTimeout(over,left+1100);document.addEventListener('visibilitychange',over);}
+    document.querySelectorAll('.hub .price,.op-price').forEach(function(el){var t=el.textContent;if(/\d+ ₪/.test(t))el.innerHTML=t.replace(/(\d+) ₪/g,function(m,n){var a=el.closest('a'),v=H.at(+n,a&&a.getAttribute('href'));return v===+n?m:'<s>'+n+' ₪</s> '+v+' ₪';});});
     var tabs=document.querySelector('.tabs');
-    if(tabs){var b=document.createElement('button');b.type='button';b.className='sale-strip';b.textContent='🕎 '+s.percent+'% הנחה על הכול · עד '+until.replace(/^יום /,'');b.addEventListener('click',function(){open(s,until)});tabs.parentNode.insertBefore(b,tabs);}
+    if(tabs){var b=document.createElement('button');b.type='button';b.className='sale-strip';b.textContent='🎉 '+s.percent+'% הנחה '+until+(H.skip.length?' · לא כולל קלפים':'');b.addEventListener('click',function(){open(s,until)});tabs.parentNode.insertBefore(b,tabs);}
     try{window.dispatchEvent(new Event('hsale'));}catch(e){}
     var k='games.sale.seen.'+s.id,seen=false;try{seen=!!localStorage.getItem(k);}catch(e){}
     if(!seen)setTimeout(function(){var zk=document.querySelector('.zk-modal:not([hidden]),.op-modal:not([hidden])');if(zk)return;open(s,until);try{localStorage.setItem(k,'1');}catch(e){}},1200);
@@ -1517,7 +1524,7 @@ const GAMES=[
     var fx=!!f.href,its=fx?[{variants:f.cols}]:f.items.map(function(id){return GIFTS.items.find(function(i){return i.id===id;});}),a=el('a'),im=el('img'),n=fx?1:f.items.length,P=(window.BLANK_PRICES||{}),ks=fx?f.keys:f.items.map(function(id){return 'subl-'+id;}),pr=ks.map(function(k){return P[k];}).filter(Boolean),cols=[];if(f.price||f.from)pr=[f.price||f.from];
     a.href=fx?f.href:'../studio/?p=subl&item='+encodeURIComponent(f.items[0]);im.src=fx?'../images/games/'+f.img+'.webp?v=4':'../images/games/gifts/'+f.id+'.webp?v=3';im.alt='';im.width=560;im.height=420;im.loading='lazy';a.append(im);
     if(f.home!=null)a.append(el('em','op-price',f.home?f.home+' ₪':'חינם'));
-    if(pr.length){var lo=Math.min.apply(null,pr);a.append(el('em','op-price',(Math.max.apply(null,pr)>lo||pr.length<ks.length||f.from?'מ-':'')+(window.HSALE?window.HSALE.p(lo):lo)+' ₪'));}
+    if(pr.length){var lo=Math.min.apply(null,pr);a.append(el('em','op-price',(Math.max.apply(null,pr)>lo||pr.length<ks.length||f.from?'מ-':'')+lo+' ₪'));var sl=window.HSALE?window.HSALE.p(lo,fx?f.p:'subl'):lo,pe=a.lastChild;if(sl!==lo)pe.innerHTML=pe.textContent.replace(lo+' ₪','<s>'+lo+' ₪</s> '+sl+' ₪');}
     a.append(el('b','',f.name),el('span','',f.desc));if(n>1)a.append(el('span','gm-n',n+' סוגים וגדלים'));
     its.forEach(function(i){(i.variants||[]).forEach(function(v){if(!cols.some(function(c){return c[1]===v[1];}))cols.push(v);});});
     if(cols.length>1){var d=el('i','op-dots');d.setAttribute('role','img');d.setAttribute('aria-label',cols.length+' צבעים');cols.slice(0,12).forEach(function(c){var u=el('u');u.style.background=c[2];d.append(u);});a.append(d);}
@@ -1540,7 +1547,7 @@ const GAMES=[
   m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.op-x'))close();});
   document.addEventListener('keydown',function(e){if(m.hidden)return;if(e.key==='Escape'){close();return;}if(e.key!=='Tab')return;
     var f=box.querySelectorAll('a,button'),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}});
-  window.addEventListener('hashchange',sync);window.addEventListener('blank-prices',function(){if(open)fill(open);});getLive().then(hub);sync();
+  window.addEventListener('hashchange',sync);['blank-prices','hsale'].forEach(function(n){window.addEventListener(n,function(){if(open)fill(open);});});getLive().then(hub);sync();
 })();
 </script>
 <script src="../js/products-off.js?v=3"></script>

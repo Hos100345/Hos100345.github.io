@@ -475,7 +475,7 @@
         cv.setAttribute('aria-label', 'תלת־ממד מסתובב: ' + (names[cur] || keys[cur]) + ' — לחיצה פותחת את העיצוב');
         var zp = window.ZK && window.ZK.price(keys[cur]);   // G-45: מחיר מהשרת לצד השם
         var hs = window.HSALE, nm = names[cur] || keys[cur];   // G-50: מבצע — מחיר אחרי הנחה בכיתוב
-        if (hs && hs.pct > 0) { nm = hs.text(nm); if (zp) zp = hs.p(zp) + ' ₪ במקום ' + zp; }
+        if (hs && hs.pct > 0) { nm = hs.text(nm, links[cur]); if (zp) zp = hs.p(zp) + ' ₪ במקום ' + zp; }
         cap.textContent = nm + (zp ? ' · ' + zp + ' ₪' : '') + ' · לעיצוב ←'; cap.href = links[cur] || '#';
         pause.textContent = auto ? '⏸' : '▶'; pause.setAttribute('aria-label', auto ? 'עצירת הסיבוב' : 'הפעלת הסיבוב');
       }
