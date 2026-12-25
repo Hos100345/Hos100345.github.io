@@ -1,6 +1,6 @@
 // design-library — ספריית העיצובים של עיצובישי (library/index.html, W-75). SQL: supabase/sql/2026-11-25_design_library.sql
 // ⚠ פריסה עם verify_jwt=false: חברים בלי חשבון צופים, מדרגים ומעלים. ההרשאה נבדקת כאן:
-//   • list / rate — ציבורי, בלי קוד. רק עיצובים מאושרים.
+//   • list / related / rate — ציבורי, בלי קוד. רק עיצובים מאושרים. list מקבל q (חיפוש, W-112).
 //   • upload — קוד שותף משותף (נשמר בטבלה רק כ-sha256 של 'dl:'+UPPER(code)), או JWT של מנהל (ייבוא בלי הגבלת קצב).
 //   • import_en (W-91) — תאום באנגלית לעיצוב קיים: מנהל, אסימון זמני מ-design_library_import_tokens, או קוד שותף (רק תאום חדש). list עם lang≠he מחזיר את האנגלית, והיא קודם.
 //   • admin_* — JWT של משתמש ב-ADMIN_EMAILS (ברירת מחדל hoshaya@gmail.com), כמו ads-drive / site-gallery.
@@ -172,6 +172,92 @@ export const isStar = (t: any) => tagKeys(t).includes(STAR_TAG);
 export function cleanTag(s: unknown): string {
   return cleanText(s, 40).replace(/^#+/, "").replace(/[<>"'`{}\[\]\\]/g, "").trim().slice(0, 24);
 }
+// W-112: חיפוש לפי משמעות (לא לפי אותיות) + "עוד כמו זה". מילה בחיפוש מתאימה לתחילת מילה בשם/בנושא/בתגית,
+//   גם אחרי אות שימוש אחת (ה/ו/ב/ל/מ/ש/כ). מילה שמובילה לנושא (TOPIC_SYN או שם הנושא) מתאימה בשם רק כמילה שלמה —
+//   כך "רב" מביא רבנים ולא "הרבה"/"רבקה".
+export const TOPIC_SYN: Record<string, string[]> = {
+  "רבנים וצדיקים": ["רב", "רבנים", "רבי", "הרב", "צדיק", "צדיקים", "רבני", "אדמור", "אדמו״ר", "חכם", "חכמים", "גדולי"],
+  "חנוכה": ["חנוכה", "חנוכיה", "חנוכייה", "סביבון", "סביבונים", "דמי", "סופגניה", "נרות", "נר"],
+  "ארץ ישראל וירושלים": ["ירושלים", "ישראל", "ארץ", "כותל", "מדבר", "כנרת", "ים המלח"],
+  "אמונה וברכה": ["אמונה", "ברכה", "ברכות", "תפילה", "ה'", "השם", "מגן", "ביטחון", "בטחון", "יהדות"],
+  "צמיחה ושורשים": ["צמיחה", "נבט", "שורשים", "טו בשבט", "ט״ו", "לצמוח"],
+  "משפחה": ["משפחה", "אמא", "אבא", "סבא", "סבתא", "אח", "אחות", "דוד", "דודה", "הורים", "נכדים", "נכד", "נכדה"],
+  "הבית שלנו": ["בית", "הבית", "דירה", "חנוכת", "שכנים", "מזוזה"],
+  "לילדים": ["ילד", "ילדים", "ילדה", "ילדות", "תינוק", "קטנים", "ילדי"],
+  "חלל": ["חלל", "טיל", "אסטרונאוט", "כוכבים", "ירח"],
+  "ספורט": ["ספורט", "כדורגל", "כדורסל", "ריצה", "אופניים", "גלישה"],
+  "טבע וטיולים": ["טבע", "טיול", "טיולים", "הרים", "ים", "חוף", "קמפינג", "הרפתקה"],
+  "פרחים וצמחים": ["פרח", "פרחים", "צמח", "צמחים", "זית", "שקד", "רימון", "רימונים"],
+  "חיות": ["חיה", "חיות", "כלב", "חתול", "ציפור", "ציפורים", "בעלי"],
+  "מטבח ואפייה": ["מטבח", "אפייה", "אפיה", "בישול", "אוכל", "עוגה", "שף", "חלה", "חלות"],
+  "מורים וגן": ["מורה", "מורים", "מורות", "גננת", "גננות", "גן", "כיתה", "בית ספר", "תלמידים", "סוף שנה"],
+  "חגיגות ושמחות": ["יום הולדת", "הולדת", "מזל טוב", "חגיגה", "בלונים", "שמחה", "מסיבה"],
+  "הומור לבית ולעבודה": ["הומור", "מצחיק", "מצחיקים", "צחוק", "עבודה", "בוס"],
+  "קפה ובוקר טוב": ["קפה", "בוקר", "תה"],
+  "אהבה ולבבות": ["אהבה", "לב", "לבבות", "זוגיות", "יום נישואין"],
+  "משפטים טובים": ["השראה", "משפט", "משפטים", "מוטיבציה", "חיוך"],
+  "רקעים": ["רקע", "רקעים", "טקסטורה"],
+};
+const PREFIX_LETTERS = "הובלמשכ";
+export function normHe(s: unknown): string {
+  return String(s ?? "").replace(/[\u0591-\u05C7]/g, "").replace(/[׳']/g, "'").replace(/[״"]/g, "״").toLowerCase();
+}
+export function wordsOf(s: unknown): string[] {
+  const out: string[] = [];
+  for (const w of normHe(s).split(/[^\u05d0-\u05eaa-z0-9'״]+/)) {
+    if (!w) continue;
+    out.push(w);
+    if (w.length > 3 && PREFIX_LETTERS.includes(w[0])) out.push(w.slice(1));
+  }
+  return out;
+}
+// לאילו נושאים מילה מובילה: מילה נרדפת זהה, או תחילת מילה בשם הנושא (2 אותיות לפחות)
+export function topicsForToken(tok: string, known: string[]): string[] {
+  const out = new Set<string>();
+  if (tok.length < 2) return [];
+  for (const [t, syn] of Object.entries(TOPIC_SYN)) if (syn.some((x) => normHe(x) === tok)) out.add(t);
+  for (const t of known) if (wordsOf(t).some((w) => w.length > 2 && w.startsWith(tok))) out.add(t);
+  return [...out];
+}
+export function queryTokens(q: unknown): string[] {
+  const n = normHe(cleanText(q, 60));
+  // ביטויים של שתי מילים מתוך המילון ("ים המלח", "יום הולדת") נשארים יחד
+  const phrases: string[] = [];
+  let rest = n;
+  for (const syn of Object.values(TOPIC_SYN)) for (const x of syn) if (x.includes(" ") && rest.includes(normHe(x))) { phrases.push(normHe(x)); rest = rest.replace(normHe(x), " "); }
+  return phrases.concat(rest.split(/[^\u05d0-\u05eaa-z0-9'״]+/).filter((w) => w.length >= 2)).slice(0, 6);
+}
+// ציון התאמה של עיצוב לחיפוש (0 = לא מתאים). כל מילה בחיפוש חייבת להתאים.
+export function searchScore(r: any, toks: string[], known: string[]): number {
+  if (!toks.length) return 1;
+  const tops = topicsOf(r.tags);
+  const words = wordsOf([r.title, r.title_en, r.category, ...tops, ...Object.keys(publicTags(r.tags))].join(" "));
+  const text = " " + words.join(" ") + " ";
+  let score = 0;
+  for (const tok of toks) {
+    const tt = topicsForToken(tok, known);
+    if (tt.some((t) => tops.includes(t))) { score += 5; continue; }
+    if (tok.includes(" ")) { if (normHe(r.title).includes(tok)) { score += 3; continue; } return 0; }
+    if (words.includes(tok)) { score += 3; continue; }
+    if (!tt.length && words.some((w) => w.startsWith(tok))) { score += 1; continue; }
+    if (!tt.length && tok.length >= 3 && text.includes(tok)) { score += 0.5; continue; }
+    return 0;
+  }
+  return score;
+}
+// "עוד כמו זה": נושא משותף הכי חשוב, אחר כך תגית, סוג, מילים בשם, אותו קהל
+const STOP = new Set(["בלי", "כיתוב", "תמונה", "צבעי", "מים", "עם", "של", "על", "וגם", "לב"]);
+export function relatedScore(a: any, b: any): number {
+  const ta = topicsOf(a.tags), tb = topicsOf(b.tags);
+  let s = ta.filter((t) => tb.includes(t)).length * 10;
+  const pa = Object.keys(publicTags(a.tags)), pb = Object.keys(publicTags(b.tags));
+  s += pa.filter((t) => pb.includes(t)).length * 3;
+  if (a.category === b.category) s += 2;
+  const wa = new Set(wordsOf(a.title).filter((w) => w.length > 2 && !STOP.has(w)));
+  s += Math.min(4, wordsOf(b.title).filter((w) => wa.has(w)).length);
+  if ((a.audience || "all") === (b.audience || "all")) s += 0.5;
+  return s;
+}
 
 async function isAdmin(db: any, req: Request, env: (k: string) => string | undefined): Promise<boolean> {
   const jwt = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
@@ -213,7 +299,7 @@ export async function handle(req: Request, db: any, env: (k: string) => string |
       const en = wantsEn(body.lang);
       // W-98: קודם רשימה קלה של כל המתאימים (מזהה + מה שצריך למיון), ואז רק העמוד המבוקש במלואו.
       //   כך אפשר לסנן לפי נושא ולשים את המומלצים (⭐) ראשונים — מה ש-PostgREST לא יודע לעשות על jsonb.
-      let q = db.from(T).select("id,created_at,rating_avg,rating_count,tags,asset_path_en").eq("status", "approved");
+      let q = db.from(T).select("id,created_at,rating_avg,rating_count,tags,asset_path_en,title,title_en,category,audience").eq("status", "approved");
       if (body.category && CATS.includes(body.category)) q = q.eq("category", body.category);
       if (body.product && PRODUCTS.includes(body.product)) q = q.contains("fits", [body.product]); // W-87
       if (body.audience === "kids" || body.audience === "adults") q = q.in("audience", [body.audience, "all"]);
@@ -224,8 +310,20 @@ export async function handle(req: Request, db: any, env: (k: string) => string |
       for (const r of meta) for (const t of topicsOf(r.tags)) topics[t] = (topics[t] || 0) + 1;
       const topic = typeof body.topic === "string" ? cleanTag(body.topic) : "";
       if (topic) meta = meta.filter((r) => topicsOf(r.tags).includes(topic));
+      // W-112: חיפוש. suggest = נושאים שהחיפוש מוביל אליהם (עם כמה עיצובים יש בכל אחד)
+      const toks = queryTokens(body.q);
+      const sc: Record<string, number> = {};
+      let suggest: { name: string; count: number }[] | undefined;
+      if (toks.length) {
+        const known = Object.keys(topics);
+        const st = new Set<string>();
+        for (const tok of toks) for (const t of topicsForToken(tok, known)) if (topics[t]) st.add(t);
+        suggest = [...st].map((name) => ({ name, count: topics[name] })).sort((a, b) => b.count - a.count).slice(0, 6);
+        meta = meta.filter((r) => (sc[r.id] = searchScore(r, toks, known)) > 0);
+      }
       const top = body.sort === "top", ts = (r: any) => Date.parse(r.created_at) || 0;
       meta.sort((a, b) =>
+        (toks.length ? (sc[b.id] || 0) - (sc[a.id] || 0) : 0) ||
         (en ? (+!!b.asset_path_en) - (+!!a.asset_path_en) : 0) || // W-91: באנגלית — עיצובים באנגלית קודם
         (+isStar(b.tags)) - (+isStar(a.tags)) || // W-98: מומלצים ראשונים
         (top ? (Number(b.rating_avg) || 0) - (Number(a.rating_avg) || 0) || (b.rating_count || 0) - (a.rating_count || 0) : 0) ||
@@ -241,6 +339,7 @@ export async function handle(req: Request, db: any, env: (k: string) => string |
       }
       const out: any = { items: (await sign(db, rows.map((r) => langRow(r, en)))).map(pub), more: meta.length > (page + 1) * size, total: meta.length };
       if (page === 0) out.topics = topics;
+      if (page === 0 && suggest) out.suggest = suggest;
       if (page === 0) {
         const { data: cs } = await db.from(T).select("category").eq("status", "approved").limit(5000);
         const cats: Record<string, number> = {};
@@ -248,6 +347,32 @@ export async function handle(req: Request, db: any, env: (k: string) => string |
         out.cats = cats;
       }
       return json(out);
+    }
+
+    // ── related (W-112): "עוד כמו זה" — ציבורי, רק מאושרים ──
+    if (action === "related") {
+      if (!UUID_RE.test(String(body.id || ""))) return json({ error: "חסר מזהה" }, 400);
+      const size = Math.min(24, Math.max(1, parseInt(body.size) || 12));
+      const en = wantsEn(body.lang);
+      let q = db.from(T).select("id,created_at,title,category,tags,audience,fits").eq("status", "approved");
+      if (body.product && PRODUCTS.includes(body.product)) q = q.contains("fits", [body.product]);
+      const [{ data, error }, { data: me }] = await Promise.all([
+        q.limit(5000),
+        db.from(T).select("id,created_at,title,category,tags,audience,fits").eq("id", body.id).eq("status", "approved").maybeSingle(),
+      ]);
+      if (error) throw new Error(error.message);
+      if (!me) return json({ items: [] });
+      const ts = (r: any) => Date.parse(r.created_at) || 0;
+      const cand = ((data || []) as any[]).filter((r) => r.id !== me.id).map((r) => ({ r, s: relatedScore(me, r) }))
+        .sort((a, b) => b.s - a.s || (+isStar(b.r.tags)) - (+isStar(a.r.tags)) || ts(b.r) - ts(a.r));
+      const ids = cand.slice(0, size).map((x) => x.r.id);
+      if (!ids.length) return json({ items: [] });
+      const { data: full, error: fe } = await db.from(T).select(PUBLIC_COLS).in("id", ids);
+      if (fe) throw new Error(fe.message);
+      const by: Record<string, any> = {};
+      for (const r of full || []) by[r.id] = r;
+      const rows = ids.map((id) => by[id]).filter(Boolean);
+      return json({ items: (await sign(db, rows.map((r) => langRow(r, en)))).map(pub) });
     }
 
     // ── rate: כוכבים (ציבורי) ──
