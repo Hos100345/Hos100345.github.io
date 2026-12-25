@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="../js/i18n.js?v=40" data-dicts="site,store,studio,gifts"></script>
+<script src="../js/i18n.js?v=43" data-dicts="site,store,studio,gifts"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>סטודיו משחקים ומדבקות מהתמונות שלכם — זיכרון, רביעיות, דומינו, פאזל | הושעיה</title>
 <meta name="description" content="מעצבים בעצמכם משחקים מודפסים מהתמונות שלכם: משחק זיכרון, רביעיות, דומינו, קלפים, פאזל וקוביות, ומדבקות שם. מורידים להדפסה או מזמינים מודפס וחתוך.">
@@ -588,7 +588,15 @@ body.focus-min .cart-top{gap:5px;padding:.4rem .8rem}body.focus-min .cart-top[hi
 .cdone li{padding:6px 0;border-bottom:1px solid var(--line)}.ctot{font-size:.9rem;font-weight:600}
 .fpv{display:grid;gap:6px;justify-items:center}.fpv-h{font-weight:700;margin:0}.fpv-nav{display:flex;gap:10px;align-items:center}.fpv-nav .btn{padding:4px 14px}
 .shipbox{border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:grid;gap:4px}.shipbox legend{font-weight:700;padding:0 4px}.shipbox label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.shipbox label small{color:#64748b}.shipaddr{display:grid;gap:6px;margin-top:4px}.shipaddr[hidden]{display:none}
-.pvok{display:flex;gap:8px;align-items:flex-start;font-weight:600;cursor:pointer}.hint.tot{font-weight:700}.paydone{font-weight:700;font-size:1.05rem}
+/* S-323: הדף האחרון של ההזמנה */
+.costep,.cobox,.cogrp,.cohours{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}.costep[hidden],.cofield[hidden],.cohours[hidden],.coplace[hidden]{display:none}.costep>.linkish{justify-self:start}
+.cofield{display:grid;gap:4px;font-weight:600}.cofield input,.cofield textarea{font:inherit;font-weight:400}.cogrp h3{margin:0;font-size:1.05rem}
+.cotiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cotiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cotiles button{font:inherit;font-weight:700;min-height:56px;padding:8px 6px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.2}
+.cotiles button small{font-weight:500;color:#52607a}.cotiles .coic{font-size:1.4rem}.cotiles button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}.cotiles button[aria-pressed="true"] small{color:#fff}.cotiles button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cohours{padding:12px;border-radius:12px;background:#F1F5F9}.cohours>small{color:#52607a;margin-top:-6px}.shipbox label{min-height:44px;align-items:center}.shipbox label>span{display:grid}.shipbox input[type=radio]{width:22px;height:22px;min-height:0;flex:none}
+.coplace,.copay{display:grid;gap:8px;padding:10px 12px;border-radius:12px;background:#F1F5F9;line-height:1.5}.coplace a{color:#1D4ED8;display:inline-block;padding:8px 0}.copay{background:#FFF8E6}.cowho{font-weight:700;text-align:right}[dir=ltr] .cowho{text-align:left}
+.pvok{display:flex;gap:8px;align-items:flex-start;font-weight:600;cursor:pointer}.hint.tot{font-weight:700;font-size:1.05rem;color:var(--navy)}.paydone{font-weight:700;font-size:1.05rem}
 .opay{display:grid;gap:2px;margin:4px 0;padding:6px 8px;border-radius:8px;background:#F8FAFC}.opay .ok{color:#15803d;font-weight:700}.opay .err{color:#b91c1c;font-weight:700}
 .oview{display:flex;gap:6px;flex-wrap:wrap}.oview button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:.85rem;color:var(--navy)}.oview button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:transparent;font-weight:700}
 .oitem details.omore>summary{cursor:pointer;font-size:.8rem;color:var(--navy);width:max-content;padding:4px 2px}.oitem details.omore[open]>summary{margin-bottom:6px}.oitem .acts button.del{color:#B91C1C;border-color:#FCA5A5}
@@ -663,7 +671,7 @@ body.focus-min .cart-top{gap:5px;padding:.4rem .8rem}body.focus-min .cart-top[hi
 <script>
 const NETS={"d4":{"faces":4,"sides":3,"pos":[[[1.2247,0.9659],[0.2588,1.2247],[0.5176,0.2588]],[[0,2.1907],[0.2588,1.2247],[0.9659,1.9319]],[[0.9659,1.9319],[0.2588,1.2247],[1.2247,0.9659]],[[1.2247,0.9659],[0.5176,0.2588],[1.4836,0]]],"tabs":[{"e":[[0.2588,1.2247],[0.5176,0.2588]],"f":0,"d":0.28,"t":0.25},{"e":[[0.9659,1.9319],[0,2.1907]],"f":1,"d":0.28,"t":0.25},{"e":[[1.2247,0.9659],[0.9659,1.9319]],"f":2,"d":0.28,"t":0.25}],"cuts":[[[0,2.1907],[0.2588,1.2247]],[[0.5176,0.2588],[1.4836,0]],[[1.4836,0],[1.2247,0.9659]]],"folds":[[[1.2247,0.9659],[0.2588,1.2247]],[[0.5176,0.2588],[1.2247,0.9659]],[[0.2588,1.2247],[0.9659,1.9319]]],"w":1.4836,"h":2.3964,"opp":[-1,-1,-1,-1],"maxEdge":104.3},"d6":{"faces":6,"sides":4,"pos":[[[1.1953,4.1008],[0.2557,3.7588],[0.5977,2.8191],[1.5374,3.1611]],[[0,1.5374],[0.342,0.5977],[1.2817,0.9397],[0.9397,1.8794]],[[1.2817,0.9397],[1.6237,0],[2.5634,0.342],[2.2214,1.2817]],[[1.5374,3.1611],[0.5977,2.8191],[0.9397,1.8794],[1.8794,2.2214]],[[2.8191,2.5634],[2.4771,3.5031],[1.5374,3.1611],[1.8794,2.2214]],[[0.9397,1.8794],[1.2817,0.9397],[2.2214,1.2817],[1.8794,2.2214]]],"tabs":[{"e":[[1.1953,4.1008],[0.2557,3.7588]],"f":0,"d":0.28,"t":0.25},{"e":[[0.2557,3.7588],[0.5977,2.8191]],"f":0,"d":0.28,"t":0.25},{"e":[[1.5374,3.1611],[1.1953,4.1008]],"f":0,"d":0.28,"t":0.25},{"e":[[0.342,0.5977],[1.2817,0.9397]],"f":1,"d":0.28,"t":0.25},{"e":[[0.9397,1.8794],[0,1.5374]],"f":1,"d":0.28,"t":0.25},{"e":[[2.5634,0.342],[2.2214,1.2817]],"f":2,"d":0.28,"t":0.25},{"e":[[1.8794,2.2214],[2.8191,2.5634]],"f":4,"d":0.28,"t":0.25}],"cuts":[[[1.6237,0],[2.5634,0.342]],[[0,1.5374],[0.342,0.5977]],[[2.4771,3.5031],[1.5374,3.1611]],[[1.2817,0.9397],[1.6237,0]],[[0.5977,2.8191],[0.9397,1.8794]],[[2.8191,2.5634],[2.4771,3.5031]],[[2.2214,1.2817],[1.8794,2.2214]]],"folds":[[[0.5977,2.8191],[1.5374,3.1611]],[[1.2817,0.9397],[0.9397,1.8794]],[[2.2214,1.2817],[1.2817,0.9397]],[[0.9397,1.8794],[1.8794,2.2214]],[[1.8794,2.2214],[1.5374,3.1611]]],"w":2.8191,"h":4.2784,"opp":[5,4,3,2,1,0],"maxEdge":58.4},"d8":{"faces":8,"sides":3,"pos":[[[0.684,1.172],[1.3268,1.9381],[0.342,2.1117]],[[0.342,2.1117],[1.3268,1.9381],[0.9848,2.8778]],[[1.6688,0.9984],[1.3268,1.9381],[0.684,1.172]],[[0.9848,2.8778],[1.3268,1.9381],[1.9696,2.7041]],[[0.0413,0.406],[1.0261,0.2323],[0.684,1.172]],[[0.9848,2.8778],[0,3.0514],[0.342,2.1117]],[[0.684,1.172],[1.0261,0.2323],[1.6688,0.9984]],[[1.6688,0.9984],[1.0261,0.2323],[2.0109,0.0587]]],"tabs":[{"e":[[0.342,2.1117],[0.684,1.172]],"f":0,"d":0.28,"t":0.25},{"e":[[1.6688,0.9984],[1.3268,1.9381]],"f":2,"d":0.28,"t":0.25},{"e":[[1.9696,2.7041],[0.9848,2.8778]],"f":3,"d":0.28,"t":0.25},{"e":[[0.0413,0.406],[1.0261,0.2323]],"f":4,"d":0.28,"t":0.25},{"e":[[0.9848,2.8778],[0,3.0514]],"f":5,"d":0.28,"t":0.25}],"cuts":[[[0.684,1.172],[0.0413,0.406]],[[1.3268,1.9381],[1.9696,2.7041]],[[2.0109,0.0587],[1.6688,0.9984]],[[0,3.0514],[0.342,2.1117]],[[1.0261,0.2323],[2.0109,0.0587]]],"folds":[[[0.684,1.172],[1.3268,1.9381]],[[1.3268,1.9381],[0.342,2.1117]],[[1.3268,1.9381],[0.9848,2.8778]],[[0.9848,2.8778],[0.342,2.1117]],[[0.684,1.172],[1.6688,0.9984]],[[1.0261,0.2323],[0.684,1.172]],[[1.0261,0.2323],[1.6688,0.9984]]],"w":2.0109,"h":3.2837,"opp":[7,6,5,4,3,2,1,0],"maxEdge":76.1},"d12":{"faces":12,"sides":5,"pos":[[[2.9967,3.8222],[3.0491,4.8209],[2.1155,5.1792],[1.4862,4.4021],[2.0308,3.5634]],[[3.1337,6.4367],[2.1678,6.1778],[2.1155,5.1792],[3.0491,4.8209],[3.6784,5.598]],[[0.5526,4.7604],[1.4862,4.4021],[2.1155,5.1792],[1.5708,6.0179],[0.6049,5.7591]],[[3.5414,2.9836],[2.9967,3.8222],[2.0308,3.5634],[1.9785,2.5648],[2.912,2.2064]],[[1.0125,2.306],[1.9785,2.5648],[2.0308,3.5634],[1.0972,3.9218],[0.4679,3.1446]],[[3.5414,2.9836],[4.5073,3.2424],[4.5596,4.241],[3.626,4.5994],[2.9967,3.8222]],[[3.7631,7.2138],[3.1337,6.4367],[3.6784,5.598],[4.6443,5.8568],[4.6966,6.8554]],[[4.4226,1.6266],[4.4749,2.6252],[3.5414,2.9836],[2.912,2.2064],[3.4567,1.3677]],[[1.3491,1.7876],[0.3832,1.5288],[0.3309,0.5302],[1.2645,0.1718],[1.8938,0.949]],[[0.6896,7.3749],[0.0603,6.5977],[0.6049,5.7591],[1.5708,6.0179],[1.6232,7.0165]],[[2.912,2.2064],[1.9785,2.5648],[1.3491,1.7876],[1.8938,0.949],[2.8597,1.2078]],[[3.4043,0.3691],[4.3379,0.0107],[4.9672,0.7879],[4.4226,1.6266],[3.4567,1.3677]]],"tabs":[{"e":[[2.9967,3.8222],[3.0491,4.8209]],"f":0,"d":0.22,"t":0.3},{"e":[[1.4862,4.4021],[2.0308,3.5634]],"f":0,"d":0.22,"t":0.3},{"e":[[3.1337,6.4367],[2.1678,6.1778]],"f":1,"d":0.28,"t":0.25},{"e":[[2.1678,6.1778],[2.1155,5.1792]],"f":1,"d":0.22,"t":0.3},{"e":[[3.0491,4.8209],[3.6784,5.598]],"f":1,"d":0.28,"t":0.25},{"e":[[0.5526,4.7604],[1.4862,4.4021]],"f":2,"d":0.28,"t":0.25},{"e":[[0.6049,5.7591],[0.5526,4.7604]],"f":2,"d":0.28,"t":0.25},{"e":[[1.0125,2.306],[1.9785,2.5648]],"f":4,"d":0.22,"t":0.3},{"e":[[0.4679,3.1446],[1.0125,2.306]],"f":4,"d":0.28,"t":0.25},{"e":[[3.5414,2.9836],[4.5073,3.2424]],"f":5,"d":0.22,"t":0.3},{"e":[[4.5073,3.2424],[4.5596,4.241]],"f":5,"d":0.28,"t":0.25},{"e":[[3.7631,7.2138],[3.1337,6.4367]],"f":6,"d":0.28,"t":0.25},{"e":[[4.6443,5.8568],[4.6966,6.8554]],"f":6,"d":0.28,"t":0.25},{"e":[[4.6966,6.8554],[3.7631,7.2138]],"f":6,"d":0.28,"t":0.25},{"e":[[2.912,2.2064],[3.4567,1.3677]],"f":7,"d":0.22,"t":0.3},{"e":[[0.3309,0.5302],[1.2645,0.1718]],"f":8,"d":0.28,"t":0.25},{"e":[[1.2645,0.1718],[1.8938,0.949]],"f":8,"d":0.28,"t":0.25},{"e":[[0.6896,7.3749],[0.0603,6.5977]],"f":9,"d":0.28,"t":0.25},{"e":[[1.8938,0.949],[2.8597,1.2078]],"f":10,"d":0.28,"t":0.25}],"cuts":[[[3.626,4.5994],[2.9967,3.8222]],[[2.0308,3.5634],[1.0972,3.9218]],[[1.5708,6.0179],[1.6232,7.0165]],[[2.1155,5.1792],[1.5708,6.0179]],[[4.5596,4.241],[3.626,4.5994]],[[1.0972,3.9218],[0.4679,3.1446]],[[0.3832,1.5288],[0.3309,0.5302]],[[1.9785,2.5648],[1.3491,1.7876]],[[1.3491,1.7876],[0.3832,1.5288]],[[4.4749,2.6252],[3.5414,2.9836]],[[3.6784,5.598],[4.6443,5.8568]],[[1.6232,7.0165],[0.6896,7.3749]],[[4.4226,1.6266],[4.4749,2.6252]],[[4.9672,0.7879],[4.4226,1.6266]],[[2.8597,1.2078],[2.912,2.2064]],[[0.0603,6.5977],[0.6049,5.7591]],[[3.4043,0.3691],[4.3379,0.0107]],[[4.3379,0.0107],[4.9672,0.7879]],[[3.4567,1.3677],[3.4043,0.3691]]],"folds":[[[3.0491,4.8209],[2.1155,5.1792]],[[2.1155,5.1792],[1.4862,4.4021]],[[2.0308,3.5634],[2.9967,3.8222]],[[3.6784,5.598],[3.1337,6.4367]],[[1.5708,6.0179],[0.6049,5.7591]],[[3.5414,2.9836],[2.9967,3.8222]],[[2.0308,3.5634],[1.9785,2.5648]],[[1.9785,2.5648],[2.912,2.2064]],[[2.912,2.2064],[3.5414,2.9836]],[[3.4567,1.3677],[4.4226,1.6266]],[[1.8938,0.949],[1.3491,1.7876]]],"w":4.9672,"h":7.3856,"opp":[11,10,7,9,6,8,4,2,5,3,1,0],"maxEdge":33.6},"d20":{"faces":20,"sides":3,"pos":[[[2.0234,2.2854],[1.0386,2.1117],[1.6814,1.3457]],[[1.6814,1.3457],[1.0386,2.1117],[0.6966,1.172]],[[1.3806,3.0514],[1.0386,2.1117],[2.0234,2.2854]],[[0.7378,3.8175],[0.3958,2.8778],[1.3806,3.0514]],[[0.6966,1.172],[1.0386,2.1117],[0.0538,1.9381]],[[2.0234,2.2854],[1.6814,1.3457],[2.6662,1.5193]],[[2.6662,1.5193],[1.6814,1.3457],[2.3242,0.5796]],[[1.3394,0.406],[1.6814,1.3457],[0.6966,1.172]],[[2.3654,3.2251],[2.0234,2.2854],[3.0082,2.459]],[[1.3806,3.0514],[2.0234,2.2854],[2.3654,3.2251]],[[2.6662,1.5193],[2.3242,0.5796],[3.309,0.7533]],[[0.3546,0.2323],[1.3394,0.406],[0.6966,1.172]],[[2.7075,4.1648],[3.0495,5.1044],[2.0647,4.9308]],[[2.7075,4.1648],[2.3654,3.2251],[3.3502,3.3987]],[[1.3806,3.0514],[2.3654,3.2251],[1.7226,3.9911]],[[1.7226,3.9911],[2.3654,3.2251],[2.7075,4.1648]],[[0.7378,3.8175],[1.3806,3.0514],[1.7226,3.9911]],[[1.0799,4.7571],[0.095,4.5835],[0.7378,3.8175]],[[1.0799,4.7571],[0.7378,3.8175],[1.7226,3.9911]],[[1.7226,3.9911],[2.7075,4.1648],[2.0647,4.9308]]],"tabs":[{"e":[[1.3806,3.0514],[1.0386,2.1117]],"f":2,"d":0.28,"t":0.25},{"e":[[0.7378,3.8175],[0.3958,2.8778]],"f":3,"d":0.28,"t":0.25},{"e":[[0.0538,1.9381],[0.6966,1.172]],"f":4,"d":0.28,"t":0.25},{"e":[[2.6662,1.5193],[2.0234,2.2854]],"f":5,"d":0.28,"t":0.25},{"e":[[1.6814,1.3457],[2.3242,0.5796]],"f":6,"d":0.28,"t":0.25},{"e":[[3.0082,2.459],[2.3654,3.2251]],"f":8,"d":0.28,"t":0.25},{"e":[[2.3242,0.5796],[3.309,0.7533]],"f":10,"d":0.28,"t":0.25},{"e":[[3.309,0.7533],[2.6662,1.5193]],"f":10,"d":0.28,"t":0.25},{"e":[[0.3546,0.2323],[1.3394,0.406]],"f":11,"d":0.28,"t":0.25},{"e":[[0.6966,1.172],[0.3546,0.2323]],"f":11,"d":0.28,"t":0.25},{"e":[[1.7226,3.9911],[1.0799,4.7571]],"f":18,"d":0.28,"t":0.25}],"cuts":[[[0.3958,2.8778],[1.3806,3.0514]],[[1.0386,2.1117],[0.0538,1.9381]],[[0.095,4.5835],[0.7378,3.8175]],[[2.0234,2.2854],[3.0082,2.459]],[[1.3394,0.406],[1.6814,1.3457]],[[2.3654,3.2251],[3.3502,3.3987]],[[2.7075,4.1648],[3.0495,5.1044]],[[3.3502,3.3987],[2.7075,4.1648]],[[3.0495,5.1044],[2.0647,4.9308]],[[1.0799,4.7571],[0.095,4.5835]],[[2.0647,4.9308],[1.7226,3.9911]]],"folds":[[[2.0234,2.2854],[1.0386,2.1117]],[[1.0386,2.1117],[1.6814,1.3457]],[[1.6814,1.3457],[2.0234,2.2854]],[[1.0386,2.1117],[0.6966,1.172]],[[0.6966,1.172],[1.6814,1.3457]],[[2.0234,2.2854],[1.3806,3.0514]],[[1.3806,3.0514],[0.7378,3.8175]],[[1.6814,1.3457],[2.6662,1.5193]],[[2.3242,0.5796],[2.6662,1.5193]],[[0.6966,1.172],[1.3394,0.406]],[[2.3654,3.2251],[2.0234,2.2854]],[[2.3654,3.2251],[1.3806,3.0514]],[[2.0647,4.9308],[2.7075,4.1648]],[[2.7075,4.1648],[2.3654,3.2251]],[[2.3654,3.2251],[1.7226,3.9911]],[[1.7226,3.9911],[1.3806,3.0514]],[[2.7075,4.1648],[1.7226,3.9911]],[[1.7226,3.9911],[0.7378,3.8175]],[[0.7378,3.8175],[1.0799,4.7571]]],"w":3.3628,"h":5.1044,"opp":[19,15,12,10,13,18,16,14,17,11,3,9,2,4,7,1,6,8,5,0],"maxEdge":49}};
 'use strict';
-const VERSION='studio-v3.12';
+const VERSION='studio-v3.13';
 // ═══════════ קבצים משותפים מהריפו (פונטים, עיצובי גב) ═══════════
 // נעוץ לקומיט ספציפי — שינוי בריפו לא ישבור את הקובץ הזה בלי שנעדכן כאן במכוון.
 const SHARED_COMMIT='f196a73a41a063231ba207a4296395f889aac265';
@@ -9061,7 +9069,7 @@ const HOME_PRICE=10,HOME_PAY_URL='https://mrng.to/2QJStnFmbJ';   // לינק Mor
 // תצוגה סופית של כל הדפים + אישור, משלוח או איסוף, ואחרי השמירה כפתור תשלום עם הסכום המדויק ואותו טלפון. רק הזמנה בודדת (לא סל).
 // המחיר והמשלוח נקבעים בשרת (create_studio_order + studio_ship_price); התשלום מסומן בשרת (mpo_mark_paid), וההתראה יוצאת רק אחרי התשלום.
 const LINK_PRODS=['cards','memory','quartets'],STUDIO_SHIP={pickup:0,registered:30,express:70};
-const SHIP_HE={pickup:'איסוף עצמי',registered:'דואר רשום',express:'שליח עד הדלת'};
+const SHIP_HE={pickup:'איסוף עצמי',registered:'דואר ישראל',express:'שליח עד הבית'};
 // הושעיה 13/12: מחירים זהים להדפסת מאצ'טו (printOrderPrice) — מחיר לחפיסה לפי מספר הקלפים. השרת מחשב אותו דבר (studio_deck_price)
 const deckPrice=n=>n>57?110:n>31?80:70,cardCount=b=>b.pages.filter(p=>p.kind==='front').reduce((a,p)=>a+(p.placed||[]).length,0);
 const linkPay=price=>LINK_PRODS.includes(cur.id)&&!isQuote()&&!cartEditing()&&price>0;
@@ -9074,21 +9082,66 @@ function finalPreview(b){const n=b.pages.length,cv=document.createElement('canva
     lab.textContent='דף '+(i+1)+' מתוך '+n;cv.setAttribute('aria-label','תצוגת דף '+(i+1)+' מתוך '+n);pb.disabled=i===0;nb.disabled=i===n-1;};
   pb.onclick=()=>{if(i>0){i--;show();}};nb.onclick=()=>{if(i<n-1){i++;show();}};show();
   return el('div',{class:'fpv'},el('p',{class:'fpv-h'},'👀 תצוגה סופית לפני הדפסה — עברו על כל הדפים'),cv,n>1?el('div',{class:'fpv-nav'},pb,lab,nb):lab);}
-function shipBox(onChange){const box=el('fieldset',{class:'shipbox'},el('legend',{},'איך לקבל את ההזמנה?'));let del='pickup';
-  const opts=[['pickup','איסוף עצמי','נתאם איתכם בוואטסאפ איפה ומתי'],['registered','דואר רשום עד הבית','כמה ימי עסקים, עם מספר מעקב'],['express','⚡ שליח עד הדלת','יום עסקים אחד אחרי שההזמנה מוכנה']];
-  const city=el('input',{type:'text',placeholder:'יישוב',autocomplete:'address-level2'}),street=el('input',{type:'text',placeholder:'רחוב',autocomplete:'address-line1'}),
-    house=el('input',{type:'text',placeholder:'מספר בית',inputmode:'numeric'}),apt=el('input',{type:'text',placeholder:'כניסה, קומה, דירה (לא חובה)'}),
-    zip=el('input',{type:'text',placeholder:'מיקוד — 7 ספרות (לא חובה)',inputmode:'numeric',dir:'ltr'});
-  const addr=el('div',{class:'shipaddr',hidden:''},city,street,house,apt,zip);
-  opts.forEach(([v,t,sub])=>{const r=el('input',{type:'radio',name:'stShip',value:v});if(v===del)r.checked=true;
-    r.onchange=()=>{del=v;addr.hidden=v==='pickup';onChange(STUDIO_SHIP[v]);};
-    box.append(el('label',{},r,el('span',{},el('b',{},t),' '+(STUDIO_SHIP[v]?'+'+STUDIO_SHIP[v]+' ₪':'חינם'),el('br'),el('small',{},sub))));});
-  box.append(addr);
-  box.get=()=>{if(del==='pickup')return{delivery:del};const z=zip.value.replace(/\D/g,'');
-    if(city.value.trim().length<2||street.value.trim().length<2||!house.value.trim())return{error:'למשלוח צריך יישוב, רחוב ומספר בית'};
-    if(z&&z.length!==7)return{error:'מיקוד הוא 7 ספרות — אפשר גם להשאיר ריק'};
-    return{delivery:del,address:{city:city.value.trim(),street:street.value.trim(),house_no:house.value.trim(),apartment:apt.value.trim(),zip:z}};};
+// ═══════════ S-323: הדף האחרון של כל הזמנה (הושעיה 25/12) — איך לדבר עם הלקוח ואיך הוא מקבל את המוצר ═══════════
+// שעות נשאלות רק בטלפון. מי שבחר מייל לא צריך לכתוב טלפון. קלפים נאספים בדפוס קשת, כל השאר במצפה יריחו; סל מעורב = שני המקומות.
+// fees=true: קלפים בהזמנה בודדת — מחיר המשלוח קבוע ומשלמים מיד. בכל השאר את מחיר המשלוח סוגרים עם הלקוח.
+const CO_HOW={whatsapp:['💬','וואטסאפ'],phone:['📞','טלפון'],email:['✉️','מייל']},
+  CO_HOURS={morning:['בוקר','9:00–12:00'],noon:['צהריים','12:00–16:00'],afternoon:['אחר הצהריים','16:00–19:00'],evening:['ערב','19:00–21:00']},
+  CO_SHIP=[['pickup','🏠 איסוף עצמי',''],['registered','📮 דואר ישראל','כמה ימי עסקים, עם מספר מעקב'],['express','🛵 שליח עד הבית','מהיר יותר. לא מגיע לכל יישוב']];
+let CO=null; // מה שהלקוח כבר מילא — נשמר כשחוזרים אחורה או כשהסל מצויר מחדש
+function coState(){if(!CO){let s={};try{s=JSON.parse(localStorage.getItem('studio.customer')||'{}')||{};}catch(e){}
+  CO={name:s.name||'',phone:s.phone||'',email:s.email||'',how:CO_HOW[s.how]?s.how:'',hours:[],del:'',addr:{},note:''};}return CO;}
+function coSave(){try{localStorage.setItem('studio.customer',JSON.stringify({name:CO.name,phone:CO.phone,email:CO.email,how:CO.how}));}catch(e){}}
+const coIsCards=id=>LINK_PRODS.includes(id);
+function coPlaces(ids){const c=ids.some(coIsCards),o=ids.some(id=>!coIsCards(id)),both=c&&o;
+  return el('div',{class:'coplace'},...[c?el('div',{},el('b',{},both?'📍 את הקלפים אוספים בדפוס קשת, בית שמש':'📍 דפוס קשת, בית שמש'),el('div',{},'מורדי הגטאות 15'),el('div',{},'ימים א׳ עד ה׳, 8:30 עד 17:00. סגור בשישי, בערבי חג, בחגים ובחול המועד'),
+      el('a',{href:'https://waze.com/ul/hsv8us7djg',target:'_blank',rel:'noopener'},'🧭 ניווט בוויז')):null,
+    o?el('div',{},el('b',{},both?'📍 את שאר המוצרים אוספים במצפה יריחו':'📍 מצפה יריחו'),el('div',{},'בכניסה ליישוב, ליד תחנת הדלק. מתאמים שעה מראש')):null,
+    el('div',{},'באים לאסוף רק אחרי שהודענו שההזמנה מוכנה.')].filter(Boolean));}
+function checkoutBox({ids,fees,onShip}){const S=coState(),box=el('div',{class:'cobox'}),bind=(i,o,k)=>{i.value=o[k]||'';i.addEventListener('input',()=>{o[k]=i.value;});return i;};
+  const field=(lab,i)=>el('label',{class:'cofield'},el('span',{},lab),i);
+  const name=bind(el('input',{type:'text',autocomplete:'name',maxlength:80}),S,'name'),phone=bind(el('input',{type:'tel',autocomplete:'tel',inputmode:'tel',dir:'ltr',maxlength:20}),S,'phone'),
+    email=bind(el('input',{type:'email',autocomplete:'email',inputmode:'email',dir:'ltr',maxlength:120}),S,'email'),note=bind(el('textarea',{rows:2,maxlength:300}),S,'note');
+  const phoneF=field('מספר הטלפון שלכם',phone),mailF=field('כתובת המייל שלכם',email);
+  const hours=el('div',{class:'cohours',role:'group','aria-label':'מתי נוח שנתקשר?'},el('b',{},'מתי נוח שנתקשר?'),el('small',{},'אפשר לבחור כמה'),
+    el('div',{class:'cotiles two'},Object.entries(CO_HOURS).map(([k,[t,h]])=>{const b=el('button',{type:'button','aria-pressed':String(S.hours.includes(k)),on:{click:()=>{const on=!S.hours.includes(k);S.hours=on?[...S.hours,k]:S.hours.filter(x=>x!==k);b.setAttribute('aria-pressed',String(on));}}},el('span',{},t),el('small',{dir:'ltr'},h));return b;})));
+  const howB=Object.entries(CO_HOW).map(([k,[ic,t]])=>el('button',{type:'button','data-how':k,on:{click:()=>{S.how=k;upd();}}},el('span',{'aria-hidden':'true',class:'coic'},ic),el('span',{},t)));
+  const ad=S.addr,mk=(k,ph,at)=>bind(el('input',Object.assign({type:'text',placeholder:ph,'aria-label':ph},at)),ad,k);
+  const city=mk('city','יישוב',{autocomplete:'address-level2',maxlength:60}),street=mk('street','רחוב',{autocomplete:'address-line1',maxlength:80}),house=mk('house_no','מספר בית',{inputmode:'numeric',maxlength:10});
+  const addr=el('div',{class:'shipaddr'},city,street,house,mk('apartment','כניסה, קומה, דירה (לא חובה)',{maxlength:20}),mk('zip','מיקוד — 7 ספרות (לא חובה)',{inputmode:'numeric',maxlength:7})),place=coPlaces(ids);
+  const radios=CO_SHIP.map(([v,t,sub])=>{const r=el('input',{type:'radio',name:'coShip',value:v});r.onchange=()=>{S.del=v;upd();};
+    return{v,r,l:el('label',{},r,el('span',{},el('b',{},t),el('small',{},v==='pickup'?'חינם':fees?STUDIO_SHIP[v]+' ₪':'את מחיר המשלוח נסגור איתכם'),sub?el('small',{},sub):null))};});
+  const upd=()=>{howB.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.how===S.how)));phoneF.hidden=S.how!=='whatsapp'&&S.how!=='phone';mailF.hidden=S.how!=='email';hours.hidden=S.how!=='phone';
+    radios.forEach(x=>{x.r.checked=x.v===S.del;});place.hidden=S.del!=='pickup';addr.hidden=!S.del||S.del==='pickup';if(onShip)onShip(S.del);};
+  box.append(field('השם שלכם',name),
+    el('div',{class:'cogrp',role:'group','aria-label':'איך נוח לכם שנדבר?'},el('h3',{},'איך נוח לכם שנדבר?'),el('div',{class:'cotiles'},howB),phoneF,mailF,hours),
+    el('fieldset',{class:'shipbox'},el('legend',{},'איך לקבל את ההזמנה?'),radios[0].l,place,radios[1].l,radios[2].l,addr),field('הערה (לא חובה)',note));
+  upd();
+  // {error,at} או מה ששולחים לשרת
+  box.get=()=>{const bad=(error,at)=>({error,at});if(!S.how)return bad('בחרו איך נוח לכם שנדבר',howB[0]);
+    if(S.how==='email'){if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.email.trim()))return bad(ERR.invalid_email,email);}
+    else if(S.phone.replace(/\D/g,'').length<9)return bad(ERR.invalid_phone,phone);
+    if(S.how==='phone'&&!S.hours.length)return bad('בחרו מתי נוח שנתקשר',hours.querySelector('button'));
+    if(!S.del)return bad('בחרו איך לקבל את ההזמנה',radios[0].r);
+    const c={method:S.how,hours:S.how==='phone'?Object.keys(CO_HOURS).filter(h=>S.hours.includes(h)):[],email:S.how==='email'?S.email.trim():'',delivery:S.del};
+    if(S.del!=='pickup'){const v=k=>(ad[k]||'').trim(),z=v('zip').replace(/\D/g,'');
+      if(v('city').length<2||v('street').length<2||!v('house_no'))return bad(ERR.invalid_address,v('city').length<2?city:v('street').length<2?street:house);
+      if(z&&z.length!==7)return bad('מיקוד הוא 7 ספרות — אפשר גם להשאיר ריק',addr.lastChild);
+      c.address={city:v('city'),street:v('street'),house_no:v('house_no'),apartment:v('apartment'),zip:z};}
+    coSave();return{name:S.name.trim(),phone:S.how==='email'?'':S.phone.trim(),note:S.note.trim(),contact:c};};
   return box;}
+function coError(err,g){err.textContent=g.error;if(g.at)g.at.focus();}
+// אחרי השליחה: איך ומתי נדבר, איפה אוספים, וכפתור תשלום (חובה בקלפים, רשות באיסוף עצמי)
+function coDone(c,ids){const k=c.contact,hrs=k.hours.map(h=>CO_HOURS[h][0]).join(', ');
+  return[el('div',{class:'coplace'},el('b',{},k.method==='whatsapp'?'💬 נכתוב לכם בוואטסאפ':k.method==='phone'?'📞 נתקשר אליכם':'✉️ נכתוב לכם במייל'),el('div',{dir:'ltr',class:'notranslate cowho'},k.method==='email'?k.email:c.phone),hrs?el('div',{},'השעות שבחרתם: '+hrs):null,
+      k.delivery!=='pickup'&&!c.pay?el('div',{},'נסגור איתכם את מחיר המשלוח ואת התשלום.'):null),
+    k.delivery==='pickup'?coPlaces(ids):null].filter(Boolean);}
+function coPay(url,amount,c,parts){const mail=c.contact.method==='email';
+  return el('div',{class:'copay'},...[c.pay?null:el('b',{},'רוצים לשלם עכשיו?'),el('a',{class:'btn gold',style:'text-align:center;text-decoration:none',href:url,target:'_blank',rel:'noopener'},'💳 לתשלום — להקליד '+amount+' ₪'),
+    el('div',{},'בדף התשלום מקלידים בדיוק '+amount+' ₪'+(parts&&parts.length>1?' ('+parts.join(' + ')+')':'')+'.'),
+    el('div',{},mail?'כותבים שם את אותו מייל, כדי שנזהה את ההזמנה:':'כותבים שם את אותו מספר טלפון, כדי שנזהה את ההזמנה:'),el('div',{dir:'ltr',class:'notranslate cowho'},mail?c.contact.email:c.phone),
+    c.pay?null:el('div',{},'לא חובה. אפשר גם לשלם כשבאים לאסוף.')].filter(Boolean));}
+const subOut=()=>cur.id==='subl'&&!!subItem().opener; // הפותחנים מסומנים בחנות "כרגע אין במלאי" — לא גובים עליהם תשלום באתר לפני שדיברנו
 // אחרי שההזמנה נשמרה: כפתור תשלום עם הסכום המדויק. בלי לינק פעיל → null (וחוזרים למסך הוואטסאפ הרגיל)
 async function payLinkUrl(){if(!sb)return null;try{const {data,error}=await withTimeout(sb.from('matchito_pay_links').select('url').eq('is_active',true).order('created_at',{ascending:false}).limit(1).maybeSingle(),8000,'timeout');
   if(error||!data||!/^https:\/\/(mrng\.to|pages\.greeninvoice\.co\.il)\//.test(data.url||''))return null;return data.url;}catch(e){console.warn('pay link',e);return null;}}
@@ -9153,7 +9206,7 @@ function productDesign(){const snap=snapshot(),map=PD_ROOT,st=snap[map[cur.id]];
   if(cur.id==='keychains'&&st){st.qty=kcCount();} // S-154: השרת מחשב מחיר לפי הכמות והצורה
   if(cur.id==='tshirt'&&st){shOrderInit();st.order=SH.order;st.backUsed=shSideUsed('front')&&shSideUsed('back');} // S-85: השרת מחשב מחיר = סך החולצות × (קדימה / קדימה+גב)
   return{product:cur.id,version:VERSION,settings:snap.G,state:st,cards:LINK_PRODS.includes(cur.id)?cardCount(cur.build()):undefined};} // S-290: מספר הקלפים — השרת קובע לפיו את המחיר
-const ERR={upload_timeout:'ההעלאה איטית מדי — בדקו את החיבור לאינטרנט ונסו שוב',invalid_qty:'צריך לפחות חולצה אחת ברשימה',invalid_phone:'מספר הטלפון לא תקין',rate_limited:'נשלחו יותר מדי הזמנות מהטלפון הזה היום. אפשר לפנות בוואטסאפ.',design_too_large:'העיצוב גדול מדי לשליחה',invalid_sheets:'מספר הדפים לא נתמך (עד 40)',files_missing:'העלאת הקבצים לא הושלמה — נסו שוב',network:'בעיית תקשורת — נסו שוב',build_timeout:'הכנת הקבצים לוקחת יותר מדי זמן — נסו שוב',invalid_items:'אפשר עד 10 מוצרים בהזמנה אחת',invalid_product:'אחד המוצרים בסל עוד לא זמין להזמנה — הסירו אותו ונסו שוב',cart_unsupported:'עוד אי אפשר לשלוח כמה מוצרים בבת אחת. הסל נשמר — אפשר לשלוח כל מוצר בנפרד (✏️ עריכה ואז "שלח הזמנה"), או לכתוב לנו בוואטסאפ'};
+const ERR={upload_timeout:'ההעלאה איטית מדי — בדקו את החיבור לאינטרנט ונסו שוב',invalid_qty:'צריך לפחות חולצה אחת ברשימה',invalid_phone:'כתבו מספר נייד תקין, למשל 050-1234567',invalid_email:'כתבו כתובת מייל תקינה',invalid_address:'למשלוח צריך יישוב, רחוב ומספר בית',invalid_delivery:'בחרו איך לקבל את ההזמנה',invalid_contact:'בחרו איך נוח לכם שנדבר',rate_limited:'נשלחו יותר מדי הזמנות מהטלפון הזה היום. אפשר לפנות בוואטסאפ.',design_too_large:'העיצוב גדול מדי לשליחה',invalid_sheets:'מספר הדפים לא נתמך (עד 40)',files_missing:'העלאת הקבצים לא הושלמה — נסו שוב',network:'בעיית תקשורת — נסו שוב',build_timeout:'הכנת הקבצים לוקחת יותר מדי זמן — נסו שוב',invalid_items:'אפשר עד 10 מוצרים בהזמנה אחת',invalid_product:'אחד המוצרים בסל עוד לא זמין להזמנה — הסירו אותו ונסו שוב',cart_unsupported:'עוד אי אפשר לשלוח כמה מוצרים בבת אחת. הסל נשמר — אפשר לשלוח כל מוצר בנפרד (✏️ עריכה ואז "שלח הזמנה"), או לכתוב לנו בוואטסאפ'};
 // S-84: קוד הנחה — "🎟️ יש לי קוד הנחה" נפתח לשדה ו"החל". השרת בודק (check_studio_coupon) ושוב בזמן ההזמנה — המחיר הסופי תמיד מהשרת
 function couponBox(price,onSet){const inp=el('input',{type:'text',dir:'ltr',autocomplete:'off',autocapitalize:'characters',placeholder:'קוד','aria-label':'קוד הנחה',style:'text-transform:uppercase'}),msg=el('p',{class:'hint','aria-live':'polite'});
   const apply=async()=>{const code=inp.value.trim().toUpperCase();if(!code){msg.textContent='כתבו את הקוד';inp.focus();return;}if(!sb){msg.textContent='אין חיבור — נסו שוב';return;}
@@ -9182,21 +9235,25 @@ function openOrder(){if(pzHomeOnly())return homeOrderView();CART.view='';
   const b=cur.build();if(!b.pages.length){toast('אין מה להזמין');return;}
   if(emptyArt()){toast('עוד לא הוספתם תמונה או כיתוב — מוסיפים לעיצוב ואז שולחים הזמנה');return;}
   const sheets=physicalSheets(b),price=priceFor(cur.id,b);let prev=document.createElement('canvas');prev.width=420;prev.height=594;if(cur.id==='tshirt')prev=(typeof SH3!=='undefined'&&SH3.r)?SH3.r.domElement:shWorkCanvas(2);else if(cur.id==='mug'&&typeof MG3!=='undefined'&&MG3.r)prev=MG3.r.domElement;else if(b.pages[0].pv){prev.width=Math.round(420*Math.min(1,b.pages[0].pv.w/b.pages[0].pv.h));prev.height=Math.round(prev.width*b.pages[0].pv.h/b.pages[0].pv.w);drawPv(prev.getContext('2d'),b.pages[0]);}else drawPage(prev.getContext('2d'),b.pages[0],2,{print:true});
-  const saved=(()=>{try{return JSON.parse(localStorage.getItem('studio.customer')||'{}');}catch(e){return{};}})();
-  const name=el('input',{type:'text',placeholder:'שם',autocomplete:'name',value:saved.name||''}),phone=el('input',{type:'tel',placeholder:'טלפון',autocomplete:'tel',inputmode:'tel',dir:'ltr',value:saved.phone||''}),note=el('textarea',{rows:2,placeholder:'הערה (לא חובה)'});
-  const ed=cartEditing(),err=el('p',{class:'err'}),send=el('button',{type:'button',class:ed?'btn ghost':'btn gold'},'שלח הזמנה'),addB=el('button',{type:'button',class:ed?'btn gold':'btn ghost'},ed?'✓ עדכון הפריט בסל':'🛒 הוסף לסל'),priceBox=el('div',{class:'price','aria-live':'polite'},isQuote()?'הצעת מחיר':'');
+  const ed=cartEditing(),err=el('p',{class:'err'}),next=el('button',{type:'button',class:ed?'btn ghost':'btn gold'},'המשך להזמנה'),send=el('button',{type:'button',class:'btn gold'},'שלח הזמנה'),addB=el('button',{type:'button',class:ed?'btn gold':'btn ghost'},ed?'✓ עדכון הפריט בסל':'🛒 הוסף לסל'),priceBox=el('div',{class:'price','aria-live':'polite'},isQuote()?'הצעת מחיר':'');
   const lp=linkPay(price);let pctNow=SALE.pct,ship=0;const totLine=el('p',{class:'hint tot','aria-live':'polite'}); // S-290
-  const updTot=()=>{const p=pctNow>0?Math.round(price*(100-pctNow)/100):price;totLine.textContent=lp?(ship?'סה״כ לתשלום עם משלוח: '+(p+ship)+' ₪':'סה״כ לתשלום: '+p+' ₪'):'';};
+  const updTot=()=>{const p=pctNow>0?Math.round(price*(100-pctNow)/100):price;totLine.textContent=lp?(ship?'סה״כ לתשלום עם משלוח: '+(p+ship)+' ₪':'סה״כ לתשלום: '+p+' ₪'):price>0?'סה״כ: '+p+' ₪'+(CO&&CO.del&&CO.del!=='pickup'?', ועוד משלוח':''):'';};
   const showPrice=pct=>{pctNow=pct;updTot();priceBox.innerHTML='';if(pct>0)priceBox.append(el('s',{class:'was'},price+' ₪'),' '+Math.round(price*(100-pct)/100)+' ₪',el('small',{class:'off'},' (−'+pct+'%'+(pct===SALE.pct?' '+SALE.title:'')+')'));else priceBox.textContent=price+' ₪';};if(!isQuote())showPrice(SALE.pct); // S-139: מבצע כללי — קוד הנחה לא מצטבר, מוצג הגבוה מהשניים (כמו בשרת)
   let coupon='';const cpBox=isQuote()?null:couponBox(price,(code,pct)=>{coupon=code;showPrice(Math.max(code?pct:0,SALE.pct));});
-  const sbx=lp?shipBox(v=>{ship=v;updTot();}):null,pvOk=el('input',{type:'checkbox'}),okL=lp?el('label',{class:'pvok'},pvOk,el('span',{},'בדקתי את כל הקלפים ואת הגב — ככה אני רוצה את ההדפסה')):null;
-  oBody().innerHTML='';oBody().append(...[orderChooser(false),lp?finalPreview(b):el('img',{class:'prev',src:onWhite(prev).toDataURL('image/jpeg',.8),alt:'תצוגת הדף הראשון'}),
-    priceBox,cpBox,sbx,totLine,lp?el('p',{class:'hint qty'},'📦 מזמינים כמות ורוצים הנחה? ',el('a',{href:`https://wa.me/${ORDER_WA}?text=${encodeURIComponent('שלום הושעיה, אני רוצה להזמין כמות של '+cur.label+' ואשמח לשמוע על הנחה.')}`,target:'_blank',rel:'noopener'},'כתבו לנו בוואטסאפ')):null, // S-290: הושעיה 13/12
-    el('p',{class:'hint'},lp?'אחרי השליחה משלמים בלינק תשלום מאובטח, ואנחנו מתחילים להכין.':isQuote()?'נחזור אליכם עם מחיר, משלוח או איסוף וזמן הכנה. משלמים רק אחרי שאישרתם.':'זה מחיר ההדפסה. נחזור אליכם לאישור סופי — משלוח או איסוף וזמן הכנה. משלמים רק אחרי שאישרתם.'),el('p',{class:'hint'},orderLine(b)),
-    name,phone,note,okL,termsLine(),err,send,addB].filter(Boolean)); // S-188: בלי "null" (orderChooser/cpBox ריקים בספל, מחזיקים והצעת מחיר)
+  const ids=[cur.id],out=subOut(),cob=checkoutBox({ids,fees:lp,onShip:v=>{ship=lp?STUDIO_SHIP[v]||0:0;updTot();}}),pvOk=el('input',{type:'checkbox'}),okL=lp?el('label',{class:'pvok'},pvOk,el('span',{},'בדקתי את כל הקלפים ואת הגב — ככה אני רוצה את ההדפסה')):null;
+  // S-323: שני דפים באותו חלון — המוצר והמחיר, ואז איך נדבר ואיך מקבלים
+  const err1=el('p',{class:'err','aria-live':'polite'}),s1=el('div',{class:'costep'},...[orderChooser(false),lp?finalPreview(b):el('img',{class:'prev',src:onWhite(prev).toDataURL('image/jpeg',.8),alt:'תצוגת הדף הראשון'}),
+    priceBox,cpBox,lp?el('p',{class:'hint qty'},'📦 מזמינים כמות ורוצים הנחה? ',el('a',{href:`https://wa.me/${ORDER_WA}?text=${encodeURIComponent('שלום הושעיה, אני רוצה להזמין כמות של '+cur.label+' ואשמח לשמוע על הנחה.')}`,target:'_blank',rel:'noopener'},'כתבו לנו בוואטסאפ')):null, // S-290: הושעיה 13/12
+    el('p',{class:'hint'},orderLine(b)),okL,err1,next,addB].filter(Boolean)); // S-188: בלי "null" (orderChooser/cpBox ריקים בספל, מחזיקים והצעת מחיר)
+  const s2=el('div',{class:'costep',hidden:''},el('button',{type:'button',class:'linkish',on:{click:()=>go(1)}},'→ חזרה למוצר'),cob,totLine,
+    el('p',{class:'hint'},lp?'אחרי השליחה משלמים בלינק תשלום מאובטח, ואנחנו מתחילים להכין.':isQuote()?'נחזור אליכם עם מחיר וזמן הכנה. משלמים רק אחרי שאישרתם.':'אחרי השליחה נדבר ונסגור את הפרטים. באיסוף עצמי אפשר גם לשלם באתר.'),termsLine(),err,send);
+  const go=n=>{s1.hidden=n!==1;s2.hidden=n!==2;document.getElementById('orderTitle').textContent=n===1?'שליחת הזמנה':'איך נדבר ואיך תקבלו?';oBody().scrollTop=0;(n===1?next:s2.querySelector('input')).focus({preventScroll:true});};
+  oBody().innerHTML='';oBody().append(s1,s2);
   updTot();
-  send.onclick=()=>{let pay=null;if(lp){if(!pvOk.checked){err.textContent='סמנו שבדקתם את כל הקלפים ואת הגב';return;}const g=sbx.get();if(g.error){err.textContent=g.error;return;}pay=Object.assign({flow:'link',preview_ok:true},g);} // S-290
-    submitOrder({name:name.value.trim(),phone:phone.value.trim(),note:note.value.trim(),coupon,pay},send,err);};addB.onclick=()=>cartAdd(addB,err); // S-188
+  next.onclick=()=>{if(lp&&!pvOk.checked){err1.textContent='סמנו שבדקתם את כל הקלפים ואת הגב';pvOk.focus();return;}err1.textContent='';go(2);};
+  send.onclick=()=>{const g=cob.get();if(g.error){coError(err,g);return;}
+    if(lp)g.pay={flow:'link',preview_ok:true,delivery:g.contact.delivery,address:g.contact.address}; // S-290
+    submitOrder(Object.assign(g,{coupon,ids,out}),send,err);};addB.onclick=()=>cartAdd(addB,err1); // S-188
   document.getElementById('orderTitle').textContent='שליחת הזמנה';oModal().hidden=false;document.body.style.overflow='hidden';
 }
 async function putSigned(url,blob){const fd=new FormData();fd.append('cacheControl','3600');fd.append('',blob);
@@ -9219,13 +9276,11 @@ async function buildOrderFiles(live=true){
     else if(cutPages.length>1&&window.JSZip){const z=new JSZip();cutPages.forEach((p,i)=>z.file(`cut-${i+1}.svg`,cutSvg(p)));cutBlob=new Blob([await z.generateAsync({type:'uint8array'})],{type:'application/zip'});cutExt='zip';}
     return{pdfBlob,pvBlob,cutBlob,cutExt,nSheets,summary};}
 async function submitOrder(c,btn,err){
-  if(c.phone.replace(/\D/g,'').length<9){err.textContent=ERR.invalid_phone;return;}
-  try{localStorage.setItem('studio.customer',JSON.stringify({name:c.name,phone:c.phone}));}catch(e){}
   btn.disabled=true;err.textContent='';const step=t=>btn.textContent=t;
   try{
     step('מכין קבצים…');const {pdfBlob,pvBlob,cutBlob,cutExt,nSheets,summary}=await buildOrderFiles();
     step('שולח…');
-    const r=await fetch(ORDER_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create',name:c.name,phone:c.phone,note:c.note,coupon:c.coupon||'',product:cur.id,sheets:nSheets,design:c.pay?Object.assign(productDesign(),{pay:c.pay}):productDesign(),summary,cutExt})});
+    const r=await fetch(ORDER_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create',name:c.name,phone:c.phone,note:c.note,contact:c.contact,coupon:c.coupon||'',product:cur.id,sheets:nSheets,design:c.pay?Object.assign(productDesign(),{pay:c.pay}):productDesign(),summary,cutExt})});
     const j=await r.json().catch(()=>null);if(!j||!j.ok)throw new Error((j&&j.error)||'network');
     step('מעלה את הקבצים…');
     await withTimeout(putSigned(j.uploads['print.pdf'],new Blob([pdfBlob],{type:'application/pdf'})),120000,'upload_timeout');await withTimeout(putSigned(j.uploads['preview.jpg'],pvBlob),60000,'upload_timeout');
@@ -9234,21 +9289,14 @@ async function submitOrder(c,btn,err){
     if(j.uploads['design.zip']&&window.JSZip){step('מעלה את העיצוב…');try{const {blob}=await withTimeout(designZipBlob(),30000,'zip');await withTimeout(putSigned(j.uploads['design.zip'],new Blob([blob],{type:'application/zip'})),60000,'upload');}catch(e){console.warn('design.zip',e);}}
     const f=await fetch(ORDER_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'finalize',id:j.id,code:j.code})}).then(x=>x.json()).catch(()=>null);
     if(!f||!f.ok)throw new Error((f&&f.error)||'files_missing');
-    if(c.pay&&j.price>0){const url=await payLinkUrl(); // S-290: ההזמנה נשמרה — נשאר רק לשלם
-      if(url){const sh=STUDIO_SHIP[c.pay.delivery]||0,amount=j.price+sh,parts=['הדפסה '+j.price+' ₪'];if(sh)parts.push(SHIP_HE[c.pay.delivery]+' '+sh+' ₪');
-        const wa2=`שלום הושעיה, שלחתי הזמנה מהסטודיו. מספר הזמנה: ${j.code}. ${cur.label}, ${amount} ₪.`;
-        oBody().innerHTML='';document.getElementById('orderTitle').textContent='נשאר רק לשלם';
-        oBody().append(el('p',{class:'paydone'},'✅ ההזמנה נשמרה! נשאר רק לשלם, ואנחנו מתחילים להכין.'),el('p',{class:'hint'},'מספר הזמנה'),el('div',{class:'big',dir:'ltr'},j.code),
-          el('a',{class:'btn gold',style:'text-align:center;text-decoration:none',href:url,target:'_blank',rel:'noopener'},'💳 לתשלום — להקליד '+amount+' ₪'),
-          el('p',{class:'hint'},'בדף התשלום מקלידים בדיוק '+amount+' ₪ ('+parts.join(' + ')+'), וכותבים את אותו מספר טלפון ('+c.phone+'), כדי שנזהה את ההזמנה שלכם.'),
-          el('a',{class:'btn ghost',style:'text-align:center;text-decoration:none',href:`https://wa.me/${ORDER_WA}?text=${encodeURIComponent(wa2)}`,target:'_blank',rel:'noopener'},'💬 שאלה? כתבו לנו בוואטסאפ'),
-          el('button',{type:'button',class:'btn ghost',on:{click:closeOrder}},'חזרה לעיצוב'));
-        return;}}
-    const wa=`שלום הושעיה, שלחתי הזמנה מהסטודיו. מספר הזמנה: ${j.code}. ${cur.label}${isQuote()?' — אשמח להצעת מחיר.':', '+j.price+' ₪'+(j.coupon?' (קוד הנחה '+j.coupon+')':'')+'.'}`;
-    oBody().innerHTML='';document.getElementById('orderTitle').textContent='ההזמנה התקבלה';
-    oBody().append(...[el('p',{class:'hint'},'מספר הזמנה'),el('div',{class:'big',dir:'ltr'},j.code),el('div',{class:'price'},isQuote()?'נחזור עם הצעת מחיר':[j.price_before?el('s',{class:'was'},j.price_before+' ₪'):null,' '+j.price+' ₪'].filter(Boolean)),j.coupon?el('p',{class:'hint'},'🎟️ קוד ההנחה '+j.coupon+' הופעל'):null,
-      el('p',{class:'hint'},'שלחו לי הודעה בוואטסאפ עם מספר ההזמנה ואחזור אליכם לתשלום ולמועד האיסוף.'),
-      el('a',{class:'btn gold',style:'text-align:center;text-decoration:none',href:`https://wa.me/${ORDER_WA}?text=${encodeURIComponent(wa)}`,target:'_blank',rel:'noopener'},'שליחת הודעה בוואטסאפ'),
+    const canPay=j.price>0&&!c.out&&(c.pay||c.contact.delivery==='pickup'),url=canPay?await payLinkUrl():null,must=!!(url&&c.pay); // S-290: קלפים — חובה לשלם. S-323: איסוף עצמי — אפשר
+    const sh=c.pay?STUDIO_SHIP[c.pay.delivery]||0:0,amount=j.price+sh,parts=['הדפסה '+j.price+' ₪'];if(sh)parts.push(SHIP_HE[c.pay.delivery]+' '+sh+' ₪');
+    const wa=must?`שלום הושעיה, שלחתי הזמנה מהסטודיו. מספר הזמנה: ${j.code}. ${cur.label}, ${amount} ₪.`:`שלום הושעיה, שלחתי הזמנה מהסטודיו. מספר הזמנה: ${j.code}. ${cur.label}${isQuote()?' — אשמח להצעת מחיר.':', '+j.price+' ₪'+(j.coupon?' (קוד הנחה '+j.coupon+')':'')+'.'}`;
+    oBody().innerHTML='';document.getElementById('orderTitle').textContent=must?'נשאר רק לשלם':'ההזמנה התקבלה';oBody().scrollTop=0;
+    oBody().append(...[must?el('p',{class:'paydone'},'✅ ההזמנה נשמרה! נשאר רק לשלם, ואנחנו מתחילים להכין.'):null,el('p',{class:'hint'},'מספר הזמנה'),el('div',{class:'big',dir:'ltr'},j.code),
+      must?null:el('div',{class:'price'},isQuote()?'נחזור עם הצעת מחיר':[j.price_before?el('s',{class:'was'},j.price_before+' ₪'):null,' '+j.price+' ₪'].filter(Boolean)),j.coupon?el('p',{class:'hint'},'🎟️ קוד ההנחה '+j.coupon+' הופעל'):null,
+      must?coPay(url,amount,c,parts):null,...coDone(c,c.ids),url&&!must?coPay(url,amount,c):null,
+      el('a',{class:'btn '+(url||c.contact.method!=='whatsapp'?'ghost':'gold'),style:'text-align:center;text-decoration:none',href:`https://wa.me/${ORDER_WA}?text=${encodeURIComponent(wa)}`,target:'_blank',rel:'noopener'},'💬 שאלה? כתבו לנו בוואטסאפ'),
       el('button',{type:'button',class:'btn ghost',on:{click:closeOrder}},'חזרה לעיצוב')].filter(Boolean)); // S-188: בלי "null" כשאין קוד הנחה
   }catch(e){console.error(e);err.textContent=ERR[e.message]||ERR.network;btn.disabled=false;btn.textContent='שלח הזמנה';}
 }
@@ -9322,7 +9370,7 @@ async function cartAdd(btn,err){if(!window.JSZip){err.textContent='ספריית 
     const shot=await withTimeout(cartShot(b),20000,'shot'),preview=await withTimeout(new Promise((ok,no)=>shot.toBlob(x=>x?ok(x):no(new Error('toBlob')),'image/jpeg',.85)),15000,'toBlob');
     const {blob}=await withTimeout(designZipBlob(PD_ROOT[cur.id]),30000,'zip');
     const rec={id:ed?ed.id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:ed?ed.t:Date.now(),product:cur.id,label:cur.label,detail:orderLine(b),
-      price:isQuote()?0:priceFor(cur.id,b),quote:isQuote(),preview,zip:blob,v:VERSION};
+      price:isQuote()?0:priceFor(cur.id,b),quote:isQuote(),out:subOut(),preview,zip:blob,v:VERSION};
     await cartTx('readwrite',st=>st.put(rec));cartSetEdit(null);await cartLoad();cartAdded(rec,!!ed);}
   catch(e){console.error(e);err.textContent=/quota/i.test(String(e&&(e.name||e.message)))?'אין מספיק מקום במכשיר כדי לשמור בסל — שלחו את ההזמנה עכשיו או הסירו מוצר מהסל':'לא הצלחנו להוסיף לסל — נסו שוב';btn.disabled=false;btn.textContent=t;}}
 function cartAdded(rec,updated){const url=URL.createObjectURL(rec.preview),n=CART.items.length;
@@ -9349,11 +9397,9 @@ async function cartEdit(id){const rec=CART.items.find(r=>r.id===id);if(!rec)retu
   try{const u=new URL(location.href);u.searchParams.set('p',rec.product);u.searchParams.delete('item');u.searchParams.delete('cart');history.replaceState(null,'',u);}catch(e){}
   buildTabs();rebuild();window.scrollTo(0,0);save();toast('עורכים את '+rec.label+' מהסל. בסוף: "שלח הזמנה" ← "✓ עדכון הפריט בסל"');}
 // ── הסל ──
-function openCart(){CART.view='cart';document.getElementById('orderTitle').textContent='🛒 הסל שלי';oModal().hidden=false;document.body.style.overflow='hidden';renderCart();
+function openCart(){CART.view='cart';CART.step=1;document.getElementById('orderTitle').textContent='🛒 הסל שלי';oModal().hidden=false;document.body.style.overflow='hidden';renderCart();
   cartLoad().then(()=>{if(CART.view==='cart'&&!CART.busy)renderCart();});setTimeout(()=>{const c=document.getElementById('orderClose');if(c)c.focus();},0);}
 function renderCart(){const body=oBody();if(CART.busy)return;(CART.urls||[]).forEach(u=>URL.revokeObjectURL(u));CART.urls=[];
-  const saved=(()=>{try{return JSON.parse(localStorage.getItem('studio.customer')||'{}');}catch(e){return{};}})(),keepV=id=>{const e=document.getElementById(id);return e?e.value:null;};
-  const v={name:keepV('cartName')??(saved.name||''),phone:keepV('cartPhone')??(saved.phone||''),note:keepV('cartNote')??''};
   body.innerHTML='';const items=CART.items,undo=CART.undo;
   const undoBar=undo?el('div',{class:'cundo',role:'status'},el('span',{},'הוסר מהסל: '+undo.label),el('button',{type:'button',class:'btn ghost',id:'cartUndo',on:{click:cartUndo}},'בטל ↩')):null;
   const shop=el('a',{class:'btn ghost',style:'text-align:center;text-decoration:none',href:MIKDASH?'../mikdash/':storeBack()},'🛍️ המשך לקנות');
@@ -9365,23 +9411,27 @@ function renderCart(){const body=oBody();if(CART.busy)return;(CART.urls||[]).for
   const base=cartBase(),quotes=items.filter(r=>r.quote).length,priceBox=el('div',{class:'price','aria-live':'polite'});
   const showTotal=pct=>{priceBox.innerHTML='';if(!base){priceBox.textContent='הצעת מחיר';return;}const lbl=el('span',{class:'ctot'},'סה״כ ');
     if(pct>0)priceBox.append(lbl,el('s',{class:'was'},base+' ₪'),' '+Math.round(base*(100-pct)/100)+' ₪',el('small',{class:'off'},' (−'+pct+'%'+(pct===SALE.pct?' '+SALE.title:'')+')'));else priceBox.append(lbl,base+' ₪');};
+  let cpct=0;const total=()=>Math.round(base*(100-Math.max(cpct,SALE.pct))/100);
   CART.coupon='';showTotal(SALE.pct);
-  const cpBox=base>0?couponBox(base,(code,pct)=>{CART.coupon=code;showTotal(Math.max(code?pct:0,SALE.pct));}):null;
-  const name=el('input',{type:'text',id:'cartName',placeholder:'שם',autocomplete:'name','aria-label':'שם',value:v.name}),phone=el('input',{type:'tel',id:'cartPhone',placeholder:'טלפון',autocomplete:'tel',inputmode:'tel',dir:'ltr','aria-label':'טלפון',value:v.phone}),note=el('textarea',{rows:2,id:'cartNote',placeholder:'הערה (לא חובה)','aria-label':'הערה'});note.value=v.note;
-  const err=el('p',{class:'err','aria-live':'polite'}),send=el('button',{type:'button',class:'btn gold'},'שלח הזמנה · '+items.length+(items.length===1?' מוצר':' מוצרים'));
-  send.onclick=()=>cartSend({name:name.value.trim(),phone:phone.value.trim(),note:note.value.trim(),coupon:CART.coupon||''},send,err);
-  body.append(...[undoBar,list,priceBox,cpBox,el('p',{class:'hint'},(quotes?'ל־'+quotes+(quotes===1?' מוצר':' מוצרים')+' בסל נחזור עם הצעת מחיר. ':'')+(cpBox?'קוד הנחה חל על כל המוצרים בסל. ':'')+'נחזור אליכם לאישור סופי — משלוח או איסוף וזמן הכנה. משלמים רק אחרי שאישרתם.'),
-    name,phone,note,termsLine(),err,send,shop].filter(Boolean));}
+  const cpBox=base>0?couponBox(base,(code,pct)=>{CART.coupon=code;cpct=code?pct:0;updTot();showTotal(Math.max(code?pct:0,SALE.pct));}):null;
+  const err=el('p',{class:'err','aria-live':'polite'}),send=el('button',{type:'button',class:'btn gold'},'שלח הזמנה · '+items.length+(items.length===1?' מוצר':' מוצרים')),next=el('button',{type:'button',class:'btn gold'},'המשך להזמנה');
+  const totLine=el('p',{class:'hint tot','aria-live':'polite'}),updTot=()=>{totLine.textContent=base>0?'סה״כ: '+total()+' ₪'+(CO&&CO.del&&CO.del!=='pickup'?', ועוד משלוח':''):'';};
+  const ids=items.map(r=>r.product),cob=checkoutBox({ids,fees:false,onShip:updTot}); // S-323
+  send.onclick=()=>{const g=cob.get();if(g.error){coError(err,g);return;}cartSend(Object.assign(g,{coupon:CART.coupon||'',ids}),send,err);};
+  const s1=el('div',{class:'costep'},...[undoBar,list,priceBox,cpBox,quotes||cpBox?el('p',{class:'hint'},(quotes?'ל־'+quotes+(quotes===1?' מוצר':' מוצרים')+' בסל נחזור עם הצעת מחיר. ':'')+(cpBox?'קוד הנחה חל על כל המוצרים בסל.':'')):null,next,shop].filter(Boolean)),
+    s2=el('div',{class:'costep'},el('button',{type:'button',class:'linkish',on:{click:()=>{go(1);next.focus();}}},'→ חזרה לסל'),cob,totLine,
+      el('p',{class:'hint'},quotes?'נחזור אליכם עם מחיר וזמן הכנה. משלמים רק אחרי שאישרתם.':'אחרי השליחה נדבר ונסגור את הפרטים. באיסוף עצמי אפשר גם לשלם באתר.'),termsLine(),err,send);
+  const go=n=>{CART.step=n;s1.hidden=n!==1;s2.hidden=n!==2;document.getElementById('orderTitle').textContent=n===1?'🛒 הסל שלי':'איך נדבר ואיך תקבלו?';body.scrollTop=0;};
+  next.onclick=()=>{go(2);s2.querySelector('input').focus({preventScroll:true});};
+  updTot();body.append(s1,s2);go(CART.step===2?2:1);}
 async function cartRemove(id){const rec=CART.items.find(r=>r.id===id);if(!rec)return;
   try{await cartTx('readwrite',st=>st.delete(id));}catch(e){toast('לא הצלחנו להסיר — נסו שוב');return;}
   if(CART.edit===id)cartSetEdit(null);CART.items=CART.items.filter(r=>r.id!==id);cartIdx();clearTimeout(CART.undoT);CART.undo=rec;
-  CART.undoT=setTimeout(()=>{CART.undo=null;if(CART.view==='cart')renderCart();},10000);renderCart();const u=document.getElementById('cartUndo');if(u)u.focus();}
+  CART.undoT=setTimeout(()=>{CART.undo=null;if(CART.view==='cart')CART.step!==2&&renderCart();},10000);renderCart();const u=document.getElementById('cartUndo');if(u)u.focus();}
 async function cartUndo(){const rec=CART.undo;if(!rec)return;clearTimeout(CART.undoT);CART.undo=null;
   try{await cartTx('readwrite',st=>st.put(rec));}catch(e){toast('לא הצלחנו להחזיר — נסו שוב');}await cartLoad();renderCart();}
 // ── שליחת כל הסל ──
 async function cartSend(c,btn,err){
-  if(c.phone.replace(/\D/g,'').length<9){err.textContent=ERR.invalid_phone;return;}
-  try{localStorage.setItem('studio.customer',JSON.stringify({name:c.name,phone:c.phone}));}catch(e){}
   const items=CART.items.slice();if(!items.length)return;if(!window.JSZip||!window.jspdf){err.textContent='הספריות לא נטענו — צריך חיבור לאינטרנט';return;}
   btn.disabled=true;err.textContent='';const step=t=>btn.textContent=t,label=btn.textContent;
   const bak={roots:rootsNow(),cur,G:JSON.parse(JSON.stringify(G)),ws:{},imgLast:_imgLast};for(const k in WZ)bak.ws[k]=[WZ[k].step,WZ[k].init];
@@ -9394,7 +9444,7 @@ async function cartSend(c,btn,err){
     finally{for(const n in bak.roots)ROOT_SET[n](bak.roots[n]);for(const k in G)if(!(k in bak.G))delete G[k];Object.assign(G,bak.G);cur=bak.cur;
       for(const k in bak.ws)if(WZ[k]){WZ[k].step=bak.ws[k][0];WZ[k].init=bak.ws[k][1];}_imgLast=bak.imgLast;CART.busy=false;try{buildTabs();rebuild();}catch(e){console.error(e);}}
     step('שולח…');
-    const r=await withTimeout(fetch(ORDER_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'cart',name:c.name,phone:c.phone,note:c.note,coupon:c.coupon||'',
+    const r=await withTimeout(fetch(ORDER_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'cart',name:c.name,phone:c.phone,note:c.note,contact:c.contact,coupon:c.coupon||'',
       items:made.map(m=>({product:m.rec.product,sheets:m.f.nSheets,design:m.design,summary:m.f.summary,cutExt:m.f.cutExt}))})}),45000,'network');
     const j=await r.json().catch(()=>null);
     if(!j||!j.ok)throw new Error(j&&j.error==='invalid_action'?'cart_unsupported':(j&&j.error)||'network');
@@ -9408,17 +9458,19 @@ async function cartSend(c,btn,err){
     for(const it of j.items){const f=await withTimeout(fetch(ORDER_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'finalize',id:it.id,code:it.code})}).then(x=>x.json()),20000,'network').catch(()=>null);if(!f||!f.ok)bad.push(it.code);}
     if(bad.length)throw new Error('files_missing');
     try{await cartTx('readwrite',st=>{made.forEach(m=>st.delete(m.rec.id));});}catch(e){console.warn('ניקוי הסל',e);}
-    cartSetEdit(null);CART.undo=null;await cartLoad();cartDone(j,made);
+    cartSetEdit(null);CART.undo=null;await cartLoad();
+    const can=c.contact.delivery==='pickup'&&made.every((m,i)=>!m.rec.out&&j.items[i].price>0); // S-323: באיסוף אפשר לשלם על כל הסל
+    cartDone(j,made,c,can?await payLinkUrl():null);
   }catch(e){(e.message==='cart_unsupported'?console.warn:console.error)(e);CART.busy=false;err.textContent=ERR[e.message]||ERR.network;btn.disabled=false;btn.textContent=label;}}
-function cartDone(j,made){const quote=made.some(m=>m.rec.quote),total=j.items.reduce((a,it)=>a+(it.price|0),0),before=j.items.reduce((a,it)=>a+((it.price_before||it.price)|0),0),cp=(j.items.find(it=>it.coupon)||{}).coupon;
+function cartDone(j,made,c,url){const quote=made.some(m=>m.rec.quote),total=j.items.reduce((a,it)=>a+(it.price|0),0),before=j.items.reduce((a,it)=>a+((it.price_before||it.price)|0),0),cp=(j.items.find(it=>it.coupon)||{}).coupon;
   const lines=j.items.map((it,i)=>it.code+' · '+made[i].rec.label+(made[i].rec.quote&&!it.price?' — הצעת מחיר':' — '+it.price+' ₪'));
   const wa='שלום הושעיה, שלחתי הזמנה מהסטודיו — סל '+j.cart_code+' ('+made.length+' מוצרים):\n'+lines.map(l=>'• '+l).join('\n')+'\n'+(total?'סה״כ: '+total+' ₪'+(cp?' (קוד הנחה '+cp+')':'')+(quote?' + הצעת מחיר':''):'אשמח להצעת מחיר.');
   CART.view='';oBody().innerHTML='';document.getElementById('orderTitle').textContent='ההזמנה התקבלה';
   oBody().append(...[el('p',{class:'hint'},'מספר הזמנה'),el('div',{class:'big',dir:'ltr'},j.cart_code),
-    el('ul',{class:'clist cdone','aria-label':'המוצרים בהזמנה'},j.items.map((it,i)=>el('li',{},el('b',{dir:'ltr'},it.code),' '+made[i].rec.label+' · ',made[i].rec.quote&&!it.price?'הצעת מחיר':it.price+' ₪'))),
+    el('ul',{class:'clist cdone','aria-label':'המוצרים בהזמנה'},j.items.map((it,i)=>el('li',{},el('b',{dir:'ltr'},it.code),' ',el('span',{},made[i].rec.label),' · '+(made[i].rec.quote&&!it.price?'':it.price+' ₪'),made[i].rec.quote&&!it.price?el('span',{},'הצעת מחיר'):null))),
     el('div',{class:'price'},total?[before>total?el('s',{class:'was'},before+' ₪'):null,' סה״כ '+total+' ₪'].filter(Boolean):'נחזור עם הצעת מחיר'),cp?el('p',{class:'hint'},'🎟️ קוד ההנחה '+cp+' הופעל'):null,
-    el('p',{class:'hint'},'שלחו לי הודעה בוואטסאפ עם מספר ההזמנה ואחזור אליכם לתשלום ולמועד האיסוף.'),
-    el('a',{class:'btn gold',style:'text-align:center;text-decoration:none',href:`https://wa.me/${ORDER_WA}?text=${encodeURIComponent(wa)}`,target:'_blank',rel:'noopener'},'שליחת הודעה בוואטסאפ'),
+    ...coDone(c,c.ids),url?coPay(url,total,c):null,
+    el('a',{class:'btn '+(url||c.contact.method!=='whatsapp'?'ghost':'gold'),style:'text-align:center;text-decoration:none',href:`https://wa.me/${ORDER_WA}?text=${encodeURIComponent(wa)}`,target:'_blank',rel:'noopener'},'💬 שאלה? כתבו לנו בוואטסאפ'),
     el('button',{type:'button',class:'btn ghost',on:{click:closeOrder}},'חזרה לעיצוב')].filter(Boolean));}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cart-top');if(b){e.preventDefault();openCart();}});
 addEventListener('storage',e=>{if(e.key===CART_IDX&&!CART.busy)cartLoad().then(()=>{if(CART.view==='cart')renderCart();});});
@@ -9842,13 +9894,13 @@ function ordersSection(){
       return el('div',{class:'oitem'},
         el('div',{class:'top'},el('b',{dir:'ltr'},o.code),el('span',{},PROD_HE[o.product]||o.product),el('span',{class:'st '+o.status},STATUS_HE[o.status]||o.status),o.paid?el('span',{class:'st done'},'שולם'):null,
           el('span',{class:'hint',style:'margin-inline-start:auto'},d.toLocaleDateString('he-IL')+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}))),
-        el('div',{},(o.customer_name||'ללא שם')+' · ',el('a',{href:'tel:'+o.customer_phone,dir:'ltr'},o.customer_phone),' · '+o.sheets+' דפים · '+o.price_ils+' ₪'+(o.shipping_ils?' + משלוח '+o.shipping_ils+' ₪':'')),
+        el('div',{},(o.customer_name||'ללא שם')+' · ',o.customer_phone.length>8?el('a',{href:'tel:'+o.customer_phone,dir:'ltr'},o.customer_phone):'בלי טלפון',' · '+o.sheets+' דפים · '+o.price_ils+' ₪'+(o.shipping_ils?' + משלוח '+o.shipping_ils+' ₪':'')),
         o.summary?el('div',{class:'hint'},o.summary):null,o.customer_note?el('div',{},'💬 '+o.customer_note):null,
-        o.pay_flow==='link'?ordPayInfo(o):null, // S-290
+        ordContact(o),o.pay_flow==='link'?ordPayInfo(o):null, // S-290
         el('div',{class:'acts'},o.pay_flow==='link'&&o.status!=='done'?el('button',{type:'button',class:'open',on:{click:()=>upd({status:'done',printed:true})}},'✅ הודפס'):null, /* S-290: יורד מ"פתוחות", לא נמחק */
           (o.files||[]).includes('design.zip')?el('button',{type:'button',class:'open',on:{click:()=>{pvClose();openOrderDesign(o);}}},'✏️ פתח בסטודיו'):null,o.product==='keychains'&&(o.files||[]).includes('design.zip')?[el('button',{type:'button',class:'open',on:{click:()=>kcMerge([o])}},'🔑 דף שבלונה')]:null,o.product==='puzzle'&&(o.files||[]).includes('design.zip')?el('button',{type:'button',class:'open',on:{click:()=>pzCustomerSend(o)}},'🧩 תמונה ללקוח'):null,sublOrderOk(o)?[el('button',{type:'button',class:'open',on:{click:()=>o.product==='puzzle'?openOrderDesign(o,true):sublBatch([o])}},'🖨️ קובץ סובלימציה')]:null,
           (o.files||[]).includes('print.pdf')&&!['cancelled','uploading'].includes(o.status)?el('button',{type:'button',class:'open',on:{click:async()=>{if(await sublBatch([o],{queue:true}))load();}}},o.status==='done'?'🖨️ להדפיס שוב':'🖨️ לאשר ולהדפיס'):null, /* S-209: נבנה מחדש מהעיצוב, בלי מראה, עם החומר */
-          el('a',{href:`https://wa.me/972${o.customer_phone.slice(1)}?text=${encodeURIComponent('שלום, לגבי הזמנה '+o.code)}`,target:'_blank',rel:'noopener'},'וואטסאפ')),
+          o.customer_phone.length>8?el('a',{href:`https://wa.me/972${o.customer_phone.slice(1)}?text=${encodeURIComponent('שלום, לגבי הזמנה '+o.code)}`,target:'_blank',rel:'noopener'},'וואטסאפ'):o.customer_email?el('a',{href:'mailto:'+o.customer_email+'?subject='+encodeURIComponent('הזמנה '+o.code)},'✉️ מייל'):null),
         // S-222: פעולות פחות שכיחות — מקופלות, כדי שכל הזמנה תהיה קצרה
         el('details',{class:'omore'},el('summary',{},'עוד ▾'),el('div',{class:'acts'},
           (o.files||[]).filter(n=>n!=='design.zip').map(n=>el('button',{type:'button',on:{click:()=>dl(n)}},n==='print.pdf'?'PDF הדפסה':n==='preview.jpg'?'תצוגה':'קובץ חיתוך')),
@@ -9864,8 +9916,8 @@ function ordersSection(){
       return el('div',{class:'ocard'},el('button',{type:'button',class:'ocard-main','aria-label':'לפתוח את הזמנה '+o.code+' בגדול',on:{click:()=>big(o)}},
           th?el('img',{src:th,alt:'',loading:'lazy',class:'ocard-th',style:o.product==='tshirt'?'object-fit:contain;background:#fff':undefined}):el('span',{class:'ocard-th','aria-hidden':'true'},'📦'),
           el('span',{class:'ocard-t'},el('span',{class:'ocard-l1'},el('b',{dir:'ltr'},o.code),' '+(PROD_HE[o.product]||o.product)),
-            el('span',{class:'ocard-l2'},(o.customer_name||'ללא שם')+' · '+((o.price_ils|0)+(o.shipping_ils|0))+' ₪ · '+d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}))),
-          el('span',{class:'ocard-st'},el('span',{class:'st '+o.status},STATUS_HE[o.status]||o.status),o.paid?el('span',{class:'st done'},'שולם'):o.pay_flow==='link'?el('span',{class:'st uploading'},o.pay_issue?'⚠️ תשלום לא תואם':'⏳ לא שולם'):null)),
+            el('span',{class:'ocard-l2'},(o.contact_method&&CO_HOW[o.contact_method]?CO_HOW[o.contact_method][0]+' ':'')+(o.customer_name||'ללא שם')+' · '+((o.price_ils|0)+(o.shipping_ils|0))+' ₪ · '+d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}))),
+          el('span',{class:'ocard-st'},el('span',{class:'st '+o.status},STATUS_HE[o.status]||o.status),o.paid?el('span',{class:'st done'},'שולם'):o.pay_issue?el('span',{class:'st uploading'},'⚠️ תשלום לא תואם'):o.pay_flow==='link'?el('span',{class:'st uploading'},'⏳ לא שולם'):null)),
         chk.length?el('div',{class:'ocard-chk'},...chk):null);};
     // בגדול: הפרטים והפעולות (כמו קודם) + קובץ ההדפסה מצויר. פעולה שמרעננת את הרשימה מרעננת גם את הפרטים בחלון.
     const big=o=>{const det=el('div',{class:'ordbig-det'},row(o)),files=o.files||[];
@@ -9894,9 +9946,14 @@ function ordersSection(){
 }
 // S-222: הזמנה "פתוחה" = חדשה או בעבודה, ולא בארכיון. העלאה שלא הושלמה — פתוחה רק ביום הראשון.
 // S-290: הזמנה עם תשלום בלינק — משלוח, אישור התצוגה ומצב התשלום
-function ordPayInfo(o){const a=o.ship_address||{},tot=(o.price_ils|0)+(o.shipping_ils|0);
-  const addr=o.delivery&&o.delivery!=='pickup'?' — '+[a.street&&(a.street+' '+(a.house_no||'')),a.apartment,a.city,a.zip].filter(Boolean).join(', '):'';
-  return el('div',{class:'opay'},el('div',{},'🚚 '+(SHIP_HE[o.delivery]||'איסוף עצמי')+(o.shipping_ils?' ('+o.shipping_ils+' ₪)':'')+addr),
+const ordAddr=o=>{const a=o.ship_address||{};return o.delivery&&o.delivery!=='pickup'?' — '+[a.street&&(a.street+' '+(a.house_no||'')),a.apartment,a.city,a.zip].filter(Boolean).join(', '):'';};
+// S-323: איך הלקוח רוצה שנדבר איתו, מתי, ואיך הוא מקבל. בקלפים (link) המשלוח מופיע ב-ordPayInfo
+function ordContact(o){const m=o.contact_method;if(!m)return null;const hrs=(o.contact_hours||[]).map(h=>CO_HOURS[h]?CO_HOURS[h].join(' '):h).join(', ');
+  return el('div',{class:'opay'},...[el('div',{},el('b',{},m==='whatsapp'?'💬 רוצה לדבר בוואטסאפ':m==='phone'?'📞 רוצה שתתקשר אליו':'✉️ רוצה מייל: '),m==='email'?el('a',{href:'mailto:'+o.customer_email,dir:'ltr'},o.customer_email):null),hrs?el('div',{},'🕐 נוח לו: '+hrs):null,
+    o.pay_flow==='link'?null:el('div',{},o.delivery==='pickup'?'🏠 איסוף עצמי':'🚚 '+(SHIP_HE[o.delivery]||'')+ordAddr(o)+' · מחיר המשלוח לסגור עם הלקוח'),
+    o.pay_flow==='pickup'?el('div',{class:o.paid?'ok':''},o.paid?'💳 שולם'+(o.payment_ref?' באתר':''):'⏳ עוד לא שולם. אפשר באתר או באיסוף'):null,o.pay_flow==='pickup'&&o.pay_issue?el('div',{class:'err'},'⚠️ '+o.pay_issue):null].filter(Boolean));}
+function ordPayInfo(o){const tot=(o.price_ils|0)+(o.shipping_ils|0);
+  return el('div',{class:'opay'},el('div',{},'🚚 '+(SHIP_HE[o.delivery]||'איסוף עצמי')+(o.shipping_ils?' ('+o.shipping_ils+' ₪)':'')+ordAddr(o)),
     el('div',{},o.preview_ok?'👀 הלקוח אישר את התצוגה הסופית':'👀 בלי אישור תצוגה'),
     o.paid?el('div',{class:'ok'},'💳 שולם '+(o.paid_amount!=null?o.paid_amount:tot)+' ₪'+(o.paid_at?' · '+new Date(o.paid_at).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'')):el('div',{},'⏳ ממתין לתשלום של '+tot+' ₪'),
     o.pay_issue?el('div',{class:'err'},'⚠️ '+o.pay_issue):null);}

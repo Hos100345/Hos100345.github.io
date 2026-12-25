@@ -695,13 +695,36 @@ function dcfgSave(patch){
     <form id="po-form" novalidate style="text-align:right">
       <label data-i18n="po.name" for="po-name" style="display:block;font-size:.86rem;color:var(--text);margin-bottom:.2rem">שם מלא</label>
       <input id="po-name" type="text" autocomplete="name" maxlength="80" data-autofocus style="width:100%;box-sizing:border-box;padding:.55rem .75rem;border-radius:var(--rs);border:1.5px solid var(--border);font-family:inherit;font-size:1rem;margin-bottom:.55rem">
-      <label data-i18n="po.phone" for="po-phone" style="display:block;font-size:.86rem;color:var(--text);margin-bottom:.2rem">טלפון נייד</label>
-      <input id="po-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" dir="ltr" style="width:100%;box-sizing:border-box;padding:.55rem .75rem;border-radius:var(--rs);border:1.5px solid var(--border);font-family:inherit;font-size:1rem;margin-bottom:.55rem">
+      <!-- D-120: איך לדבר עם הלקוח. שעות רק בטלפון; במייל לא צריך טלפון -->
+      <fieldset style="border:none;padding:0;margin:.2rem 0 .4rem">
+        <legend data-i18n="po.talk" style="font-size:.86rem;font-weight:700;margin-bottom:.1rem">איך נוח לכם שנדבר?</legend>
+        <div style="display:flex;flex-wrap:wrap;gap:0 1.1rem">
+          <label style="display:flex;gap:.45rem;align-items:center;min-height:40px;cursor:pointer"><input type="radio" name="po-how" value="whatsapp"><span data-i18n="po.howWa">💬 וואטסאפ</span></label>
+          <label style="display:flex;gap:.45rem;align-items:center;min-height:40px;cursor:pointer"><input type="radio" name="po-how" value="phone"><span data-i18n="po.howPhone">📞 טלפון</span></label>
+          <label style="display:flex;gap:.45rem;align-items:center;min-height:40px;cursor:pointer"><input type="radio" name="po-how" value="email"><span data-i18n="po.howMail">✉️ מייל</span></label>
+        </div>
+      </fieldset>
+      <div id="po-phonebox" hidden>
+        <label data-i18n="po.phone" for="po-phone" style="display:block;font-size:.86rem;color:var(--text);margin-bottom:.2rem">טלפון נייד</label>
+        <input id="po-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" dir="ltr" style="width:100%;box-sizing:border-box;padding:.55rem .75rem;border-radius:var(--rs);border:1.5px solid var(--border);font-family:inherit;font-size:1rem;margin-bottom:.55rem">
+      </div>
+      <div id="po-mailbox" hidden>
+        <label data-i18n="po.email" for="po-email" style="display:block;font-size:.86rem;color:var(--text);margin-bottom:.2rem">כתובת המייל שלכם</label>
+        <input id="po-email" type="email" inputmode="email" autocomplete="email" maxlength="120" dir="ltr" style="width:100%;box-sizing:border-box;padding:.55rem .75rem;border-radius:var(--rs);border:1.5px solid var(--border);font-family:inherit;font-size:1rem;margin-bottom:.55rem">
+      </div>
+      <fieldset id="po-hours" hidden style="border:1.5px solid var(--border);border-radius:var(--rs);padding:.4rem .7rem;margin:0 0 .6rem">
+        <legend data-i18n="po.hours" style="font-size:.86rem;font-weight:700;padding:0 .3rem">מתי נוח שנתקשר? אפשר לבחור כמה</legend>
+        <label style="display:flex;gap:.45rem;align-items:center;min-height:40px;cursor:pointer"><input type="checkbox" name="po-hr" value="morning"><span data-i18n="po.hMorning">בוקר, 9:00 עד 12:00</span></label>
+        <label style="display:flex;gap:.45rem;align-items:center;min-height:40px;cursor:pointer"><input type="checkbox" name="po-hr" value="noon"><span data-i18n="po.hNoon">צהריים, 12:00 עד 16:00</span></label>
+        <label style="display:flex;gap:.45rem;align-items:center;min-height:40px;cursor:pointer"><input type="checkbox" name="po-hr" value="afternoon"><span data-i18n="po.hAfternoon">אחר הצהריים, 16:00 עד 19:00</span></label>
+        <label style="display:flex;gap:.45rem;align-items:center;min-height:40px;cursor:pointer"><input type="checkbox" name="po-hr" value="evening"><span data-i18n="po.hEvening">ערב, 19:00 עד 21:00</span></label>
+      </fieldset>
       <label data-i18n="po.copies" for="po-copies" style="display:block;font-size:.86rem;color:var(--text);margin-bottom:.2rem">כמה עותקים</label>
       <input id="po-copies" type="number" inputmode="numeric" min="1" max="50" value="1" style="width:100%;box-sizing:border-box;padding:.55rem .75rem;border-radius:var(--rs);border:1.5px solid var(--border);font-family:inherit;font-size:1rem;margin-bottom:.55rem">
       <fieldset style="border:none;padding:0;margin:.2rem 0 .6rem">
         <legend data-i18n="po.how" style="font-size:.86rem;font-weight:700;margin-bottom:.3rem">איך לקבל את המשחק?</legend>
         <label style="display:flex;gap:.45rem;align-items:flex-start;padding:.3rem 0;cursor:pointer"><input type="radio" name="po-del" value="pickup" checked style="margin-top:.25rem"><span><span data-i18n="po.pickup">איסוף עצמי — דפוס קשת, בית שמש</span> <b class="po-ship-price" data-ship="pickup"></b></span></label>
+        <div class="po-place" style="font-size:.86rem;line-height:1.5;background:var(--bg,#f1f5f9);color:var(--text);border-radius:var(--rs);padding:.5rem .7rem;margin:.1rem 0 .3rem" id="po-place"><div dir="auto" data-i18n="po.placeAddr">📍 מורדי הגטאות 15, בית שמש</div><div dir="auto" data-i18n="po.placeHours">ימים א׳ עד ה׳, 8:30 עד 17:00. סגור בשישי, בערבי חג, בחגים ובחול המועד</div><a href="https://waze.com/ul/hsv8us7djg" target="_blank" rel="noopener" data-i18n="po.waze" style="display:inline-block;padding:.35rem 0;color:inherit;font-weight:700">🧭 ניווט בוויז</a><div dir="auto" data-i18n="po.placeWait">באים לאסוף רק אחרי שהודענו שהמשחק מוכן.</div></div>
         <label style="display:flex;gap:.45rem;align-items:flex-start;padding:.3rem 0;cursor:pointer"><input type="radio" name="po-del" value="registered" style="margin-top:.25rem"><span><span data-i18n="po.registered">דואר רשום עד הבית</span> <b class="po-ship-price" data-ship="registered"></b><br><small data-i18n="po.registeredTime" style="color:var(--muted)">כמה ימי עסקים, עם מספר מעקב</small></span></label>
         <label style="display:flex;gap:.45rem;align-items:flex-start;padding:.3rem 0;cursor:pointer"><input type="radio" name="po-del" value="express" style="margin-top:.25rem"><span><span data-i18n="po.express">⚡ משלוח מהיר עד הדלת</span> <b class="po-ship-price" data-ship="express"></b><br><small data-i18n="po.expressTime" style="color:var(--muted)">שליח עד הדלת, יום עסקים אחד אחרי שהמשחק מוכן</small></span></label>
       </fieldset>
@@ -724,11 +747,13 @@ function dcfgSave(patch){
       <button data-i18n="po.send" class="btn btn-wa" id="po-send" type="submit" style="width:100%;justify-content:center">📨 לשלוח הזמנה</button>
     </form>
     <div id="po-done" hidden style="text-align:center">
-      <p data-i18n="po.ok" id="po-ok" style="font-size:1.02rem;font-weight:800;color:#065f46;margin:.4rem 0 .8rem">✅ ההזמנה התקבלה! נחזור אליכם בוואטסאפ לאישור ולתשלום.</p>
+      <p data-i18n="po.ok" id="po-ok" style="font-size:1.02rem;font-weight:800;color:#065f46;margin:.4rem 0 .8rem">✅ ההזמנה התקבלה! נחזור אליכם לאישור ולתשלום.</p>
       <div id="po-paybox" hidden style="margin:0 0 .8rem">
         <a id="po-pay" class="btn" href="#" target="_blank" rel="noopener" style="width:100%;justify-content:center;background:#16a34a;color:#fff;font-weight:800"></a>
         <p id="po-paynote" style="font-size:.85rem;color:var(--muted);margin:.45rem 0 0"></p>
       </div>
+      <p id="po-talk" style="font-size:.95rem;margin:0 0 .7rem"></p>
+      <div id="po-done-place" hidden style="text-align:start;margin:0 0 .7rem"><div class="po-place" style="font-size:.86rem;line-height:1.5;background:var(--bg,#f1f5f9);color:var(--text);border-radius:var(--rs);padding:.5rem .7rem;margin:.1rem 0 .3rem"><div dir="auto" data-i18n="po.placeAddr">📍 מורדי הגטאות 15, בית שמש</div><div dir="auto" data-i18n="po.placeHours">ימים א׳ עד ה׳, 8:30 עד 17:00. סגור בשישי, בערבי חג, בחגים ובחול המועד</div><a href="https://waze.com/ul/hsv8us7djg" target="_blank" rel="noopener" data-i18n="po.waze" style="display:inline-block;padding:.35rem 0;color:inherit;font-weight:700">🧭 ניווט בוויז</a><div dir="auto" data-i18n="po.placeWait">באים לאסוף רק אחרי שהודענו שהמשחק מוכן.</div></div></div>
       <p id="po-file" role="status" aria-live="polite" hidden style="font-size:.86rem;margin:0 0 .7rem;font-weight:600"></p>
       <button data-i18n="po.okWa" class="btn btn-sec" id="po-wa" type="button" style="width:100%;justify-content:center">💬 לשלוח לנו גם בוואטסאפ</button>
     </div>
@@ -1347,7 +1372,7 @@ const I18N={
     'export.printOrderDesc':'לא חייבים להדפיס לבד — נדפיס את המשחק שלכם בבית דפוס איכותי, נחתוך כל קלף בצורה מדויקת ונכין אותו לאיסוף.',
     'export.printOrderFeature1':'🖨️ הדפסה מקצועית על נייר קשיח',
     'export.printOrderFeature2':'✂️ חיתוך מדויק לכל קלף',
-    'export.printOrderFeature3':'📍 איסוף עצמי מדפוס קשת, בית שמש — מורדי הגטאות 7, מתחם השוקניון, או משלוח עד הבית (דואר רשום או מהיר)',
+    'export.printOrderFeature3':'📍 איסוף עצמי מדפוס קשת, בית שמש — מורדי הגטאות 15, או משלוח עד הבית (דואר רשום או מהיר)',
     'export.printOrderBtn':'🖨️ להזמנת הדפסה',
     'export.printOrderNote':'עד 31 קלפים — 70 ₪ · 57 קלפים — 80 ₪ · 73 או 91 קלפים — 110 ₪. ממלאים פרטים ובוחרים איסוף, דואר רשום או משלוח מהיר; נחזור אליכם לאישור סופי וזמן הכנה. משלמים לנו רק אחרי האישור, תשלום אחד על הכל: ההדפסה והמשלוח.',
     'pv.title':'👀 תצוגה סופית לפני הדפסה',
@@ -1366,6 +1391,13 @@ const I18N={
     'po.name':'שם מלא',
     'po.phone':'טלפון נייד',
     'po.copies':'כמה עותקים',
+    'po.talk':'איך נוח לכם שנדבר?','po.howWa':'💬 וואטסאפ','po.howPhone':'📞 טלפון','po.howMail':'✉️ מייל',
+    'po.email':'כתובת המייל שלכם','po.hours':'מתי נוח שנתקשר? אפשר לבחור כמה',
+    'po.hMorning':'בוקר, 9:00 עד 12:00','po.hNoon':'צהריים, 12:00 עד 16:00','po.hAfternoon':'אחר הצהריים, 16:00 עד 19:00','po.hEvening':'ערב, 19:00 עד 21:00',
+    'po.placeAddr':'📍 מורדי הגטאות 15, בית שמש','po.placeHours':'ימים א׳ עד ה׳, 8:30 עד 17:00. סגור בשישי, בערבי חג, בחגים ובחול המועד','po.waze':'🧭 ניווט בוויז','po.placeWait':'באים לאסוף רק אחרי שהודענו שהמשחק מוכן.',
+    'po.needHow':'בחרו איך נוח לכם שנדבר','po.needEmail':'כתבו כתובת מייל תקינה','po.needHours':'בחרו מתי נוח שנתקשר',
+    'po.doneWa':'💬 נכתוב לכם בוואטסאפ','po.donePhone':'📞 נתקשר אליכם: {hours}','po.doneMail':'✉️ נכתוב לכם במייל',
+    'po.payNoteMail':'בדף התשלום מקלידים בדיוק {amount} ₪ ({detail}), וכותבים את אותו מייל ({email}), כדי שנזהה את ההזמנה שלכם.',
     'po.how':'איך לקבל את המשחק?',
     'po.pickup':'איסוף עצמי — דפוס קשת, בית שמש',
     'po.registered':'דואר רשום עד הבית',
@@ -1389,7 +1421,7 @@ const I18N={
     'po.needAddress':'למשלוח צריך יישוב, רחוב ומספר בית',
     'po.badZip':'מיקוד הוא 7 ספרות — אפשר גם להשאיר ריק',
     'po.tooMany':'כבר נשלחו כמה הזמנות מהטלפון הזה. נסו שוב בעוד כמה דקות, או שלחו לנו בוואטסאפ.',
-    'po.ok':'✅ ההזמנה התקבלה! נחזור אליכם בוואטסאפ לאישור ולתשלום.',
+    'po.ok':'✅ ההזמנה התקבלה! נחזור אליכם לאישור ולתשלום.',
     'po.okWa':'💬 לשלוח לנו גם בוואטסאפ',
     'po.okPay':'✅ ההזמנה נשמרה! נשאר רק לשלם, ואנחנו מתחילים להכין.',
     'po.payBtn':'💳 לתשלום — להקליד {amount} ₪',
@@ -2253,7 +2285,7 @@ const I18N={
     'export.printOrderDesc':'No need to print it yourself — we’ll print your game at a quality print shop, cut each card precisely, and have it ready for pickup.',
     'export.printOrderFeature1':'🖨️ Professional printing on card stock',
     'export.printOrderFeature2':'✂️ Precise cutting for every card',
-    'export.printOrderFeature3':'📍 Pickup from Keshet Print, Beit Shemesh — 7 Mordei HaGeta’ot St., Shukanyon complex, or home delivery (registered mail or express)',
+    'export.printOrderFeature3':'📍 Pickup from Keshet Print, Beit Shemesh — 15 Mordei HaGeta’ot St., or home delivery (registered mail or express)',
     'export.printOrderBtn':'🖨️ Order printing',
     'export.printOrderNote':'Up to 31 cards — ₪70 · 57 cards — ₪80 · 73 or 91 cards — ₪110. Fill in your details and choose pickup, registered mail or express delivery; we’ll confirm the order and preparation time. You pay us only after confirmation, one payment for everything: printing and shipping.',
     'pv.title':'👀 Final preview before printing',
@@ -2272,6 +2304,13 @@ const I18N={
     'po.name':'Full name',
     'po.phone':'Mobile phone',
     'po.copies':'How many copies',
+    'po.talk':'How should we contact you?','po.howWa':'💬 WhatsApp','po.howPhone':'📞 Phone','po.howMail':'✉️ Email',
+    'po.email':'Your email address','po.hours':'When should we call? You can pick several',
+    'po.hMorning':'Morning, 9:00 to 12:00','po.hNoon':'Midday, 12:00 to 16:00','po.hAfternoon':'Afternoon, 16:00 to 19:00','po.hEvening':'Evening, 19:00 to 21:00',
+    'po.placeAddr':'📍 15 Mordei HaGeta’ot St., Beit Shemesh','po.placeHours':'Sunday to Thursday, 8:30 to 17:00. Closed on Fridays, holiday eves and holidays','po.waze':'🧭 Navigate with Waze','po.placeWait':'Please come only after we tell you the game is ready.',
+    'po.needHow':'Choose how we should contact you','po.needEmail':'Please write a valid email address','po.needHours':'Choose when we should call',
+    'po.doneWa':'💬 We’ll message you on WhatsApp','po.donePhone':'📞 We’ll call you: {hours}','po.doneMail':'✉️ We’ll email you',
+    'po.payNoteMail':'On the payment page, type exactly ₪{amount} ({detail}) and the same email address ({email}) so we can match your order.',
     'po.how':'How do you want the game?',
     'po.pickup':'Pickup — Keshet Print, Beit Shemesh',
     'po.registered':'Registered mail to your home',
@@ -2295,7 +2334,7 @@ const I18N={
     'po.needAddress':'For delivery we need town, street and house number',
     'po.badZip':'A zip code has 7 digits — you can also leave it empty',
     'po.tooMany':'Several orders were already sent from this phone. Try again in a few minutes, or message us on WhatsApp.',
-    'po.ok':'✅ Order received! We’ll get back to you on WhatsApp to confirm and arrange payment.',
+    'po.ok':'✅ Order received! We’ll get back to you to confirm and arrange payment.',
     'po.okWa':'💬 Also send us a WhatsApp',
     'po.okPay':'✅ Order saved! Just pay and we’ll start preparing it.',
     'po.payBtn':'💳 Pay — enter ₪{amount}',
@@ -3749,7 +3788,7 @@ window.applyI18n=applyI18n;
     <ul class="po-list">
       <li data-i18n="export.printOrderFeature1">🖨️ הדפסה מקצועית על נייר קשיח</li>
       <li data-i18n="export.printOrderFeature2">✂️ חיתוך מדויק לכל קלף</li>
-      <li data-i18n="export.printOrderFeature3">📍 איסוף עצמי מדפוס קשת, בית שמש — מורדי הגטאות 7, מתחם השוקניון, או משלוח עד הבית (דואר רשום או מהיר)</li>
+      <li data-i18n="export.printOrderFeature3">📍 איסוף עצמי מדפוס קשת, בית שמש — מורדי הגטאות 15, או משלוח עד הבית (דואר רשום או מהיר)</li>
     </ul>
     <div class="brow" style="margin-top:1rem">
       <button data-i18n="export.printOrderBtn" class="btn btn-wa" id="btn-print-order">🖨️ להזמנת הדפסה</button>
@@ -13025,7 +13064,7 @@ async function admRenderPrintOrders(){
     const ph=String(o.phone||'').replace(/\D/g,'').replace(/^972/,'').replace(/^0/,'');
     const addr=o.delivery!=='pickup'?`${o.street||''} ${o.house_no||''}${o.apartment?', '+o.apartment:''}, ${o.city||''}${o.zip?' '+o.zip:''}`:'';
     return `<tr><td>${new Date(o.created_at).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})}</td>`+
-      `<td>${admH(o.customer_name)}<br><a href="https://wa.me/972${admH(ph)}" target="_blank" rel="noopener" dir="ltr" style="color:#a5b4fc">${admH(o.phone)}</a></td>`+
+      `<td>${admH(o.customer_name)}<br>${o.phone?`<a href="https://wa.me/972${admH(ph)}" target="_blank" rel="noopener" dir="ltr" style="color:#a5b4fc">${admH(o.phone)}</a>`:`<a href="mailto:${admH(o.email)}" dir="ltr" style="color:#a5b4fc">${admH(o.email)}</a>`}${o.contact_method?'<br><small>רוצה: '+admH(PO_HOW_HE[o.contact_method])+(o.contact_hours?' · '+admH(o.contact_hours.map(h=>PO_HR_HE[h]||h).join(', ')):'')+'</small>':''}</td>`+
       `<td>${o.cards??'?'} קלפים<br><small>${o.copies} עותקים${o.price_per_game!=null?' · '+o.price_per_game+' ₪':''}</small>${o.notes?'<br><small>📝 '+admH(o.notes)+'</small>':''}</td>`+
       `<td>${admH(ADM_PO_SHIP[o.delivery]||o.delivery)}${o.shipping_ils?' · '+o.shipping_ils+' ₪':''}${addr?'<br><small>'+admH(addr)+'</small>':''}</td>`+
       `<td>${o.paid?'✅ שולם'+(o.paid_amount!=null?'<br><small>'+o.paid_amount+' ₪</small>':''):'⏳ לא שולם'}${o.pay_issue?'<br><small style="color:#fca5a5">⚠️ '+admH(o.pay_issue)+'</small>':''}</td>`+
@@ -13784,7 +13823,7 @@ document.getElementById('dl-share').addEventListener('click',async()=>{
 
 // ══ הזמנת הדפסה ומשלוח עד הבית ══
 // D-105 (10/11/2026, הושעיה): פתוח. מחיר למשחק מודפס — עד 31 קלפים 70 ₪, 57 קלפים 80 ₪, 73/91 קלפים 110 ₪.
-// כרגע בלי משלוח — איסוף עצמי מדפוס קשת, בית שמש (מורדי הגטאות 7, מתחם השוקניון). המחיר בהודעה הוא הצעה; הושעיה מאשר סופית בוואטסאפ.
+// כרגע בלי משלוח — איסוף עצמי מדפוס קשת, בית שמש (מורדי הגטאות 15). המחיר בהודעה הוא הצעה; הושעיה מאשר סופית בוואטסאפ.
 const PRINT_ORDER_ENABLED=true;
 function printOrderPrice(cards){return cards>57?110:cards>31?80:70;}
 // D-115 (13/12/2026, הושעיה): במקום לפתוח וואטסאפ ריק — חלון עם שם, טלפון, עותקים, ואיסוף או משלוח עד הבית (כתובת).
@@ -13793,7 +13832,8 @@ function printOrderPrice(cards){return cards>57?110:cards>31?80:70;}
 // מחיר משלוח שהלקוח רואה ומשלם (₪). ⛔ הושעיה קובע — שינוי כאן = המחיר באתר. מקור: מחירוני דואר ישראל 05–06/2026
 // (רשום 200–500 ג׳ 19.50–24.50 ₪; שליח "מהיום למחר" עד 1 ק״ג 45–67 ₪; דלת לדלת 69.50 ₪) + אריזה.
 const SHIP_PRICES={pickup:0,registered:30,express:70}; // הושעיה 13/12: רשום 30, מהיר 70
-const SHIP_HE={pickup:'איסוף עצמי מדפוס קשת, בית שמש (מורדי הגטאות 7, מתחם השוקניון)',registered:'דואר רשום עד הבית',express:'⚡ משלוח מהיר עד הדלת'};
+const SHIP_HE={pickup:'איסוף עצמי מדפוס קשת, בית שמש (מורדי הגטאות 15)',registered:'דואר רשום עד הבית',express:'⚡ משלוח מהיר עד הדלת'};
+const PO_HOW_HE={whatsapp:'וואטסאפ',phone:'טלפון',email:'מייל'},PO_HR_HE={morning:'בוקר 9–12',noon:'צהריים 12–16',afternoon:'אחר הצהריים 16–19',evening:'ערב 19–21'}; // D-120
 function poGameInfo(){
   const shape=S.shape==='circle'?'עגול':'מרובע';
   const n=S.deck.length||(S.order&&S.order.total)||0;
@@ -13805,7 +13845,7 @@ function poWaText(g,o){
   const del=o.delivery!=='pickup'
     ?`\n${SHIP_HE[o.delivery]} (${o.shipping_ils} ₪): ${o.street} ${o.house_no}${o.apartment?', '+o.apartment:''}, ${o.city}${o.zip?' '+o.zip:''}`
     :'\n'+SHIP_HE.pickup;
-  return `שלום! סיימתי לעצב משחק מאצ׳טו במחולל ואשמח להזמין הדפסה אצלכם 🖨️${specs}${price}${del}\nשם: ${o.customer_name}\nטלפון: ${o.phone}\nכמות עותקים: ${o.copies}${o.notes?'\nהערות: '+o.notes:''}`;
+  return `שלום! סיימתי לעצב משחק מאצ׳טו במחולל ואשמח להזמין הדפסה אצלכם 🖨️${specs}${price}${del}\nשם: ${o.customer_name}\n${PO_HOW_HE[o.contact_method]}: ${o.phone||o.email}${o.contact_hours?' ('+o.contact_hours.map(h=>PO_HR_HE[h]).join(', ')+')':''}\nכמות עותקים: ${o.copies}${o.notes?'\nהערות: '+o.notes:''}`;
 }
 function poOpenWa(text){
   const waNum=localStorage.getItem('dobble_wa')||DCFG.whatsapp;
@@ -13818,13 +13858,17 @@ const PO=(function(){
   let busy=false,opener=null,lastText='';
   const say=(txt)=>{msg.textContent=txt||'';};
   const del=()=>(form.querySelector('input[name="po-del"]:checked')||{}).value||'pickup';
-  form.querySelectorAll('input[name="po-del"]').forEach(r=>r.addEventListener('change',()=>{addr.hidden=del()==='pickup';}));
+  const how=()=>(form.querySelector('input[name="po-how"]:checked')||{}).value||'';
+  const hrs=()=>[...form.querySelectorAll('input[name="po-hr"]:checked')].map(x=>x.value);
+  // D-120: מראים רק את מה ששייך לבחירה
+  function sync(){const h=how();addr.hidden=del()==='pickup';$('po-place').hidden=del()!=='pickup';$('po-phonebox').hidden=h!=='whatsapp'&&h!=='phone';$('po-mailbox').hidden=h!=='email';$('po-hours').hidden=h!=='phone';}
+  form.querySelectorAll('input[name="po-del"],input[name="po-how"]').forEach(r=>r.addEventListener('change',sync));
   function shipLabels(){form.querySelectorAll('.po-ship-price').forEach(b=>{const p=SHIP_PRICES[b.dataset.ship];b.textContent=p?t('po.shipPrice',{p}):'· '+t('po.free');});}
   function open(e){
     opener=e&&e.currentTarget||null;
     const g=poGameInfo();
     $('po-game').textContent=g.n?t('po.game',{cards:g.n,price:g.price}):'';
-    shipLabels();form.hidden=false;done.hidden=true;$('po-paybox').hidden=true;$('po-file').hidden=true;$('po-ok').textContent=t('po.ok');say('');addr.hidden=del()==='pickup';
+    shipLabels();form.hidden=false;done.hidden=true;$('po-paybox').hidden=true;$('po-file').hidden=true;$('po-ok').textContent=t('po.ok');say('');sync();
     m.hidden=false;setTimeout(()=>{try{$('po-name').focus();}catch(_){}} ,30);
   }
   function close(){m.hidden=true;if(opener&&opener.focus&&document.contains(opener))try{opener.focus();}catch(_){}}
@@ -13834,11 +13878,14 @@ const PO=(function(){
   form.addEventListener('submit',async ev=>{
     ev.preventDefault();if(busy)return;
     const v=id=>($(id).value||'').trim();
-    const o={customer_name:v('po-name'),phone:v('po-phone').replace(/[^0-9+() -]/g,''),copies:parseInt(v('po-copies'),10),
+    const o={customer_name:v('po-name'),phone:how()==='email'?null:v('po-phone').replace(/[^0-9+() -]/g,''),email:how()==='email'?v('po-email'):null,contact_method:how(),contact_hours:how()==='phone'?hrs():null,copies:parseInt(v('po-copies'),10),
       delivery:del(),shipping_ils:null,city:null,street:null,house_no:null,apartment:null,zip:null,notes:v('po-notes')||null};
     o.shipping_ils=SHIP_PRICES[o.delivery]||0;
     if(o.customer_name.length<2){say(t('po.needName'));$('po-name').focus();return;}
-    if(o.phone.replace(/\D/g,'').length<9){say(t('po.needPhone'));$('po-phone').focus();return;}
+    if(!o.contact_method){say(t('po.needHow'));form.querySelector('input[name="po-how"]').focus();return;}
+    if(o.contact_method==='email'){if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email)){say(t('po.needEmail'));$('po-email').focus();return;}}
+    else if(o.phone.replace(/\D/g,'').length<9){say(t('po.needPhone'));$('po-phone').focus();return;}
+    if(o.contact_hours&&!o.contact_hours.length){say(t('po.needHours'));form.querySelector('input[name="po-hr"]').focus();return;}
     if(!(o.copies>=1&&o.copies<=50)){say(t('po.needCopies'));$('po-copies').focus();return;}
     if(o.delivery!=='pickup'){
       o.city=v('po-city');o.street=v('po-street');o.house_no=v('po-house');o.apartment=v('po-apt')||null;o.zip=v('po-zip').replace(/\D/g,'')||null;
@@ -13861,12 +13908,15 @@ const PO=(function(){
     busy=false;send.disabled=false;send.removeAttribute('aria-busy');send.textContent=t('po.send');
     logGame({total:S.order?S.order.total:'',cards:S.deck.length||'',sizeMm:S.cardSizeMm,filename:'🚚 בקשת הדפסה ומשלוח',type:'print-order'});
     window.track&&window.track('print-order',{cards:g.n||'',symbols:g.spc||'',detail:`קוטר ${g.size}מ"מ · ${g.shape} · ${o.delivery}${saved?'':' · לא נשמר'}`});
-    if(saved){form.hidden=true;done.hidden=false;poShowPay(g,o);poUploadFile(id);return;}
+    if(saved){form.hidden=true;done.hidden=false;poShowTalk(o);poShowPay(g,o);poUploadFile(id);return;}
     if(tooMany){say(t('po.tooMany'));return;}
     poOpenWa(lastText);say(t('po.fallback'));
   });
   // D-116: תשלום מיד בהזמנה — לינק Morning אחד בסכום פתוח (הושעיה 13/12). האתר מראה כמה להקליד.
   // אין לינק פעיל בטבלה matchito_pay_links = כמו קודם (בלי כפתור תשלום).
+  function poShowTalk(o){const hk={morning:'po.hMorning',noon:'po.hNoon',afternoon:'po.hAfternoon',evening:'po.hEvening'};
+    $('po-talk').textContent=o.contact_method==='phone'?t('po.donePhone',{hours:o.contact_hours.map(h=>t(hk[h])).join(' · ')}):t(o.contact_method==='email'?'po.doneMail':'po.doneWa');
+    $('po-done-place').hidden=o.delivery!=='pickup';}
   async function poShowPay(g,o){
     if(!window.SB||!(g.price>0)||!(o.copies>=1))return;
     const ship=o.shipping_ils||0,amount=g.price*o.copies+ship;
@@ -13878,7 +13928,7 @@ const PO=(function(){
       if(o.delivery==='registered')parts.push(t('po.payReg',{p:ship}));
       if(o.delivery==='express')parts.push(t('po.payExp',{p:ship}));
       const a=$('po-pay');a.href=data.url;a.textContent=t('po.payBtn',{amount});
-      $('po-paynote').textContent=t('po.payNote',{amount,detail:parts.join(' + '),phone:o.phone});
+      $('po-paynote').textContent=o.email?t('po.payNoteMail',{amount,detail:parts.join(' + '),email:o.email}):t('po.payNote',{amount,detail:parts.join(' + '),phone:o.phone});
       $('po-ok').textContent=t('po.okPay');$('po-paybox').hidden=false;
       a.onclick=()=>{window.track&&window.track('print-pay-click',{detail:`${amount} ₪ · ${o.delivery}`});};
     }catch(e){console.warn('pay link lookup failed:',e);}
