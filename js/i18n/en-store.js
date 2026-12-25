@@ -1,7 +1,9 @@
 /* Itzuvishi — English dictionary: the store (store/index.html, js/zikit-products.js, js/showcase-3d.js).
  * Glossary: see the top of js/i18n/en-site.js. Specific patterns come first (the first match wins). */
 ITZ_I18N.add('en', {
-  "חינם או מ-{0} ₪": "Free or from {0} ₪",
+  "{0} · מ-{1} ₪ עד {2} ₪": "{0} · {1} ₪ to {2} ₪",
+  "{0} · חינם עד {1} ₪": "{0} · free up to {1} ₪",
+  "חינם עד {0} ₪": "Free up to {0} ₪",
   /* W-103: ספלים ובקבוקים */
   "חולצה לבנה עם הדפסה: ילד מחייך, קשת וכדור הארץ": "A white T-shirt printed with a smiling boy, a rainbow and a globe",
   "שלושה ספלים מודפסים: ספל פלא שחור, ספל כתום וספל עם כפית כחולה": "Three printed mugs: a black magic mug, an orange mug and a mug with a blue spoon",
