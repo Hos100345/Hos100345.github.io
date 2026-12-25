@@ -136,6 +136,7 @@ ITZ_I18N.add('en', {
   'קוביות וצורות משחק': 'Dice and game shapes',
   'קובייה רגילה או צורות משחק עם 4 עד 20 פאות, לחיתוך וקיפול — עם מספרים, תמונות או מילים.': 'A regular die or game shapes with 4 to 20 faces, to cut and fold — with numbers, photos or words.',
   'למשחקים ולימוד': 'For games and learning',
+  "קובץ להדפסה בבית: 10 ₪": "Print-at-home file: 10 ₪",
   "קובץ להדפסה בבית: חינם": "Free print-at-home file",
   'עצבו קובייה ←': 'Design a die →',
   'לוחות בינגו אישיים עם תמונות': 'Personal bingo boards with photos',

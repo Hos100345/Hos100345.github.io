@@ -746,6 +746,7 @@ function dcfgSave(patch){
       <textarea id="po-notes" rows="2" maxlength="500" style="width:100%;box-sizing:border-box;padding:.55rem .75rem;border-radius:var(--rs);border:1.5px solid var(--border);font-family:inherit;font-size:1rem;margin-bottom:.55rem"></textarea>
       <button data-i18n="po.send" class="btn btn-wa" id="po-send" type="submit" style="width:100%;justify-content:center">📨 לשלוח הזמנה</button>
     </form>
+    <style>/* D-121: עד שהקובץ עלה רואים רק "חכו" — ואז תשלום ופרטים */#po-done.waiting>:not(#po-file){display:none!important}#po-modal:has(#po-done.waiting) #po-close{visibility:hidden}#po-done.waiting>#po-file{font-size:1.25rem!important;line-height:1.5;background:#FFF1C9;color:#5B3A00!important;border-radius:12px;padding:1.4rem 1rem}</style>
     <div id="po-done" hidden style="text-align:center">
       <p data-i18n="po.ok" id="po-ok" style="font-size:1.02rem;font-weight:800;color:#065f46;margin:.4rem 0 .8rem">✅ ההזמנה התקבלה! נחזור אליכם לאישור ולתשלום.</p>
       <div id="po-paybox" hidden style="margin:0 0 .8rem">
@@ -1383,7 +1384,7 @@ const I18N={
     'pv.confirm':'בדקתי את הקלפים — ככה אני רוצה את ההדפסה',
     'pv.go':'✅ מאשר/ת — להמשך הזמנה','pv.back':'חזרה לעריכה',
     'pv.needGame':'קודם יוצרים את המשחק, ואז מזמינים הדפסה',
-    'po.fileUp':'⏳ שולחים אלינו את קובץ ההדפסה… נא לא לסגור את הדף',
+    'po.fileUp':'⏳ שולחים את ההזמנה שלכם. חכו רגע ואל תסגרו את הדף',
     'po.fileOk':'✅ קובץ ההדפסה התקבל אצלנו',
     'po.fileFail':'הקובץ לא נשלח, אבל ההזמנה נשמרה ונחזור אליכם',
     'po.title':'🖨️ הזמנת הדפסה',
@@ -2296,7 +2297,7 @@ const I18N={
     'pv.confirm':'I checked the cards — this is how I want them printed',
     'pv.go':'✅ Confirm — continue to order','pv.back':'Back to editing',
     'pv.needGame':'Create the game first, then order printing',
-    'po.fileUp':'⏳ Sending us the print file… please keep this page open',
+    'po.fileUp':'⏳ Sending your order. Please wait and keep this page open',
     'po.fileOk':'✅ We received the print file',
     'po.fileFail':'The file was not sent, but your order is saved and we will get back to you',
     'po.title':'🖨️ Order printing',
@@ -13943,16 +13944,20 @@ const PO=(function(){
   // רק הושעיה מוריד אותו מהפאנל. כשל = ההזמנה עדיין שמורה (כמו קודם, יוצרים קשר עם הלקוח).
   async function poUploadFile(id){
     const st=$('po-file');const show=(txt,c)=>{st.textContent=txt;st.style.color=c||'';st.hidden=false;};
+    // D-121: התשלום והפרטים מופיעים רק אחרי שהקובץ עלה (או אחרי דקה וחצי) — מי שעבר לדף התשלום באמצע עצר את ההעלאה
+    const box=$('po-done'),stay=e=>{e.preventDefault();e.returnValue='';},free=()=>box.classList.remove('waiting');
+    box.classList.add('waiting');addEventListener('beforeunload',stay);const tm=setTimeout(free,90000);
     show(t('po.fileUp'),'#b45309');
     let ok=false;
     try{
       await ensureExportFonts();
-      const r=await expPrintPDF((p)=>{show(t('po.fileUp')+(p>3&&p<100?` ${p}%`:''),'#b45309');},{admin:true,backMode:'end',returnBlob:true});
+      const r=await expPrintPDF((p)=>{show(t('po.fileUp')+(p>3&&p<100?` · ${Math.round(p)}%`:''),'#b45309');},{admin:true,backMode:'end',returnBlob:true});
       if(!r||!r.blob)throw new Error('no-pdf');
       const {error}=await withTimeout(SB.storage.from('matchito-print').upload(`${id}.pdf`,r.blob,{contentType:'application/pdf',upsert:false}),180000,'timeout');
       if(error)throw error;
       ok=true;
     }catch(e){console.warn('print file upload failed:',e);}
+    clearTimeout(tm);removeEventListener('beforeunload',stay);free();
     show(ok?t('po.fileOk'):t('po.fileFail'),ok?'#15803d':'#b91c1c');
     window.track&&window.track('print-file',{detail:ok?'uploaded':'failed'});
   }

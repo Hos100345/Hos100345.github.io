@@ -126,6 +126,7 @@ ITZ_I18N.add('fr', {
   "קוביות וצורות משחק": "Dés et formes de jeu",
   "קובייה רגילה או צורות משחק עם 4 עד 20 פאות, לחיתוך וקיפול — עם מספרים, תמונות או מילים.": "Un dé normal ou des formes de jeu de 4 à 20 faces, à découper et plier — avec des chiffres, des photos ou des mots.",
   "למשחקים ולימוד": "Pour jouer et apprendre",
+  "קובץ להדפסה בבית: 10 ₪": "Fichier à imprimer à la maison : 10 ₪",
   "קובץ להדפסה בבית: חינם": "Fichier à imprimer à la maison : gratuit",
   "עצבו קובייה ←": "Créer un dé →",
   "לוחות בינגו אישיים עם תמונות": "Des grilles de bingo personnelles avec photos",
