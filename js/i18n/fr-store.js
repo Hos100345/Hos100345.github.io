@@ -4,7 +4,9 @@
  *  עיצובישי = Itzuvishi · מאצ׳טו = One Match · מצא את הזהה = Trouve la paire · מחולל = créateur · רביעיות = jeu des 7 familles · ₪ stays ₪
  */
 ITZ_I18N.add('fr', {
-  "חינם או מ-{0} ₪": "Gratuit ou à partir de {0} ₪",
+  "{0} · מ-{1} ₪ עד {2} ₪": "{0} · de {1} ₪ à {2} ₪",
+  "{0} · חינם עד {1} ₪": "{0} · de gratuit à {1} ₪",
+  "חינם עד {0} ₪": "De gratuit à {0} ₪",
   /* W-103: ספלים ובקבוקים */
   "שלושה ספלים מודפסים: ספל פלא שחור, ספל כתום וספל עם כפית כחולה": "Trois mugs imprimés : un mug magique noir, un orange et un avec une cuillère bleue",
   "7 סוגים, גם ספל פלא וספל עם כפית": "7 modèles, dont un mug magique et un mug avec cuillère",
