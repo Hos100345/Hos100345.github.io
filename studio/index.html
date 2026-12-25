@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="../js/i18n.js?v=43" data-dicts="site,store,studio,gifts"></script>
+<script src="../js/i18n.js?v=44" data-dicts="site,store,studio,gifts"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>סטודיו משחקים ומדבקות מהתמונות שלכם — זיכרון, רביעיות, דומינו, פאזל | הושעיה</title>
 <meta name="description" content="מעצבים בעצמכם משחקים מודפסים מהתמונות שלכם: משחק זיכרון, רביעיות, דומינו, קלפים, פאזל וקוביות, ומדבקות שם. מורידים להדפסה או מזמינים מודפס וחתוך.">
@@ -595,6 +595,11 @@ body.focus-min .cart-top{gap:5px;padding:.4rem .8rem}body.focus-min .cart-top[hi
 .cotiles button{font:inherit;font-weight:700;min-height:56px;padding:8px 6px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.2}
 .cotiles button small{font-weight:500;color:#52607a}.cotiles .coic{font-size:1.4rem}.cotiles button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}.cotiles button[aria-pressed="true"] small{color:#fff}.cotiles button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .cohours{padding:12px;border-radius:12px;background:#F1F5F9}.cohours>small{color:#52607a;margin-top:-6px}.shipbox label{min-height:44px;align-items:center}.shipbox label>span{display:grid}.shipbox input[type=radio]{width:22px;height:22px;min-height:0;flex:none}
+/* S-325: מסך המתנה בזמן שההזמנה נשלחת */
+#orderBody .paydone{outline:none}.cowait{position:absolute;inset:0;z-index:3;background:#fff;border-radius:inherit;display:grid;align-content:center;justify-items:center;gap:14px;padding:22px 20px;text-align:center;outline:none}.cowait[hidden]{display:none}
+.cowait b{font-size:1.45rem;line-height:1.35}.cowait .stay{font-size:1.1rem;font-weight:700;line-height:1.5;background:#FFF1C9;color:#5B3A00;border-radius:12px;padding:12px 14px}.cowait .spin{width:54px;height:54px;border-radius:50%;border:6px solid #DBE4F0;border-top-color:#14294D;animation:cospin 1s linear infinite}
+.cowait .bar{width:min(100%,360px);height:16px;border-radius:99px;background:#DBE4F0;overflow:hidden}.cowait .bar i{display:block;height:100%;width:3%;background:#15803D;border-radius:99px;transition:width .3s}.cowait .pct{font-size:1.3rem;font-weight:700}
+@keyframes cospin{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.cowait .spin{animation:none}}
 .coplace,.copay{display:grid;gap:8px;padding:10px 12px;border-radius:12px;background:#F1F5F9;line-height:1.5}.coplace a{color:#1D4ED8;display:inline-block;padding:8px 0}.copay{background:#FFF8E6}.cowho{font-weight:700;text-align:right}[dir=ltr] .cowho{text-align:left}
 .pvok{display:flex;gap:8px;align-items:flex-start;font-weight:600;cursor:pointer}.hint.tot{font-weight:700;font-size:1.05rem;color:var(--navy)}.paydone{font-weight:700;font-size:1.05rem}
 .opay{display:grid;gap:2px;margin:4px 0;padding:6px 8px;border-radius:8px;background:#F8FAFC}.opay .ok{color:#15803d;font-weight:700}.opay .err{color:#b91c1c;font-weight:700}
@@ -671,7 +676,7 @@ body.focus-min .cart-top{gap:5px;padding:.4rem .8rem}body.focus-min .cart-top[hi
 <script>
 const NETS={"d4":{"faces":4,"sides":3,"pos":[[[1.2247,0.9659],[0.2588,1.2247],[0.5176,0.2588]],[[0,2.1907],[0.2588,1.2247],[0.9659,1.9319]],[[0.9659,1.9319],[0.2588,1.2247],[1.2247,0.9659]],[[1.2247,0.9659],[0.5176,0.2588],[1.4836,0]]],"tabs":[{"e":[[0.2588,1.2247],[0.5176,0.2588]],"f":0,"d":0.28,"t":0.25},{"e":[[0.9659,1.9319],[0,2.1907]],"f":1,"d":0.28,"t":0.25},{"e":[[1.2247,0.9659],[0.9659,1.9319]],"f":2,"d":0.28,"t":0.25}],"cuts":[[[0,2.1907],[0.2588,1.2247]],[[0.5176,0.2588],[1.4836,0]],[[1.4836,0],[1.2247,0.9659]]],"folds":[[[1.2247,0.9659],[0.2588,1.2247]],[[0.5176,0.2588],[1.2247,0.9659]],[[0.2588,1.2247],[0.9659,1.9319]]],"w":1.4836,"h":2.3964,"opp":[-1,-1,-1,-1],"maxEdge":104.3},"d6":{"faces":6,"sides":4,"pos":[[[1.1953,4.1008],[0.2557,3.7588],[0.5977,2.8191],[1.5374,3.1611]],[[0,1.5374],[0.342,0.5977],[1.2817,0.9397],[0.9397,1.8794]],[[1.2817,0.9397],[1.6237,0],[2.5634,0.342],[2.2214,1.2817]],[[1.5374,3.1611],[0.5977,2.8191],[0.9397,1.8794],[1.8794,2.2214]],[[2.8191,2.5634],[2.4771,3.5031],[1.5374,3.1611],[1.8794,2.2214]],[[0.9397,1.8794],[1.2817,0.9397],[2.2214,1.2817],[1.8794,2.2214]]],"tabs":[{"e":[[1.1953,4.1008],[0.2557,3.7588]],"f":0,"d":0.28,"t":0.25},{"e":[[0.2557,3.7588],[0.5977,2.8191]],"f":0,"d":0.28,"t":0.25},{"e":[[1.5374,3.1611],[1.1953,4.1008]],"f":0,"d":0.28,"t":0.25},{"e":[[0.342,0.5977],[1.2817,0.9397]],"f":1,"d":0.28,"t":0.25},{"e":[[0.9397,1.8794],[0,1.5374]],"f":1,"d":0.28,"t":0.25},{"e":[[2.5634,0.342],[2.2214,1.2817]],"f":2,"d":0.28,"t":0.25},{"e":[[1.8794,2.2214],[2.8191,2.5634]],"f":4,"d":0.28,"t":0.25}],"cuts":[[[1.6237,0],[2.5634,0.342]],[[0,1.5374],[0.342,0.5977]],[[2.4771,3.5031],[1.5374,3.1611]],[[1.2817,0.9397],[1.6237,0]],[[0.5977,2.8191],[0.9397,1.8794]],[[2.8191,2.5634],[2.4771,3.5031]],[[2.2214,1.2817],[1.8794,2.2214]]],"folds":[[[0.5977,2.8191],[1.5374,3.1611]],[[1.2817,0.9397],[0.9397,1.8794]],[[2.2214,1.2817],[1.2817,0.9397]],[[0.9397,1.8794],[1.8794,2.2214]],[[1.8794,2.2214],[1.5374,3.1611]]],"w":2.8191,"h":4.2784,"opp":[5,4,3,2,1,0],"maxEdge":58.4},"d8":{"faces":8,"sides":3,"pos":[[[0.684,1.172],[1.3268,1.9381],[0.342,2.1117]],[[0.342,2.1117],[1.3268,1.9381],[0.9848,2.8778]],[[1.6688,0.9984],[1.3268,1.9381],[0.684,1.172]],[[0.9848,2.8778],[1.3268,1.9381],[1.9696,2.7041]],[[0.0413,0.406],[1.0261,0.2323],[0.684,1.172]],[[0.9848,2.8778],[0,3.0514],[0.342,2.1117]],[[0.684,1.172],[1.0261,0.2323],[1.6688,0.9984]],[[1.6688,0.9984],[1.0261,0.2323],[2.0109,0.0587]]],"tabs":[{"e":[[0.342,2.1117],[0.684,1.172]],"f":0,"d":0.28,"t":0.25},{"e":[[1.6688,0.9984],[1.3268,1.9381]],"f":2,"d":0.28,"t":0.25},{"e":[[1.9696,2.7041],[0.9848,2.8778]],"f":3,"d":0.28,"t":0.25},{"e":[[0.0413,0.406],[1.0261,0.2323]],"f":4,"d":0.28,"t":0.25},{"e":[[0.9848,2.8778],[0,3.0514]],"f":5,"d":0.28,"t":0.25}],"cuts":[[[0.684,1.172],[0.0413,0.406]],[[1.3268,1.9381],[1.9696,2.7041]],[[2.0109,0.0587],[1.6688,0.9984]],[[0,3.0514],[0.342,2.1117]],[[1.0261,0.2323],[2.0109,0.0587]]],"folds":[[[0.684,1.172],[1.3268,1.9381]],[[1.3268,1.9381],[0.342,2.1117]],[[1.3268,1.9381],[0.9848,2.8778]],[[0.9848,2.8778],[0.342,2.1117]],[[0.684,1.172],[1.6688,0.9984]],[[1.0261,0.2323],[0.684,1.172]],[[1.0261,0.2323],[1.6688,0.9984]]],"w":2.0109,"h":3.2837,"opp":[7,6,5,4,3,2,1,0],"maxEdge":76.1},"d12":{"faces":12,"sides":5,"pos":[[[2.9967,3.8222],[3.0491,4.8209],[2.1155,5.1792],[1.4862,4.4021],[2.0308,3.5634]],[[3.1337,6.4367],[2.1678,6.1778],[2.1155,5.1792],[3.0491,4.8209],[3.6784,5.598]],[[0.5526,4.7604],[1.4862,4.4021],[2.1155,5.1792],[1.5708,6.0179],[0.6049,5.7591]],[[3.5414,2.9836],[2.9967,3.8222],[2.0308,3.5634],[1.9785,2.5648],[2.912,2.2064]],[[1.0125,2.306],[1.9785,2.5648],[2.0308,3.5634],[1.0972,3.9218],[0.4679,3.1446]],[[3.5414,2.9836],[4.5073,3.2424],[4.5596,4.241],[3.626,4.5994],[2.9967,3.8222]],[[3.7631,7.2138],[3.1337,6.4367],[3.6784,5.598],[4.6443,5.8568],[4.6966,6.8554]],[[4.4226,1.6266],[4.4749,2.6252],[3.5414,2.9836],[2.912,2.2064],[3.4567,1.3677]],[[1.3491,1.7876],[0.3832,1.5288],[0.3309,0.5302],[1.2645,0.1718],[1.8938,0.949]],[[0.6896,7.3749],[0.0603,6.5977],[0.6049,5.7591],[1.5708,6.0179],[1.6232,7.0165]],[[2.912,2.2064],[1.9785,2.5648],[1.3491,1.7876],[1.8938,0.949],[2.8597,1.2078]],[[3.4043,0.3691],[4.3379,0.0107],[4.9672,0.7879],[4.4226,1.6266],[3.4567,1.3677]]],"tabs":[{"e":[[2.9967,3.8222],[3.0491,4.8209]],"f":0,"d":0.22,"t":0.3},{"e":[[1.4862,4.4021],[2.0308,3.5634]],"f":0,"d":0.22,"t":0.3},{"e":[[3.1337,6.4367],[2.1678,6.1778]],"f":1,"d":0.28,"t":0.25},{"e":[[2.1678,6.1778],[2.1155,5.1792]],"f":1,"d":0.22,"t":0.3},{"e":[[3.0491,4.8209],[3.6784,5.598]],"f":1,"d":0.28,"t":0.25},{"e":[[0.5526,4.7604],[1.4862,4.4021]],"f":2,"d":0.28,"t":0.25},{"e":[[0.6049,5.7591],[0.5526,4.7604]],"f":2,"d":0.28,"t":0.25},{"e":[[1.0125,2.306],[1.9785,2.5648]],"f":4,"d":0.22,"t":0.3},{"e":[[0.4679,3.1446],[1.0125,2.306]],"f":4,"d":0.28,"t":0.25},{"e":[[3.5414,2.9836],[4.5073,3.2424]],"f":5,"d":0.22,"t":0.3},{"e":[[4.5073,3.2424],[4.5596,4.241]],"f":5,"d":0.28,"t":0.25},{"e":[[3.7631,7.2138],[3.1337,6.4367]],"f":6,"d":0.28,"t":0.25},{"e":[[4.6443,5.8568],[4.6966,6.8554]],"f":6,"d":0.28,"t":0.25},{"e":[[4.6966,6.8554],[3.7631,7.2138]],"f":6,"d":0.28,"t":0.25},{"e":[[2.912,2.2064],[3.4567,1.3677]],"f":7,"d":0.22,"t":0.3},{"e":[[0.3309,0.5302],[1.2645,0.1718]],"f":8,"d":0.28,"t":0.25},{"e":[[1.2645,0.1718],[1.8938,0.949]],"f":8,"d":0.28,"t":0.25},{"e":[[0.6896,7.3749],[0.0603,6.5977]],"f":9,"d":0.28,"t":0.25},{"e":[[1.8938,0.949],[2.8597,1.2078]],"f":10,"d":0.28,"t":0.25}],"cuts":[[[3.626,4.5994],[2.9967,3.8222]],[[2.0308,3.5634],[1.0972,3.9218]],[[1.5708,6.0179],[1.6232,7.0165]],[[2.1155,5.1792],[1.5708,6.0179]],[[4.5596,4.241],[3.626,4.5994]],[[1.0972,3.9218],[0.4679,3.1446]],[[0.3832,1.5288],[0.3309,0.5302]],[[1.9785,2.5648],[1.3491,1.7876]],[[1.3491,1.7876],[0.3832,1.5288]],[[4.4749,2.6252],[3.5414,2.9836]],[[3.6784,5.598],[4.6443,5.8568]],[[1.6232,7.0165],[0.6896,7.3749]],[[4.4226,1.6266],[4.4749,2.6252]],[[4.9672,0.7879],[4.4226,1.6266]],[[2.8597,1.2078],[2.912,2.2064]],[[0.0603,6.5977],[0.6049,5.7591]],[[3.4043,0.3691],[4.3379,0.0107]],[[4.3379,0.0107],[4.9672,0.7879]],[[3.4567,1.3677],[3.4043,0.3691]]],"folds":[[[3.0491,4.8209],[2.1155,5.1792]],[[2.1155,5.1792],[1.4862,4.4021]],[[2.0308,3.5634],[2.9967,3.8222]],[[3.6784,5.598],[3.1337,6.4367]],[[1.5708,6.0179],[0.6049,5.7591]],[[3.5414,2.9836],[2.9967,3.8222]],[[2.0308,3.5634],[1.9785,2.5648]],[[1.9785,2.5648],[2.912,2.2064]],[[2.912,2.2064],[3.5414,2.9836]],[[3.4567,1.3677],[4.4226,1.6266]],[[1.8938,0.949],[1.3491,1.7876]]],"w":4.9672,"h":7.3856,"opp":[11,10,7,9,6,8,4,2,5,3,1,0],"maxEdge":33.6},"d20":{"faces":20,"sides":3,"pos":[[[2.0234,2.2854],[1.0386,2.1117],[1.6814,1.3457]],[[1.6814,1.3457],[1.0386,2.1117],[0.6966,1.172]],[[1.3806,3.0514],[1.0386,2.1117],[2.0234,2.2854]],[[0.7378,3.8175],[0.3958,2.8778],[1.3806,3.0514]],[[0.6966,1.172],[1.0386,2.1117],[0.0538,1.9381]],[[2.0234,2.2854],[1.6814,1.3457],[2.6662,1.5193]],[[2.6662,1.5193],[1.6814,1.3457],[2.3242,0.5796]],[[1.3394,0.406],[1.6814,1.3457],[0.6966,1.172]],[[2.3654,3.2251],[2.0234,2.2854],[3.0082,2.459]],[[1.3806,3.0514],[2.0234,2.2854],[2.3654,3.2251]],[[2.6662,1.5193],[2.3242,0.5796],[3.309,0.7533]],[[0.3546,0.2323],[1.3394,0.406],[0.6966,1.172]],[[2.7075,4.1648],[3.0495,5.1044],[2.0647,4.9308]],[[2.7075,4.1648],[2.3654,3.2251],[3.3502,3.3987]],[[1.3806,3.0514],[2.3654,3.2251],[1.7226,3.9911]],[[1.7226,3.9911],[2.3654,3.2251],[2.7075,4.1648]],[[0.7378,3.8175],[1.3806,3.0514],[1.7226,3.9911]],[[1.0799,4.7571],[0.095,4.5835],[0.7378,3.8175]],[[1.0799,4.7571],[0.7378,3.8175],[1.7226,3.9911]],[[1.7226,3.9911],[2.7075,4.1648],[2.0647,4.9308]]],"tabs":[{"e":[[1.3806,3.0514],[1.0386,2.1117]],"f":2,"d":0.28,"t":0.25},{"e":[[0.7378,3.8175],[0.3958,2.8778]],"f":3,"d":0.28,"t":0.25},{"e":[[0.0538,1.9381],[0.6966,1.172]],"f":4,"d":0.28,"t":0.25},{"e":[[2.6662,1.5193],[2.0234,2.2854]],"f":5,"d":0.28,"t":0.25},{"e":[[1.6814,1.3457],[2.3242,0.5796]],"f":6,"d":0.28,"t":0.25},{"e":[[3.0082,2.459],[2.3654,3.2251]],"f":8,"d":0.28,"t":0.25},{"e":[[2.3242,0.5796],[3.309,0.7533]],"f":10,"d":0.28,"t":0.25},{"e":[[3.309,0.7533],[2.6662,1.5193]],"f":10,"d":0.28,"t":0.25},{"e":[[0.3546,0.2323],[1.3394,0.406]],"f":11,"d":0.28,"t":0.25},{"e":[[0.6966,1.172],[0.3546,0.2323]],"f":11,"d":0.28,"t":0.25},{"e":[[1.7226,3.9911],[1.0799,4.7571]],"f":18,"d":0.28,"t":0.25}],"cuts":[[[0.3958,2.8778],[1.3806,3.0514]],[[1.0386,2.1117],[0.0538,1.9381]],[[0.095,4.5835],[0.7378,3.8175]],[[2.0234,2.2854],[3.0082,2.459]],[[1.3394,0.406],[1.6814,1.3457]],[[2.3654,3.2251],[3.3502,3.3987]],[[2.7075,4.1648],[3.0495,5.1044]],[[3.3502,3.3987],[2.7075,4.1648]],[[3.0495,5.1044],[2.0647,4.9308]],[[1.0799,4.7571],[0.095,4.5835]],[[2.0647,4.9308],[1.7226,3.9911]]],"folds":[[[2.0234,2.2854],[1.0386,2.1117]],[[1.0386,2.1117],[1.6814,1.3457]],[[1.6814,1.3457],[2.0234,2.2854]],[[1.0386,2.1117],[0.6966,1.172]],[[0.6966,1.172],[1.6814,1.3457]],[[2.0234,2.2854],[1.3806,3.0514]],[[1.3806,3.0514],[0.7378,3.8175]],[[1.6814,1.3457],[2.6662,1.5193]],[[2.3242,0.5796],[2.6662,1.5193]],[[0.6966,1.172],[1.3394,0.406]],[[2.3654,3.2251],[2.0234,2.2854]],[[2.3654,3.2251],[1.3806,3.0514]],[[2.0647,4.9308],[2.7075,4.1648]],[[2.7075,4.1648],[2.3654,3.2251]],[[2.3654,3.2251],[1.7226,3.9911]],[[1.7226,3.9911],[1.3806,3.0514]],[[2.7075,4.1648],[1.7226,3.9911]],[[1.7226,3.9911],[0.7378,3.8175]],[[0.7378,3.8175],[1.0799,4.7571]]],"w":3.3628,"h":5.1044,"opp":[19,15,12,10,13,18,16,14,17,11,3,9,2,4,7,1,6,8,5,0],"maxEdge":49}};
 'use strict';
-const VERSION='studio-v3.13';
+const VERSION='studio-v3.14';
 // ═══════════ קבצים משותפים מהריפו (פונטים, עיצובי גב) ═══════════
 // נעוץ לקומיט ספציפי — שינוי בריפו לא ישבור את הקובץ הזה בלי שנעדכן כאן במכוון.
 const SHARED_COMMIT='f196a73a41a063231ba207a4296395f889aac265';
@@ -3519,7 +3524,7 @@ function pickFromUrl(q){const p=q.get('p'),it=q.get('item')||'',set=v=>{PICK={id
   if(p==='domino'&&it===DOM_BLANK.id){DM.blank=it;if(DM.variant==='tri')DM.variant='classic';return set(it);}
   if(p==='mug'&&MUGS[it]){MG.type=it;return set(it);}
   if(p==='keychains'&&KC_DEFS[it]){kcSetShape(it);return set(it);}
-  if(p==='dice')return set('home'); // S-319
+  if(p==='dice'||p==='bingo')return set('home'); // S-319, S-324: בינגו בינתיים רק הדפסה בבית
   if(p==='cards'&&(it==='names-home'||it==='names-shop')){CD.type='names';PICK={id:p,v:it.slice(6),nm:1};return;} // S-321
   if(p==='cards'&&(it==='home'||it==='shop')&&CD.type==='names')CD.type='war'; // הכרטיס "קלפים" בחנות — לא רשימת השמות
   if(p==='snakes'&&(it==='8805'||it==='home')){SN.mode=it==='home'?'diy':'blank';return set(it);} // S-322
@@ -8400,7 +8405,7 @@ const PRODUCTS=[Stickers,Keychains,Cards,Memory,Quartets,Trivia,Snakes,Bingo,Dom
 // לינק ישיר למוצר אחד (S-33): studio/?p=memory — נפתח ישר עליו ומציג רק אותו בסרגל, עם "כל הסטודיו" לחזרה.
 // כך כל משחק בסטודיו הוא לינק נפרד (רכזת /games/ ומודעות). ב-? ולא ב-# — ה-# שמור לכניסה מהמייל (Supabase).
 /* מתנות חוזרות ללשונית "מתנות" בחנות, משחקים — ללשונית המשחקים (תיבת תיאום 03, 6/12) */
-const storeBack=()=>'../store/#'+(typeof cur!=='undefined'&&cur&&(cur.id==='mug'||(cur.id==='subl'&&typeof SB!=='undefined'&&['8514','8503-1','8510','8724-3','8714-3'].includes(subItem().id)||cur.id==='subl'&&subItem().group==='mugs'))?'gifts-mugs':typeof cur!=='undefined'&&cur&&cur.id==='subl'&&(['8703-1','8703-2','8706-1','8714-1','8714-2','8715-1'].includes(subItem().id)||subItem().group==='bottles')?'gifts-bottles':typeof cur!=='undefined'&&cur&&['puzzle','ludo','keychains','cards','memory','quartets','bingo','domino','tangram'].includes(cur.id)&&!MIKDASH?'gifts-'+(cur.id==='cards'&&CD.type==='names'?'names':cur.id):typeof SB!=='undefined'&&cur&&cur.id==='subl'&&subItem().opener?'openers':['subl','mug','tshirt','keychains','photo','blessing'].includes(((typeof FOCUS!=='undefined'&&FOCUS)||(typeof cur!=='undefined'&&cur)||{}).id)?'gifts':'print');
+const storeBack=()=>'../store/#'+(typeof cur!=='undefined'&&cur&&(cur.id==='mug'||(cur.id==='subl'&&typeof SB!=='undefined'&&['8514','8503-1','8510','8724-3','8714-3'].includes(subItem().id)||cur.id==='subl'&&subItem().group==='mugs'))?'gifts-mugs':typeof cur!=='undefined'&&cur&&cur.id==='subl'&&(['8703-1','8703-2','8706-1','8714-1','8714-2','8715-1'].includes(subItem().id)||subItem().group==='bottles')?'gifts-bottles':typeof cur!=='undefined'&&cur&&['puzzle','ludo','keychains','cards','memory','quartets','domino','tangram'].includes(cur.id)&&!MIKDASH?'gifts-'+(cur.id==='cards'&&CD.type==='names'?'names':cur.id):typeof SB!=='undefined'&&cur&&cur.id==='subl'&&subItem().opener?'openers':['subl','mug','tshirt','keychains','photo','blessing'].includes(((typeof FOCUS!=='undefined'&&FOCUS)||(typeof cur!=='undefined'&&cur)||{}).id)?'gifts':'print');
 const FOCUS=(()=>{try{const id=new URLSearchParams(location.search).get('p');return PRODUCTS.find(x=>x.id===id&&!x.adminOnly)||null;}catch(e){return null;}})();
 // ═══════════ האפליקציה ═══════════
 let cur=Stickers,curPage=0,built={pages:[]};
@@ -9200,7 +9205,18 @@ async function homeDownload(){
 function updateOrderBtn(){updateHomeBtn();if(cur.id==='admin'||isDlOnly())return;if(cur.id==='snakes'&&window.SN_MIKDASH){document.querySelectorAll('[data-act="order"]').forEach(x=>x.hidden=true);return;} /* S-103: חנות המקדש — רק הורדה בתשלום */const b=built;document.querySelectorAll('[data-act="order"]').forEach(x=>{x.hidden=HOW_OK.has(cur.id)&&G.how==='home';x.textContent=wzBarLabel()||(pzHomeOnly()?(homeFree()?'⬇️ הורדה להדפסה בבית':'⬇️ להדפסה בבית · '+HOME_PRICE+' ₪'):!b.pages.length?'שלח הזמנה':isQuote()?'בקשת הצעת מחיר':'שלח הזמנה · '+saleP(priceFor(cur.id,b))+' ₪'+(SALE.pct>0?' (−'+SALE.pct+'%)':''));x.disabled=!wzBarLabel()&&!b.pages.length;});}
 const oModal=()=>document.getElementById('orderModal'),oBody=()=>document.getElementById('orderBody');
 const termsLine=()=>el('p',{class:'hint',style:'font-size:.75rem'},el('span',{},'בשליחה אתם מאשרים את '),el('a',{href:'../terms.html',target:'_blank',rel:'noopener'},'תנאי השימוש'),el('span',{},' — שימוש אישי בלבד, ושיש לכם זכות בתמונות. '),el('a',{href:'../accessibility.html',target:'_blank',rel:'noopener'},'הצהרת נגישות'));
-function closeOrder(){CART.view='';oModal().hidden=true;document.body.style.overflow='';if(_homeView){_homeView=false;G.how='shop';rerender();}}
+// S-325 (הושעיה 25/12: "צריך לחכות עד שהמשלוח יעלה… זה לא מספיק ברור ללקוח"): מהלחיצה על "שלח" ועד "ההזמנה התקבלה" מסך המתנה מלא
+// עם אחוזים. בזמן הזה החלון לא נסגר (✕ / Esc / לחיצה בחוץ), וסגירת הדף מקבלת אזהרה של הדפדפן.
+let _wait=null;const waitUnload=e=>{e.preventDefault();e.returnValue='';};
+function sendWait(){const bar=el('i'),pct=el('div',{class:'pct',dir:'ltr','aria-hidden':'true'},'3%'),prog=el('div',{class:'bar',role:'progressbar','aria-valuemin':'0','aria-valuemax':'100','aria-label':'כמה כבר נשלח'},bar),
+    box=el('div',{class:'cowait',tabindex:'-1',role:'alertdialog','aria-labelledby':'cowaitT','aria-describedby':'cowaitS'},el('div',{class:'spin','aria-hidden':'true'}),el('b',{id:'cowaitT'},'שולחים את ההזמנה שלכם'),prog,pct,el('div',{class:'stay',id:'cowaitS'},'חכו רגע ואל תסגרו את הדף. כשנסיים יופיע כאן: ✅ ההזמנה נשלחה')),
+    sheet=oModal().querySelector('.fsheet'),kids=[...sheet.children];let top=0;
+  sheet.style.position='relative';sheet.style.minHeight='min(420px,88vh)';kids.forEach(k=>k.inert=true);sheet.append(box);addEventListener('beforeunload',waitUnload);box.focus({preventScroll:true});
+  _wait={box,set(v){top=Math.max(top,Math.min(99,Math.round(v)));bar.style.width=top+'%';pct.textContent=top+'%';prog.setAttribute('aria-valuenow',top);},
+    end(){removeEventListener('beforeunload',waitUnload);kids.forEach(k=>k.inert=false);sheet.style.minHeight='';box.remove();_wait=null;}};
+  _wait.set(3);return _wait;}
+const sentLine=()=>el('p',{class:'paydone',tabindex:'-1',id:'sentOk'},'✅ ההזמנה נשלחה! אפשר לסגור את הדף.');
+function closeOrder(){if(_wait){_wait.box.focus();return;}CART.view='';oModal().hidden=true;document.body.style.overflow='';if(_homeView){_homeView=false;G.how='shop';rerender();}}
 const PD_ROOT={stickers:'ST',cards:'CD',memory:'MM',quartets:'QT',domino:'DM',dice:'DC',puzzle:'PZ',bingo:'BG',tangram:'TG',ludo:'LD',tshirt:'SH',mug:'MG',snakes:'SN',subl:'SB',keychains:'KC'}; // מוצר → ה-state שלו (גם לסל, S-188)
 function productDesign(){const snap=snapshot(),map=PD_ROOT,st=snap[map[cur.id]];
   if(cur.id==='keychains'&&st){st.qty=kcCount();} // S-154: השרת מחשב מחיר לפי הכמות והצורה
@@ -9219,7 +9235,7 @@ function couponBox(price,onSet){const inp=el('input',{type:'text',dir:'ltr',auto
 function emptyArt(){const Ls=cur.id==='subl'?SB.layers:cur.id==='mug'?MG.layers:null;if(!Array.isArray(Ls))return false;if(cur.id==='subl'&&stPre()>=0)return false; /* S-259: מעמד עם עיצוב מוכן — העיצוב הוא הרקע, לא שכבה, ולכן ההזמנה נחסמה */
   return !Ls.some(L=>L.k==='img'||L.k==='deco'||(L.k==='text'&&String(L.text||'').trim())||(L.k==='draw'&&L.strokes&&L.strokes.length));} // S-152: מוצר בלי תמונה/כיתוב/ציור = הזמנה ריקה
 // S-168: בראש חלון ההזמנה — "הדפסה אצלנו" / "מדפיסים בבית". בבית: שאלות ההדפסה + הורדת ה-PDF (חינם או 10 ₪)
-function pzHomeOnly(){return !isAdmin&&(cur.id==='puzzle'&&!pzBlank()||cur.id==='dice'||cur.id==='snakes'&&!window.SN_MIKDASH&&SN.mode!=='blank'||picked()==='home'&&homeAvail());} // S-319: קובייה — רק הדפסה בבית (הושעיה 25/12) // S-170: פאזל נייר — רק הדפסה בבית (אין פאזל נייר מוכן)
+function pzHomeOnly(){return !isAdmin&&(cur.id==='puzzle'&&!pzBlank()||cur.id==='dice'||cur.id==='bingo'||cur.id==='snakes'&&!window.SN_MIKDASH&&SN.mode!=='blank'||picked()==='home'&&homeAvail());} // S-319: קובייה — רק הדפסה בבית (הושעיה 25/12) // S-170: פאזל נייר — רק הדפסה בבית (אין פאזל נייר מוכן)
 function orderChooser(home){if(isAdmin||!homeAvail()||pzHomeOnly()||picked())return null; // S-317: בחרו כבר בחנות
   const b=(v,ic,t,sm)=>el('button',{type:'button','aria-pressed':String(home===v),on:{click:()=>v?homeOrderView():(_homeView=false,G.how='shop',rerender(),openOrder())}},el('span',{},ic+' '+t),el('small',{},sm));
   return el('div',{class:'how ochoose',role:'group','aria-label':'איך מדפיסים'},b(false,'🖨️','הדפסה אצלנו','מוכן ונשלח אליכם'),b(true,'🏠','מדפיסים בבית','דף A4 להורדה'));}
@@ -9256,19 +9272,21 @@ function openOrder(){if(pzHomeOnly())return homeOrderView();CART.view='';
     submitOrder(Object.assign(g,{coupon,ids,out}),send,err);};addB.onclick=()=>cartAdd(addB,err1); // S-188
   document.getElementById('orderTitle').textContent='שליחת הזמנה';oModal().hidden=false;document.body.style.overflow='hidden';
 }
-async function putSigned(url,blob){const fd=new FormData();fd.append('cacheControl','3600');fd.append('',blob);
+async function putSigned(url,blob,on){const fd=new FormData();fd.append('cacheControl','3600');fd.append('',blob);
+  if(on)return new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open('PUT',url);x.setRequestHeader('x-upsert','false');x.setRequestHeader('apikey',SB_KEY);x.setRequestHeader('authorization','Bearer '+SB_KEY); // S-325: fetch לא מדווח התקדמות
+    x.upload.onprogress=e=>{if(e.lengthComputable)on(e.loaded/e.total);};x.onload=()=>x.status<300&&x.status>=200?ok():no(new Error('upload '+x.status));x.onerror=()=>no(new Error('network'));x.send(fd);});
   const r=await fetch(url,{method:'PUT',headers:{'x-upsert':'false',apikey:SB_KEY,authorization:'Bearer '+SB_KEY},body:fd});if(!r.ok)throw new Error('upload '+r.status);}
 /* S-210: תלת־ממד (WebGL) שקוף → JPEG יוצא עם רקע שחור. מעתיקים על לבן לפני JPEG (חלון ההזמנה + preview.jpg) */
 function onWhite(c){const w=document.createElement('canvas');w.width=c.width;w.height=c.height;const x=w.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w.width,w.height);x.drawImage(c,0,0);return w;}
 // S-188: קבצי ההזמנה של המוצר שעל המסך (print.pdf, preview.jpg, קובץ חיתוך) — משותף להזמנה בודדת ולסל.
 // live=false (בסל): לא מצלמים את התלת־ממד שעל המסך, כי הוא עשוי להראות מוצר אחר — הסל שולח את התמונה שצולמה בהוספה.
-async function buildOrderFiles(live=true){
+async function buildOrderFiles(live=true,on){
     await ensureFonts();const b=cur.build();let pdfBlob,pvBlob,cutPages=[],nSheets=0,summary=b.summary||'';
     if(cur.id==='mug'){const M=mugType(),pdf=new jspdf.jsPDF({unit:'mm',format:'a4',orientation:'l',compress:true}),pp=300/25.4,c=document.createElement('canvas');c.width=Math.round((MUG_W+4)*pp);c.height=Math.round((M.ph+4)*pp);const x=c.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.scale(pp,pp);x.translate(2,2);mugArt(x,2);
       pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',(297-MUG_W-4)/2,(210-M.ph-4)/2,MUG_W+4,M.ph+4);pdfBlob=pdf.output('blob');nSheets=1;summary=M.label+' ('+MG.type+') × '+(MG.qty|0||1);const pv=(live&&typeof MG3!=='undefined'&&MG3.r)?MG3.r.domElement:c;pvBlob=await new Promise(r=>onWhite(pv).toBlob(r,'image/jpeg',.85));} // S-91: ספל = פס העטיפה בגודל אמיתי הפוך במראה + צילום התלת־ממד
     else if(cur.id==='tshirt'){const o=await shOrderPdfBlob();pdfBlob=o.blob;nSheets=Math.min(40,o.pages);summary=shOrderText();const pv=shBothCanvas(4);pvBlob=await new Promise(r=>pv.toBlob(r,'image/jpeg',.85));} // S-85: חולצה = דפי A3 + ציור החולצה עם הסימון, שני הצדדים (S-306)
     else{const pdf=new jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'}),cv2=document.createElement('canvas');cv2.width=2480;cv2.height=3508;
-    for(let i=0;i<b.pages.length;i++){if(i)pdf.addPage();drawPage(cv2.getContext('2d'),b.pages[i],2480/210,{print:true});pdf.addImage(cv2.toDataURL('image/jpeg',.9),'JPEG',0,0,210,297);await new Promise(r=>setTimeout(r,0));}
+    for(let i=0;i<b.pages.length;i++){if(i)pdf.addPage();drawPage(cv2.getContext('2d'),b.pages[i],2480/210,{print:true});pdf.addImage(cv2.toDataURL('image/jpeg',.9),'JPEG',0,0,210,297);if(on)on((i+1)/b.pages.length);await new Promise(r=>setTimeout(r,0));}
     pdfBlob=pdf.output('blob');const pv=document.createElement('canvas');pv.width=840;pv.height=1188;drawPage(pv.getContext('2d'),b.pages[0],4,{print:true});
     pvBlob=await new Promise(r=>pv.toBlob(r,'image/jpeg',.82));cutPages=b.pages.filter(p=>p.cut);nSheets=physicalSheets(b);}
     let cutBlob=null,cutExt='svg';
@@ -9276,29 +9294,30 @@ async function buildOrderFiles(live=true){
     else if(cutPages.length>1&&window.JSZip){const z=new JSZip();cutPages.forEach((p,i)=>z.file(`cut-${i+1}.svg`,cutSvg(p)));cutBlob=new Blob([await z.generateAsync({type:'uint8array'})],{type:'application/zip'});cutExt='zip';}
     return{pdfBlob,pvBlob,cutBlob,cutExt,nSheets,summary};}
 async function submitOrder(c,btn,err){
-  btn.disabled=true;err.textContent='';const step=t=>btn.textContent=t;
+  btn.disabled=true;err.textContent='';const step=t=>btn.textContent=t,W=sendWait();
   try{
-    step('מכין קבצים…');const {pdfBlob,pvBlob,cutBlob,cutExt,nSheets,summary}=await buildOrderFiles();
-    step('שולח…');
+    step('מכין קבצים…');const {pdfBlob,pvBlob,cutBlob,cutExt,nSheets,summary}=await buildOrderFiles(true,v=>W.set(3+v*32));
+    step('שולח…');W.set(38);
     const r=await fetch(ORDER_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create',name:c.name,phone:c.phone,note:c.note,contact:c.contact,coupon:c.coupon||'',product:cur.id,sheets:nSheets,design:c.pay?Object.assign(productDesign(),{pay:c.pay}):productDesign(),summary,cutExt})});
     const j=await r.json().catch(()=>null);if(!j||!j.ok)throw new Error((j&&j.error)||'network');
-    step('מעלה את הקבצים…');
-    await withTimeout(putSigned(j.uploads['print.pdf'],new Blob([pdfBlob],{type:'application/pdf'})),120000,'upload_timeout');await withTimeout(putSigned(j.uploads['preview.jpg'],pvBlob),60000,'upload_timeout');
+    step('מעלה את הקבצים…');W.set(42);
+    await withTimeout(putSigned(j.uploads['print.pdf'],new Blob([pdfBlob],{type:'application/pdf'}),v=>W.set(42+v*43)),120000,'upload_timeout');await withTimeout(putSigned(j.uploads['preview.jpg'],pvBlob),60000,'upload_timeout');W.set(88);
     if(cutBlob)await withTimeout(putSigned(j.uploads['cut.'+cutExt],cutBlob),60000,'upload_timeout'); // S-167: העלאה תקועה לא נשארת לנצח
     // העיצוב המלא — כדי שהמנהל יבחר אחר כך בין גיליון לבית דפוס לדפי A4. לא חוסם את ההזמנה אם נכשל (ה-PDF כבר עלה)
-    if(j.uploads['design.zip']&&window.JSZip){step('מעלה את העיצוב…');try{const {blob}=await withTimeout(designZipBlob(),30000,'zip');await withTimeout(putSigned(j.uploads['design.zip'],new Blob([blob],{type:'application/zip'})),60000,'upload');}catch(e){console.warn('design.zip',e);}}
+    if(j.uploads['design.zip']&&window.JSZip){step('מעלה את העיצוב…');try{const {blob}=await withTimeout(designZipBlob(),30000,'zip');await withTimeout(putSigned(j.uploads['design.zip'],new Blob([blob],{type:'application/zip'}),v=>W.set(88+v*8)),60000,'upload');}catch(e){console.warn('design.zip',e);}}
     const f=await fetch(ORDER_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'finalize',id:j.id,code:j.code})}).then(x=>x.json()).catch(()=>null);
     if(!f||!f.ok)throw new Error((f&&f.error)||'files_missing');
     const canPay=j.price>0&&!c.out&&(c.pay||c.contact.delivery==='pickup'),url=canPay?await payLinkUrl():null,must=!!(url&&c.pay); // S-290: קלפים — חובה לשלם. S-323: איסוף עצמי — אפשר
     const sh=c.pay?STUDIO_SHIP[c.pay.delivery]||0:0,amount=j.price+sh,parts=['הדפסה '+j.price+' ₪'];if(sh)parts.push(SHIP_HE[c.pay.delivery]+' '+sh+' ₪');
     const wa=must?`שלום הושעיה, שלחתי הזמנה מהסטודיו. מספר הזמנה: ${j.code}. ${cur.label}, ${amount} ₪.`:`שלום הושעיה, שלחתי הזמנה מהסטודיו. מספר הזמנה: ${j.code}. ${cur.label}${isQuote()?' — אשמח להצעת מחיר.':', '+j.price+' ₪'+(j.coupon?' (קוד הנחה '+j.coupon+')':'')+'.'}`;
-    oBody().innerHTML='';document.getElementById('orderTitle').textContent=must?'נשאר רק לשלם':'ההזמנה התקבלה';oBody().scrollTop=0;
-    oBody().append(...[must?el('p',{class:'paydone'},'✅ ההזמנה נשמרה! נשאר רק לשלם, ואנחנו מתחילים להכין.'):null,el('p',{class:'hint'},'מספר הזמנה'),el('div',{class:'big',dir:'ltr'},j.code),
+    W.end();oBody().innerHTML='';document.getElementById('orderTitle').textContent=must?'נשאר רק לשלם':'ההזמנה התקבלה';oBody().scrollTop=0;
+    oBody().append(...[must?el('p',{class:'paydone'},'✅ ההזמנה נשמרה! נשאר רק לשלם, ואנחנו מתחילים להכין.'):sentLine(),el('p',{class:'hint'},'מספר הזמנה'),el('div',{class:'big',dir:'ltr'},j.code),
       must?null:el('div',{class:'price'},isQuote()?'נחזור עם הצעת מחיר':[j.price_before?el('s',{class:'was'},j.price_before+' ₪'):null,' '+j.price+' ₪'].filter(Boolean)),j.coupon?el('p',{class:'hint'},'🎟️ קוד ההנחה '+j.coupon+' הופעל'):null,
       must?coPay(url,amount,c,parts):null,...coDone(c,c.ids),url&&!must?coPay(url,amount,c):null,
       el('a',{class:'btn '+(url||c.contact.method!=='whatsapp'?'ghost':'gold'),style:'text-align:center;text-decoration:none',href:`https://wa.me/${ORDER_WA}?text=${encodeURIComponent(wa)}`,target:'_blank',rel:'noopener'},'💬 שאלה? כתבו לנו בוואטסאפ'),
       el('button',{type:'button',class:'btn ghost',on:{click:closeOrder}},'חזרה לעיצוב')].filter(Boolean)); // S-188: בלי "null" כשאין קוד הנחה
-  }catch(e){console.error(e);err.textContent=ERR[e.message]||ERR.network;btn.disabled=false;btn.textContent='שלח הזמנה';}
+    const okP=document.querySelector('#orderBody .paydone');if(okP){okP.tabIndex=-1;okP.focus({preventScroll:true});}
+  }catch(e){if(_wait)_wait.end();console.error(e);err.textContent=ERR[e.message]||ERR.network;btn.disabled=false;btn.textContent='שלח הזמנה';err.scrollIntoView({block:'nearest'});}
 }
 // ═══════════ S-188: סל קניות ═══════════
 // כמה מוצרים בהזמנה אחת. כל פריט = עיצוב מלא (design.zip של המוצר בלבד) + תמונה שצולמה בהוספה (תלת־ממד כשיש) + מחיר ותיאור.
@@ -9433,45 +9452,45 @@ async function cartUndo(){const rec=CART.undo;if(!rec)return;clearTimeout(CART.u
 // ── שליחת כל הסל ──
 async function cartSend(c,btn,err){
   const items=CART.items.slice();if(!items.length)return;if(!window.JSZip||!window.jspdf){err.textContent='הספריות לא נטענו — צריך חיבור לאינטרנט';return;}
-  btn.disabled=true;err.textContent='';const step=t=>btn.textContent=t,label=btn.textContent;
+  btn.disabled=true;err.textContent='';const step=t=>btn.textContent=t,label=btn.textContent,W=sendWait(),n=items.length;
   const bak={roots:rootsNow(),cur,G:JSON.parse(JSON.stringify(G)),ws:{},imgLast:_imgLast};for(const k in WZ)bak.ws[k]=[WZ[k].step,WZ[k].init];
   const made=[];CART.busy=true;
   try{
     try{for(let i=0;i<items.length;i++){step('מכין קבצים '+(i+1)+' מתוך '+items.length+'…');const rec=items[i];await cartApply(rec);
-        const f=await withTimeout(buildOrderFiles(false),180000,'build_timeout'),design=productDesign();
+        const f=await withTimeout(buildOrderFiles(false,v=>W.set(3+(i+v)/n*35)),180000,'build_timeout'),design=productDesign();
         if(new TextEncoder().encode(JSON.stringify(design)).length>=256*1024)throw new Error('design_too_large');
         made.push({rec,f,design});await new Promise(r=>setTimeout(r,0));}}
     finally{for(const n in bak.roots)ROOT_SET[n](bak.roots[n]);for(const k in G)if(!(k in bak.G))delete G[k];Object.assign(G,bak.G);cur=bak.cur;
       for(const k in bak.ws)if(WZ[k]){WZ[k].step=bak.ws[k][0];WZ[k].init=bak.ws[k][1];}_imgLast=bak.imgLast;CART.busy=false;try{buildTabs();rebuild();}catch(e){console.error(e);}}
-    step('שולח…');
+    step('שולח…');W.set(40);
     const r=await withTimeout(fetch(ORDER_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'cart',name:c.name,phone:c.phone,note:c.note,contact:c.contact,coupon:c.coupon||'',
       items:made.map(m=>({product:m.rec.product,sheets:m.f.nSheets,design:m.design,summary:m.f.summary,cutExt:m.f.cutExt}))})}),45000,'network');
     const j=await r.json().catch(()=>null);
     if(!j||!j.ok)throw new Error(j&&j.error==='invalid_action'?'cart_unsupported':(j&&j.error)||'network');
     if(!Array.isArray(j.items)||j.items.length!==made.length)throw new Error('network');
     for(let i=0;i<made.length;i++){const m=made[i],u=j.items[i].uploads||{},f=m.f;step('מעלה קבצים '+(i+1)+' מתוך '+made.length+'…');
-      await withTimeout(putSigned(u['print.pdf'],new Blob([f.pdfBlob],{type:'application/pdf'})),120000,'upload_timeout');
+      await withTimeout(putSigned(u['print.pdf'],new Blob([f.pdfBlob],{type:'application/pdf'}),v=>W.set(43+(i+v*.9)/n*50)),120000,'upload_timeout');
       await withTimeout(putSigned(u['preview.jpg'],m.rec.product==='mug'?m.rec.preview:f.pvBlob),60000,'upload_timeout'); // ספל: צילום התלת־ממד, כמו בהזמנה בודדת
       if(f.cutBlob)await withTimeout(putSigned(u['cut.'+f.cutExt],f.cutBlob),60000,'upload_timeout');
       if(u['design.zip'])try{await withTimeout(putSigned(u['design.zip'],new Blob([m.rec.zip],{type:'application/zip'})),60000,'upload');}catch(e){console.warn('design.zip',e);}}
-    step('מסיים…');const bad=[];
+    step('מסיים…');W.set(94);const bad=[];
     for(const it of j.items){const f=await withTimeout(fetch(ORDER_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'finalize',id:it.id,code:it.code})}).then(x=>x.json()),20000,'network').catch(()=>null);if(!f||!f.ok)bad.push(it.code);}
     if(bad.length)throw new Error('files_missing');
     try{await cartTx('readwrite',st=>{made.forEach(m=>st.delete(m.rec.id));});}catch(e){console.warn('ניקוי הסל',e);}
     cartSetEdit(null);CART.undo=null;await cartLoad();
     const can=c.contact.delivery==='pickup'&&made.every((m,i)=>!m.rec.out&&j.items[i].price>0); // S-323: באיסוף אפשר לשלם על כל הסל
     cartDone(j,made,c,can?await payLinkUrl():null);
-  }catch(e){(e.message==='cart_unsupported'?console.warn:console.error)(e);CART.busy=false;err.textContent=ERR[e.message]||ERR.network;btn.disabled=false;btn.textContent=label;}}
+  }catch(e){if(_wait)_wait.end();(e.message==='cart_unsupported'?console.warn:console.error)(e);CART.busy=false;err.textContent=ERR[e.message]||ERR.network;btn.disabled=false;btn.textContent=label;err.scrollIntoView({block:'nearest'});}}
 function cartDone(j,made,c,url){const quote=made.some(m=>m.rec.quote),total=j.items.reduce((a,it)=>a+(it.price|0),0),before=j.items.reduce((a,it)=>a+((it.price_before||it.price)|0),0),cp=(j.items.find(it=>it.coupon)||{}).coupon;
   const lines=j.items.map((it,i)=>it.code+' · '+made[i].rec.label+(made[i].rec.quote&&!it.price?' — הצעת מחיר':' — '+it.price+' ₪'));
   const wa='שלום הושעיה, שלחתי הזמנה מהסטודיו — סל '+j.cart_code+' ('+made.length+' מוצרים):\n'+lines.map(l=>'• '+l).join('\n')+'\n'+(total?'סה״כ: '+total+' ₪'+(cp?' (קוד הנחה '+cp+')':'')+(quote?' + הצעת מחיר':''):'אשמח להצעת מחיר.');
-  CART.view='';oBody().innerHTML='';document.getElementById('orderTitle').textContent='ההזמנה התקבלה';
-  oBody().append(...[el('p',{class:'hint'},'מספר הזמנה'),el('div',{class:'big',dir:'ltr'},j.cart_code),
+  if(_wait)_wait.end();CART.view='';oBody().innerHTML='';document.getElementById('orderTitle').textContent='ההזמנה התקבלה';
+  oBody().append(...[sentLine(),el('p',{class:'hint'},'מספר הזמנה'),el('div',{class:'big',dir:'ltr'},j.cart_code),
     el('ul',{class:'clist cdone','aria-label':'המוצרים בהזמנה'},j.items.map((it,i)=>el('li',{},el('b',{dir:'ltr'},it.code),' ',el('span',{},made[i].rec.label),' · '+(made[i].rec.quote&&!it.price?'':it.price+' ₪'),made[i].rec.quote&&!it.price?el('span',{},'הצעת מחיר'):null))),
     el('div',{class:'price'},total?[before>total?el('s',{class:'was'},before+' ₪'):null,' סה״כ '+total+' ₪'].filter(Boolean):'נחזור עם הצעת מחיר'),cp?el('p',{class:'hint'},'🎟️ קוד ההנחה '+cp+' הופעל'):null,
     ...coDone(c,c.ids),url?coPay(url,total,c):null,
     el('a',{class:'btn '+(url||c.contact.method!=='whatsapp'?'ghost':'gold'),style:'text-align:center;text-decoration:none',href:`https://wa.me/${ORDER_WA}?text=${encodeURIComponent(wa)}`,target:'_blank',rel:'noopener'},'💬 שאלה? כתבו לנו בוואטסאפ'),
-    el('button',{type:'button',class:'btn ghost',on:{click:closeOrder}},'חזרה לעיצוב')].filter(Boolean));}
+    el('button',{type:'button',class:'btn ghost',on:{click:closeOrder}},'חזרה לעיצוב')].filter(Boolean));oBody().scrollTop=0;document.getElementById('sentOk').focus({preventScroll:true});}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cart-top');if(b){e.preventDefault();openCart();}});
 addEventListener('storage',e=>{if(e.key===CART_IDX&&!CART.busy)cartLoad().then(()=>{if(CART.view==='cart')renderCart();});});
 // ── מנהל ──
@@ -9794,13 +9813,16 @@ function pvOpen(title,...kids){pvClose();const back=document.activeElement;let m
 // מצייר את דפי ה-PDF לתוך box, עם הגודל האמיתי בס"מ מתחת לכל דף. עד 6 דפים.
 async function pdfPreview(box,blob,max=6){box.innerHTML='';box.append(el('p',{class:'hint'},'מצייר את קובץ ההדפסה…'));
   try{const lib=await ensurePdfJs(),doc=await withTimeout(lib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise,30000,'timeout');
-    box.innerHTML='';const n=Math.min(doc.numPages,max),cm=v=>(v/72*2.54).toFixed(1);
-    for(let i=1;i<=n;i++){const pg=await doc.getPage(i),v0=pg.getViewport({scale:1}),W=Math.max(320,Math.min(1400,(box.clientWidth||600)*(devicePixelRatio||1)));
+    box.innerHTML='';const cm=v=>(v/72*2.54).toFixed(1);
+    const draw=async(from,to)=>{for(let i=from;i<=to;i++){const pg=await doc.getPage(i),v0=pg.getViewport({scale:1}),W=Math.max(320,Math.min(1400,(box.clientWidth||600)*(devicePixelRatio||1)));
       const vp=pg.getViewport({scale:Math.min(W/v0.width,7000/v0.height)}),c=el('canvas',{class:'pvpage'});c.width=Math.round(vp.width);c.height=Math.round(vp.height);
       const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await withTimeout(pg.render({canvasContext:x,viewport:vp}).promise,30000,'timeout');
       box.append(el('figure',{class:'pvfig'},c,el('figcaption',{class:'hint'},(doc.numPages>1?'דף '+i+' מתוך '+doc.numPages+' · ':'')+cm(v0.width)+' × '+cm(v0.height)+' ס"מ')));}
-    if(doc.numPages>n)box.append(el('p',{class:'hint'},'ועוד '+(doc.numPages-n)+' דפים — מורידים את הקובץ כדי לראות הכול.'));
-    doc.destroy();return true;}
+      // S-324: קודם נעצרנו אחרי 6 דפים, ובבינגו נראה כאילו חסרים קלפי הקריאה (הם בדף האחרון). הכפתור ממשיך מאיפה שעצרנו
+      const left=doc.numPages-to;if(!left){doc.destroy();return;}
+      const more=el('button',{type:'button',class:'btn navy',on:{click:async()=>{more.disabled=true;more.textContent='מצייר…';try{await draw(to+1,Math.min(doc.numPages,to+max));more.remove();}catch(e){console.error(e);more.disabled=false;more.textContent='לא הצליח — לנסות שוב';}}}},left===1?'👀 יש עוד דף אחד — להציג':'👀 יש עוד '+left+' דפים — להציג');
+      box.append(more);};
+    await draw(1,Math.min(doc.numPages,max));return true;}
   catch(e){console.error(e);box.innerHTML='';box.append(el('p',{class:'err'},e.message==='timeout'?'התצוגה לוקחת יותר מדי זמן — אפשר להוריד את הקובץ ולפתוח אותו':'אי אפשר להציג את הקובץ כאן — אפשר להוריד אותו ולפתוח'));return false;}}
 // קובץ מהאחסון studio-orders → תצוגה + כפתור הורדה
 async function pvStorage(path,box,name){box.innerHTML='';box.append(el('p',{class:'hint'},'מוריד את קובץ ההדפסה…'));
