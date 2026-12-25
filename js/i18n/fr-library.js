@@ -139,5 +139,6 @@ ITZ_I18N.add('fr', {
   "☕ קפה ובוקר טוב": "☕ Café et bonjour",
   "😄 הומור לבית ולעבודה": "😄 Humour maison et bureau",
   "🖼️ תמונה בלי כיתוב": "🖼️ Image sans texte",
+  "🧸 לילדים": "🧸 Pour les enfants",
   "⭐ מומלץ": "⭐ Recommandé",
 });

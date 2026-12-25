@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <script src="../js/i18n.js?v=40" data-dicts="site,library"></script>
+  <script src="../js/i18n.js?v=41" data-dicts="site,library"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ספריית העיצובים | עיצובישי</title>
   <meta name="description" content="ספריית העיצובים של עיצובישי — כוסות, מזוזות, תמונות ומחזיקי מפתחות. מדרגים את מה שאוהבים ומוסיפים עיצובים משלכם.">
@@ -486,7 +486,7 @@ addEventListener('offline',netState);netState();
 // ════════ הספרייה ════════
 var LIB={cat:'',prod:'',aud:'',topic:'',topics:null,sort:'new',page:0,items:[],more:false,busy:false,cats:null,byId:{}};
 // W-98: נושאים (תגיות פנימיות "נושא:…" של המנהל). השרת מחזיר כמה עיצובים יש בכל נושא לפי הסינון הנוכחי; מציגים נושא עם 2 עיצובים ומעלה.
-var TOPIC_ORDER=['משפחה','קפה ובוקר טוב','הומור לבית ולעבודה'],TOPIC_ICON={'משפחה':'👪','קפה ובוקר טוב':'☕','הומור לבית ולעבודה':'😄','תמונה בלי כיתוב':'🖼️'};
+var TOPIC_ORDER=['משפחה','קפה ובוקר טוב','הומור לבית ולעבודה'],TOPIC_ICON={'משפחה':'👪','קפה ובוקר טוב':'☕','הומור לבית ולעבודה':'😄','תמונה בלי כיתוב':'🖼️','לילדים':'🧸'};
 function drawTopics(){
   var c=$('topics');c.textContent='';var t=LIB.topics||{};
   var ks=Object.keys(t).filter(function(k){return t[k]>=2||k===LIB.topic;}).sort(function(a,b){var ia=TOPIC_ORDER.indexOf(a),ib=TOPIC_ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||t[b]-t[a];});
