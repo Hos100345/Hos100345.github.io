@@ -700,23 +700,27 @@
     G.rotation.y = PI; const wrap = new TH.Group(); wrap.add(G); return { group: wrap, spin: 'full' }; // ההדפסה מול העיניים, הפתח מאחור
   }
 
-  /* מברשת שיער עם פלטת אלומיניום מודפסת על הגב */
-  function buildBrush(it, art) {   // מברשת פדל מלבנית: פלטה מודפסת בחזית, סיבים (שיניים) בגב, ידית
-    const TH = T(), G = new TH.Group(), bw = it.w + 10, bh = it.h + 10, T2 = 18, black = PHYS(TH, { color: 0x15161A, roughness: .45, clearcoat: .6 });
-    const P = roundRectPts(bw, bh, 12, 8), head = new TH.Group(); head.add(slab(P, T2, black, { bevel: 2 }));
+  /* מברשת שיער 8670-1 — S-326, לפי צילום של המוצר האמיתי (הושעיה 25/12): גוף לבן מבריק בקו אחד עם ידית שמתרחבת ומתעקלת, פס שחור מאחור, שיניים עם כדור בקצה */
+  function buildBrush(it, art) {
+    const TH = T(), G = new TH.Group(), hw = it.w / 2 + 3.5, top = it.h / 2 + 3.5, r = 11;
+    // חצי הצללית הימני מלמעלה למטה: [חצי רוחב, y] (y כלפי מטה, 0 = מרכז הפלטה)
+    const R = [[0, -top]]; for (let i = 0; i <= 8; i++) { const a = PI / 2 * i / 8; R.push([hw - r + r * Math.sin(a), -top + r - r * Math.cos(a)]); }
+    const K = [[hw, 0], [hw, top - 10], [hw - 1.2, top - 5], [hw - 5, top + .5], [hw - 12, top + 4], [19, top + 9], [12.5, top + 17], [9.2, top + 27], [9, top + 36], [10.8, top + 50], [13.6, top + 66], [15.8, top + 82], [16, top + 92], [14, top + 104], [9.5, top + 113], [4.5, top + 117], [0, top + 118]];
+    const at = (q, i) => K[Math.max(0, Math.min(K.length - 1, q + i))];
+    for (let q = 1; q < K.length - 1; q++) for (let n = 1; n <= 8; n++) { const u = n / 8, w = [0, 1].map(d => { const [A, B, C, D] = [-1, 0, 1, 2].map(i => at(q, i)[d]); return .5 * (2 * B + (C - A) * u + (2 * A - 5 * B + 4 * C - D) * u * u + (3 * B - A - 3 * C + D) * u * u * u); }); R.push([Math.max(0, w[0]), w[1]]); }
+    const outline = (d) => { const f = R.map(([x, y]) => [Math.max(0, x - d), y < 0 ? y + (x < 1 || y < -top + r ? d : 0) : Math.min(y, top + 118 - d)]); return f.concat(f.slice(1, -1).reverse().map(([x, y]) => [-x, y])); };
+    const bend = m => { const A = m.geometry.attributes.position; for (let i = 0; i < A.count; i++) { const t = Math.max(0, (-A.getY(i) - top) / 118); A.setZ(i, A.getZ(i) - 17 * t * t * (1.6 - .6 * t)); } m.geometry.computeVertexNormals(); return m; }; // הידית מתעקלת אחורה
+    const white = PHYS(TH, { color: 0xB9BCC5, roughness: .3, clearcoat: .7, clearcoatRoughness: .15 }), black = PHYS(TH, { color: 0x030304, roughness: .55, clearcoat: .4 });
+    G.add(bend(slab(outline(2.4), 6, white, { bevel: 2.4 }))); const back = bend(slab(outline(1.6), 3.4, black, { bevel: .8 })); back.position.z = -6.6; G.add(back);
     const pr = faceCanvas(it.w, it.h, '#FFFFFF', art(it.w, it.h, 'front'), it.w, it.h, null, { pp: 8 });
-    head.add(capFace(roundRectPts(it.w, it.h, 6, 6), null, PHYS(TH, { map: tex(pr), roughness: .25, clearcoat: .9 }), T2 / 2 + 2.1));
-    // גב: כרית שחורה רכה + שיניים בשורות
-    const pad = new TH.Mesh(new TH.BoxGeometry(bw - 8, bh - 8, 3), PHYS(TH, { color: 0x202226, roughness: .95 })); pad.position.z = -T2 / 2 - 2 - 1.5; head.add(pad);
-    const pin = new TH.CylinderGeometry(.9, .9, 14, 6), tip = new TH.SphereGeometry(1.6, 8, 6), pm = PHYS(TH, { color: 0x2A2C30, roughness: .6 });
-    for (let i = -3; i <= 3; i++) for (let j = -5; j <= 5; j++) {
-      const x = i * (bw - 22) / 6, y = j * (bh - 24) / 10;
-      const p = new TH.Mesh(pin, pm); p.rotation.x = PI / 2; p.position.set(x, y, -T2 / 2 - 5 - 7); head.add(p);
-      const q = new TH.Mesh(tip, pm); q.position.set(x, y, -T2 / 2 - 5 - 14); head.add(q);
-    }
-    head.position.y = bh * .22; G.add(head);
-    const handle = new TH.Mesh(new TH.CylinderGeometry(10, 8, 105, 24), black); handle.position.y = -bh / 2 - 44 + bh * .22; G.add(handle);
-    const cap = new TH.Mesh(new TH.SphereGeometry(8, 16, 12), black); cap.position.y = -bh / 2 - 96 + bh * .22; G.add(cap);
+    G.add(slab2(roundRectPts(it.w + .8, it.h + .8, 7, 8), 5.42)); G.add(capFace(roundRectPts(it.w, it.h, 6.5, 8), null, PHYS(TH, { map: tex(pr), roughness: .25, clearcoat: .9 }), 5.62));
+    function slab2(P, z) { return capFace(P, null, PHYS(TH, { color: 0x8F929B, roughness: .5 }), z); } // קו צל דק סביב הפלטה
+    const pad = slab(roundRectPts(it.w - 4, it.h - 4, 12, 8), 2, PHYS(TH, { color: 0x060607, roughness: .95 }), { bevel: 1.5 }); pad.position.z = -10; G.add(pad);
+    const nx = 9, ny = 12, len = 17, pin = new TH.CylinderGeometry(.55, .95, len, 6), tip = new TH.SphereGeometry(1.25, 8, 6), pm = PHYS(TH, { color: 0x050506, roughness: .4 });
+    const pins = new TH.InstancedMesh(pin, pm, nx * ny), tips = new TH.InstancedMesh(tip, pm, nx * ny), M = new TH.Matrix4(), Q = new TH.Matrix4().makeRotationX(-PI / 2); let n = 0;
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const x = (i / (nx - 1) - .5) * (it.w - 16), y = (j / (ny - 1) - .5) * (it.h - 16) + (i % 2 ? 2 : -2);
+      M.makeTranslation(x, y, -12 - len / 2).multiply(Q); pins.setMatrixAt(n, M); M.makeTranslation(x, y, -12 - len); tips.setMatrixAt(n++, M); }
+    G.add(pins, tips); G.children.forEach(m => { m.position.y += 55; });
     return { group: G, spin: 'full', tilt: 0 };
   }
 
