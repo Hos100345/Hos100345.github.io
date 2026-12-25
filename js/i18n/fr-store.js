@@ -98,7 +98,7 @@ ITZ_I18N.add('fr', {
   "קלאסי, רכבת מקסיקנית ומשולשים": "Classique, train mexicain et triangles",
   "קובייה עם מספרים להדפסה": "Un dé numéroté à imprimer",
   "קוביות": "Dés",
-  "4 עד 20 פאות עם תמונות או מילים": "De 4 à 20 faces avec photos ou mots",
+  "קובץ להדפסה בבית, 4 עד 20 פאות עם תמונות או מילים": "Un fichier à imprimer à la maison, de 4 à 20 faces avec photos ou mots",
   "פאזלי עץ עם תמונות — לב, מלבן, עיגול, חמסה וכדורגל": "Puzzles photo en bois — cœur, rectangle, cercle, hamsa et ballon de foot",
   "פאזל": "Puzzle",
   "קרטון או עץ — מלבן, לב, עיגול, חמסה — מהתמונה שלכם": "Carton ou bois — rectangle, cœur, cercle, hamsa — avec votre photo",

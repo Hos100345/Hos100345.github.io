@@ -101,7 +101,7 @@ ITZ_I18N.add('en', {
   'קלאסי, רכבת מקסיקנית ומשולשים': 'Classic, Mexican Train and triangles',
   'קובייה עם מספרים להדפסה': 'A numbered die to print',
   'קוביות': 'Dice',
-  '4 עד 20 פאות עם תמונות או מילים': '4 to 20 faces with photos or words',
+  "קובץ להדפסה בבית, 4 עד 20 פאות עם תמונות או מילים": "A print-at-home file, 4 to 20 faces with photos or words",
   'פאזלי עץ עם תמונות — לב, מלבן, עיגול, חמסה וכדורגל': 'Wooden photo puzzles — heart, rectangle, circle, hamsa and soccer ball',
   'פאזל': 'Puzzle',
   'קרטון או עץ — מלבן, לב, עיגול, חמסה — מהתמונה שלכם': 'Cardboard or wood — rectangle, heart, circle, hamsa — from your photo',
