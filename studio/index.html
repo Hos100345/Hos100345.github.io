@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="../js/i18n.js?v=44" data-dicts="site,store,studio,gifts"></script>
+<script src="../js/i18n.js?v=45" data-dicts="site,store,studio,gifts"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>סטודיו משחקים ומדבקות מהתמונות שלכם — זיכרון, רביעיות, דומינו, פאזל | הושעיה</title>
 <meta name="description" content="מעצבים בעצמכם משחקים מודפסים מהתמונות שלכם: משחק זיכרון, רביעיות, דומינו, קלפים, פאזל וקוביות, ומדבקות שם. מורידים להדפסה או מזמינים מודפס וחתוך.">
@@ -169,6 +169,21 @@ details.face>.body{padding:0 12px 12px;display:grid;gap:8px}
 .nmstrip span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nmstrip i{position:absolute;top:2px;inset-inline-end:4px;font-style:normal;font-size:.8rem}
 .nmfont{display:grid;gap:8px}
+.nmhow{display:flex;gap:6px}.nmhow span{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:12px;background:#F6F1E2;font-size:.85rem;font-weight:600;color:var(--navy);text-align:center}.nmhow i{font-style:normal;font-size:1.6rem;line-height:1.2}
+.nmsay{display:flex;align-items:center;gap:8px;color:var(--navy);font-weight:600}
+.nmear{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:#fff;font-size:1.15rem;cursor:pointer}
+.nmph,.nmst{display:grid;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.nmph h3{margin:0;font-size:1.05rem;color:var(--navy)}.nmph .files{max-height:260px;overflow-y:auto;padding:12px 4px 4px}
+.nmkinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.nmkinds>button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;border:2px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-size:.88rem;color:var(--navy);cursor:pointer;text-align:center}
+.nmkinds>button.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}.nmkinds em{margin-top:auto;font-style:normal;font-weight:700;padding:5px 14px;border-radius:999px;background:#EEF1F6}.nmkinds .on em{background:var(--navy);color:#fff}
+.nmkp{display:flex;gap:4px;justify-content:center}.nmk{position:relative;width:27px;height:38px;border:1.5px solid var(--navy);border-radius:4px;background:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;overflow:hidden}.nmk u{text-decoration:none;font-weight:700}
+.nmk s{position:absolute;top:1px;inset-inline-start:2px;text-decoration:none;font-size:.68rem;font-weight:800;color:#B91C1C}.nmk.r{border-color:#D62828;border-top-width:9px}.nmk.b{border-color:#1D5FD1;border-top-width:9px}
+.nmgrp{gap:10px}.nmstep{display:flex;align-items:center;gap:16px}.nmstep>b{font-size:1.5rem;min-width:1.4em;text-align:center}.nmstep button{width:52px;height:52px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font-size:1.6rem;line-height:1;cursor:pointer}.nmstep button:disabled{opacity:.35}
+.nmtabs,.nmsw,.nmchips{display:flex;flex-wrap:wrap;gap:8px}.nmtabs button{display:flex;align-items:center;gap:7px;min-height:46px;padding:6px 14px;border-radius:12px;border:3px solid var(--c);background:#fff;color:var(--c);font:inherit;font-weight:700;cursor:pointer}
+.nmtabs button[aria-pressed=true]{background:var(--c);color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--navy)}.nmtabs i{font-style:normal;font-size:.85rem}
+.nmsw button{width:44px;height:44px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);background:var(--c);color:#fff;font-size:1.1rem;cursor:pointer}.nmsw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--navy)}
+.nmchips{max-height:300px;overflow-y:auto;padding:3px}.nmchips button{min-height:44px;padding:8px 14px;border-radius:999px;border:0;background:var(--c);color:#fff;font:inherit;font-weight:600;cursor:pointer}.nmchips button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--navy)}
 .kids{display:grid;gap:8px}
 .kid{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .kid.on{border-color:var(--gold);background:var(--c-accent-soft)}
@@ -676,7 +691,7 @@ body.focus-min .cart-top{gap:5px;padding:.4rem .8rem}body.focus-min .cart-top[hi
 <script>
 const NETS={"d4":{"faces":4,"sides":3,"pos":[[[1.2247,0.9659],[0.2588,1.2247],[0.5176,0.2588]],[[0,2.1907],[0.2588,1.2247],[0.9659,1.9319]],[[0.9659,1.9319],[0.2588,1.2247],[1.2247,0.9659]],[[1.2247,0.9659],[0.5176,0.2588],[1.4836,0]]],"tabs":[{"e":[[0.2588,1.2247],[0.5176,0.2588]],"f":0,"d":0.28,"t":0.25},{"e":[[0.9659,1.9319],[0,2.1907]],"f":1,"d":0.28,"t":0.25},{"e":[[1.2247,0.9659],[0.9659,1.9319]],"f":2,"d":0.28,"t":0.25}],"cuts":[[[0,2.1907],[0.2588,1.2247]],[[0.5176,0.2588],[1.4836,0]],[[1.4836,0],[1.2247,0.9659]]],"folds":[[[1.2247,0.9659],[0.2588,1.2247]],[[0.5176,0.2588],[1.2247,0.9659]],[[0.2588,1.2247],[0.9659,1.9319]]],"w":1.4836,"h":2.3964,"opp":[-1,-1,-1,-1],"maxEdge":104.3},"d6":{"faces":6,"sides":4,"pos":[[[1.1953,4.1008],[0.2557,3.7588],[0.5977,2.8191],[1.5374,3.1611]],[[0,1.5374],[0.342,0.5977],[1.2817,0.9397],[0.9397,1.8794]],[[1.2817,0.9397],[1.6237,0],[2.5634,0.342],[2.2214,1.2817]],[[1.5374,3.1611],[0.5977,2.8191],[0.9397,1.8794],[1.8794,2.2214]],[[2.8191,2.5634],[2.4771,3.5031],[1.5374,3.1611],[1.8794,2.2214]],[[0.9397,1.8794],[1.2817,0.9397],[2.2214,1.2817],[1.8794,2.2214]]],"tabs":[{"e":[[1.1953,4.1008],[0.2557,3.7588]],"f":0,"d":0.28,"t":0.25},{"e":[[0.2557,3.7588],[0.5977,2.8191]],"f":0,"d":0.28,"t":0.25},{"e":[[1.5374,3.1611],[1.1953,4.1008]],"f":0,"d":0.28,"t":0.25},{"e":[[0.342,0.5977],[1.2817,0.9397]],"f":1,"d":0.28,"t":0.25},{"e":[[0.9397,1.8794],[0,1.5374]],"f":1,"d":0.28,"t":0.25},{"e":[[2.5634,0.342],[2.2214,1.2817]],"f":2,"d":0.28,"t":0.25},{"e":[[1.8794,2.2214],[2.8191,2.5634]],"f":4,"d":0.28,"t":0.25}],"cuts":[[[1.6237,0],[2.5634,0.342]],[[0,1.5374],[0.342,0.5977]],[[2.4771,3.5031],[1.5374,3.1611]],[[1.2817,0.9397],[1.6237,0]],[[0.5977,2.8191],[0.9397,1.8794]],[[2.8191,2.5634],[2.4771,3.5031]],[[2.2214,1.2817],[1.8794,2.2214]]],"folds":[[[0.5977,2.8191],[1.5374,3.1611]],[[1.2817,0.9397],[0.9397,1.8794]],[[2.2214,1.2817],[1.2817,0.9397]],[[0.9397,1.8794],[1.8794,2.2214]],[[1.8794,2.2214],[1.5374,3.1611]]],"w":2.8191,"h":4.2784,"opp":[5,4,3,2,1,0],"maxEdge":58.4},"d8":{"faces":8,"sides":3,"pos":[[[0.684,1.172],[1.3268,1.9381],[0.342,2.1117]],[[0.342,2.1117],[1.3268,1.9381],[0.9848,2.8778]],[[1.6688,0.9984],[1.3268,1.9381],[0.684,1.172]],[[0.9848,2.8778],[1.3268,1.9381],[1.9696,2.7041]],[[0.0413,0.406],[1.0261,0.2323],[0.684,1.172]],[[0.9848,2.8778],[0,3.0514],[0.342,2.1117]],[[0.684,1.172],[1.0261,0.2323],[1.6688,0.9984]],[[1.6688,0.9984],[1.0261,0.2323],[2.0109,0.0587]]],"tabs":[{"e":[[0.342,2.1117],[0.684,1.172]],"f":0,"d":0.28,"t":0.25},{"e":[[1.6688,0.9984],[1.3268,1.9381]],"f":2,"d":0.28,"t":0.25},{"e":[[1.9696,2.7041],[0.9848,2.8778]],"f":3,"d":0.28,"t":0.25},{"e":[[0.0413,0.406],[1.0261,0.2323]],"f":4,"d":0.28,"t":0.25},{"e":[[0.9848,2.8778],[0,3.0514]],"f":5,"d":0.28,"t":0.25}],"cuts":[[[0.684,1.172],[0.0413,0.406]],[[1.3268,1.9381],[1.9696,2.7041]],[[2.0109,0.0587],[1.6688,0.9984]],[[0,3.0514],[0.342,2.1117]],[[1.0261,0.2323],[2.0109,0.0587]]],"folds":[[[0.684,1.172],[1.3268,1.9381]],[[1.3268,1.9381],[0.342,2.1117]],[[1.3268,1.9381],[0.9848,2.8778]],[[0.9848,2.8778],[0.342,2.1117]],[[0.684,1.172],[1.6688,0.9984]],[[1.0261,0.2323],[0.684,1.172]],[[1.0261,0.2323],[1.6688,0.9984]]],"w":2.0109,"h":3.2837,"opp":[7,6,5,4,3,2,1,0],"maxEdge":76.1},"d12":{"faces":12,"sides":5,"pos":[[[2.9967,3.8222],[3.0491,4.8209],[2.1155,5.1792],[1.4862,4.4021],[2.0308,3.5634]],[[3.1337,6.4367],[2.1678,6.1778],[2.1155,5.1792],[3.0491,4.8209],[3.6784,5.598]],[[0.5526,4.7604],[1.4862,4.4021],[2.1155,5.1792],[1.5708,6.0179],[0.6049,5.7591]],[[3.5414,2.9836],[2.9967,3.8222],[2.0308,3.5634],[1.9785,2.5648],[2.912,2.2064]],[[1.0125,2.306],[1.9785,2.5648],[2.0308,3.5634],[1.0972,3.9218],[0.4679,3.1446]],[[3.5414,2.9836],[4.5073,3.2424],[4.5596,4.241],[3.626,4.5994],[2.9967,3.8222]],[[3.7631,7.2138],[3.1337,6.4367],[3.6784,5.598],[4.6443,5.8568],[4.6966,6.8554]],[[4.4226,1.6266],[4.4749,2.6252],[3.5414,2.9836],[2.912,2.2064],[3.4567,1.3677]],[[1.3491,1.7876],[0.3832,1.5288],[0.3309,0.5302],[1.2645,0.1718],[1.8938,0.949]],[[0.6896,7.3749],[0.0603,6.5977],[0.6049,5.7591],[1.5708,6.0179],[1.6232,7.0165]],[[2.912,2.2064],[1.9785,2.5648],[1.3491,1.7876],[1.8938,0.949],[2.8597,1.2078]],[[3.4043,0.3691],[4.3379,0.0107],[4.9672,0.7879],[4.4226,1.6266],[3.4567,1.3677]]],"tabs":[{"e":[[2.9967,3.8222],[3.0491,4.8209]],"f":0,"d":0.22,"t":0.3},{"e":[[1.4862,4.4021],[2.0308,3.5634]],"f":0,"d":0.22,"t":0.3},{"e":[[3.1337,6.4367],[2.1678,6.1778]],"f":1,"d":0.28,"t":0.25},{"e":[[2.1678,6.1778],[2.1155,5.1792]],"f":1,"d":0.22,"t":0.3},{"e":[[3.0491,4.8209],[3.6784,5.598]],"f":1,"d":0.28,"t":0.25},{"e":[[0.5526,4.7604],[1.4862,4.4021]],"f":2,"d":0.28,"t":0.25},{"e":[[0.6049,5.7591],[0.5526,4.7604]],"f":2,"d":0.28,"t":0.25},{"e":[[1.0125,2.306],[1.9785,2.5648]],"f":4,"d":0.22,"t":0.3},{"e":[[0.4679,3.1446],[1.0125,2.306]],"f":4,"d":0.28,"t":0.25},{"e":[[3.5414,2.9836],[4.5073,3.2424]],"f":5,"d":0.22,"t":0.3},{"e":[[4.5073,3.2424],[4.5596,4.241]],"f":5,"d":0.28,"t":0.25},{"e":[[3.7631,7.2138],[3.1337,6.4367]],"f":6,"d":0.28,"t":0.25},{"e":[[4.6443,5.8568],[4.6966,6.8554]],"f":6,"d":0.28,"t":0.25},{"e":[[4.6966,6.8554],[3.7631,7.2138]],"f":6,"d":0.28,"t":0.25},{"e":[[2.912,2.2064],[3.4567,1.3677]],"f":7,"d":0.22,"t":0.3},{"e":[[0.3309,0.5302],[1.2645,0.1718]],"f":8,"d":0.28,"t":0.25},{"e":[[1.2645,0.1718],[1.8938,0.949]],"f":8,"d":0.28,"t":0.25},{"e":[[0.6896,7.3749],[0.0603,6.5977]],"f":9,"d":0.28,"t":0.25},{"e":[[1.8938,0.949],[2.8597,1.2078]],"f":10,"d":0.28,"t":0.25}],"cuts":[[[3.626,4.5994],[2.9967,3.8222]],[[2.0308,3.5634],[1.0972,3.9218]],[[1.5708,6.0179],[1.6232,7.0165]],[[2.1155,5.1792],[1.5708,6.0179]],[[4.5596,4.241],[3.626,4.5994]],[[1.0972,3.9218],[0.4679,3.1446]],[[0.3832,1.5288],[0.3309,0.5302]],[[1.9785,2.5648],[1.3491,1.7876]],[[1.3491,1.7876],[0.3832,1.5288]],[[4.4749,2.6252],[3.5414,2.9836]],[[3.6784,5.598],[4.6443,5.8568]],[[1.6232,7.0165],[0.6896,7.3749]],[[4.4226,1.6266],[4.4749,2.6252]],[[4.9672,0.7879],[4.4226,1.6266]],[[2.8597,1.2078],[2.912,2.2064]],[[0.0603,6.5977],[0.6049,5.7591]],[[3.4043,0.3691],[4.3379,0.0107]],[[4.3379,0.0107],[4.9672,0.7879]],[[3.4567,1.3677],[3.4043,0.3691]]],"folds":[[[3.0491,4.8209],[2.1155,5.1792]],[[2.1155,5.1792],[1.4862,4.4021]],[[2.0308,3.5634],[2.9967,3.8222]],[[3.6784,5.598],[3.1337,6.4367]],[[1.5708,6.0179],[0.6049,5.7591]],[[3.5414,2.9836],[2.9967,3.8222]],[[2.0308,3.5634],[1.9785,2.5648]],[[1.9785,2.5648],[2.912,2.2064]],[[2.912,2.2064],[3.5414,2.9836]],[[3.4567,1.3677],[4.4226,1.6266]],[[1.8938,0.949],[1.3491,1.7876]]],"w":4.9672,"h":7.3856,"opp":[11,10,7,9,6,8,4,2,5,3,1,0],"maxEdge":33.6},"d20":{"faces":20,"sides":3,"pos":[[[2.0234,2.2854],[1.0386,2.1117],[1.6814,1.3457]],[[1.6814,1.3457],[1.0386,2.1117],[0.6966,1.172]],[[1.3806,3.0514],[1.0386,2.1117],[2.0234,2.2854]],[[0.7378,3.8175],[0.3958,2.8778],[1.3806,3.0514]],[[0.6966,1.172],[1.0386,2.1117],[0.0538,1.9381]],[[2.0234,2.2854],[1.6814,1.3457],[2.6662,1.5193]],[[2.6662,1.5193],[1.6814,1.3457],[2.3242,0.5796]],[[1.3394,0.406],[1.6814,1.3457],[0.6966,1.172]],[[2.3654,3.2251],[2.0234,2.2854],[3.0082,2.459]],[[1.3806,3.0514],[2.0234,2.2854],[2.3654,3.2251]],[[2.6662,1.5193],[2.3242,0.5796],[3.309,0.7533]],[[0.3546,0.2323],[1.3394,0.406],[0.6966,1.172]],[[2.7075,4.1648],[3.0495,5.1044],[2.0647,4.9308]],[[2.7075,4.1648],[2.3654,3.2251],[3.3502,3.3987]],[[1.3806,3.0514],[2.3654,3.2251],[1.7226,3.9911]],[[1.7226,3.9911],[2.3654,3.2251],[2.7075,4.1648]],[[0.7378,3.8175],[1.3806,3.0514],[1.7226,3.9911]],[[1.0799,4.7571],[0.095,4.5835],[0.7378,3.8175]],[[1.0799,4.7571],[0.7378,3.8175],[1.7226,3.9911]],[[1.7226,3.9911],[2.7075,4.1648],[2.0647,4.9308]]],"tabs":[{"e":[[1.3806,3.0514],[1.0386,2.1117]],"f":2,"d":0.28,"t":0.25},{"e":[[0.7378,3.8175],[0.3958,2.8778]],"f":3,"d":0.28,"t":0.25},{"e":[[0.0538,1.9381],[0.6966,1.172]],"f":4,"d":0.28,"t":0.25},{"e":[[2.6662,1.5193],[2.0234,2.2854]],"f":5,"d":0.28,"t":0.25},{"e":[[1.6814,1.3457],[2.3242,0.5796]],"f":6,"d":0.28,"t":0.25},{"e":[[3.0082,2.459],[2.3654,3.2251]],"f":8,"d":0.28,"t":0.25},{"e":[[2.3242,0.5796],[3.309,0.7533]],"f":10,"d":0.28,"t":0.25},{"e":[[3.309,0.7533],[2.6662,1.5193]],"f":10,"d":0.28,"t":0.25},{"e":[[0.3546,0.2323],[1.3394,0.406]],"f":11,"d":0.28,"t":0.25},{"e":[[0.6966,1.172],[0.3546,0.2323]],"f":11,"d":0.28,"t":0.25},{"e":[[1.7226,3.9911],[1.0799,4.7571]],"f":18,"d":0.28,"t":0.25}],"cuts":[[[0.3958,2.8778],[1.3806,3.0514]],[[1.0386,2.1117],[0.0538,1.9381]],[[0.095,4.5835],[0.7378,3.8175]],[[2.0234,2.2854],[3.0082,2.459]],[[1.3394,0.406],[1.6814,1.3457]],[[2.3654,3.2251],[3.3502,3.3987]],[[2.7075,4.1648],[3.0495,5.1044]],[[3.3502,3.3987],[2.7075,4.1648]],[[3.0495,5.1044],[2.0647,4.9308]],[[1.0799,4.7571],[0.095,4.5835]],[[2.0647,4.9308],[1.7226,3.9911]]],"folds":[[[2.0234,2.2854],[1.0386,2.1117]],[[1.0386,2.1117],[1.6814,1.3457]],[[1.6814,1.3457],[2.0234,2.2854]],[[1.0386,2.1117],[0.6966,1.172]],[[0.6966,1.172],[1.6814,1.3457]],[[2.0234,2.2854],[1.3806,3.0514]],[[1.3806,3.0514],[0.7378,3.8175]],[[1.6814,1.3457],[2.6662,1.5193]],[[2.3242,0.5796],[2.6662,1.5193]],[[0.6966,1.172],[1.3394,0.406]],[[2.3654,3.2251],[2.0234,2.2854]],[[2.3654,3.2251],[1.3806,3.0514]],[[2.0647,4.9308],[2.7075,4.1648]],[[2.7075,4.1648],[2.3654,3.2251]],[[2.3654,3.2251],[1.7226,3.9911]],[[1.7226,3.9911],[1.3806,3.0514]],[[2.7075,4.1648],[1.7226,3.9911]],[[1.7226,3.9911],[0.7378,3.8175]],[[0.7378,3.8175],[1.0799,4.7571]]],"w":3.3628,"h":5.1044,"opp":[19,15,12,10,13,18,16,14,17,11,3,9,2,4,7,1,6,8,5,0],"maxEdge":49}};
 'use strict';
-const VERSION='studio-v3.15';
+const VERSION='studio-v3.16';
 // ═══════════ קבצים משותפים מהריפו (פונטים, עיצובי גב) ═══════════
 // נעוץ לקומיט ספציפי — שינוי בריפו לא ישבור את הקובץ הזה בלי שנעדכן כאן במכוון.
 const SHARED_COMMIT='f196a73a41a063231ba207a4296395f889aac265';
@@ -1035,7 +1050,7 @@ const WZ_NAMES={'גודל וצורה':['📐','גודל','איזה גודל וצ
   'סוג הקלפים':['🃏','סוג','איזה קלפים?'],'סגנון החפיסה':['🎨','סגנון','בוחרים סגנון לחפיסה'],"נסיך, מלכה, מלך, אס וג'וקר":['👑','דמויות','התמונות שלכם על המלך, המלכה והנסיך'],
   'גב הקלף':['🔙','גב','מעצבים את גב הקלף'],'קלפים':['🃏','קלפים','כמה קלפים ובאיזה גודל?'],'תמונות וזוגות':['🖼️','תמונות','מעלים תמונות — כל תמונה = זוג'],'רקע הפנים':['🌈','רקע','רקע הקלפים'],
   'גב':['🔙','גב','מעצבים את גב הקלף'],'הדפסה וחיתוך':['✅','סיום','איך מדפיסים — וסיום'],'סגנון הקלף':['🎨','סגנון','בוחרים סגנון לקלף'],'סדרות ותמונות':['🖼️','סדרות','הסדרות והתמונות שלכם'],
-  'השמות שלכם':['📝','שמות','כותבים את השמות'],'עיצוב הקלפים':['🎨','עיצוב','מעצבים את הקלפים'],'עריכה חופשית':['✋','תמונות','תמונות, אימוג\'י ועוד כיתוב (לא חובה)'],
+  'השמות שלכם':['📝','שמות ותמונות','כותבים שמות ושמים תמונות'],'מספרים וקבוצות':['🔢','מספרים וקבוצות','מספרים וקבוצות (לא חובה)'],'עיצוב הקלפים':['🎨','עיצוב','מעצבים את הקלפים'],'עריכה חופשית':['✋','עוד','אימוג\'י, תמונות ועוד כיתוב (לא חובה)'],
   'גודל הקלף':['📐','גודל','גודל הקלף'],'הלוחות':['🎯','לוחות','כמה לוחות ובאיזה גודל?'],'תמונות ומילים':['🖼️','תמונות','תמונות או מילים על הלוחות'],'עיצוב':['🎨','עיצוב','צבעים ועיצוב'],
   'קלפי קריאה':['🃏','קלפי קריאה','קלפים למי שמכריז'],'סוג המשחק':['🔲','סוג','איזה דומינו?'],'אבנים':['📐','אבנים','גודל האבנים'],'תמונות':['🖼️','תמונות','מעלים תמונות'],
   'סוג הקובייה':['🎲','סוג','איזו קובייה?'],'מה על הפאות':['🖼️','פאות','מה יהיה על כל פאה?'],'על מה מדפיסים':['🧩','על מה','על מה מדפיסים?'],'תמונה':['🖼️','תמונה','מעלים תמונה'],
@@ -1117,7 +1132,7 @@ function fontSel(o,k,label,previewFn){
   loadFont(f);return row(label,b);}
 function thumbCanvas(src,S=64){const c=el('canvas',{width:S,height:S,class:'chk'});drawCover(c.getContext('2d'),src,0,0,S,S);return c;}
 // edit:true → לחיצה על תמונה פותחת חיתוך והסרת רקע (openImageEditor); התמונה מוחלפת בחיתוכים שלה, באותו מקום ברשימה.
-function filesInput(o,k,label,{max=60,after,edit=true}={}){
+function filesInput(o,k,label,{max=60,after,edit=true,side}={}){
   const thumbs=el('div',{class:'files'});
   const changed=()=>{draw();updPick();after&&after();rerender();};
   const replace=(f,out)=>{const L=o[k]||[],j=L.indexOf(f);if(j<0)return;const nl=L.slice(0,j).concat(out,L.slice(j+1));
@@ -1130,7 +1145,7 @@ function filesInput(o,k,label,{max=60,after,edit=true}={}){
         el('button',{type:'button',class:'cropbtn',on:{click:openEd}},'⛶ חיתוך תמונה'), /* S-287: כפתור גלוי — לא רק לחיצה על התמונה */
         el('button',{type:'button',class:'x','aria-label':'הסרת התמונה',on:{click:()=>{o[k]=(o[k]||[]).filter(x=>x!==f);changed();}}},'×')));});
     if(L.length>lim)thumbs.append(el('span',{class:'hint'},'+'+(L.length-lim)));};
-  const inp=el('input',{type:'file',accept:IMG_ACC,multiple:max>1?'':undefined,hidden:'','aria-label':'בחירת תמונות',on:{change:async e=>{const add=await readImages(e.target.files,max);o[k]=(o[k]||[]).concat(add).slice(0,max);if(max<=4&&add.length)pickDone(e.target);changed();e.target.value='';}}}); // תמונה לדמות/פאזל: החלון נסגר; גלריה גדולה נשארת פתוחה
+  const inp=el('input',{type:'file',accept:IMG_ACC,multiple:max>1?'':undefined,hidden:'','aria-label':'בחירת תמונות',on:{change:async e=>{const add=await readImages(e.target.files,max,side?side(e.target.files.length):undefined);o[k]=(o[k]||[]).concat(add).slice(0,max);if(max<=4&&add.length)pickDone(e.target);changed();e.target.value='';}}}); // תמונה לדמות/פאזל: החלון נסגר; גלריה גדולה נשארת פתוחה
   const clr=el('button',{type:'button',class:'btn ghost',on:{click:()=>{o[k]=[];changed();}}},'נקה תמונות');
   const pick=el('button',{type:'button',class:'btn gold shbig',on:{click:()=>inp.click()}}); // S-166: כפתור גדול במקום שדה הקובץ של הדפדפן
   function updPick(){const n=(o[k]||[]).length;pick.textContent=n?(max>1?'📷 להוסיף תמונות':'📷 להחליף תמונה'):(max>1?'📷 לבחור תמונות':'📷 לבחור תמונה');clr.hidden=!n;}
@@ -2446,43 +2461,165 @@ const NM_LOOKS=[['clean','נקי',{bg:{c1:'#FFFFFF'},frame:{id:'single',color:'#
   ['party','מסיבה',{bg:{c1:'#FFF8E7'},pattern:{id:'confetti',color:'#E8590C',op:45},frame:{id:'dashed',color:'#E8590C',w:1.2}},'#C2255C','#FFFFFF'],
   ['green','ירוק',{bg:{mode:'diag',c1:'#E6F6E6',c2:'#BFE5C3'},frame:{id:'corners',color:'#2B7A3D',w:1.4}},'#1F5C2E',null],
   ['sky','שמיים',{bg:{mode:'diag',c1:'#D8F0FF',c2:'#9CD3F7'},pattern:{id:'stars',color:'#FFFFFF',op:80},frame:{id:'beads',color:'#1C6FB0',w:1.2}},'#0B4A7F','#FFFFFF']];
-const nmDefaults=()=>({size:'std',w:63,h:88,r:4,shape:'rounded',names:'',same:true,look:'clean',cards:[],deco:defDeco(NM_LOOKS[0][2]),photo:[],
+// S-326: מספרים (num), קבוצות כמו הסדרות ברביעיות (grp + card.g), וחלוקת תמונות לקלפים. area = תחום הגובה שנשאר לעיצוב אחרי הכותרת והרשימה
+const nmExtra=()=>({num:false,numFrom:1,numBig:false,numEach:true,grp:false,gStyle:'band',gList:false,groups:[],loop:false,rest:true,phStyle:'circle',area:[0,1]});
+const NM_COLORS=['#D62828','#1D5FD1','#1F8A3B','#C2570C','#7B2FBE','#0E7C8A','#C2257A','#7A4A1E','#14294D','#4D7012','#8A6A10','#52606D'];
+const nmDefaults=()=>({size:'std',w:63,h:88,r:4,shape:'rounded',names:'',same:true,look:'clean',cards:[],...nmExtra(),deco:defDeco(NM_LOOKS[0][2]),photo:[],
   layers:[{id:'nmName',type:'text',bind:true,text:'',font:'Secular One',color:'#14294D',outline:null,x:.5,y:.5,rot:0,sw:.82,sh:.34}]});
 const nmOn=()=>cur.id==='cards'&&CD.type==='names';
 const nmClone=o=>JSON.parse(JSON.stringify(o));
-const nmName=c=>c?c.name:((CD.nm.cards[0]||{}).name||'נועה');
+const nmName=c=>c?c.name:(nmRep()||{name:'נועה'}).name;
+const nmLabel=c=>c.name||'קלף '+(CD.nm.cards.indexOf(c)+1);
 const nmD=c=>c&&c.own||CD.nm;
 // הרשימה → קלפים. שם שלא השתנה שומר על העיצוב שלו גם כשהסדר השתנה; תיקון של שם באותה שורה שומר על העיצוב של השורה
 function nmSync(){const N=CD.nm,old=Array.isArray(N.cards)?N.cards:[],L=lines(N.names).slice(0,NM_MAX);
+  const ex=nmExtra();for(const k in ex)if(N[k]===undefined)N[k]=ex[k];if(!Array.isArray(N.photo))N.photo=[];
+  const free=nmPool(N).length;if(free>L.length&&(!L.length||(free>1&&N.rest)))while(L.length<Math.min(free,NM_MAX))L.push(''); // תמונה בלי שם מקבלת קלף משלה
   if(old.length!==L.length||L.some((n,i)=>old[i].name!==n)){const used=new Set(),out=L.map((n,i)=>{let j=old[i]&&old[i].name===n&&!used.has(i)?i:-1;if(j<0)j=old.findIndex((c,k)=>c.name===n&&!used.has(k)&&L[k]!==n);if(j<0)return null;used.add(j);return old[j];});
     N.cards=out.map((c,i)=>{if(c)return c;if(old[i]&&!used.has(i)){used.add(i);old[i].name=L[i];return old[i];}return{name:L[i]};});}
-  N.cards.forEach(c=>{if(c.own&&!Array.isArray(c.own.photo))c.own.photo=[];});if(!Array.isArray(N.photo))N.photo=[];
+  N.cards.forEach(c=>{if(c.own&&!Array.isArray(c.own.photo))c.own.photo=[];});nmGroupsSync();nmSolo();nmArea();
   if(NM.card&&!N.cards.includes(NM.card))NM.card=null;return N.cards;}
-function nmOwn(c){const N=CD.nm,ph=N.photo||[],i=Math.max(0,N.cards.indexOf(c)),o={layers:nmClone(N.layers),deco:nmClone(N.deco),look:N.look,photo:[]};
+// ── תמונות (S-326): הרבה תמונות או תיקייה. שם קובץ כמו שם ברשימה → לקלף הזה; השאר לפי הסדר. תמונה אחת → לכל הקלפים ──
+const nmFree=N=>N.layers.some(l=>l.type==='photo'&&l.pi==null);
+function nmPool(N){if(!nmFree(N))return[];const pin=new Set(N.layers.filter(l=>l.type==='photo'&&l.pi!=null).map(l=>l.pi%Math.max(1,N.photo.length)));return N.photo.map((f,i)=>i).filter(i=>!pin.has(i));}
+const nmNorm=t=>String(t||'').replace(/\.[a-z0-9]{2,5}$/i,'').normalize('NFC').replace(/[\u0591-\u05C7\u200e\u200f]/g,'').replace(/[_\-.\s]+/g,' ').replace(/(\D)\s*\(?\d+\)?$/,'$1').trim().toLowerCase();
+let _nmM={k:'',m:[],hit:0};
+function nmMap(){const N=CD.nm,P=nmPool(N),k=[P.join(),N.loop,N.cards.map(c=>c.name).join('\n'),P.map(i=>N.photo[i].name).join('\n')].join('|');if(_nmM.k===k)return _nmM;
+  const m=N.cards.map(()=>-1);let hit=0;if(P.length===1)m.fill(P[0]);
+  else if(P.length){const left=new Map();P.forEach(i=>{const n=nmNorm(N.photo[i].name);if(!left.has(n))left.set(n,[]);left.get(n).push(i);});const used=new Set();
+    N.cards.forEach((c,j)=>{const q=c.name&&left.get(nmNorm(c.name));if(q&&q.length){m[j]=q.shift();used.add(m[j]);hit++;}});
+    const rest=P.filter(i=>!used.has(i));let t=0;m.forEach((v,j)=>{if(v<0&&rest.length)m[j]=rest.shift();});if(N.loop)m.forEach((v,j)=>{if(v<0)m[j]=P[t++%P.length];});}
+  return _nmM={k,m,hit};}
+// קלף שמייצג את כולם בעריכה: עם שם ועם תמונה, כדי שהידיות יישבו על מה שרואים
+function nmRep(){const C=CD.nm.cards;if(!nmFree(CD.nm))return C[0]||null;const m=nmMap().m;return C.find((c,i)=>c.name&&m[i]>=0)||C[0]||null;}
+// השכבות של קלף אחד בעיצוב המשותף. קלף שלא קיבל תמונה — השם שלו עובר לאמצע; תמונה בלי שם — התמונה באמצע וגדולה
+function nmLayers(c){const N=CD.nm,i=N.cards.indexOf(c),pi=i<0?-1:nmMap().m[i],[t,b]=N.area,a=b-t,named=N.cards.some(q=>q.name);
+  if(!nmFree(N))return N.layers;
+  if(pi<0){const L=N.layers.filter(l=>l.type!=='photo'||l.pi!=null);return N.photo.length&&L.every(l=>l.type==='text')?L.map(l=>l.bind?{...l,x:.5,y:t+a/2,sw:Math.max(l.sw,.82),...(N.nmc?N.nmc:{})}:l):L;}
+  return N.layers.map(l=>l.type!=='photo'||l.pi!=null?l:{...l,pi,...(!c.name&&named&&!l.full?nmBig(l):{})});}
+function nmBig(l){const N=CD.nm,[t,b]=N.area,a=b-t,k=Math.min(.84/l.sw,.84*a/l.sh);return{x:.5,y:t+a/2,sw:l.sw*k,sh:l.sh*k};}
+// אין שמות בכלל: התמונה גדולה באמצע. ברגע שכותבים שם היא חוזרת למקום שלה מעל השם
+function nmSolo(){const N=CD.nm,l=N.layers.find(q=>q.type==='photo'&&q.pi==null&&!q.full),on=!!l&&N.cards.length>0&&!N.cards.some(c=>c.name);
+  if(on&&!N.solo){N.solo={id:l.id,x:l.x,y:l.y,sw:l.sw,sh:l.sh};Object.assign(l,nmBig(l));}
+  else if(!on&&N.solo){const q=N.layers.find(z=>z.id===N.solo.id);if(q&&!q.full)Object.assign(q,N.solo);delete N.solo;}}
+function nmPhotoLayer(){const N=CD.nm;if(N.photo.length&&!N.layers.some(l=>l.type==='photo')){const l={id:layerId(),type:'photo',x:.5,y:.5,rot:0,sw:.5,sh:.5};nmPlace(l,N);N.layers.push(l);if(N.phStyle!=='circle')nmPhStyle(N.phStyle,true);}
+  else if(!N.photo.length&&nmFree(N)){nmPhStyle('circle',true);N.layers=N.layers.filter(l=>l.type!=='photo'||l.pi!=null);delete N.solo;const n=N.layers.find(l=>l.bind);if(n&&!N.layers.some(l=>l.type!=='text'))nmCenter(n);}rebuild();}
+function nmCenter(n){const[t,b]=CD.nm.area;Object.assign(n,{x:.5,y:(t+b)/2,sw:.82,sh:.34*(b-t)});}
+// צורת התמונה בכל הקלפים: עיגול, ריבוע, או תמונה שממלאת את כל הקלף עם השם למטה
+function nmPhStyle(v,quiet){const N=CD.nm,l=N.layers.find(q=>q.type==='photo'&&q.pi==null),n=N.layers.find(q=>q.type==='text'&&q.bind),[t,b]=N.area,a=b-t;N.phStyle=v;if(!l)return;delete N.solo;
+  if(v==='full'){Object.assign(l,{x:.5,y:.5,sw:1,sh:1,rot:0,pr:0,full:true});if(n){if(!N.nmc)N.nmc={color:n.color,outline:n.outline};Object.assign(n,{x:.5,y:b-.14*a,sw:.86,sh:.2*a,rot:0,color:'#FFFFFF',outline:'#14294D'});}
+    N.layers=[l,...N.layers.filter(q=>q!==l)];}
+  else{if(l.full){delete l.full;if(n){if(N.nmc)Object.assign(n,N.nmc);nmCenter(n);}delete N.nmc;const others=N.layers;N.layers=others.filter(q=>q!==l&&q.type==='text');nmPlace(l,N);N.layers=others;}l.pr=v==='square'?.12:1;}
+  if(!quiet)rebuild();}
+function nmNamesFromFiles(){const N=CD.nm,ok=f=>{const n=nmFileName(f);return n;},A=N.photo.filter(ok);N.photo=[...A,...N.photo.filter(f=>!ok(f))];N.names=A.map(ok).join('\n');rebuild();}
+function nmFileName(f){const n=String(f.name||'').replace(/\.[a-z0-9]{2,5}$/i,'').replace(/[_\-.\s]+/g,' ').trim();return n.length>40||(n.match(/\p{L}/gu)||[]).length<2||/\d{4}/.test(n)||/^(img|dsc|image|photo|pic|pxl|screenshot|whatsapp|unnamed|download|תמונה|צילום)/i.test(n)?'':n;}
+async function nmFolder(files){const N=CD.nm,room=NM_MAX-N.photo.length,F=[...files].filter(f=>!/^\./.test(f.name)&&(/^image\//.test(f.type)||/\.(jpe?g|png|gif|webp|avif|heic|heif|bmp|tiff?|svg)$/i.test(f.name)))
+    .sort((a,b)=>(a.webkitRelativePath||a.name).localeCompare(b.webkitRelativePath||b.name,'he',{numeric:true}));
+  if(!F.length){toast('לא מצאנו תמונות בתיקייה הזו');return;}const cut=F.length>room;N.photo=N.photo.concat(await readImages(F,room,F.length>40?1000:1600)).slice(0,NM_MAX);nmPhotoLayer();if(cut)toast('נכנסו 200 תמונות. זה המקסימום.');}
+function nmPhotoBox(){const N=CD.nm,P=nmPool(N),nN=lines(N.names).slice(0,NM_MAX).length,m=P.length,dir=el('input',{type:'file',multiple:'',webkitdirectory:'',hidden:'','aria-label':'בחירת תיקייה',on:{change:async e=>{await nmFolder(e.target.files);e.target.value='';}}});
+  const canDir='webkitdirectory'in dir&&!matchMedia('(pointer:coarse)').matches,B=(t,f)=>el('button',{type:'button',class:'btn ghost',on:{click:()=>{f();rebuild();}}},t),blank=nN-m,over=m-nN;
+  const st=!N.photo.length?null:!m?null:m===1&&nN?['אותה תמונה בכל הקלפים. רוצים תמונה אחרת לכל קלף? מוסיפים עוד תמונות.']:!nN?[m===1?'קלף אחד עם תמונה.':m+' תמונות, '+m+' קלפים. אפשר גם בלי שמות.',N.photo.some(nmFileName)?B('📝 לקחת את השמות מהתמונות',nmNamesFromFiles):null]
+    :!blank?['✅ לכל קלף יש תמונה.']:blank>0?(N.loop?['התמונות חוזרות שוב מההתחלה.',B('להשאיר קלפים בלי תמונה',()=>{N.loop=false;})]:[(blank===1?'בקלף אחד אין תמונה.':'ב-'+blank+' קלפים אין תמונה.')+' אפשר להוסיף עוד תמונות.',B('🔁 לחזור על התמונות',()=>{N.loop=true;})])
+    :(N.rest?[(over===1?'תמונה אחת בלי שם. גם היא קיבלה קלף.':over+' תמונות בלי שם. כל אחת קיבלה קלף.'),B('רק קלפים עם שם',()=>{N.rest=false;})]:[(over===1?'תמונה אחת לא נכנסה לקלפים.':over+' תמונות לא נכנסו לקלפים.'),B('לתת קלף לכל תמונה',()=>{N.rest=true;})]);
+  return el('div',{class:'nmph'},el('h3',{},'📷 תמונות על הקלפים'),nmSay(canDir?'בוחרים הרבה תמונות ביחד, או תיקייה שלמה. כל תמונה נכנסת לקלף אחר.':'בוחרים הרבה תמונות ביחד. כל תמונה נכנסת לקלף אחר.'),
+    filesInput(N,'photo','לא חובה',{max:NM_MAX,side:n=>n>40?1000:1600,after:nmPhotoLayer}),canDir?[dir,el('button',{type:'button',class:'btn gold shbig',on:{click:()=>dir.click()}},'📁 לבחור תיקייה')]:null,
+    st?el('div',{class:'nmst',role:'status'},...st.map((q,i)=>i?q:el('b',{},q))):null,m>1&&nmMap().hit?el('p',{class:'hint'},'תמונה עם אותו שם כמו ברשימה נכנסה לקלף של השם הזה.'):null,
+    m?el('div',{class:'nmst'},el('span',{},'איך התמונה נראית?'),el('div',{class:'seg'},[['circle','עיגול'],['square','ריבוע'],['full','על כל הקלף']].map(([v,t])=>el('button',{type:'button','aria-pressed':String(N.phStyle===v),on:{click:()=>nmPhStyle(v)}},t)))):null);}
+// ── משפט הסבר קצר, עם כפתור הקראה למי שלא קורא ──
+function nmSay(t,cls){const S=window.speechSynthesis,b=S?el('button',{type:'button',class:'nmear','aria-label':'להקריא בקול',on:{click:()=>{const tx=box.querySelector('span').textContent,lg=(document.documentElement.lang||'he').slice(0,2),V=S.getVoices(),v=V.find(q=>new RegExp('^('+(lg==='he'?'he|iw':lg)+')','i').test(q.lang));
+      if(V.length&&!v){toast('אין במכשיר הזה קול להקראה');return;}S.cancel();const u=new SpeechSynthesisUtterance(tx.replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu,''));u.lang=lg==='he'?'he-IL':lg;if(v)u.voice=v;u.rate=.9;S.speak(u);}}},'🔊'):null;
+  const box=el('div',{class:'nmsay'+(cls?' '+cls:'')},b,el('span',{},t));return box;}
+// ── מספרים וקבוצות ──
+function nmGroupsSync(){const N=CD.nm;if(!N.grp)return;while(N.groups.length<1)N.groups.push(nmNewGroup());let g=0;N.cards.forEach(c=>{if(c.g==null)c.g=g;c.g=Math.max(0,Math.min(N.groups.length-1,c.g));g=c.g;});NM.g=Math.max(0,Math.min(N.groups.length-1,NM.g||0));}
+function nmNewGroup(){const G=CD.nm.groups;return{name:'',color:NM_COLORS.find(c=>!G.some(g=>g.color===c))||NM_COLORS[G.length%NM_COLORS.length]};}
+const nmGName=i=>{const t='קבוצה '+(i+1),I=window.ITZ_I18N;return(CD.nm.groups[i].name||'').trim()||(I&&I.lang!=='he'&&I.t(t))||t;}; // נכתב גם על הקלף עצמו, לכן מתורגם כאן
+function nmDeal(){const N=CD.nm,n=N.cards.length,k=N.groups.length,q=Math.floor(n/k),x=n%k;let i=0;for(let g=0;g<k;g++)for(let j=0;j<q+(g<x?1:0);j++)N.cards[i++].g=g;}
+function nmGroupCount(k){const N=CD.nm;k=Math.max(1,Math.min(NM_COLORS.length,k));while(N.groups.length<k)N.groups.push(nmNewGroup());N.groups.length=k;nmDeal();NM.g=0;rebuild();}
+// "משפחת כהן: סבא, סבתא" בכל שורה — כמו ברביעיות: נהיה קבוצות לבד
+function nmParseGroups(v){const L=lines(v),M=L.map(l=>l.match(/^([^:：]{1,40})[:：]\s*(.+)$/));if(!L.length||L.length>NM_COLORS.length||M.some(m=>!m)||!M.some(m=>/[,،;]/.test(m[2])))return false;
+  const N=CD.nm;N.grp=true;N.groups=[];const g=[],names=[];M.forEach((m,i)=>{N.groups.push({...nmNewGroup(),name:m[1].trim()});m[2].split(/[,،;]/).map(s=>s.trim()).filter(Boolean).forEach(x=>{names.push(x);g.push(i);});});
+  N.names=names.slice(0,NM_MAX).join('\n');nmSync();N.cards.forEach((c,i)=>{if(g[i]!=null)c.g=g[i];});return true;}
+const nmRect=N=>N.shape==='rounded'||N.shape==='rect',nmOval=N=>N.shape==='circle'||N.shape==='oval';
+const nmBand=N=>nmRect(N)?Math.max(.14*N.h,Math.min(.2*N.h,9)):N.h*(nmOval(N)?.22:.31);
+const nmListOk=N=>nmRect(N)||nmOval(N);
+// כמה גובה נשאר לעיצוב. כשהכותרת/הרשימה נדלקות או נכבות, השכבות בכל הקלפים זזות ומתכווצות יחד, ובחזרה
+function nmArea(){const N=CD.nm;let t=0,b=1;if(N.grp){t=nmBand(N)/N.h+.01;if(N.gList&&nmListOk(N))b=.74;}if(N.grp||N.num)if(!nmRect(N)&&!nmOval(N))b=.74;if(!N.grp&&N.num){t=N.numBig?(nmRect(N)?.25:.3):nmRect(N)?0:nmOval(N)?.18:.3;}
+  const[t0,b0]=N.area;if(Math.abs(t-t0)<1e-6&&Math.abs(b-b0)<1e-6)return;const k=(b-t)/(b0-t0),fix=l=>{if(l.full)return;l.y=t+(l.y-t0)*k;l.sh*=k;if(l.type!=='text')l.sw*=k;};
+  [N,...N.cards.map(c=>c.own).filter(Boolean)].forEach(D=>D.layers.forEach(fix));if(N.solo)fix(N.solo);N.area=[t,b];}
+function nmNo(c){const N=CD.nm,i=Math.max(0,N.cards.indexOf(c)),f=Math.round(+N.numFrom||0);return N.grp&&N.numEach&&c?1+N.cards.slice(0,i).filter(q=>q.g===c.g).length:f+i;}
+const nmLum=h=>{const v=[1,3,5].map(i=>parseInt(String(h).slice(i,i+2),16)/255);return .299*v[0]+.587*v[1]+.114*v[2];};
+const nmTint=h=>'#'+[1,3,5].map(i=>Math.round(255-(255-parseInt(h.slice(i,i+2),16))*.18).toString(16).padStart(2,'0')).join('');
+function nmDot(ctx,x,y,r,no,bg){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=bg;ctx.fill();const fg=nmLum(bg)>.62?'#14294D':'#FFFFFF';ctx.lineWidth=r*.12;ctx.strokeStyle=fg;ctx.stroke();
+  drawTextBox(ctx,String(no),{family:'Rubik',weight:900,color:fg,x:x-r*.75,y:y-r*.62,w:r*1.5,h:r*1.24,maxLines:1});}
+function nmHead(ctx,c,pts,color){const N=CD.nm,{w,h}=N,G=N.grp?N.groups[c?c.g||0:0]:null,no=N.num?nmNo(c):null;if(!G&&no==null)return;
+  ctx.save();ctx.clip(pathOf(pts));
+  if(G){const rc=nmRect(N),band=N.gStyle==='band'&&(rc||nmOval(N)),bh=nmBand(N),gi=N.groups.indexOf(G);
+    if(N.gStyle!=='band'){ctx.lineWidth=Math.min(w,h)*(N.gStyle==='frame'?.09:.04);ctx.strokeStyle=G.color;ctx.stroke(pathOf(pts));}
+    ctx.fillStyle=G.color;let X,Y,W,H;
+    if(band){ctx.fillRect(0,0,w,bh);if(rc){X=w*.06;W=w*.88;Y=bh*.12;H=bh*.76;}else{X=w*.24;W=w*.52;Y=h*.075;H=h*.12;}}
+    else if(rc){X=w*.1;W=w*.8;Y=h*.055;H=bh-h*.05;}else if(nmOval(N)){X=w*.27;W=w*.46;Y=h*.08;H=h*.12;}else{X=w*.27;W=w*.46;Y=h*.2;H=h*.11;}
+    if(!band){qtRR(ctx,X,Y,W,H,H/2);ctx.fill();X+=H*.3;W-=H*.6;}
+    if(no!=null){const r=H*.44;ctx.beginPath();ctx.arc(X+W-r,Y+H/2,r,0,Math.PI*2);ctx.fillStyle='#FFFFFF';ctx.fill();drawTextBox(ctx,String(no),{family:'Rubik',weight:900,color:G.color,x:X+W-1.8*r,y:Y+H/2-r*.68,w:r*1.6,h:r*1.36,maxLines:1});W-=2*r+H*.15;}
+    drawTextBox(ctx,nmGName(gi),{family:'Rubik',weight:800,color:'#FFFFFF',x:X,y:Y+H*.1,w:W,h:H*.8,maxLines:1});
+    if(N.gList&&nmListOk(N)){const M=N.cards.filter(q=>q.g===gi&&q.name);if(M.length&&M.length<=12){const n=M.length,cols=n>8?3:n>1?2:1,rows=Math.ceil(n/cols),lw=w*(rc?.84:.56),x0=(w-lw)/2,y0=h*.755,lh=h*(rc?.195:.15),cw=lw/cols,ch=Math.min(lh/rows,h*.075);
+        ctx.fillStyle='rgba(255,255,255,.93)';qtRR(ctx,x0,y0,lw,ch*rows,Math.min(ch*.35,3));ctx.fill();
+        M.forEach((m,i)=>{const cx=x0+lw-cw*(i%cols+1),cy=y0+ch*Math.floor(i/cols),me=m===c;if(me){ctx.save();ctx.globalAlpha=.16;ctx.fillStyle=G.color;qtRR(ctx,cx+cw*.02,cy+ch*.05,cw*.96,ch*.9,ch*.3);ctx.fill();ctx.restore();}
+          drawTextBox(ctx,m.name,{family:'Rubik',weight:me?800:500,color:me?G.color:'#334155',x:cx+cw*.06,y:cy+ch*.14,w:cw*.88,h:ch*.72,maxLines:1});});}}}
+  else if(N.numBig){const rc=nmRect(N);drawTextBox(ctx,String(no),{family:'Rubik',weight:900,color,x:w*.25,y:h*(rc?.07:.09),w:w*.5,h:h*(rc?.18:.19),maxLines:1});}
+  else{const m=Math.min(w,h),r=m*.075;if(nmRect(N)){const e=m*.06+r;nmDot(ctx,w-e,e,r,no,color);nmDot(ctx,e,h-e,r,no,color);}else nmDot(ctx,w/2,h*(nmOval(N)?.035:.2)+r,r,no,color);}
+  ctx.restore();}
+function nmKinds(){const N=CD.nm,card=(cls,a,b)=>el('i',{class:'nmk '+cls},a?el('s',{},a):null,el('u',{},b)),
+    T=(k,t,d,pic)=>el('button',{type:'button',role:'switch','aria-checked':String(!!N[k]),class:N[k]?'on':'',on:{click:()=>{N[k]=!N[k];if(k==='grp'&&N.grp&&!N.groups.length)nmGroupCount(2);rebuild();}}},el('span',{class:'nmkp','aria-hidden':'true',translate:'no'},pic),el('b',{},t),el('span',{},d),el('em',{},N[k]?'✓ יש':'להוסיף'));
+  const box=[nmSay('לא חובה. נוגעים בציור כדי להוסיף, ונוגעים שוב כדי לבטל.'),
+    el('div',{class:'nmkinds'},T('num','מספר על כל קלף','1, 2, 3. הספירה נעשית לבד',[card('','1','א'),card('','2','ב'),card('','3','ג')]),
+      T('grp','קבוצות בצבעים','לכל קבוצה צבע ושם, כמו ברביעיות',[card('r','','א'),card('r','','ב'),card('b','','ג'),card('b','','ד')]))];
+  if(N.num)box.push(el('div',{class:'nmst'},el('b',{},'🔢 המספרים'),N.grp?tog(N,'numEach','בכל קבוצה סופרים מ-1',{rebuildOnChange:true}):seg(N,'numBig',[[false,'קטן בפינה'],[true,'גדול למעלה']]),N.grp&&N.numEach?null:num(N,'numFrom','המספר הראשון',{min:0,max:9999})));
+  if(N.grp)box.push(nmGroupBox());return box;}
+function nmGroupBox(){const N=CD.nm,k=N.groups.length,G=N.groups[NM.g],cnt=i=>N.cards.filter(c=>c.g===i).length,
+    tab=i=>el('button',{type:'button',style:'--c:'+N.groups[i].color,'aria-pressed':String(i===NM.g),on:{click:()=>{NM.g=i;rebuild();}}},el('span',{translate:'no'},nmGName(i)),el('i',{},String(cnt(i)))),
+    nm=el('input',{type:'text',value:G.name,maxlength:24,placeholder:'קבוצה '+(NM.g+1),on:{input:e=>{G.name=e.target.value;tabs.children[NM.g].firstChild.textContent=nmGName(NM.g);rerender();}}}),
+    tabs=el('div',{class:'nmtabs','data-wz-multi':'',role:'group','aria-label':'הקבוצות'},N.groups.map((g,i)=>tab(i)));
+  const big=N.gList&&N.groups.some((g,i)=>cnt(i)>12);
+  return el('div',{class:'nmst nmgrp','data-wz-multi':''},el('b',{},'1. כמה קבוצות?'),
+    el('div',{class:'nmstep'},el('button',{type:'button','aria-label':'פחות קבוצות',disabled:k<=1?'':null,on:{click:()=>nmGroupCount(k-1)}},'−'),el('b',{'aria-live':'polite'},String(k)),el('button',{type:'button','aria-label':'עוד קבוצה',disabled:k>=NM_COLORS.length?'':null,on:{click:()=>nmGroupCount(k+1)}},'+')),
+    el('b',{},'2. נוגעים בקבוצה, ונותנים לה שם וצבע'),tabs,row('שם הקבוצה',nm),
+    el('div',{class:'nmsw',role:'group','aria-label':'צבע הקבוצה'},NM_COLORS.map((c,i)=>el('button',{type:'button',style:'--c:'+c,'aria-label':'צבע '+(i+1),'aria-pressed':String(G.color===c),on:{click:()=>{G.color=c;rebuild();}}},G.color===c?'✓':''))),
+    el('b',{},'3. מי בקבוצה הזו? נוגעים בשמות'),
+    N.cards.length?el('div',{class:'nmchips'},N.cards.map(c=>el('button',{type:'button',style:'--c:'+N.groups[c.g].color,'aria-pressed':String(c.g===NM.g),'aria-label':nmLabel(c)+', '+nmGName(c.g),on:{click:()=>{c.g=NM.g;rebuild();}}},el('span',{translate:'no'},nmLabel(c))))):el('p',{class:'hint'},'קודם כותבים שמות בשלב הראשון.'),
+    N.cards.length&&k>1?el('button',{type:'button',class:'btn ghost',on:{click:()=>{nmDeal();rebuild();}}},'⚖️ לחלק שווה בשווה'):null,
+    el('b',{},'4. איפה רואים את הצבע?'),seg(N,'gStyle',[['band','פס למעלה'],['frame','מסגרת'],['full','כל הקלף']]),
+    nmListOk(N)?tog(N,'gList','לכתוב על כל קלף מי עוד בקבוצה',{rebuildOnChange:true}):null,big?el('p',{class:'hint'},'בקבוצה של יותר מ-12 שמות הרשימה לא נכנסת.'):null,
+    el('p',{class:'hint'},'קיצור דרך: כותבים ברשימת השמות שם קבוצה, נקודתיים, ואז השמות. ככה:'),el('p',{class:'hint'},'משפחת כהן: סבא, סבתא, אבא'));}
+function nmOwn(c){const N=CD.nm,ph=N.photo||[],i=Math.max(0,N.cards.indexOf(c)),o={layers:nmClone(nmLayers(c)),deco:nmClone(N.deco),look:N.look,photo:[]};
   o.layers.forEach(l=>{if(l.type!=='photo'||!ph.length)return;const f=ph[(l.pi!=null?l.pi:i)%ph.length];let k=o.photo.indexOf(f);if(k<0){k=o.photo.length;o.photo.push(f);}l.pi=k;});return o;}
 function nmSame(a,b){return JSON.stringify([a.layers,a.deco])===JSON.stringify([b.layers,b.deco])&&a.photo.length===b.photo.length&&a.photo.every((f,i)=>f===b.photo[i]);}
 function nmPick(c){const p=NM.card;if(p&&p!==c&&p.own&&nmSame(p.own,nmOwn(p)))delete p.own;
   NM.card=c||null;if(c&&!c.own)c.own=nmOwn(c);if(c)V3.off=Math.floor(CD.nm.cards.indexOf(c)/5)*5; /* התצוגה למעלה עוברת לקלף שנבחר */const D=nmD(NM.card);if(!D.layers.some(l=>l.id===SE.sel))SE.sel=null;}
 // אותו גודל אותיות בכל הקלפים: הגודל של השם הארוך ביותר, יחסית לגובה תיבת השם
 let _nmU={k:'',v:0};
-function nmUniform(){const N=CD.nm,l=N.layers.find(q=>q.type==='text'&&q.bind);if(!N.same||!l||!N.cards.length)return 0;
+function nmUniform(){const N=CD.nm,l=N.layers.find(q=>q.type==='text'&&q.bind);if(!N.same||!l||!N.cards.some(c=>c.name))return 0;
   const w=l.sw*N.w,h=l.sh*N.h;let ok=1;try{ok=document.fonts.check('800 20px "'+fam(l.font)+'"')?1:0;}catch(e){}
-  const k=[w,h,fam(l.font),ok,N.cards.map(c=>c.name).join('\n')].join('|');if(_nmU.k===k)return _nmU.v;
-  const x=document.createElement('canvas').getContext('2d');x.direction='rtl';_nmU={k,v:Math.min(...N.cards.map(c=>fitText(x,c.name,l.font,800,w,h,2).size))/h};return _nmU.v;}
+  const k=[w,h,fam(l.font),ok,N.cards.map(c=>c.name).filter(Boolean).join('\n')].join('|');if(_nmU.k===k)return _nmU.v;
+  const x=document.createElement('canvas').getContext('2d');x.direction='rtl';_nmU={k,v:Math.min(...N.cards.filter(c=>c.name).map(c=>fitText(x,c.name,l.font,800,w,h,2).size))/h};return _nmU.v;}
 function nmItem(c){const N=CD.nm,D=nmD(c),i=Math.max(0,N.cards.indexOf(c)),ph=D.photo||[],pts=shapePts(N.shape,N.w,N.h,N.r),box={w:N.w,h:N.h},name=nmName(c);
-  return{w:N.w,h:N.h,pts,nm:c,draw(ctx,pp){const u=nmUniform();drawDeco(ctx,N.shape,N.w,N.h,N.r,D.deco,pp,{noText:true});
-    D.layers.forEach(l=>paintLayer(ctx,u&&l.type==='text'&&l.bind?{...l,cap:u*l.sh*N.h}:l,box,name,ph.length?ph[i%ph.length]:null,ph));}};}
+  return{w:N.w,h:N.h,pts,nm:c,draw(ctx,pp){const u=nmUniform(),G=N.grp&&N.gStyle==='full'?N.groups[c?c.g||0:0]:null,L=c&&!c.own?nmLayers(c):D.layers,nl=L.find(l=>l.type==='text'&&l.bind);
+    drawDeco(ctx,N.shape,N.w,N.h,N.r,G?defDeco({bg:{c1:nmTint(G.color)}}):D.deco,pp,{noText:true});
+    (G?L.map(l=>l===nl&&!N.nmc?{...l,color:G.color,outline:null}:l):L).forEach(l=>paintLayer(ctx,u&&l.type==='text'&&l.bind?{...l,cap:u*l.sh*N.h}:l,box,name,ph.length?ph[i%ph.length]:null,ph));nmHead(ctx,c,pts,N.nmc?'#14294D':(nl||{}).color||'#14294D');}};}
 function nmBuild(){return nmSync().map(nmItem);}
 function nmFonts(){const f=[];[CD.nm,...(CD.nm.cards||[]).map(c=>c.own).filter(Boolean)].forEach(D=>(D.layers||[]).forEach(l=>l.type==='text'&&f.push(l.font)));return[...new Set(f)];}
-function nmRename(v){const c=NM.card,N=CD.nm,i=N.cards.indexOf(c);v=String(v).replace(/[\r\n]+/g,' ');if(i<0||!v.trim())return;c.name=v.trim();N.names=N.cards.map(q=>q.name).join('\n');}
+function nmRename(v){const c=NM.card,N=CD.nm,i=N.cards.indexOf(c);v=String(v).replace(/[\r\n]+/g,' ');if(i<0||!v.trim())return;
+  const was=!c.name&&c.own?nmClone(c.own.layers):null;if(!c.name){const f=N.cards.findIndex(q=>!q.name),m=nmMap().m;if(f<i){const a=m[f],b=m[i];if(a>=0&&b>=0)[N.photo[a],N.photo[b]]=[N.photo[b],N.photo[a]];[N.cards[f],N.cards[i]]=[N.cards[i],N.cards[f]];}} // קלף בלי שם שקיבל שם עובר לסוף הרשימה, עם התמונה שלו
+  c.name=v.trim();N.names=N.cards.map(q=>q.name).filter(Boolean).join('\n');
+  if(was){nmSync();const g=nmOwn(c).layers;c.own.layers.forEach((l,i)=>{const q=g.find(z=>z.id===l.id);if(q&&!l.full)['x','y','sw','sh'].forEach(k=>{l[k]=q[k];});});}} // לקלף היה רק ציור: מפנים מקום לשם
+function nmPlace(L,D){const N=CD.nm,[t,b]=N.area,a=b-t,n=D.layers.find(l=>l.type==='text'&&l.bind);if(L.type==='text'||D.layers.some(l=>l.type!=='text'))return;
+    const wide=N.w>N.h*1.2,s=Math.min(N.w*(wide?.36:.6),N.h*a*(wide?.7:.42)),mv=n&&!n.rot&&Math.abs(n.x-.5)<.02&&Math.abs(n.y-(t+b)/2)<.02;L.sw=s/N.w;L.sh=s/N.h;L.x=wide?.77:.5;L.y=t+a*(wide?.5:.31);
+    if(mv&&wide){n.x=.32;n.sw=Math.min(n.sw,.5);}else if(mv){n.y=t+a*.7;n.sh=Math.min(n.sh,.3*a);}}
 const NM_OWNER={get names(){return NM.card?'':CD.nm.names;},get text(){return nmName(NM.card);},get photo(){return nmD(NM.card).photo;},set photo(v){nmD(NM.card).photo=v;}};
-const NM_TARGET={get D(){return nmD(NM.card);},get w(){return CD.nm.w;},get h(){return CD.nm.h;},get owner(){return NM_OWNER;},photoOwner:()=>NM_OWNER,item:()=>nmItem(NM.card||CD.nm.cards[0]||null),bind:true,
+const NM_TARGET={get D(){return nmD(NM.card);},get w(){return CD.nm.w;},get h(){return CD.nm.h;},get owner(){return NM_OWNER;},photoOwner:()=>NM_OWNER,item:()=>nmItem(NM.card||nmRep()),bind:true,
   get photoLabel(){return NM.card?'תמונה לקלף הזה':'תמונה אחת לכולם, או תמונה לכל שם לפי הסדר';},what:'קלף',eachLabel:'🃏 לכל שם שלו',
   bindUI:()=>NM.card?null:el('p',{class:'hint'},'זה השם מהרשימה. בכל קלף מופיע שם אחר.'),
   // תמונה, אימוג'י או סמל ראשון: מעל השם (בקלף רחב — לידו), והשם זז כדי לפנות מקום
-  place(L){const N=CD.nm,D=nmD(NM.card),n=D.layers.find(l=>l.type==='text'&&l.bind);if(L.type==='text'||D.layers.some(l=>l.type!=='text'))return;
-    const wide=N.w>N.h*1.2,s=Math.min(N.w*(wide?.36:.6),N.h*(wide?.7:.42)),mv=n&&!n.rot&&Math.abs(n.x-.5)<.02&&Math.abs(n.y-.5)<.02;L.sw=s/N.w;L.sh=s/N.h;L.x=wide?.77:.5;L.y=wide?.5:.31;
-    if(mv&&wide){n.x=.32;n.sw=Math.min(n.sw,.5);}else if(mv){n.y=.7;n.sh=Math.min(n.sh,.3);}},
+  place:L=>nmPlace(L,nmD(NM.card)),
   afterPhoto(l){const D=nmD(NM.card),n=(D.photo||[]).length;if(NM.card&&n>NM.ph)l.pi=n-1;}};
 function nmThumb(c,cv2){const it=nmItem(c),W=cv2.width,H=cv2.height,s=Math.min((W-6)/it.w,(H-6)/it.h),x=cv2.getContext('2d'),P=pathOf(it.pts);x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.translate((W-it.w*s)/2,(H-it.h*s)/2);x.scale(s,s);
   x.save();x.clip(P);x.fillStyle='#fff';x.fill(P);it.draw(x,s);x.restore();x.strokeStyle='#CBD5E1';x.lineWidth=1.5/s;x.stroke(P);}
@@ -2491,29 +2628,34 @@ function nmStripSoon(){clearTimeout(NM.t);if(document.getElementById('nmStrip'))
 // למי השינוי: לכל הקלפים (ברירת מחדל), או נוגעים בקלף אחד ומשנים רק אותו
 function nmScope(){const N=CD.nm,L=nmSync(),c=NM.card,go=q=>()=>{nmPick(q);rebuild();};
   if(!L.length)return el('p',{class:'hint'},'זו דוגמה. כותבים שמות בשלב הראשון, וכל שם מקבל קלף.');
-  const box=el('div',{id:'nmStrip',class:'nmstrip',role:'group','aria-label':'הקלפים',on:{scroll:()=>{NM.sc=box.scrollTop;}}},L.map((q,i)=>el('button',{type:'button',class:q.own&&q!==c?'own':'','aria-pressed':String(q===c),'aria-label':'לשנות רק את הקלף של '+q.name,on:{click:go(q===c?null:q)}},el('canvas',{width:132,height:132,'data-i':i,'aria-hidden':'true'}),el('span',{translate:'no'},q.name),q.own&&q!==c?el('i',{title:'עיצוב נפרד'},'✏️'):null)));
+  const box=el('div',{id:'nmStrip',class:'nmstrip',role:'group','aria-label':'הקלפים',on:{scroll:()=>{NM.sc=box.scrollTop;}}},L.map((q,i)=>el('button',{type:'button',class:q.own&&q!==c?'own':'','aria-pressed':String(q===c),'aria-label':'לשנות רק את הקלף של '+nmLabel(q),on:{click:go(q===c?null:q)}},el('canvas',{width:132,height:132,'data-i':i,'aria-hidden':'true'}),el('span',{translate:'no'},nmLabel(q)),q.own&&q!==c?el('i',{title:'עיצוב נפרד'},'✏️'):null)));
   requestAnimationFrame(()=>{nmStripDraw();box.scrollTop=NM.sc;});
   const nameIn=c?el('input',{type:'text',value:c.name,maxlength:60,on:{input:e=>{nmRename(e.target.value);rerender();requestAnimationFrame(seDraw);},change:()=>rebuild()}}):null;
   return el('div',{class:'nmscope','data-wz-multi':''},
-    el('div',{class:'nmwho'},el('button',{type:'button','aria-pressed':String(!c),on:{click:go(null)}},'🃏 כל הקלפים'),el('span',{'aria-live':'polite'},c?['משנים רק את: ',el('b',{translate:'no'},c.name)]:'השינוי חל על כולם')),
+    el('div',{class:'nmwho'},el('button',{type:'button','aria-pressed':String(!c),on:{click:go(null)}},'🃏 כל הקלפים'),el('span',{'aria-live':'polite'},c?['משנים רק את: ',el('b',{translate:'no'},nmLabel(c))]:'השינוי חל על כולם')),
     el('p',{class:'hint'},c?'שאר הקלפים לא משתנים.':'רוצים לשנות קלף אחד? נוגעים בו כאן:'),box,
     c?row('השם בקלף הזה',nameIn):null,
     c?el('button',{type:'button',class:'btn ghost',on:{click:()=>{delete c.own;NM.card=null;rebuild();toast('הקלף חזר לעיצוב של כולם');}}},'↺ להחזיר לעיצוב של כולם'):null);}
 function nmScaleName(k){const l=nmD(NM.card).layers.find(q=>q.type==='text'&&q.bind);if(!l)return;l.sw=Math.max(.15,Math.min(.96,l.sw*k));l.sh=Math.max(.06,Math.min(.9,l.sh*k));rebuild();}
 function nmLook(L){const D=nmD(NM.card);D.deco=defDeco(nmClone(L[2]));D.look=L[0];D.layers.forEach(l=>{if(l.type==='text'){l.color=L[3];l.outline=L[4];}});rebuild();}
 function nmLookThumb(L){const N=CD.nm,q=el('canvas',{width:120,height:120,'aria-hidden':'true'}),x=q.getContext('2d'),s=Math.min(112/N.w,112/N.h),P=pathOf(shapePts(N.shape,N.w,N.h,N.r));x.translate((120-N.w*s)/2,(120-N.h*s)/2);x.scale(s,s);x.save();x.clip(P);drawDeco(x,N.shape,N.w,N.h,N.r,defDeco(nmClone(L[2])),s,{noText:true});drawTextBox(x,'שם',{family:'Secular One',color:L[3],outline:L[4],x:N.w*.15,y:N.h*.3,w:N.w*.7,h:N.h*.4,maxLines:1});x.restore();return q;}
-function nmSize(z){const N=CD.nm;N.size=z[0];if(z[3]){N.w=z[3];N.h=z[4];N.shape=z[5];}rebuild();}
+// תמונה ושם שעומדים במקום הרגיל שלהם מסתדרים מחדש בגודל החדש (בכרטיס רחב — זה ליד זה). מי שהזיז ביד — לא נוגעים
+function nmDefPos(){const N=CD.nm,l=N.layers.find(q=>q.type==='photo'&&q.pi==null),n=N.layers.find(q=>q.type==='text'&&q.bind);if(!l||!n||l.full||N.layers.length!==2)return null;
+  const D={layers:[{...n}]},q={...l};nmCenter(D.layers[0]);nmPlace(q,D);return{l,n,q,m:D.layers[0]};}
+function nmSize(z){const N=CD.nm,d=N.solo?null:nmDefPos(),k=['x','y','sw','sh'],same=(a,b)=>k.every(i=>Math.abs(a[i]-b[i])<.01),def=!!d&&same(d.l,d.q)&&same(d.n,d.m);
+  N.size=z[0];if(z[3]){N.w=z[3];N.h=z[4];N.shape=z[5];}nmArea();const e=def&&nmDefPos();if(e)k.forEach(i=>{e.l[i]=e.q[i];e.n[i]=e.m[i];});rebuild();}
 function nmPanel(){const N=CD.nm;nmSync();if(NM.card&&!NM.card.own)NM.card.own=nmOwn(NM.card);const D=nmD(NM.card),single=!!NM.card;NM.ph=(D.photo||[]).length;SE.kidIdx=0;
   const cnt=el('b',{class:'nmcnt','aria-live':'polite'}),count=()=>{const all=lines(N.names).length,n=Math.min(all,NM_MAX);cnt.textContent=!n?'עוד אין שמות':n===1?'קלף אחד':n+' קלפים';over.hidden=all<=NM_MAX;},over=el('p',{class:'hint',hidden:''},'אפשר עד 200 שמות. השאר לא ייכנסו.');
   const ta=el('textarea',{rows:8,class:'nmta',placeholder:'נועה\nאיתי\nמאיה','aria-label':'רשימת השמות, שם בכל שורה',on:{input:e=>{N.names=e.target.value;count();rerender();},
-    change:e=>{const v=e.target.value;if(!v.trim().includes('\n')&&/[,،;]/.test(v)){N.names=e.target.value=v.split(/[,،;]/).map(s=>s.trim()).filter(Boolean).join('\n');count();rerender();}}}});ta.value=N.names||'';count();
+    change:e=>{const v=e.target.value;if(nmParseGroups(v)){rebuild();toast('הקבוצות מוכנות');return;}if(CD.nm.photo.length)setTimeout(()=>{if(!e.target.isConnected||document.activeElement!==e.target)rebuild();},250);if(!v.trim().includes('\n')&&/[,،;]/.test(v)){N.names=e.target.value=v.split(/[,،;]/).map(s=>s.trim()).filter(Boolean).join('\n');count();rerender();}}}});ta.value=N.names||'';count();
   const nameL=D.layers.find(l=>l.type==='text'&&l.bind);
   return[
-    sec('השמות שלכם',true,el('p',{class:'nmbig'},'כותבים שם בכל שורה. כל שם מקבל קלף.'),ta,cnt,over,el('p',{class:'hint'},'אפשר גם להדביק רשימה מוכנה מוואטסאפ או מאקסל.')),
-    sec('גודל הקלף',true,el('div',{class:'nmsizes'},[...NM_SIZES,['other','גודל אחר','✏️']].map(z=>{const k=z[3]?Math.min(44/130,1)*1:0,b=z[3]?el('i',{style:`width:${z[3]*k}px;height:${z[4]*k}px;border-radius:${z[5]==='circle'?'50%':'3px'}`}):el('i',{class:'pen'},z[2]);
+    sec('השמות שלכם',true,el('div',{class:'nmhow','aria-hidden':'true'},el('span',{},el('i',{},'✏️'),'כותבים שמות'),el('span',{},el('i',{},'📷'),'שמים תמונות'),el('span',{},el('i',{},'🃏'),'הקלפים מוכנים')),nmSay('כותבים שם בכל שורה. כל שם מקבל קלף.','nmbig'),ta,cnt,over,el('p',{class:'hint'},'אפשר גם להדביק רשימה מוכנה מוואטסאפ או מאקסל.'),nmPhotoBox()),
+    sec('מספרים וקבוצות',true,nmKinds()),
+    sec('גודל הקלף',true,nmSay('בוחרים גודל אחד. כל הקלפים יהיו באותו גודל.'),el('div',{class:'nmsizes'},[...NM_SIZES,['other','גודל אחר','✏️']].map(z=>{const k=z[3]?Math.min(44/130,1)*1:0,b=z[3]?el('i',{style:`width:${z[3]*k}px;height:${z[4]*k}px;border-radius:${z[5]==='circle'?'50%':'3px'}`}):el('i',{class:'pen'},z[2]);
         return el('button',{type:'button','aria-pressed':String(N.size===z[0]),on:{click:()=>nmSize(z)}},el('span',{class:'nmpic'},b),el('b',{},z[1]),z[3]?el('span',{},z[2]+' ס״מ'):null);})),
       N.size==='other'?[shapePicker(N,'shape',['rounded','rect','circle','oval','heart','star','hex','cloud','flower'],{w:()=>N.w,h:()=>N.h,r:3}),num(N,'w','רוחב (מ"מ)',{min:30,max:190,step:.5}),num(N,'h','גובה (מ"מ)',{min:30,max:270,step:.5}),['rounded'].includes(N.shape)?slLockRow(rng(N,'r','עיגול פינות',0,12,.5)):null]:null),
-    sec('עיצוב הקלפים',true,nmScope(),
+    sec('עיצוב הקלפים',true,nmSay('בוחרים איך הקלפים נראים. זה משתנה בכל הקלפים ביחד.'),nmScope(),N.grp&&N.gStyle==='full'?el('p',{class:'hint'},'הצבע של הרקע והשם בא מהקבוצה.'):null,
       el('div',{class:'nmlooks',role:'group','aria-label':'סגנון מוכן','data-wz-multi':''},NM_LOOKS.map(L=>el('button',{type:'button','aria-pressed':String(D.look===L[0]),on:{click:()=>nmLook(L)}},nmLookThumb(L),el('span',{},L[1])))),
       nameL?el('div',{class:'nmfont'},fontSel(nameL,'font','האותיות של השם',()=>nmName(NM.card)),el('div',{class:'inline'},el('span',{},'גודל השם'),el('button',{type:'button',class:'btn ghost','aria-label':'להקטין את השם',on:{click:()=>nmScaleName(1/1.12)}},'א−'),el('button',{type:'button',class:'btn ghost','aria-label':'להגדיל את השם',on:{click:()=>nmScaleName(1.12)}},'א+')),col(nameL,'color','צבע השם')):null,
       single?null:tog(N,'same','אותו גודל אותיות בכל הקלפים',{rebuildOnChange:true}),
