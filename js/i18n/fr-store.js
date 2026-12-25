@@ -452,4 +452,8 @@ ITZ_I18N.add('fr', {
   "צבעים: כסף": "Couleur : argent",
   "צבעים: לבן": "Couleur : blanc",
   "צבעים: שחור": "Couleur : noir",
+  "קלפים בעיצוב אישי, ועל כל קלף שם אחר: נועה, איתי, מאיה, יוסף ותמר": "Cartes personnalisées, un prénom différent sur chacune",
+  "🆕 קלפים עם שמות": "🆕 Cartes avec prénoms",
+  "כותבים רשימת שמות, וכל שם מקבל קלף משלו": "Écrivez une liste de prénoms, chacun a sa carte",
+  "📝 איך מכינים את הקלפים עם השמות?": "📝 Comment faire les cartes avec prénoms ?",
 });
