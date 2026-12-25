@@ -466,4 +466,8 @@ ITZ_I18N.add('en', {
   "צבעים: כסף": "Color: silver",
   "צבעים: לבן": "Color: white",
   "צבעים: שחור": "Color: black",
+  "קלפים בעיצוב אישי, ועל כל קלף שם אחר: נועה, איתי, מאיה, יוסף ותמר": "Custom cards with a different name on each one",
+  "🆕 קלפים עם שמות": "🆕 Name cards",
+  "כותבים רשימת שמות, וכל שם מקבל קלף משלו": "Write a list of names, and each name gets its own card",
+  "📝 איך מכינים את הקלפים עם השמות?": "📝 How should we make the name cards?",
 });
