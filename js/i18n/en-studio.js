@@ -1832,7 +1832,6 @@ ITZ_I18N.add('en', {
   "סרט מצויר": "Cartoon film",
   "ציור שמן": "Oil painting",
   "קומיקס": "Comic",
-  "פלסטלינה": "Clay",
   "🔒 כדי לצייר, התמונה נשלחת לגוגל (Gemini).": "🔒 To draw it, your photo is sent to Google (Gemini).",
   "✨ לצייר!": "✨ Draw it!",
   "נשאר לכם היום ציור אחד": "You have 1 drawing left today",

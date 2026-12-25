@@ -1812,7 +1812,6 @@ ITZ_I18N.add('fr', {
   "ספר ילדים": "Livre d’enfant",
   "סרט מצויר": "Film d’animation",
   "ציור שמן": "Peinture à l’huile",
-  "פלסטלינה": "Pâte à modeler",
   "🔒 כדי לצייר, התמונה נשלחת לגוגל (Gemini).": "🔒 Pour dessiner, votre photo est envoyée à Google (Gemini).",
   "✨ לצייר!": "✨ Dessiner !",
   "נשאר לכם היום ציור אחד": "Il vous reste 1 dessin aujourd’hui",
