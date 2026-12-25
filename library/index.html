@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <script src="../js/i18n.js?v=40" data-dicts="site,library"></script>
+  <script src="../js/i18n.js?v=42" data-dicts="site,library"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ספריית העיצובים | עיצובישי</title>
   <meta name="description" content="ספריית העיצובים של עיצובישי — כוסות, מזוזות, תמונות ומחזיקי מפתחות. מדרגים את מה שאוהבים ומוסיפים עיצובים משלכם.">
@@ -83,6 +83,32 @@
     .card .rec{position:absolute;top:var(--sp-2);inset-inline-start:var(--sp-2);background:var(--c-surface);color:var(--c-text);border:1px solid var(--c-line);border-radius:var(--r-pill);padding:2px var(--sp-2);font-size:var(--fs-xs);font-weight:700;box-shadow:var(--sh-1)}
     .card .rt{display:block;padding:0 var(--sp-3) var(--sp-2);font-size:var(--fs-xs);color:var(--c-muted)}
     .stars-s{color:var(--c-warn);letter-spacing:1px}
+    /* W-112: לוח בסגנון פינטרסט — כל עיצוב בגובה האמיתי שלו (שורות של 6px, הגובה נמדד ב-JS), חיפוש לפי משמעות ועוד כמו זה */
+    .grid.mas{grid-auto-rows:6px;grid-auto-flow:row dense;row-gap:0}
+    .grid.mas>li{margin-bottom:var(--sp-3)}
+    @media(min-width:700px){.grid.mas>li{margin-bottom:var(--sp-4)}}
+    .grid.mas .card{height:auto}
+    .grid.mas .ph{aspect-ratio:var(--ar,1)}
+    .grid .empty,.grid .skel-row{grid-column:1/-1}
+    .search{position:relative;margin:var(--sp-2) 0 var(--sp-3)}
+    .search input{width:100%;min-height:52px;border:2px solid var(--c-line);border-radius:var(--r-pill);padding:0 var(--sp-5) 0 52px;font-size:var(--fs-md);background:var(--c-surface);color:var(--c-text)}
+    .search input:focus{border-color:var(--c-brand);outline:3px solid var(--c-accent);outline-offset:1px}
+    .search .ic{position:absolute;inset-inline-start:var(--sp-4);top:50%;transform:translateY(-50%);pointer-events:none;font-size:1.2rem}
+    .search .clr{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:var(--tap);height:var(--tap);border-radius:50%;color:var(--c-brand);font-size:1.1rem}
+    .search .clr[hidden]{display:none}
+    .search input{padding-inline-start:48px;padding-inline-end:56px}
+    .sugg{margin-bottom:var(--sp-3)}
+    .sugg[hidden]{display:none}
+    .sugg .lbl{align-self:center;font-weight:700;color:var(--c-muted);font-size:var(--fs-sm)}
+    .sugg .chip{border-color:var(--c-brand);font-weight:700}
+    .v-topics{margin:0 0 var(--sp-3)}
+    .v-topics[hidden],.rel[hidden]{display:none}
+    .rel{margin-top:var(--sp-5);padding-top:var(--sp-4);border-top:1.5px solid var(--c-line)}
+    .rel h3{font-size:var(--fs-lg);margin-bottom:var(--sp-3)}
+    .rel .grid{grid-template-columns:repeat(2,1fr)}
+    @media(min-width:520px){.rel .grid{grid-template-columns:repeat(3,1fr)}}
+    .v-back{margin-bottom:var(--sp-2)}
+    .v-back[hidden]{display:none}
     .skel{border-radius:var(--r-md);aspect-ratio:.82;background:linear-gradient(90deg,var(--c-surface),var(--c-primary-soft),var(--c-surface));background-size:200% 100%;animation:sk 1.2s infinite linear}
     @keyframes sk{to{background-position:-200% 0}}
     .msg{margin:var(--sp-3) 0;font-weight:500}
@@ -234,6 +260,13 @@
 <main id="main">
   <section id="tab-lib" aria-labelledby="libTitle">
     <h2 id="libTitle" class="sr-only">העיצובים</h2>
+    <div class="search" role="search">
+      <label for="q" class="sr-only">חיפוש עיצובים</label>
+      <span class="ic" aria-hidden="true">🔍</span>
+      <input type="search" id="q" enterkeyhint="search" autocomplete="off" maxlength="60" placeholder="חפשו: רבנים, חנוכה, סבתא, כדורגל…">
+      <button type="button" class="clr" id="qClear" aria-label="ניקוי החיפוש" hidden>✕</button>
+    </div>
+    <div class="chips sugg" id="suggest" role="group" aria-label="נושאים שמתאימים לחיפוש" hidden></div>
     <div class="tools">
       <div class="chips" id="chips" role="group" aria-label="סינון לפי מוצר"></div>
       <div class="chips topics" id="topics" role="group" aria-label="סינון לפי נושא" hidden></div>
@@ -248,8 +281,8 @@
       </div>
     </div>
     <p id="libMsg" class="msg" role="status" aria-live="polite"></p>
-    <ul class="grid" id="grid" aria-label="עיצובים" aria-busy="false"></ul>
-    <div class="more"><button type="button" class="ds-btn ds-btn--secondary" id="moreBtn" hidden>עוד עיצובים</button></div>
+    <ul class="grid mas" id="grid" aria-label="עיצובים" aria-busy="false"></ul>
+    <div class="more" id="moreBox"><button type="button" class="ds-btn ds-btn--secondary" id="moreBtn" hidden>עוד עיצובים</button></div>
   </section>
 
   <section id="tab-queue" aria-labelledby="qTitle" hidden>
@@ -310,9 +343,11 @@
 <div class="modal-bg" id="dlgView" data-esc="#viewClose" hidden>
   <div class="modal-card">
     <button type="button" class="modal-x" id="viewClose" aria-label="סגירה">✕</button>
+    <button type="button" class="ds-btn ds-btn--ghost sm v-back" id="vBack" hidden>→ לעיצוב הקודם</button>
     <h2 id="vTitle"></h2>
     <div class="v-img"><img id="vImg" alt=""></div>
     <p class="v-meta" id="vMeta"></p>
+    <div class="chips v-topics" id="vTopics" role="group" aria-label="הנושאים של העיצוב" hidden></div>
     <div class="rate">
       <span class="q" id="rateQ">כמה אהבתם?</span>
       <div class="stars" id="stars" role="group" aria-labelledby="rateQ"></div>
@@ -325,6 +360,10 @@
       <button type="button" class="ds-btn ds-btn--secondary sm" id="vShare" data-share>📤 שלחו לחבר</button>
       <a class="ds-btn ds-btn--primary sm" id="vDesign" href="../studio/?p=ad">🎨 עצבו בעצמכם</a>
     </div>
+    <section class="rel" id="vRelBox" aria-labelledby="vRelT" hidden>
+      <h3 id="vRelT">✨ עוד כמו זה</h3>
+      <ul class="grid mas" id="vRel" aria-label="עיצובים דומים"></ul>
+    </section>
   </div>
 </div>
 
@@ -440,7 +479,10 @@ var MAX=10*1024*1024;
 // W-91: שפת האתר. בכל שפה שאינה עברית השרת מחזיר את התאום באנגלית (תמונה + כיתוב) ושם אותו קודם.
 //   עיצוב בלי תאום — כותרתו העברית (שהיא תיאור פנימי "כיתוב: … | תמונה: …") מוחלפת ב"עיצוב" (מתורגם במילון).
 var LANG=(window.ITZ_I18N&&ITZ_I18N.lang)||'he',LQ=LANG==='he'?undefined:LANG;
-function ttl(it){return (LANG!=='he'&&it.lang!=='en')?'עיצוב':(it.title||'עיצוב');}
+// W-112: השם שהלקוח רואה. שמות פנימיים "בלי כיתוב | תמונה: X" → X, "כיתוב: A | תמונה: …" → A, בלי "(לרשום שם)"/"סריקה 03"
+function niceTitle(t){t=String(t||'');var m=/^בלי כיתוב\s*\|\s*תמונה:\s*(.+)$/.exec(t);if(m)t=m[1];else{m=/^כיתוב:\s*(.+?)\s*\|\s*תמונה:/.exec(t);if(m)t=m[1];}
+  t=t.replace(/\s*\(לרשום שם\)/,'').replace(/\s*[–-]\s*סריקה\s*\d+\s*$/,'').replace(/^רבים\s*-\s*/,'').replace(/\s*\|\s*/g,' · ').trim();return t||'עיצוב';}
+function ttl(it){return (LANG!=='he'&&it.lang!=='en')?'עיצוב':(it.lang==='en'?(it.title||'עיצוב'):niceTitle(it.title));}
 var $=function(id){return document.getElementById(id);};
 var LS={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}},del:function(k){try{localStorage.removeItem(k);}catch(e){}}};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -484,18 +526,35 @@ addEventListener('online',function(){netState();if(!LIB.items.length)loadLib(tru
 addEventListener('offline',netState);netState();
 
 // ════════ הספרייה ════════
-var LIB={cat:'',prod:'',aud:'',topic:'',topics:null,sort:'new',page:0,items:[],more:false,busy:false,cats:null,byId:{}};
+var LIB={cat:'',prod:'',aud:'',topic:'',q:'',topics:null,sort:'new',page:0,items:[],more:false,busy:false,cats:null,byId:{}};
 // W-98: נושאים (תגיות פנימיות "נושא:…" של המנהל). השרת מחזיר כמה עיצובים יש בכל נושא לפי הסינון הנוכחי; מציגים נושא עם 2 עיצובים ומעלה.
-var TOPIC_ORDER=['משפחה','קפה ובוקר טוב','הומור לבית ולעבודה'],TOPIC_ICON={'משפחה':'👪','קפה ובוקר טוב':'☕','הומור לבית ולעבודה':'😄','תמונה בלי כיתוב':'🖼️'};
+// W-112: נושאים לכל המוצרים. הסדר כאן = הסדר בשורת הנושאים; נושא שלא ברשימה בא אחריהם לפי כמות
+var TOPIC_ORDER=['רבנים וצדיקים','חנוכה','משפחה','לילדים','הבית שלנו','ארץ ישראל וירושלים','אמונה וברכה','קפה ובוקר טוב','הומור לבית ולעבודה','אהבה ולבבות','צמיחה ושורשים','מורים וגן','חגיגות ושמחות','חלל','ספורט','חיות','טבע וטיולים','פרחים וצמחים','מטבח ואפייה','משפטים טובים','תמונה בלי כיתוב','רקעים'],
+  TOPIC_ICON={'משפחה':'👪','קפה ובוקר טוב':'☕','הומור לבית ולעבודה':'😄','תמונה בלי כיתוב':'🖼️','לילדים':'🧸','רבנים וצדיקים':'📖','חנוכה':'🕎','ארץ ישראל וירושלים':'🏞️','אמונה וברכה':'✡️','צמיחה ושורשים':'🌱','הבית שלנו':'🏡','חלל':'🚀','ספורט':'⚽','טבע וטיולים':'🏕️','פרחים וצמחים':'🌸','חיות':'🦊','מטבח ואפייה':'🥖','מורים וגן':'🍎','חגיגות ושמחות':'🎉','אהבה ולבבות':'❤️','משפטים טובים':'✨','רקעים':'🎨'};
+function topicLabel(k){return (TOPIC_ICON[k]||'🏷️')+' '+k;}
 function drawTopics(){
   var c=$('topics');c.textContent='';var t=LIB.topics||{};
   var ks=Object.keys(t).filter(function(k){return t[k]>=2||k===LIB.topic;}).sort(function(a,b){var ia=TOPIC_ORDER.indexOf(a),ib=TOPIC_ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||t[b]-t[a];});
   c.hidden=ks.length<2;if(c.hidden)return;
   [''].concat(ks).forEach(function(k){var on=LIB.topic===k;
-    var b=el('button',{type:'button',class:'chip','aria-pressed':String(on)},[k?(TOPIC_ICON[k]||'🏷️')+' '+k+' ':'כל הנושאים']);
+    var b=el('button',{type:'button',class:'chip','aria-pressed':String(on)},[k?topicLabel(k)+' ':'כל הנושאים']);
     if(k)b.appendChild(el('small',{text:'('+t[k]+')'}));
-    b.addEventListener('click',function(){if(on)return;LIB.topic=k;drawTopics();syncUrl();loadLib(true);});c.appendChild(b);});
+    b.addEventListener('click',function(){if(on)return;setTopic(k);});c.appendChild(b);});
+  var a=c.querySelector('[aria-pressed="true"]');if(a&&a.scrollIntoView&&c.scrollWidth>c.clientWidth)try{a.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}
 }
+function setTopic(k){LIB.topic=k;if(k){LIB.q='';$('q').value='';$('qClear').hidden=true;}drawTopics();syncUrl();loadLib(true);}
+// ── W-112: חיפוש. מקלידים → אחרי רגע טוען; "נושאים שמתאימים" מעל התוצאות ──
+var qT=0;
+function drawSuggest(list){
+  var c=$('suggest');c.textContent='';list=(list||[]).filter(function(x){return x.name!==LIB.topic;});
+  c.hidden=!LIB.q||!list.length;if(c.hidden)return;
+  c.appendChild(el('span',{class:'lbl',text:'נושאים שמתאימים:'}));
+  list.forEach(function(x){c.appendChild(el('button',{type:'button',class:'chip',onclick:function(){setTopic(x.name);}},[topicLabel(x.name)+' ',el('small',{text:'('+x.count+')'})]));});
+}
+function runSearch(){var v=$('q').value.trim().slice(0,60);$('qClear').hidden=!$('q').value;if(v===LIB.q)return;LIB.q=v;if(v)LIB.topic='';syncUrl();loadLib(true);}
+$('q').addEventListener('input',function(){clearTimeout(qT);$('qClear').hidden=!$('q').value;qT=setTimeout(runSearch,350);});
+$('q').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();clearTimeout(qT);runSearch();try{$('q').blur();}catch(x){}}});
+$('qClear').addEventListener('click',function(){$('q').value='';clearTimeout(qT);runSearch();$('q').focus();});
 function drawChips(){
   // W-87: הצ'יפים = מוצרים. "ספל" מראה כל מה שמתאים לספל (כולל רקעים). "רקעים" = רק רקעים
   var c=$('chips');c.textContent='';
@@ -506,7 +565,7 @@ function drawChips(){
     var b=el('button',{type:'button',class:'chip','aria-pressed':String(on)},[(o[1]?ICON[o[1]]+' '+o[1]:'הכול')+' ']);
     if(!o[0]&&all!=null)b.appendChild(el('small',{text:'('+all+')'}));
     if(o[0]==='c'&&LIB.cats)b.appendChild(el('small',{text:'('+(LIB.cats[o[1]]||0)+')'}));
-    b.addEventListener('click',function(){if(on)return;LIB.prod=o[0]==='p'?o[1]:'';LIB.cat=o[0]==='c'?o[1]:'';LIB.topic='';drawChips();syncUrl();loadLib(true);});
+    b.addEventListener('click',function(){if(on)return;LIB.prod=o[0]==='p'?o[1]:'';LIB.cat=o[0]==='c'?o[1]:'';drawChips();syncUrl();loadLib(true);});
     c.appendChild(b);
   });
 }
@@ -515,7 +574,7 @@ document.querySelectorAll('#audSeg button').forEach(function(b){
   b.addEventListener('click',function(){if(LIB.aud===b.dataset.aud)return;LIB.aud=b.dataset.aud;drawAud();syncUrl();loadLib(true);});
 });
 // קישור שאפשר לשתף: ?p=מוצר&a=kids|adults (בלי פרטים אישיים)
-function syncUrl(){if(cur&&!$('dlgView').hidden)return;var u=new URLSearchParams();if(LIB.prod)u.set('p',LIB.prod);if(LIB.cat)u.set('c',LIB.cat);if(LIB.aud)u.set('a',LIB.aud);if(LIB.topic)u.set('t',LIB.topic);
+function syncUrl(){if(cur&&!$('dlgView').hidden)return;var u=new URLSearchParams();if(LIB.prod)u.set('p',LIB.prod);if(LIB.cat)u.set('c',LIB.cat);if(LIB.aud)u.set('a',LIB.aud);if(LIB.topic)u.set('t',LIB.topic);if(LIB.q)u.set('q',LIB.q);
   try{history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''));}catch(e){}}
 function fitText(it){var f=(it.fits||[]).filter(function(p){return PRODUCTS.indexOf(p)>=0;});
   if(!f.length)return '';
@@ -553,9 +612,10 @@ document.querySelectorAll('.seg [data-sort]').forEach(function(b){
     loadLib(true);
   });
 });
-function cardOf(it){
+function cardOf(it,onPick){
   var b=el('button',{type:'button',class:'card'});
   var ph=el('span',{class:'ph'},[imgWithFallback(it.thumb,it.url,'')]);
+  var ar=(it.width&&it.height)?it.width/it.height:1;ph.style.setProperty('--ar',String(Math.max(.55,Math.min(2.2,ar))));
   if(it.star)ph.appendChild(el('span',{class:'rec',text:'⭐ מומלץ'}));
   b.appendChild(ph);
   b.appendChild(el('span',{class:'tt',text:ttl(it)}));
@@ -564,44 +624,69 @@ function cardOf(it){
   if(it.rating_count){rt.appendChild(el('span',{class:'stars-s',text:starsText(it.rating_avg),'aria-hidden':'true'}));rt.appendChild(document.createTextNode(' '+it.rating_avg.toFixed(1)+' ('+it.rating_count+')'));}
   else rt.textContent=ICON[it.category]+' '+it.category;
   b.appendChild(rt);
-  b.addEventListener('click',function(){openView(it);});
+  b.addEventListener('click',function(){if(onPick)onPick(it);else openView(it);});
   return el('li',null,[b]);
 }
-function drawGrid(){
-  var g=$('grid');g.textContent='';
-  LIB.items.forEach(function(it){g.appendChild(cardOf(it));});
+// W-112: לוח בסגנון פינטרסט — כל כרטיס תופס שורות לפי הגובה שלו (גובה התמונה ידוע מראש מהמידות)
+function masonry(g){
+  if(!g||!g.classList.contains('mas'))return;
+  var cs=getComputedStyle(g),row=parseFloat(cs.gridAutoRows)||6;
+  Array.prototype.forEach.call(g.children,function(li){
+    if(li.classList.contains('empty')||li.classList.contains('skel')){li.style.gridRowEnd='';return;}
+    var c=li.firstElementChild;if(!c)return;var mb=parseFloat(getComputedStyle(li).marginBottom)||0;
+    li.style.gridRowEnd='span '+Math.max(1,Math.ceil((c.getBoundingClientRect().height+mb)/row));
+  });
+}
+var masT=0;addEventListener('resize',function(){clearTimeout(masT);masT=setTimeout(function(){masonry($('grid'));masonry($('vRel'));},150);});
+function drawGrid(add){
+  var g=$('grid');if(!add){g.textContent='';add=LIB.items;}else Array.prototype.slice.call(g.querySelectorAll('.skel,.empty')).forEach(function(x){x.remove();});
+  add.forEach(function(it){g.appendChild(cardOf(it));});
   $('moreBtn').hidden=!LIB.more;
-  if(!LIB.items.length){
+  if(!LIB.items.length&&LIB.q){
+    var n=el('li',{class:'empty'});
+    n.appendChild(el('span',{class:'big','aria-hidden':'true',text:'🔍'}));
+    n.appendChild(el('p',{text:'לא מצאנו עיצובים ל"'+LIB.q+'". נסו מילה אחרת, או בחרו נושא:'}));
+    var tc=el('div',{class:'chips',style:'justify-content:center'});
+    TOPIC_ORDER.filter(function(k){return LIB.topics&&LIB.topics[k]>=2;}).slice(0,8).forEach(function(k){tc.appendChild(el('button',{type:'button',class:'chip',onclick:function(){setTopic(k);}},[topicLabel(k)]));});
+    n.appendChild(tc);g.appendChild(n);
+  }else if(!LIB.items.length){
     var e=el('li',{class:'empty'});
     e.appendChild(el('span',{class:'big','aria-hidden':'true',text:'🎨'}));
     e.appendChild(el('p',{text:(LIB.cat||LIB.prod)?'עוד אין עיצובים ב"'+(LIB.cat||LIB.prod)+'"'+(LIB.aud?' '+AUD[LIB.aud]:'')+'. אולי שלכם יהיה הראשון?':LIB.aud?'עוד אין עיצובים '+AUD[LIB.aud]+'.':'הספרייה עוד ריקה. היו הראשונים להוסיף עיצוב!'}));
     e.appendChild(el('button',{type:'button',class:'ds-btn ds-btn--primary',text:'➕ הוסיפו עיצוב',onclick:openUpload}));
     g.appendChild(e);
   }
+  masonry(g);
 }
-function skeleton(){var g=$('grid');g.textContent='';for(var i=0;i<8;i++)g.appendChild(el('li',{class:'skel','aria-hidden':'true'}));}
+function skeleton(){var g=$('grid');g.textContent='';for(var i=0;i<8;i++)g.appendChild(el('li',{class:'skel','aria-hidden':'true',style:'grid-row-end:span '+(26+(i%3)*8)}));}
 var libSeq=0;
 function loadLib(reset){
   if(reset){LIB.page=0;LIB.items=[];LIB.more=false;skeleton();}
   var my=++libSeq;LIB.busy=true;$('grid').setAttribute('aria-busy','true');$('moreBtn').disabled=true;
   say($('libMsg'),reset?'טוען עיצובים…':'טוען עוד…');
-  return api({action:'list',lang:LQ,sort:LIB.sort,category:LIB.cat||undefined,product:LIB.prod||undefined,audience:LIB.aud||undefined,topic:LIB.topic||undefined,page:LIB.page,size:24}).then(function(j){
+  return api({action:'list',lang:LQ,sort:LIB.sort,category:LIB.cat||undefined,product:LIB.prod||undefined,audience:LIB.aud||undefined,topic:LIB.topic||undefined,q:LIB.q||undefined,page:LIB.page,size:24}).then(function(j){
     if(my!==libSeq)return;
-    (j.items||[]).forEach(function(it){LIB.byId[it.id]=it;});
-    LIB.items=LIB.items.concat(j.items||[]);LIB.more=!!j.more;LIB.page++;
+    var add=j.items||[];add.forEach(function(it){LIB.byId[it.id]=it;});
+    LIB.items=LIB.items.concat(add);LIB.more=!!j.more;LIB.page++;
     if(j.cats){LIB.cats=j.cats;drawChips();}
     if(j.topics){LIB.topics=j.topics;drawTopics();}
-    drawGrid();
-    say($('libMsg'),LIB.items.length?(LIB.items.length+' עיצובים'+(LIB.more?' — ויש עוד':'')):'');
+    if(reset)drawSuggest(j.suggest);
+    drawGrid(reset?null:add);
+    var tot=j.total!=null?j.total:LIB.items.length;
+    say($('libMsg'),LIB.items.length?(LIB.q?'נמצאו '+tot+' עיצובים':(LIB.items.length+' עיצובים'+(LIB.more?' — ויש עוד':''))):'');
   },function(e){
     if(my!==libSeq)return;
     if(reset){$('grid').textContent='';}
     var m=$('libMsg');say(m,'לא הצלחנו לטעון את העיצובים. '+e.message,'bad');
     m.appendChild(document.createTextNode(' '));
     m.appendChild(el('button',{type:'button',class:'ds-btn ds-btn--secondary sm',text:'🔄 נסו שוב',onclick:function(){loadLib(!LIB.items.length);}}));
-  }).finally(function(){if(my===libSeq){LIB.busy=false;$('grid').setAttribute('aria-busy','false');$('moreBtn').disabled=false;}});
+  }).finally(function(){if(my===libSeq){LIB.busy=false;$('grid').setAttribute('aria-busy','false');$('moreBtn').disabled=false;nearEnd();}});
 }
+// הסוף כבר קרוב (מסך רחב / גללו בזמן הטעינה) — המשקיף לא יורה שוב, אז בודקים בעצמנו
+function nearEnd(){var b=$('moreBox');if(LIB.more&&!LIB.busy&&LIB.items.length&&b.getBoundingClientRect().top<innerHeight+900)setTimeout(function(){if(!LIB.busy)loadLib(false);},50);}
 $('moreBtn').addEventListener('click',function(){if(!LIB.busy)loadLib(false);});
+// W-112: גלילה אינסופית — כשמתקרבים לסוף נטען עוד לבד (הכפתור נשאר לגיבוי)
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting&&LIB.more&&!LIB.busy&&LIB.items.length)loadLib(false);},{rootMargin:'900px 0px'}).observe($('moreBox'));
 
 // ── תצוגה ודירוג ──
 var cur=null;
@@ -622,8 +707,24 @@ var STUDIO_OF={'כוסות':'p=mug','עציצים':'p=subl&item=8519','בקבו�
 function studioHref(it){var fits=Array.isArray(it.fits)?it.fits:[],k=[LIB.prod,it.category].concat(fits).filter(function(x){return x&&STUDIO_OF[x];})[0];
   var q=k?STUDIO_OF[k]:'p=mug';if(k==='סינרים'&&(LIB.aud==='kids'||it.audience==='kids'))q='p=subl&item=7602';
   return '../studio/?'+q+'&lib='+encodeURIComponent(it.id);}
-function openView(it){
-  cur=it;
+// W-112: "עוד כמו זה" בתוך החלון. לחיצה על עיצוב דומה פותחת אותו באותו חלון; "לעיצוב הקודם" חוזר אחורה
+var vStack=[],relSeq=0;
+function drawViewTopics(it){
+  var c=$('vTopics');c.textContent='';var ts=(it.topics||[]).filter(function(k){return k;});
+  c.hidden=!ts.length;
+  ts.forEach(function(k){c.appendChild(el('button',{type:'button',class:'chip',onclick:function(){vStack=[];hide($('dlgView'));cur=null;setTopic(k);try{$('grid').scrollIntoView({block:'start'});}catch(e){}}},[topicLabel(k)]));});
+}
+function loadRelated(it){
+  var box=$('vRelBox'),g=$('vRel'),my=++relSeq;g.textContent='';box.hidden=true;
+  api({action:'related',id:it.id,lang:LQ,product:LIB.prod||undefined,size:12},{timeout:20000}).then(function(j){
+    if(my!==relSeq||cur!==it)return;var items=j.items||[];if(!items.length)return;
+    items.forEach(function(x){if(!LIB.byId[x.id])LIB.byId[x.id]=x;g.appendChild(cardOf(x,function(n){vStack.push(cur);openView(n,true);}));});
+    box.hidden=false;masonry(g);
+  },function(){});
+}
+function openView(it,keep){
+  if(!keep)vStack=[];
+  cur=it;$('vBack').hidden=!vStack.length;
   $('vTitle').textContent=ttl(it);
   var im=$('vImg');im.alt=ttl(it);im.onerror=function(){if(im.src!==it.thumb)im.src=it.thumb;};im.src=it.url||it.thumb;
   $('vMeta').textContent=ICON[it.category]+' '+it.category+(it.contributor?' · מאת '+it.contributor:'');
@@ -631,10 +732,12 @@ function openView(it){
   $('vDesign').href=studioHref(it)+(LQ?'&lang='+LQ:''); // W-92: לעורך של המוצר · W-91: באנגלית — התאום באנגלית
   $('vShare').setAttribute('data-share-text',ttl(it)+' — מספריית העיצובים של עיצובישי ⭐');
   $('vFit').textContent=fitText(it);var fe=$('vFitEdit');fe.textContent='';if(isAdmin)fe.appendChild(fitEditor(it,function(){$('vFit').textContent=fitText(it);}));
-  drawStars();var tb=$('vTagBox');tb.textContent='';tb.appendChild(tagBox(it,false));show($('dlgView'));
+  drawStars();var tb=$('vTagBox');tb.textContent='';tb.appendChild(tagBox(it,false));drawViewTopics(it);show($('dlgView'));
+  loadRelated(it);var mc=$('dlgView').querySelector('.modal-card');if(mc)mc.scrollTop=0;
   try{history.replaceState(null,'','?d='+it.id);}catch(e){}
 }
-$('viewClose').addEventListener('click',function(){hide($('dlgView'));cur=null;syncUrl();});
+$('viewClose').addEventListener('click',function(){vStack=[];hide($('dlgView'));cur=null;syncUrl();});
+$('vBack').addEventListener('click',function(){var p=vStack.pop();if(p)openView(p,true);});
 $('dlgView').addEventListener('click',function(e){if(e.target===this)$('viewClose').click();});
 function rate(n){
   var it=cur,prev=votes[it.id]||0;if(prev===n)return;
@@ -1152,6 +1255,7 @@ var QP=new URLSearchParams(location.search);
 if(PRODUCTS.indexOf(QP.get('p'))>=0)LIB.prod=QP.get('p');else if(CATS.indexOf(QP.get('c'))>=0)LIB.cat=QP.get('c');
 if(AUD[QP.get('a')]&&QP.get('a')!=='all')LIB.aud=QP.get('a');
 if(QP.get('t'))LIB.topic=String(QP.get('t')).slice(0,24);
+if(QP.get('q')){LIB.q=String(QP.get('q')).slice(0,60);$('q').value=LIB.q;$('qClear').hidden=false;}
 drawChips();drawAud();drawCats();
 var deep=(QP.get('d')||'');
 loadLib(true).then(function(){
