@@ -1482,7 +1482,7 @@ const GAMES=[
     {p:'cards',href:'../studio/?p=cards&item=home',img:'models/home-cards',name:'הדפסה בבית',desc:'קובץ להורדה, מדפיסים וגוזרים',keys:[],home:10}]},
    memory:{t:'🧠 איך מכינים את משחק הזיכרון?',tab:'print',list:[
     {p:'memory',href:'../studio/?p=memory&item=shop',img:'memory',name:'אנחנו מדפיסים',desc:'מוכן ונשלח אליכם',keys:[],from:70},
-    {p:'memory',href:'../studio/?p=memory&item=home',img:'models/home-memory',name:'הדפסה בבית',desc:'קובץ להורדה, מדפיסים וגוזרים. עם גב מעוצב: 10 ₪',keys:[],home:0}]},
+    {p:'memory',href:'../studio/?p=memory&item=home',img:'models/home-memory',name:'הדפסה בבית',desc:'קובץ להורדה, מדפיסים וגוזרים',keys:[],home:0}]},
    quartets:{t:'👨‍👩‍👧‍👦 איך מכינים את הרביעיות?',tab:'print',list:[
     {p:'quartets',href:'../studio/?p=quartets&item=shop',img:'quartets',name:'אנחנו מדפיסים',desc:'מוכן ונשלח אליכם',keys:[],from:70},
     {p:'quartets',href:'../studio/?p=quartets&item=home',img:'models/home-quartets',name:'הדפסה בבית',desc:'קובץ להורדה, מדפיסים וגוזרים',keys:[],home:10}]},
@@ -1511,7 +1511,7 @@ const GAMES=[
     document.getElementById('gift-more').hidden=!any;},function(){});}
   function card(f){
     var fx=!!f.href,its=fx?[{variants:f.cols}]:f.items.map(function(id){return GIFTS.items.find(function(i){return i.id===id;});}),a=el('a'),im=el('img'),n=fx?1:f.items.length,P=(window.BLANK_PRICES||{}),ks=fx?f.keys:f.items.map(function(id){return 'subl-'+id;}),pr=ks.map(function(k){return P[k];}).filter(Boolean),cols=[];if(f.price||f.from)pr=[f.price||f.from];
-    a.href=fx?f.href:'../studio/?p=subl&item='+encodeURIComponent(f.items[0]);im.src=fx?'../images/games/'+f.img+'.webp?v=4':'../images/games/gifts/'+f.id+'.webp?v=3';im.alt='';im.width=560;im.height=420;im.loading='lazy';a.append(im);
+    a.href=fx?f.href:'../studio/?p=subl&item='+encodeURIComponent(f.items[0]);im.src=fx?'../images/games/'+f.img+'.webp?v=3':'../images/games/gifts/'+f.id+'.webp?v=3';im.alt='';im.width=560;im.height=420;im.loading='lazy';a.append(im);
     if(f.home!=null)a.append(el('em','op-price',f.home?f.home+' ₪':'חינם'));
     if(pr.length){var lo=Math.min.apply(null,pr);a.append(el('em','op-price',(Math.max.apply(null,pr)>lo||pr.length<ks.length||f.from?'מ-':'')+(window.HSALE?window.HSALE.p(lo):lo)+' ₪'));}
     a.append(el('b','',f.name),el('span','',f.desc));if(n>1)a.append(el('span','gm-n',n+' סוגים וגדלים'));

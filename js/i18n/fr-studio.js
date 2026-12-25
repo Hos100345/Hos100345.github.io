@@ -3,9 +3,7 @@
  * A new string in en-studio.js = add it here too (otherwise it shows in Hebrew in French). */
 ITZ_I18N.add('fr', {
   "⬇️ להורדה": "⬇️ Télécharger",
-  "עם גב מעוצב ההורדה עולה {0} ₪. בלי גב היא חינם.": "Avec un dos personnalisé, le téléchargement coûte {0} ₪. Sans dos, il est gratuit.",
   "בלי גב — ההורדה להדפסה בבית חינם.": "Sans dos, le fichier à imprimer à la maison est gratuit.",
-  "🎁 בלי גב מעוצב: חינם": "🎁 Sans dos personnalisé : gratuit",
   "מוצר מוכן {0} · שטח הדפסה {1} ס\"מ · עמוד אחד": "Produit prêt {0} · zone d’impression {1} cm",
   "מוצר מוכן {0} · שטח הדפסה {1} ס\"מ": "Produit prêt {0} · zone d’impression {1} cm",
   "🧩 {0} חלקים — {1}. החלקים כבר חתוכים בלוח.": "🧩 {0} pièces — {1}. La plaque est déjà découpée en pièces.",

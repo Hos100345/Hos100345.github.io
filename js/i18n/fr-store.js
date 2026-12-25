@@ -5,7 +5,6 @@
  */
 ITZ_I18N.add('fr', {
   "חינם או מ-{0} ₪": "Gratuit ou à partir de {0} ₪",
-  "קובץ להורדה, מדפיסים וגוזרים. עם גב מעוצב: 10 ₪": "Un fichier à télécharger, imprimer et découper. Avec un dos personnalisé : 10 ₪",
   /* W-103: ספלים ובקבוקים */
   "שלושה ספלים מודפסים: ספל פלא שחור, ספל כתום וספל עם כפית כחולה": "Trois mugs imprimés : un mug magique noir, un orange et un avec une cuillère bleue",
   "7 סוגים, גם ספל פלא וספל עם כפית": "7 modèles, dont un mug magique et un mug avec cuillère",

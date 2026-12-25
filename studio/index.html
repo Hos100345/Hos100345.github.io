@@ -1686,7 +1686,7 @@ function makeStates(){for(const k in WZ){WZ[k].step=0;WZ[k].init=0;} // S-161: �
   PZ={img:[],style:'classic',pieces:24,split:false,text:'',font:'Secular One',textColor:'#FFFFFF',seed:7,blank:'diy',land:true,mirror:false,zoom:100,ox:0,oy:0,lines:true,flip:false};
   CD={type:'war',war:{w:63,h:88,r:3,red:'#C62828',black:'#16202E',bg:'#FFFFFF',jokers:true,fronts:true,style:'classic',faces:defFaces(),faceFont:'Secular One',font:'',pip:1,artSet:'fr',artTone:'none',pics:'',cu:customFrom('classic')},round:{d:71},rect:{w:63,h:88,r:3},
       images:[],names:'',count:12,font:'Secular One',capColor:'#FFFFFF',capOutline:'#14294D',front:defDeco({frame:{id:'single',color:'#C6A135',w:1.2}}),back:Object.assign(presetDeco('classic'),{layers:[],photo:[]}),backs:true};
-  MM={size:50,shape:'rounded',r:4,images:[],names:'',mode:'same',front:defDeco({frame:{id:'single',color:'#14294D',w:.8}}),back:presetDeco('kids'),font:'Secular One',color:'#14294D',demo:12,backs:true,homeFree:false,fit:'whole'};
+  MM={size:50,shape:'rounded',r:4,images:[],names:'',mode:'same',front:defDeco({frame:{id:'single',color:'#14294D',w:.8}}),back:presetDeco('kids'),font:'Secular One',color:'#14294D',demo:12,backs:true,fit:'whole'};
   QT={w:63,h:88,r:3,images:[],series:'',font:'Secular One',demo:6,list:true,style:'classic',content:'both',hand:'Gveret Levin',front:defDeco({frame:{id:'single',color:'#14294D',w:.8}}),back:presetDeco('classic'),backs:true};
   AD={fmt:'post',img:[],bg:'#14294D',layers:null}; // S-110: עורך פרסומת (מנהל)
   SN=JSON.parse(JSON.stringify(window.SN_DEFAULTS||{})); // S-98: ברירות המחדל ב-studio/snakes.js
@@ -2469,7 +2469,7 @@ const Memory={id:'memory',printShop:true,label:'זיכרון',
       seg(MM,'mode',[['same','שני קלפים זהים'],['imageName','תמונה + שם']]),area(MM,'names','שמות — שורה לכל תמונה','כלב\nחתול\nפרה'),
       num(MM,'demo','מספר זוגות לדוגמה (כשאין תמונות)',{min:2,max:60}),fontSel(MM,'font','פונט',()=>lines(MM.names)[0]||'כלב'),col(MM,'color','צבע כיתוב')),
     decoEditor(MM.front,{title:'רקע הפנים',text:false}),
-    sec('גב',false,tog(MM,'backs','להוסיף גב מעוצב',{rebuildOnChange:true}),MM.backs?(pzHomeOnly()?el('p',{class:'hint'},'עם גב מעוצב ההורדה עולה '+HOME_PRICE+' ₪. בלי גב היא חינם.'):null):el('p',{class:'hint'},'בלי גב — ההורדה להדפסה בבית חינם.')),MM.backs?decoEditor(MM.back,{title:'עיצוב הגב'}):null,
+    sec('גב',false,tog(MM,'backs','להוסיף גב מעוצב',{rebuildOnChange:true}),MIKDASH&&!MM.backs?el('p',{class:'hint'},'בלי גב — ההורדה להדפסה בבית חינם.'):null),MM.backs?decoEditor(MM.back,{title:'עיצוב הגב'}):null,
     printSection()];}
 };
 
@@ -3402,8 +3402,6 @@ function pickFromUrl(q){const p=q.get('p'),it=q.get('item')||'',set=v=>{PICK={id
   if(p==='mug'&&MUGS[it]){MG.type=it;return set(it);}
   if(p==='keychains'&&KC_DEFS[it]){kcSetShape(it);return set(it);}
   if(p==='dice')return set('home'); // S-319
-  // S-320: "הדפסה בבית" של זיכרון כתובה בחנות "חינם" → נפתח בלי גב מעוצב (בלי גב = חינם). פעם אחת בלבד: גב שהלקוח הוסיף אחר כך נשאר גם אחרי רענון. הדפסה אצלנו → הגב חוזר.
-  if(p==='memory'&&!MIKDASH){if(it==='home'&&!MM.homeFree){MM.homeFree=true;MM.backs=false;}else if(it==='shop'&&MM.homeFree){MM.homeFree=false;MM.backs=true;}}
   if((it==='home'||it==='shop'&&!['puzzle','tangram','ludo'].includes(p))&&HOW_OK.has(p)){if(p==='puzzle'){PZ.blank='diy';v3Page=false;}if(p==='domino')DM.blank='diy';if(p==='tangram')TG.mode='diy';if(p==='ludo')LD.mode='diy';set(it);}}
 const PZ_BLANKS=[
   {id:'9313-30',g:'קרטון',t:'קרטון 24×19 · 30 חלקים',w:240,h:190,shape:'rect',grid:[6,5]},
@@ -8944,7 +8942,7 @@ async function openGiftWait(){if(!isAdmin||document.getElementById('gwModal'))re
   if(await giftLoad()){if(document.body.contains(m))draw();}else toast('אין תשובה מהשרת. יכול להיות שהרשימה לא מעודכנת');}
 function physicalSheets(b){return b.pages.filter(p=>p.kind==='front').length;}
 function priceFor(id,b){if(LINK_PRODS.includes(id)&&b){const n=cardCount(b);if(n)return deckPrice(n);}if(id==='keychains')return kcPrice(kcCount(),KC.shape);if(id==='subl')return Math.max(1,Math.min(200,SB.qty|0||1))*(BLANK_PRICE['subl-'+SB.item]||0);if(id==='mug')return (MG.qty|0||1)*(BLANK_PRICE['mug-'+MG.type]||0);if(id==='tshirt'){shOrderInit();const q=SH.order.reduce((a,r)=>a+(r.qty|0),0);return q*(BLANK_PRICE[shSideUsed('front')&&shSideUsed('back')?'tshirt-both':'tshirt-front']||0);}const k=blankKey(id);if(k&&BLANK_PRICE[k]>0)return BLANK_PRICE[k];return id==='puzzle'?PRICE.puzzle:Math.max(PRICE_MIN[id]||0,PRICE[id]*physicalSheets(b));} // S-84: לא פחות ממחיר המינימום של המוצר
-// S-37: הדפסה בבית. חינם: קוביות, וזיכרון בלי גב. השאר 10 ₪ — נפתח כשיהיה לינק תשלום (HOME_PAY_URL), עד אז הכפתור מוסתר.
+// S-37: הדפסה בבית. חינם: קוביות וזיכרון. השאר 10 ₪ — נפתח כשיהיה לינק תשלום (HOME_PAY_URL), עד אז הכפתור מוסתר.
 const HOME_PRICE=10,HOME_PAY_URL='https://mrng.to/2QJStnFmbJ';   // לינק Morning קבוע (productId 61739b91…) — S-38
 // S-290: קלפים, זיכרון ורביעיות — משלמים מיד בלינק פתוח של Morning (אותו לינק של הדפסות מאצ'טו, matchito_pay_links), כמו במאצ'טו:
 // תצוגה סופית של כל הדפים + אישור, משלוח או איסוף, ואחרי השמירה כפתור תשלום עם הסכום המדויק ואותו טלפון. רק הזמנה בודדת (לא סל).
@@ -8981,7 +8979,7 @@ function shipBox(onChange){const box=el('fieldset',{class:'shipbox'},el('legend'
 // אחרי שההזמנה נשמרה: כפתור תשלום עם הסכום המדויק. בלי לינק פעיל → null (וחוזרים למסך הוואטסאפ הרגיל)
 async function payLinkUrl(){if(!sb)return null;try{const {data,error}=await withTimeout(sb.from('matchito_pay_links').select('url').eq('is_active',true).order('created_at',{ascending:false}).limit(1).maybeSingle(),8000,'timeout');
   if(error||!data||!/^https:\/\/(mrng\.to|pages\.greeninvoice\.co\.il)\//.test(data.url||''))return null;return data.url;}catch(e){console.warn('pay link',e);return null;}}
-function homeFree(){return cur.id==='dice'||(cur.id==='memory'&&!MM.backs);}
+function homeFree(){return cur.id==='dice'||(cur.id==='memory'&&(!MIKDASH||!MM.backs));} // S-320: זיכרון בבית חינם גם עם גב מעוצב (הושעיה 25/12); בחנות המקדש — כמו קודם
 function homeAvail(){return cur.id!=='admin'&&cur.id!=='keychains'&&cur.id!=='subl'&&cur.id!=='mug'&&!(isDlOnly())&&!blankKey()&&!(cur.id==='snakes'&&window.SN_MIKDASH)&&(homeFree()||!!HOME_PAY_URL);} // S-168: אפשר להציע "מדפיסים בבית"
 function updateHomeBtn(){const show=isAdmin&&cur.id!=='admin'&&cur.id!=='keychains'&&cur.id!=='subl'&&!(isDlOnly())&&!blankKey()&&(!HOW_OK.has(cur.id)||G.how==='home')&&(homeFree()||!!HOME_PAY_URL); // S-168: ללקוח — רק בתוך חלון ההזמנה // S-69: מוצר מוכן לסובלימציה — אין הדפסה בבית
   document.querySelectorAll('[data-act="home"]').forEach(x=>{x.hidden=!show;x.textContent=homeFree()?'⬇️ הורדה חינם להדפסה בבית':'⬇️ להדפסה בבית · '+HOME_PRICE+' ₪';x.disabled=!(built&&built.pages&&built.pages.length);});}
@@ -9063,7 +9061,6 @@ function homeOrderView(){_homeView=true;G.how='home';rerender();
   const render=()=>{const lbl=homeFree()?'⬇️ הורדה חינם להדפסה בבית':'⬇️ להורדה · '+HOME_PRICE+' ₪',dl=el('button',{type:'button',class:'btn gold',on:{click:()=>homeDownload()}},lbl);
     oBody().innerHTML='';oBody().append(...[orderChooser(true),
       el('p',{class:'hint'},'מקבלים קובץ PDF בגודל A4, מדפיסים במדפסת הביתית וגוזרים.'+(homeFree()?'':' התשלום חד־פעמי למשחק הזה — אם ההדפסה לא יצאה טוב, מורידים שוב בחינם 24 שעות.')),
-      cur.id==='memory'&&MM.backs&&!MIKDASH?el('button',{type:'button',class:'btn ghost',on:{click:()=>{MM.backs=false;rebuild();render();}}},'🎁 בלי גב מעוצב: חינם'):null,
       el('h3',{class:'ohh'},'איך תגזרו?'),...printBody(()=>setTimeout(render,0)),dl].filter(Boolean)); // S-319: בלי "null" כשאין בורר
     document.getElementById('orderTitle').textContent='מדפיסים בבית';};
   render();oModal().hidden=false;document.body.style.overflow='hidden';}
