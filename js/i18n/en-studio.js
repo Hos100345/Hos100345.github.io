@@ -4,6 +4,8 @@
  *    font sample text, and the quartet idea lists (they are inserted as card names, so they stay as written).
  * Patterns ({0}) first — the first match wins. */
 ITZ_I18N.add('en', {
+  "⬇️ להורדה": "⬇️ Download",
+  "בלי גב — ההורדה להדפסה בבית חינם.": "Without a back, the print-at-home download is free.",
   /* ── patterns ── */
   "מוצר מוכן {0} · שטח הדפסה {1} ס\"מ · עמוד אחד": "Ready-made {0} · print area {1} cm",
   "מוצר מוכן {0} · שטח הדפסה {1} ס\"מ": "Ready-made {0} · print area {1} cm",

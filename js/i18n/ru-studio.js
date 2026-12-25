@@ -2,6 +2,8 @@
  * Same keys as en-studio.js. Loaded with ru-site.js + ru-store.js. Not translated on purpose: same list as en-studio.js.
  * A new string in en-studio.js = add it here too (otherwise it shows in Hebrew in Russian). */
 ITZ_I18N.add('ru', {
+  "⬇️ להורדה": "⬇️ Скачать",
+  "בלי גב — ההורדה להדפסה בבית חינם.": "Без рубашки файл для печати дома бесплатный.",
   "מוצר מוכן {0} · שטח הדפסה {1} ס\"מ · עמוד אחד": "Готовое изделие {0} · область печати {1} см",
   "מוצר מוכן {0} · שטח הדפסה {1} ס\"מ": "Готовое изделие {0} · область печати {1} см",
   "🧩 {0} חלקים — {1}. החלקים כבר חתוכים בלוח.": "🧩 {0} деталей — {1}. Доска уже нарезана на детали.",
