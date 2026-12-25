@@ -31,6 +31,19 @@ function validatePhone(raw: unknown): string | null {
   return /^05\d{8}$/.test(d) ? d : null;
 }
 const truncate = (raw: unknown, max: number) => { const s = String(raw ?? '').trim(); return s ? s.slice(0, max) : null; };
+// S-323: איך לדבר עם הלקוח ואיך הוא מקבל את ההזמנה. בלי contact = דף ישן במטמון → הטלפון חובה, כמו קודם.
+// הבדיקה המלאה (מייל, שעות, משלוח, כתובת) ב-create_studio_order; כאן רק צורה ואורך.
+function readContact(raw: unknown): Record<string, unknown> | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const c = raw as Record<string, unknown>, a = (c.address && typeof c.address === 'object' ? c.address : {}) as Record<string, unknown>;
+  return {
+    method: truncate(c.method, 10), delivery: truncate(c.delivery, 12), email: truncate(c.email, 121),
+    hours: Array.isArray(c.hours) ? c.hours.slice(0, 4).map((h) => String(h).slice(0, 12)) : [],
+    address: { city: truncate(a.city, 60), street: truncate(a.street, 80), house_no: truncate(a.house_no, 10), apartment: truncate(a.apartment, 20), zip: truncate(a.zip, 10) },
+  };
+}
+// שגיאות מה-DB שהלקוח יכול לתקן לבד
+const INPUT_ERRORS = ['invalid_qty', 'invalid_items', 'invalid_contact', 'invalid_email', 'invalid_phone', 'invalid_delivery', 'invalid_address'];
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 // הודעת וואטסאפ ללקוח ברגע שההזמנה נכנסה — דרך בוט הוואטסאפ (ריפו hoshaya-whatsapp-bot, נתיב /api/notify).
@@ -65,8 +78,8 @@ Deno.serve(async (req) => {
     const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
 
     if (body.action === 'create') {
-      const phone = validatePhone(body.phone);
-      if (!phone) return fail('invalid_phone', 400);
+      const contact = readContact(body.contact), phone = validatePhone(body.phone);
+      if (!phone && contact?.method !== 'email') return fail('invalid_phone', 400);
       const product = String(body.product ?? '');
       if (!PRODUCTS.includes(product)) return fail('invalid_product', 400);
       const sheets = Number(body.sheets);
@@ -79,11 +92,12 @@ Deno.serve(async (req) => {
       const { data, error } = await admin.rpc('create_studio_order', { p: {
         product, customer_phone: phone, sheets, design,
         customer_name: truncate(body.name, 80), customer_note: truncate(body.note, 300), summary: truncate(body.summary, 200),
-        coupon: truncate(body.coupon, 30), // S-84: קוד הנחה — נבדק ונחשב ב-DB
+        contact, coupon: truncate(body.coupon, 30), // S-84: קוד הנחה — נבדק ונחשב ב-DB
       } });
       if (error || !data) {
         if (String(error?.message || '').includes('rate_limited')) return fail('rate_limited', 429);
-        if (String(error?.message || '').includes('invalid_qty')) return fail('invalid_qty', 400);
+        const bad = INPUT_ERRORS.find((k) => String(error?.message || '').includes(k));
+        if (bad) return fail(bad, 400);
         console.error('RPC_ERROR', JSON.stringify(error));
         return fail('server_error', 500);
       }
@@ -160,8 +174,8 @@ Deno.serve(async (req) => {
 
     // S-188: סל קניות. כל מוצר נבדק כמו create; שורות ההזמנה נוצרות בטרנזקציה אחת (מוצר אחד לא תקין = כלום לא נוצר).
     if (body.action === 'cart') {
-      const phone = validatePhone(body.phone);
-      if (!phone) return fail('invalid_phone', 400);
+      const contact = readContact(body.contact), phone = validatePhone(body.phone);
+      if (!phone && contact?.method !== 'email') return fail('invalid_phone', 400);
       const raw = body.items;
       if (!Array.isArray(raw) || raw.length < 1 || raw.length > MAX_CART_ITEMS) return fail('invalid_items', 400);
       const enc = new TextEncoder();
@@ -183,14 +197,14 @@ Deno.serve(async (req) => {
       if (bytes >= MAX_CART_BYTES) return fail('design_too_large', 400);
 
       const { data, error } = await admin.rpc('create_studio_cart', { p: {
-        customer_phone: phone, customer_name: truncate(body.name, 80), customer_note: truncate(body.note, 300), coupon: truncate(body.coupon, 30),
+        customer_phone: phone, customer_name: truncate(body.name, 80), customer_note: truncate(body.note, 300), coupon: truncate(body.coupon, 30), contact,
         items: items.map(({ product, sheets, design, summary }) => ({ product, sheets, design, summary })),
       } });
       if (error || !data) {
         const m = String(error?.message || '');
         if (m.includes('rate_limited')) return fail('rate_limited', 429);
-        if (m.includes('invalid_qty')) return fail('invalid_qty', 400);
-        if (m.includes('invalid_items')) return fail('invalid_items', 400);
+        const bad = INPUT_ERRORS.find((k) => m.includes(k));
+        if (bad) return fail(bad, 400);
         console.error('CART_RPC_ERROR', JSON.stringify(error));
         return fail('server_error', 500);
       }
