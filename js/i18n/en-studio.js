@@ -885,6 +885,9 @@ ITZ_I18N.add('en', {
   /* sale text */
   '🕎 מבצע חנוכה': '🕎 Hanukkah sale',
   'מבצע חנוכה': 'Hanukkah sale',
+  "🎉 הנחת יריד עד 16:00 −20%": "🎉 Fair discount until 16:00 −20%",
+  "(−20% הנחת יריד עד 16:00)": "(−20% fair discount until 16:00)",
+  "הנחת המבצע לא כוללת קלפים.": "The sale discount does not include cards.",
   'הזמנות מהיום מגיעות במהלך החג': 'orders placed today arrive during the holiday',
   'הזמנות מהיום מגיעות במהלך החג −20%': 'orders placed today arrive during the holiday −20%',
 
