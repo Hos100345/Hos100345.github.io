@@ -194,7 +194,7 @@ create or replace function notify.contact_he(p_method text, p_hours text[], p_de
   select coalesce(' · ' || case p_method when 'whatsapp' then 'לדבר בוואטסאפ' when 'phone' then 'לדבר בטלפון' when 'email' then 'לכתוב במייל' end, '')
     || coalesce(' (' || (select string_agg(case h when 'morning' then 'בוקר' when 'noon' then 'צהריים' when 'afternoon' then 'אחר הצהריים' when 'evening' then 'ערב' end, ', ' order by i)
                            from unnest(p_hours) with ordinality u(h,i)) || ')', '')
-    || coalesce(' · ' || case p_delivery when 'pickup' then 'איסוף עצמי' when 'registered' then 'דואר ישראל' when 'express' then 'שליח עד הבית' end, '')
+    || coalesce(' · ' || case p_delivery when 'pickup' then 'איסוף עצמי' when 'registered' then 'דואר ישראל / תיבת חלוקה' when 'express' then 'שליח עד הבית' end, '')
 $function$;
 
 create or replace function notify.flush()

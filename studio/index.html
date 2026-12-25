@@ -9069,7 +9069,7 @@ const HOME_PRICE=10,HOME_PAY_URL='https://mrng.to/2QJStnFmbJ';   // לינק Mor
 // תצוגה סופית של כל הדפים + אישור, משלוח או איסוף, ואחרי השמירה כפתור תשלום עם הסכום המדויק ואותו טלפון. רק הזמנה בודדת (לא סל).
 // המחיר והמשלוח נקבעים בשרת (create_studio_order + studio_ship_price); התשלום מסומן בשרת (mpo_mark_paid), וההתראה יוצאת רק אחרי התשלום.
 const LINK_PRODS=['cards','memory','quartets'],STUDIO_SHIP={pickup:0,registered:30,express:70};
-const SHIP_HE={pickup:'איסוף עצמי',registered:'דואר ישראל',express:'שליח עד הבית'};
+const SHIP_HE={pickup:'איסוף עצמי',registered:'דואר ישראל / תיבת חלוקה',express:'שליח עד הבית'};
 // הושעיה 13/12: מחירים זהים להדפסת מאצ'טו (printOrderPrice) — מחיר לחפיסה לפי מספר הקלפים. השרת מחשב אותו דבר (studio_deck_price)
 const deckPrice=n=>n>57?110:n>31?80:70,cardCount=b=>b.pages.filter(p=>p.kind==='front').reduce((a,p)=>a+(p.placed||[]).length,0);
 const linkPay=price=>LINK_PRODS.includes(cur.id)&&!isQuote()&&!cartEditing()&&price>0;
@@ -9087,7 +9087,7 @@ function finalPreview(b){const n=b.pages.length,cv=document.createElement('canva
 // fees=true: קלפים בהזמנה בודדת — מחיר המשלוח קבוע ומשלמים מיד. בכל השאר את מחיר המשלוח סוגרים עם הלקוח.
 const CO_HOW={whatsapp:['💬','וואטסאפ'],phone:['📞','טלפון'],email:['✉️','מייל']},
   CO_HOURS={morning:['בוקר','9:00–12:00'],noon:['צהריים','12:00–16:00'],afternoon:['אחר הצהריים','16:00–19:00'],evening:['ערב','19:00–21:00']},
-  CO_SHIP=[['pickup','🏠 איסוף עצמי',''],['registered','📮 דואר ישראל','כמה ימי עסקים, עם מספר מעקב'],['express','🛵 שליח עד הבית','מהיר יותר. לא מגיע לכל יישוב']];
+  CO_SHIP=[['pickup','🏠 איסוף עצמי',''],['registered','📮 דואר ישראל / תיבת חלוקה','כמה ימי עסקים, עם מספר מעקב'],['express','🛵 שליח עד הבית','מהיר יותר. לא מגיע לכל יישוב']];
 let CO=null; // מה שהלקוח כבר מילא — נשמר כשחוזרים אחורה או כשהסל מצויר מחדש
 function coState(){if(!CO){let s={};try{s=JSON.parse(localStorage.getItem('studio.customer')||'{}')||{};}catch(e){}
   CO={name:s.name||'',phone:s.phone||'',email:s.email||'',how:CO_HOW[s.how]?s.how:'',hours:[],del:'',addr:{},note:''};}return CO;}

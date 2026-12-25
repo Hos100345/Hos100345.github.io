@@ -227,7 +227,7 @@ async function countNew(){
   const b=$('newcount');b.hidden=!count;b.textContent=count||'';
 }
 // S-323: איך הלקוח רוצה שנדבר, מתי, ואיך הוא מקבל. מי שבחר מייל — בלי טלפון
-const HOW_HE={whatsapp:'💬 וואטסאפ',phone:'📞 טלפון',email:'✉️ מייל'},HR_HE={morning:'בוקר 9–12',noon:'צהריים 12–16',afternoon:'אחר הצהריים 16–19',evening:'ערב 19–21'},DEL_HE={pickup:'🏠 איסוף',registered:'📮 דואר ישראל',express:'🛵 שליח'};
+const HOW_HE={whatsapp:'💬 וואטסאפ',phone:'📞 טלפון',email:'✉️ מייל'},HR_HE={morning:'בוקר 9–12',noon:'צהריים 12–16',afternoon:'אחר הצהריים 16–19',evening:'ערב 19–21'},DEL_HE={pickup:'🏠 איסוף',registered:'📮 דואר ישראל / תיבת חלוקה',express:'🛵 שליח'};
 function contactCell(phone,email){const d=String(phone||'').replace(/\D/g,'').replace(/^972/,'').replace(/^0/,'');return d.length>=8?`<a href="https://wa.me/972${esc(d)}" dir="ltr">${esc(phone)}</a>`:email?`<a href="mailto:${esc(email)}" dir="ltr">${esc(email)}</a>`:'';}
 function contactLine(o){return o.contact_method?'<br><small>רוצה: '+esc(HOW_HE[o.contact_method]||'')+(o.contact_hours?' · '+esc(o.contact_hours.map(h=>HR_HE[h]||h).join(', ')):'')+'</small>':'';}
 async function loadOrders(){
@@ -243,7 +243,7 @@ async function loadOrders(){
 // ── D-115: הזמנות הדפסה ממאצ׳טו (matchito_print_orders — RLS: רק המייל של הושעיה) ──
 const MPO_STATUS={new:'🆕 חדשה',sent_to_print:'📤 נשלחה לדפוס',shipped:'📦 נשלחה ללקוח',done:'✅ הסתיימה',cancelled:'✖ בוטלה'};
 let mpoRows=[];
-const MPO_SHIP={pickup:'🏪 איסוף',registered:'📮 דואר רשום',express:'⚡ משלוח מהיר'};
+const MPO_SHIP={pickup:'🏪 איסוף',registered:'📮 דואר ישראל / תיבת חלוקה',express:'⚡ משלוח מהיר'};
 function mpoAddress(o){return o.delivery!=='pickup'?`${o.street} ${o.house_no}${o.apartment?', '+o.apartment:''}, ${o.city}${o.zip?' '+o.zip:''}`:'';}
 async function loadMatchitoOrders(){
   const box=$('mpo-list');if(!isAdmin())return needLogin(box);
