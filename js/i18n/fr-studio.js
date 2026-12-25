@@ -1850,4 +1850,5 @@ ITZ_I18N.add('fr', {
   "⚠️ הציור לא נכנס למוצר. נסו שוב": "⚠️ Le dessin n’a pas été ajouté. Réessayez",
   "⚠️ אין מספיק זיכרון במכשיר. סגרו לשוניות ונסו שוב": "⚠️ Mémoire insuffisante. Fermez des onglets et réessayez",
   "נשארו לכם היום {0} ציורים": "Il vous reste {0} dessins aujourd’hui",
+  "⚠️ ציירנו לכם היום {0} תמונות. אפשר לחזור מחר": "⚠️ Nous avons fait {0} dessins pour vous aujourd’hui. Revenez demain",
 });

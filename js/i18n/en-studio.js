@@ -1872,4 +1872,5 @@ ITZ_I18N.add('en', {
   "⚠️ הציור לא נכנס למוצר. נסו שוב": "⚠️ The drawing was not added to the product. Try again",
   "⚠️ אין מספיק זיכרון במכשיר. סגרו לשוניות ונסו שוב": "⚠️ Not enough memory on this device. Close some tabs and try again",
   "נשארו לכם היום {0} ציורים": "You have {0} drawings left today",
+  "⚠️ ציירנו לכם היום {0} תמונות. אפשר לחזור מחר": "⚠️ We drew {0} pictures for you today. Come back tomorrow",
 });
