@@ -336,4 +336,29 @@ await t('W-98 נושאים ומומלצים: סינון לפי נושא, ⭐ ר�
   r = await call(db, { action: 'list', size: 1, page: 1 }); assert.deepEqual(r.j.items.map((x) => x.title), ['c4']); assert.equal(r.j.more, true);
   r = await call(db, { action: 'list', topic: 'אין כזה' }); assert.deepEqual(r.j.items, []); assert.equal(r.j.more, false);
 });
+await t('W-112 חיפוש לפי משמעות + עוד כמו זה', async () => {
+  const db = fakeDb();
+  const mk = (i, title, tags, cat = 'תמונות') => ({ id: `00000000-0000-4000-8000-00000000002${i}`, created_at: `2026-11-2${i}T00:00:00Z`, title, category: cat, status: 'approved', asset_path: `approved/r${i}.png`, rating_avg: 0, rating_count: 0, tags, audience: 'all', fits: [cat] });
+  db.tables.design_library.push(
+    mk(1, 'בלי כיתוב | תמונה: הרב עובדיה יוסף', { 'נושא:רבנים וצדיקים': 1 }, 'מעמדי טלפון'),
+    mk(2, 'מעט אור דוחה הרבה חושך', { 'נושא:חנוכה': 1 }),
+    mk(3, 'רבקה והפרחים', { 'נושא:פרחים וצמחים': 1 }),
+    mk(4, 'דיוקן רב – סריקה 01', { 'נושא:רבנים וצדיקים': 1 }),
+    mk(5, 'כיתוב: דמי חנוכה | תמונה: סביבונים', { 'נושא:חנוכה': 1 }, 'אחר'),
+    mk(6, 'כוס לאמא', { 'נושא:משפחה': 1, 'אמא': 1 }, 'כוסות'),
+  );
+  let r = await call(db, { action: 'list', q: 'רב' });
+  assert.deepEqual(r.j.items.map((x) => x.id.slice(-1)).sort(), ['1', '4'], '"רב" = רבנים בלבד — לא "הרבה" ולא "רבקה"');
+  assert.deepEqual(r.j.suggest, [{ name: 'רבנים וצדיקים', count: 2 }]);
+  r = await call(db, { action: 'list', q: 'רבנים' }); assert.equal(r.j.total, 2);
+  r = await call(db, { action: 'list', q: 'דמי חנוכה' }); assert.deepEqual(r.j.items.map((x) => x.id.slice(-1)).sort(), ['2', '5']);
+  r = await call(db, { action: 'list', q: 'סבתא' }); assert.deepEqual(r.j.items.map((x) => x.id.slice(-1)), ['6'], 'מילה נרדפת → נושא משפחה');
+  r = await call(db, { action: 'list', q: 'רבק' }); assert.deepEqual(r.j.items.map((x) => x.id.slice(-1)), ['3'], 'מילה בלי נושא — תחילת מילה בשם');
+  r = await call(db, { action: 'list', q: 'עובדיה' }); assert.deepEqual(r.j.items.map((x) => x.id.slice(-1)), ['1']);
+  r = await call(db, { action: 'list', q: 'אין כזה בכלל' }); assert.equal(r.j.total, 0);
+  r = await call(db, { action: 'related', id: '00000000-0000-4000-8000-000000000021' });
+  assert.equal(r.j.items[0].id.slice(-1), '4', 'עוד כמו זה: קודם אותו נושא');
+  assert.ok(!r.j.items.some((x) => x.id.endsWith('21')), 'בלי העיצוב עצמו');
+  r = await call(db, { action: 'related', id: 'x' }); assert.equal(r.status, 400);
+});
 console.log(`\n${n} בדיקות עברו.`);
