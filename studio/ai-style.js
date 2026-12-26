@@ -8,11 +8,17 @@
 'use strict';
 const DONE=new Map(); // phId|style → Promise<{cut,edges}>
 const API=SB_URL+'/functions/v1/photo-style';
-async function call(body){const h={'Content-Type':'application/json',apikey:SB_KEY};
+// S-333: 3 ציורים חינם לכל מכשיר, ואז קוד מהושעיה. הספירה בשרת; כאן רק מזהה אקראי של הדפדפן והקוד שהוקלד
+const LS={get:k=>{try{return localStorage.getItem(k)||'';}catch(e){return'';}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k);}catch(e){}}};
+let _dev='';const device=()=>_dev||(_dev=LS.get('studio.styleDev')||(()=>{const a=crypto.getRandomValues(new Uint8Array(16)),v=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');LS.set('studio.styleDev',v);return v;})());
+let CODE=LS.get('studio.styleCode');const setCode=v=>{CODE=v;LS.set('studio.styleCode',v);};
+const WA='https://wa.me/972505918734?text='+encodeURIComponent('שלום, אני רוצה קוד לעוד ציורים בסגנון AI 🎨');
+async function call(body){if(!isAdmin&&(body.action==='info'||body.action==='draw'))body=Object.assign({device:device()},CODE?{code:CODE}:{},body);
+  const h={'Content-Type':'application/json',apikey:SB_KEY};
   if(isAdmin&&sb){const {data}=await sb.auth.getSession(),tok=data&&data.session&&data.session.access_token;if(tok)h.Authorization='Bearer '+tok;}
   let r;try{r=await withTimeout(fetch(API,{method:'POST',headers:h,body:JSON.stringify(body)}),body.action==='draw'?135000:15000,'timeout');}
   catch(e){throw new Error(e&&e.message==='timeout'?'הציור לקח יותר מדי זמן. נסו שוב':'אין חיבור לאינטרנט. בדקו ונסו שוב');}
-  const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw Object.assign(new Error(j.error||'הציור לא הצליח. נסו שוב בעוד רגע'),{left:j.left});return j;}
+  const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw Object.assign(new Error(j.error||'הציור לא הצליח. נסו שוב בעוד רגע'),{left:j.left,why:j.why});return j;}
 
 // ── מה שולחים: עד 1536 פיקסלים, JPEG, רקע לבן מתחת לשקיפות. היחס הקרוב ביותר ממה שהמודל תומך
 const RATIOS=['1:1','2:3','3:2','3:4','4:3','4:5','5:4','9:16','16:9'];
@@ -123,20 +129,29 @@ function open(pid){const old=document.getElementById('styleModal');if(old)old.re
   // 1. תמונה וסגנון
   function pick(){const my=++seq;res=null;msg('');
     const cv=el('canvas',{class:'stsrc','aria-hidden':'true'});if(src){const k=Math.min(1,520/Math.max(natW(src.img),natH(src.img)));cv.width=Math.round(natW(src.img)*k);cv.height=Math.round(natH(src.img)*k);cv.getContext('2d').drawImage(src.img,0,0,cv.width,cv.height);}
-    const cards=el('div',{class:'stcards',role:'group','aria-label':'בחירת סגנון'}),go=btn('✨ לצייר!',run,'btn gold shbig'),left=el('p',{class:'hint'});
+    const cards=el('div',{class:'stcards',role:'group','aria-label':'בחירת סגנון'}),go=btn('✨ לצייר!',run,'btn gold shbig'),left=el('p',{class:'hint'}),more=el('div',{class:'stmore',hidden:''});
     const paint=()=>{if(my!==seq)return;const L=(INFO&&INFO.styles)||[];if(!style&&L[0])style=L[0].id;cards.replaceChildren(...L.map(s=>el('button',{type:'button','aria-pressed':String(s.id===style),on:{click:()=>{style=s.id;paint();}}},el('img',{src:'style-ai/'+s.id+'.webp?v=1',alt:'',width:240,height:180}),el('b',{},s.he))));
-      go.disabled=!canGo();left.textContent=!INFO||INFO.left==null?'':INFO.left>1?'נשארו לכם היום '+INFO.left+' ציורים':INFO.left===1?'נשאר לכם היום ציור אחד':'נגמרו הציורים להיום. אפשר לחזור מחר';};
+      go.disabled=!canGo();const n=INFO&&INFO.left,out=INFO&&INFO.open&&n===0;left.hidden=!INFO||n==null||out;left.textContent=n>1?'נשארו לכם '+n+' ציורים':n===1?'נשאר לכם ציור אחד':'';
+      go.hidden=!!out&&!canGo();more.hidden=!out;if(out&&!more.firstChild)moreBox(more);};
     body.replaceChildren(...[el('p',{class:'stq'},'1. בוחרים תמונה'),src?cv:null,btn(src?'📷 תמונה אחרת':'📷 לבחור תמונה',()=>fileIn.click(),src?'btn ghost':'btn gold shbig'),
-      el('p',{class:'stq'},'2. בוחרים סגנון'),cards,el('p',{class:'stpriv'},'🔒 כדי לצייר, התמונה נשלחת לגוגל (Gemini).'),go,left,live,fileIn].filter(Boolean));paint();
+      el('p',{class:'stq'},'2. בוחרים סגנון'),cards,el('p',{class:'stpriv'},'🔒 כדי לצייר, התמונה נשלחת לשירות AI חיצוני. אנחנו לא שומרים אותה.'),go,left,more,live,isAdmin?btn('🎟️ קודים ללקוחות',codes):null,fileIn].filter(Boolean));paint();
     if(!INFO){msg('טוען…');}
-    call({action:'info'}).then(j=>{INFO=j;if(my!==seq)return;if(!live.classList.contains('err'))msg('');if(!j.open)err(j.error||'הציור סגור כרגע. נסו שוב מאוחר יותר');paint();}).catch(e=>{if(my!==seq)return;err(e.message);if(!body.querySelector('.stre'))body.append(btn('🔄 נסו שוב',pick,'btn ghost stre'));});}
+    call({action:'info'}).then(j=>{INFO=j;const bad=j.code&&!j.left;if(bad&&CODE){setCode('');if(my===seq){pick();err(j.why==='code_end'?'הקוד נגמר':'הקוד לא תקין');}return;}if(my!==seq)return;if(!live.classList.contains('err'))msg('');if(!j.open)err(j.error||'הציור סגור כרגע. נסו שוב מאוחר יותר');paint();}).catch(e=>{if(my!==seq)return;err(e.message);if(!body.querySelector('.stre'))body.append(btn('🔄 נסו שוב',pick,'btn ghost stre'));});}
+
+  // נגמרו הציורים: קוד מהושעיה
+  function moreBox(box){const inp=el('input',{type:'text',dir:'ltr',class:'stcode',autocomplete:'off',autocapitalize:'characters',placeholder:'הקוד','aria-label':'הקוד',maxlength:12,on:{keydown:e=>{if(e.key==='Enter')use();}}}),ok=btn('אישור',use,'btn gold');
+    async function use(){const v=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length<4){err('כתבו את הקוד');inp.focus();return;}
+      ok.disabled=true;msg('בודק…');const my=seq;try{const j=await call({action:'info',code:v});if(j.code&&j.left>0){setCode(v);INFO=j;aiTrack('style-ai-code',v);if(my===seq){pick();toast('✓ הקוד עובד');}return;}if(my===seq)err(j.why==='code_end'?'הקוד נגמר':'הקוד לא תקין');}
+      catch(e){if(my===seq)err(e.message);}ok.disabled=false;}
+    box.append(el('p',{class:'stq'},INFO.why==='busy'?'נגמרו הציורים להיום. אפשר לחזור מחר.':'סיימתם את הציורים החינמיים.'),el('p',{class:'stpriv'},'רוצים עוד? בקשו מאיתנו קוד.'),
+      el('a',{class:'btn ghost',href:WA,target:'_blank',rel:'noopener'},'🟢 לבקש קוד בוואטסאפ'),el('div',{class:'inline'},inp,ok));}
 
   // 2. מצייר
   function run(){if(!canGo())return;const my=++seq,f=src,s=style,t0=performance.now(),paid=!DONE.has(phId(f)+'|'+s);msg('');
     const t=el('p',{class:'stq','aria-live':'polite'},'🎨 מצייר את התמונה…');
     body.replaceChildren(t,el('div',{class:'labar busy'},el('div',{class:'lafill'})),el('p',{class:'hint'},'זה לוקח בערך חצי דקה. לא סוגרים את החלון.'),fileIn);
     draw(f,s).then(r=>{if(paid){if(INFO&&r.left!=null)INFO.left=r.left;aiTrack('style-ai',pid+' · '+s+' · '+Math.round(performance.now()-t0)+'ms');}if(my!==seq)return;res=r;look='none';soft=true;result();},
-      e=>{if(INFO&&e.left!=null)INFO.left=e.left;aiTrack('style-ai-fail',pid+' · '+s+' · '+String(e.message).slice(0,80));if(my!==seq)return;pick();err(e.message);});}
+      e=>{if(INFO&&e.left!=null){INFO.left=e.left;INFO.why=e.why||INFO.why;}if(e.why==='code_end')setCode('');aiTrack('style-ai-fail',pid+' · '+s+' · '+String(e.message).slice(0,80));if(my!==seq)return;pick();err(e.message);});}
 
   // 3. התוצאה — מכאן הכול בקוד, חינם
   function result(){++seq;msg('');const cv=el('canvas',{class:'stout',role:'img','aria-label':'הציור המוכן'}),E=res.edges,cutOff=E.b||E.l||E.r;
@@ -145,6 +160,7 @@ function open(pid){const old=document.getElementById('styleModal');if(old)old.re
     const put=btn('✅ לשים על '+NM(pid),async()=>{put.disabled=true;put.textContent='⏳ רגע…';await place();},'btn gold shbig');
     body.replaceChildren(...[el('div',{class:'stoutw'},cv),seg(LOOKS,()=>look,v=>look=v,'קישוט מסביב'),
       cutOff?seg([[true,'קצה רך'],[false,'קצה ישר']],()=>soft,v=>soft=v,'הקצה של הציור'):null,
+      el('p',{class:'hint'},'הסימן "עיצובישי" מופיע רק על המסך. במוצר המודפס הוא לא יהיה.'),
       put,pid==='tshirt'?null:el('p',{class:'hint'},'אחר כך בוחרים רקע.'),
       el('div',{class:'inline'},btn('🎨 סגנון אחר',pick),btn('📷 תמונה אחרת',()=>fileIn.click())),live,fileIn].filter(Boolean));show();}
 
@@ -157,7 +173,7 @@ function open(pid){const old=document.getElementById('styleModal');if(old)old.re
       const [n]=await readImages([new File([b],'design.png',{type:'image/png'})],1,2000);if(!n){result();err('הציור לא נכנס למוצר. נסו שוב');return;}
       KC.photo=L.map((q,k)=>k===i?Object.assign(n,{name:(f.name||'תמונה')+' — ציור',aiStyle:style,aiSrc:[f]}):q);(KC.layers||[]).filter(l=>l.type==='photo'&&(l.pi==null?L.length===1:l.pi===i)).forEach(l=>kcWhole(l,n));rebuild();done();return;}
     let ok=false;try{ok=await window.studioIdeas.addBlob(pid,b,(f.name||'תמונה').replace(/\.[^.]+$/,'')+' — ציור',{aiStyle:style,aiSrc:[f]});}catch(e){console.warn('style place',e);}
-    if(ok&&pid==='kc'){const l=(KC.layers||[]).find(q=>q.id===SE.sel),n=KC.photo[KC.photo.length-1];if(l&&n)kcWhole(l,n);rebuild();}
+    if(ok&&pid==='kc'){const l=(KC.layers||[]).find(q=>q.id===SE.sel),n=KC.photo[KC.photo.length-1];if(n)Object.assign(n,{aiStyle:style,aiSrc:[f]});if(l&&n)kcWhole(l,n);rebuild();}
     if(!ok){if(i>=0&&pid!=='kc'){swap(L);rebuild();}result();err('הציור לא נכנס למוצר. נסו שוב');return;}
     done();}
   // במחזיק: הציור כולו בפנים, בלי לחתוך ראשים (ברירת המחדל ממלאת את כל הצורה)
@@ -170,5 +186,22 @@ function open(pid){const old=document.getElementById('styleModal');if(old)old.re
     el('div',{class:'fhead'},el('h2',{},'✨ סגנון AI'),el('span',{style:'flex:1'}),el('button',{type:'button','aria-label':'סגירה',on:{click:close}},'✕')),body));
   document.addEventListener('keydown',esc,true);document.body.append(m);pick();m.querySelector('.fhead button').focus({preventScroll:true});}
 
-window.studioStyle={open,cutGreen,compose};
+// ── S-333: 🎟️ קודים ללקוחות (מנהל בלבד; השרת בודק). יוצרים, שולחים, רואים כמה נשאר ומבטלים
+function codes(){const old=document.getElementById('styleCodes');if(old)old.remove();const ret=document.activeElement;
+  const close=()=>{m.remove();document.removeEventListener('keydown',esc,true);if(ret&&ret.isConnected)ret.focus({preventScroll:true});},esc=e=>{if(e.key==='Escape'){e.stopPropagation();close();}};
+  const B=(t,fn,cls)=>el('button',{type:'button',class:cls||'btn ghost',on:{click:fn}},t),live=el('p',{class:'hint stmsg','aria-live':'polite'}),list=el('div',{class:'stcl'}),fresh=el('div',{});
+  const say=(t,bad)=>{live.textContent=t||'';live.classList.toggle('err',!!bad);};
+  const text=(c,n)=>'שלום! הנה קוד ל-'+n+' ציורים בסגנון AI: '+c+'\nבסטודיו לוחצים "✨ סגנון AI" וכותבים את הקוד.\nhttps://www.hoshaya.co.il/store/';
+  const send=(c,n)=>el('div',{class:'inline'},el('a',{class:'btn gold',href:'https://wa.me/?text='+encodeURIComponent(text(c,n)),target:'_blank',rel:'noopener'},'🟢 לשלוח בוואטסאפ'),B('📋 להעתיק',async()=>{try{await navigator.clipboard.writeText(c);toast('הקוד הועתק');}catch(e){toast(c);}}));
+  let count=5;const seg=el('div',{class:'seg',role:'group','aria-label':'כמה ציורים'}),paintSeg=()=>seg.replaceChildren(...[3,5,10,20].map(n=>el('button',{type:'button','aria-pressed':String(n===count),on:{click:()=>{count=n;paintSeg();}}},String(n))));paintSeg();
+  const name=el('input',{type:'text',maxlength:60,placeholder:'שם הלקוח','aria-label':'שם הלקוח',class:'stname'});
+  const add=B('➕ ליצור קוד',async()=>{add.disabled=true;say('יוצר…');try{const j=await call({action:'code_new',count,note:name.value});say('');name.value='';fresh.replaceChildren(el('div',{class:'stfresh'},el('span',{},'הקוד החדש:'),el('b',{dir:'ltr'},j.code),send(j.code,j.count)));await load();}catch(e){say('⚠️ '+e.message,true);}add.disabled=false;},'btn gold shbig');
+  const draw=L=>list.replaceChildren(...(L.length?L.map(c=>{const n=c.usage_limit-c.used;return el('div',{class:'stcr'+(c.active&&n>0?'':' off')},el('div',{},el('b',{dir:'ltr'},c.code),c.note?el('span',{},' · '+c.note):null,el('p',{class:'hint'},!c.active?'בוטל · השתמש ב-'+c.used+' מתוך '+c.usage_limit:n>0?'נשארו '+n+' מתוך '+c.usage_limit:'נגמר ('+c.usage_limit+')')),
+      n>0?B(c.active?'✕ לבטל':'↩️ להחזיר',async()=>{say('שומר…');try{const j=await call({action:'code_set',code:c.code,active:!c.active});say('');draw(j.codes);}catch(e){say('⚠️ '+e.message,true);}}):null);}):[el('p',{class:'hint'},'עוד אין קודים')]));
+  const load=async()=>{try{draw((await call({action:'code_list'})).codes);}catch(e){say('⚠️ '+e.message,true);}};
+  const m=el('div',{class:'fmodal',id:'styleCodes',style:'z-index:75',role:'dialog','aria-modal':'true','aria-label':'קודים לציור AI'},el('div',{class:'fsheet idsheet'},el('div',{class:'fhead'},el('h2',{},'🎟️ קודים לציור AI'),el('span',{style:'flex:1'}),el('button',{type:'button','aria-label':'סגירה',on:{click:close}},'✕')),
+    el('div',{class:'obody stai'},el('p',{class:'stq'},'כמה ציורים לתת?'),seg,name,add,fresh,live,el('p',{class:'stq'},'הקודים שנתתי'),list)));
+  document.addEventListener('keydown',esc,true);document.body.append(m);m.querySelector('.fhead button').focus({preventScroll:true});load();}
+
+window.studioStyle={open,codes,cutGreen,compose};
 })();

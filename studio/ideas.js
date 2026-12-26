@@ -110,7 +110,7 @@ async function addShirt(b,name,extra){
   const file=new File([b],'design.'+(((b.type||'').split('/')[1])||'jpg'),{type:b.type||'image/jpeg'}),sd=SH.side||'front';
   if(!SH.img[0]){const out=await readImages([file],1,4000);if(!out.length){toastDone();return false;}const f=Object.assign(out[0],{name},extra||{});
     withSide(sd,()=>{shSnap();SH.img=[f];SH.eff={};SH.ih=null;SH.ix=SH.iy=null;});}
-  else{if((SH.ex||[]).filter(E=>E.k==='img').length>=SH_XMAX){toastDone();toast('על החולצה כבר יש הרבה תמונות — מוחקים אחת ואז בוחרים שוב');return false;}await shXAddImgs([file]);}
+  else{if((SH.ex||[]).filter(E=>E.k==='img').length>=SH_XMAX){toastDone();toast('על החולצה כבר יש הרבה תמונות — מוחקים אחת ואז בוחרים שוב');return false;}await shXAddImgs([file]);if(extra&&extra.aiStyle)withSide(sd,()=>{const l=(SH.xi||[]).slice(-1)[0];if(l)Object.assign(l,extra);});} // S-333: הסימון של ציור AI נשמר גם בתמונה נוספת
   toastDone();rebuild();toast('✓ התמונה על החולצה — אפשר להזיז, להגדיל ולהוסיף כיתוב');return true;}
 // ── S-229: 💬 יועץ מתנות (שלב 2) — Edge Function gift-ideas. פתוח לכל הלקוחות (הושעיה 1/12); ההגבלות בשרת: 3 ציורים ביום ללקוח ──
 const aiOk=()=>true;
