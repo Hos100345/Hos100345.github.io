@@ -359,5 +359,14 @@ function open(pid,opt){opt=opt||{};const old=document.getElementById('ideaModal'
   document.body.append(m);drawWho();paint();
   const s=whoRow.querySelector('[aria-pressed="true"]');if(s){s.scrollIntoView({inline:'nearest',block:'nearest'});s.focus({preventScroll:true});}
 }
-window.studioIdeas={open,add:(pid,it)=>addDesign(pid,it),_t:{query,rank,niceTitle,has,WHO,ravQuery,ravLoad,addQuote}};
+// S-330: רקעים מהספרייה (קטגוריה "רקעים", רק מאושרים) גם בחלון "בחירת רקע". נכנס כתמונה מתחת לכול, על כל שטח המוצר
+const libBgs=()=>libFor().then(L=>L.filter(it=>it.category==='רקעים'));
+async function addBg(pid,it){
+  if(!await addDesign(pid,it))return false;
+  if(pid==='kc'){const b=KC.layers.find(l=>l.id===SE.sel);if(b)b.pr=0;const t=KC.layers.filter(l=>l.type==='photo'&&l!==b).pop();if(t)SE.sel=t.id;rebuild();return true;} // מלבן מלא ולא עיגול
+  const mug=isMug(pid),O=mug?MG:SB,f=O.img[O.img.length-1],L=O.layers.find(o=>o.src===phId(f)),[W,H]=mug?[MUG_W,mugType().ph]:[SGW(),subItem().h];
+  if(L){Object.assign(L,{x:W/2,y:H/2,w:Math.max(W,H*natW(f.img)/natH(f.img))*1.06,rot:0});O.layers=[L].concat(O.layers.filter(o=>o!==L));
+    const top=O.layers.filter(o=>o.k==='img').pop();if(top){if(mug&&MGE)MGE.sel=top.id;if(!mug&&SGE)SGE.sel=top.id;}rebuild();}
+  return true;}
+window.studioIdeas={open,addBlob,libBgs,addBg,add:(pid,it)=>addDesign(pid,it),_t:{query,rank,niceTitle,has,WHO,ravQuery,ravLoad,addQuote}};
 })();
