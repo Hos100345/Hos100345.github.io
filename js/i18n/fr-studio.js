@@ -2,7 +2,13 @@
  * Same keys as en-studio.js. Loaded with fr-site.js + fr-store.js. Not translated on purpose: same list as en-studio.js.
  * A new string in en-studio.js = add it here too (otherwise it shows in Hebrew in French). */
 ITZ_I18N.add('fr', {
-  // S-340: ✨ תעצבו לי (תבניות)
+  // S-340, S-341: ✨ תעצבו לי (תבניות)
+  "אפשר להעלות עד {0} תמונות": "Vous pouvez importer jusqu'à {0} photos",
+  "אפשר עד {0} תמונות במשחק": "Jusqu'à {0} photos dans le jeu",
+  "נבחרו {0} מתוך {1}": "{0} sur {1} choisies",
+  "כל תמונה היא זוג קלפים. אפשר לבחור עד {0}.": "Chaque photo devient une paire de cartes. Vous pouvez en choisir jusqu'à {0}.",
+  "לבחור תמונה {0}": "Choisir la photo {0}",
+  "יש לכם הרבה תמונות? מעלים עד {0} ובוחרים מתוכן.": "Beaucoup de photos ? Importez-en jusqu'à {0} et choisissez.",
   "אפשר עד {0} תמונות": "Jusqu'à {0} photos",
   "📷 פותח תמונה {0} מתוך {1}": "📷 Ouverture de la photo {0} sur {1}",
   "🙂 מסדר תמונה {0} מתוך {1}": "🙂 Mise en place de la photo {0} sur {1}",
@@ -2277,4 +2283,9 @@ ITZ_I18N.add('fr', {
   "הגב של הקלפים": "Le dos des cartes",
   "✓ מאשרים": "✓ Valider",
   "עוד לא אישרתם. לחיצה על \"תעצבו לי\" ממשיכה מכאן": "Pas encore validé. Touchez « Créez-le pour moi » pour continuer",
+  "לוחצים על התמונות שרוצים במשחק": "Touchez les photos que vous voulez dans le jeu",
+  "לבחור את כולן": "Tout choisir",
+  "לנקות בחירה": "Effacer la sélection",
+  "✓ ממשיכים": "✓ Continuer",
+  "🖼️ לבחור תמונות אחרות": "🖼️ Choisir d'autres photos",
 });
