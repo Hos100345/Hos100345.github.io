@@ -2350,4 +2350,8 @@ ITZ_I18N.add('en', {
   "תמונה וצבע": "Photo and color",
   "העיצוב שלי": "My design",
   "3 עיצובים לבחירה": "3 designs to choose from",
+"👕 איזו מידה?": "👕 Which size?",
+"לבחור מידה": "Choose a size",
+"עוד רגע: בוחרים מידה": "One more thing: choose a size",
+"התמונות שלכם כבר על החולצה. בשלב הבא מסדרים אותן.": "Your photos are already on the shirt. In the next step you arrange them.",
 });
