@@ -2326,4 +2326,12 @@ ITZ_I18N.add('en', {
   "פינות עגולות": "Rounded corners",
   "פינות ישרות": "Square corners",
   "צורת הפינות": "Corner shape",
+  "✨ לעורך הפשוט": "✨ Simple editor",
+  "⚙️ לעורך המלא": "⚙️ Full editor",
+  "המערכת מסדרת את התמונות. העיצוב שלכם נשאר.": "We arrange the photos for you. Your design stays.",
+  "✨ להמשיך מאיפה שעצרתי": "✨ Continue where I left off",
+  "התמונות שלכם שמורות כאן.": "Your photos are saved here.",
+  "✓ נשמר במכשיר הזה. אפשר לצאת ולחזור.": "✓ Saved on this device. You can leave and come back.",
+  "עוד לא אישרתם. אפשר להמשיך מכאן אחר כך.": "Not confirmed yet. You can continue later.",
+  "חלק מהתמונות לא נפתחו. הן עדיין שמורות. סגרו את הדף ופתחו אותו שוב.": "Some photos did not open. They are still saved. Close the page and open it again.",
 });

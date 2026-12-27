@@ -2298,4 +2298,12 @@ ITZ_I18N.add('fr', {
   "פינות עגולות": "Coins arrondis",
   "פינות ישרות": "Coins droits",
   "צורת הפינות": "Forme des coins",
+  "✨ לעורך הפשוט": "✨ Éditeur simple",
+  "⚙️ לעורך המלא": "⚙️ Éditeur complet",
+  "המערכת מסדרת את התמונות. העיצוב שלכם נשאר.": "Nous arrangeons les photos. Votre design est conservé.",
+  "✨ להמשיך מאיפה שעצרתי": "✨ Reprendre où j'en étais",
+  "התמונות שלכם שמורות כאן.": "Vos photos sont enregistrées ici.",
+  "✓ נשמר במכשיר הזה. אפשר לצאת ולחזור.": "✓ Enregistré sur cet appareil. Vous pouvez partir et revenir.",
+  "עוד לא אישרתם. אפשר להמשיך מכאן אחר כך.": "Pas encore validé. Vous pourrez continuer plus tard.",
+  "חלק מהתמונות לא נפתחו. הן עדיין שמורות. סגרו את הדף ופתחו אותו שוב.": "Certaines photos ne se sont pas ouvertes. Elles sont toujours enregistrées. Fermez la page et rouvrez-la.",
 });
