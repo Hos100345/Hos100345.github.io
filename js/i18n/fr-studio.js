@@ -3,12 +3,13 @@
  * A new string in en-studio.js = add it here too (otherwise it shows in Hebrew in French). */
 ITZ_I18N.add('fr', {
   // S-340, S-341: ✨ תעצבו לי (תבניות)
+  "יש כבר {0} תמונות במשחק. קודם מורידים תמונה.": "Le jeu a déjà {0} photos. Retirez-en une d'abord.",
+  "נכנסו {0} תמונות מתוך {1}.": "{0} photos sur {1} sont dans le jeu.",
+  "להוריד תמונה {0}": "Retirer la photo {0}",
+  "להוסיף תמונה {0}": "Ajouter la photo {0}",
+  "יש לכם הרבה תמונות? מעלים עד {0}, ואנחנו בוחרים {1}.": "Beaucoup de photos ? Importez-en jusqu'à {0}, nous en choisirons {1}.",
+  "🖼️ לראות תמונות שלא נכנסו ({0})": "🖼️ Voir les photos non retenues ({0})",
   "אפשר להעלות עד {0} תמונות": "Vous pouvez importer jusqu'à {0} photos",
-  "אפשר עד {0} תמונות במשחק": "Jusqu'à {0} photos dans le jeu",
-  "נבחרו {0} מתוך {1}": "{0} sur {1} choisies",
-  "כל תמונה היא זוג קלפים. אפשר לבחור עד {0}.": "Chaque photo devient une paire de cartes. Vous pouvez en choisir jusqu'à {0}.",
-  "לבחור תמונה {0}": "Choisir la photo {0}",
-  "יש לכם הרבה תמונות? מעלים עד {0} ובוחרים מתוכן.": "Beaucoup de photos ? Importez-en jusqu'à {0} et choisissez.",
   "אפשר עד {0} תמונות": "Jusqu'à {0} photos",
   "📷 פותח תמונה {0} מתוך {1}": "📷 Ouverture de la photo {0} sur {1}",
   "🙂 מסדר תמונה {0} מתוך {1}": "🙂 Mise en place de la photo {0} sur {1}",
@@ -2283,9 +2284,9 @@ ITZ_I18N.add('fr', {
   "הגב של הקלפים": "Le dos des cartes",
   "✓ מאשרים": "✓ Valider",
   "עוד לא אישרתם. לחיצה על \"תעצבו לי\" ממשיכה מכאן": "Pas encore validé. Touchez « Créez-le pour moi » pour continuer",
-  "לוחצים על התמונות שרוצים במשחק": "Touchez les photos que vous voulez dans le jeu",
-  "לבחור את כולן": "Tout choisir",
-  "לנקות בחירה": "Effacer la sélection",
-  "✓ ממשיכים": "✓ Continuer",
-  "🖼️ לבחור תמונות אחרות": "🖼️ Choisir d'autres photos",
+  "לא רוצים תמונה? לוחצים על ✕ והיא יורדת.": "Une photo en trop ? Touchez ✕ pour la retirer.",
+  "רוצים לשנות? לוחצים על התמונה.": "Envie de modifier ? Touchez la photo.",
+  "לוחצים על תמונה, והיא נכנסת למשחק": "Touchez une photo pour l'ajouter au jeu",
+  "התמונה ירדה מהמשחק": "La photo a été retirée du jeu",
+  "✨ בונה את המשחק…": "✨ Création du jeu…",
 });

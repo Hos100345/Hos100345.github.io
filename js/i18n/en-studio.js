@@ -5,12 +5,13 @@
  * Patterns ({0}) first — the first match wins. */
 ITZ_I18N.add('en', {
   // S-340, S-341: ✨ תעצבו לי (תבניות)
+  "יש כבר {0} תמונות במשחק. קודם מורידים תמונה.": "The game already has {0} photos. Remove one first.",
+  "נכנסו {0} תמונות מתוך {1}.": "{0} of {1} photos are in the game.",
+  "להוריד תמונה {0}": "Remove photo {0}",
+  "להוסיף תמונה {0}": "Add photo {0}",
+  "יש לכם הרבה תמונות? מעלים עד {0}, ואנחנו בוחרים {1}.": "Lots of photos? Upload up to {0} and we'll choose {1}.",
+  "🖼️ לראות תמונות שלא נכנסו ({0})": "🖼️ See photos not in the game ({0})",
   "אפשר להעלות עד {0} תמונות": "You can upload up to {0} photos",
-  "אפשר עד {0} תמונות במשחק": "Up to {0} photos in the game",
-  "נבחרו {0} מתוך {1}": "{0} of {1} chosen",
-  "כל תמונה היא זוג קלפים. אפשר לבחור עד {0}.": "Each photo becomes a pair of cards. You can choose up to {0}.",
-  "לבחור תמונה {0}": "Choose photo {0}",
-  "יש לכם הרבה תמונות? מעלים עד {0} ובוחרים מתוכן.": "Lots of photos? Upload up to {0} and choose from them.",
   "אפשר עד {0} תמונות": "Up to {0} photos",
   "📷 פותח תמונה {0} מתוך {1}": "📷 Opening photo {0} of {1}",
   "🙂 מסדר תמונה {0} מתוך {1}": "🙂 Arranging photo {0} of {1}",
@@ -2311,9 +2312,9 @@ ITZ_I18N.add('en', {
   "הגב של הקלפים": "The back of the cards",
   "✓ מאשרים": "✓ Approve",
   "עוד לא אישרתם. לחיצה על \"תעצבו לי\" ממשיכה מכאן": "Not approved yet. Tap \"Design it for me\" to continue from here",
-  "לוחצים על התמונות שרוצים במשחק": "Tap the photos you want in the game",
-  "לבחור את כולן": "Choose all",
-  "לנקות בחירה": "Clear selection",
-  "✓ ממשיכים": "✓ Continue",
-  "🖼️ לבחור תמונות אחרות": "🖼️ Choose other photos",
+  "לא רוצים תמונה? לוחצים על ✕ והיא יורדת.": "Don't want a photo? Tap ✕ to remove it.",
+  "רוצים לשנות? לוחצים על התמונה.": "Want to change one? Tap the photo.",
+  "לוחצים על תמונה, והיא נכנסת למשחק": "Tap a photo to add it to the game",
+  "התמונה ירדה מהמשחק": "The photo was removed from the game",
+  "✨ בונה את המשחק…": "✨ Building the game…",
 });
