@@ -28,7 +28,7 @@ function tileState(t){const r=rootOf(),{W,H}=dims(),a=aspect(t.f),z=t.z||1,dx=t.
   else if(style==='fit'){const w=Math.min(W*.96,H*.9*a)*z;L.push({id:lid(),k:'img',src,x:W/2+dx,y:H/2+dy,w,rot:0});const tx=txt();if(tx)L.push(tx);}
   else{const w=Math.max(W,H*a)*z;L.push({id:lid(),k:'img',src,x:W/2+dx,y:H/2+dy,w,rot:0});const tx=txt();if(tx)L.push(tx);}
   L.forEach(x=>{if(x.k==='img')x.si=imgs.findIndex(f=>phId(f)===x.src);});
-  const st=Object.assign({},r,{img:imgs,layers:L,qty:Math.max(1,t.qty|0||1)});if(!isMugPid()){st.lw=W;st.lh=H;}return st;}
+  const st=Object.assign({},r,{img:imgs,layers:L,grp:{on:false,kids:[],images:[]},qty:Math.max(1,t.qty|0||1)});if(!isMugPid()){st.lw=W;st.lh=H;}return st;}
 // מריץ fn כשהמוצר שעל המסך הוא הכרטיס — ומחזיר הכול מיד (סינכרוני; גם אם נזרקה שגיאה)
 function withTile(t,fn){const mug=isMugPid(),keep=mug?MG:SB,c0=cur,p=PRODUCTS.find(x=>x.id===BK.pid);const st=tileState(t);
   if(mug)MG=st;else SB=st;if(p)cur=p;try{return fn();}finally{if(mug)MG=keep;else SB=keep;cur=c0;}}
