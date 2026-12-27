@@ -91,8 +91,8 @@ function designs(){const o=R(),d=dims(),{W,H,wrap}=d,P=(o.img||[]).map(photo),t=
     if(!wrap&&n===1&&t&&S.w/S.h>1.7)return{layers:[framed(P[0],{...S,x:S.x+S.w*.55,w:S.w*.45},'circle',bd),...words(t,{...S,w:S.w*.5},'#FFFFFF')],bg:C.dark};
     return frames(sh,C.dark,'#FFFFFF',bd);};
   // לב או עיגול: מסגרת באותה צורה של המוצר
-  const inner=()=>{const p=P[0],q=.8,a=W/H,F=full();return{layers:[img(p,W/2,H/2,W*q,{...mask(p,echo,a,W*q,true),b:bd*1.5}),...F.layers.filter(L=>L.k==='text')],bg:C.light};};
-  return[['full',full()],['frame',echo&&fits(P[0],W/H,1.3)?inner():frames('rounded',C.light,C.dark,bd)],['big',big()]].map(([id,q])=>({id,...q,bgt:'',kit:''}));}
+  const inner=(q,bg)=>{const p=P[0],a=W/H,F=full();return{layers:[img(p,W/2,H/2,W*q,{...mask(p,echo,a,W*q,true),b:bd*1.5}),...F.layers.filter(L=>L.k==='text')],bg};};
+  return[['full',full()],['frame',echo&&fits(P[0],W/H,1.3)?inner(.8,C.light):frames('rounded',C.light,C.dark,bd)],['big',echo&&!t&&fits(P[0],W/H,1.3)?inner(.66,C.dark):big()]].map(([id,q])=>({id,...q,bgt:'',kit:''}));}
 
 // ── המוצר עצמו, מצולם עם העיצוב ──
 function as(q,fn){const o=R(),k=pick(o);Object.assign(o,{layers:JSON.parse(JSON.stringify(q.layers)),bg:q.bg,bgt:q.bgt,kit:q.kit});try{return fn();}finally{Object.assign(o,k);}}
@@ -123,7 +123,7 @@ async function add(files){const o=R(),room=MAXP-(o.img||[]).length;if(!files.len
   if(files.length>room)toast('אפשר עד '+MAXP+' תמונות');o.img=(o.img||[]).concat(L).slice(0,MAXP);await faces(my);if(run!==my)return;busy='';refresh();paint();if(win)win.querySelector('.obody').scrollTop=0;}
 async function faces(my){const L=(R().img||[]).filter(f=>!FC.has(f.img));if(!L.length)return;step('🙂 שם את הפנים באמצע…');ac=new AbortController();noFace=false;
   try{for(const f of L){await loadAI();const W=natW(f.img),H=natH(f.img),look=()=>withTimeout(AIImage.detectFaces(f.img,{signal:ac.signal}),faceBad?20000:90000,'timeout');let F;
-      try{F=await look();}catch(e){if(run!==my||ac.signal.aborted||e.name!=='AbortError')throw e;F=await look();} // סגרו ופתחו מהר: הטעינה הקודמת בוטלה באמצע
+      for(let k=0;!F;k++)try{F=await look();}catch(e){if(run!==my)return;if(k>2||ac.signal.aborted||e.name!=='AbortError')throw e;await new Promise(r=>setTimeout(r,400));} // סגרו ופתחו מהר: הטעינה הקודמת בוטלה באמצע
       if(run!==my)return;FC.set(f.img,F.map(b=>({x:b.x/W,y:b.y/H,w:b.w/W,h:b.h/H})));}}
   catch(e){if(run!==my)return;console.warn('easy1 faces',e);faceBad=noFace=true;}ac=null;} // בלי זיהוי: העיצובים מוכנים בכל מקרה, פשוט בלי התאמה לפנים
 let skipT=0;function step(t){busy=t;clearTimeout(skipT);paint();skipT=setTimeout(()=>{const b=win&&win.querySelector('.ezskip');if(b)b.hidden=false;},15000);}
