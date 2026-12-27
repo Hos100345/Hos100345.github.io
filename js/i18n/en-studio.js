@@ -2317,4 +2317,13 @@ ITZ_I18N.add('en', {
   "לוחצים על תמונה, והיא נכנסת למשחק": "Tap a photo to add it to the game",
   "התמונה ירדה מהמשחק": "The photo was removed from the game",
   "✨ בונה את המשחק…": "✨ Building the game…",
+  "📷 מביא את התמונות שלכם…": "📷 Getting your photos…",
+  "הקישור כבר לא פעיל": "This link is no longer active",
+  "כתבו לנו, ונשלח לכם קישור חדש.": "Write to us and we'll send you a new link.",
+  "🟢 לכתוב לנו בוואטסאפ": "🟢 Message us on WhatsApp",
+  "התמונות לא הגיעו": "The photos didn't load",
+  "בדקו את החיבור לאינטרנט ונסו שוב.": "Check your internet connection and try again.",
+  "פינות עגולות": "Rounded corners",
+  "פינות ישרות": "Square corners",
+  "צורת הפינות": "Corner shape",
 });
