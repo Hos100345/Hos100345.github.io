@@ -4,7 +4,13 @@
  *    font sample text, and the quartet idea lists (they are inserted as card names, so they stay as written).
  * Patterns ({0}) first — the first match wins. */
 ITZ_I18N.add('en', {
-  // S-340: ✨ תעצבו לי (תבניות)
+  // S-340, S-341: ✨ תעצבו לי (תבניות)
+  "אפשר להעלות עד {0} תמונות": "You can upload up to {0} photos",
+  "אפשר עד {0} תמונות במשחק": "Up to {0} photos in the game",
+  "נבחרו {0} מתוך {1}": "{0} of {1} chosen",
+  "כל תמונה היא זוג קלפים. אפשר לבחור עד {0}.": "Each photo becomes a pair of cards. You can choose up to {0}.",
+  "לבחור תמונה {0}": "Choose photo {0}",
+  "יש לכם הרבה תמונות? מעלים עד {0} ובוחרים מתוכן.": "Lots of photos? Upload up to {0} and choose from them.",
   "אפשר עד {0} תמונות": "Up to {0} photos",
   "📷 פותח תמונה {0} מתוך {1}": "📷 Opening photo {0} of {1}",
   "🙂 מסדר תמונה {0} מתוך {1}": "🙂 Arranging photo {0} of {1}",
@@ -2305,4 +2311,9 @@ ITZ_I18N.add('en', {
   "הגב של הקלפים": "The back of the cards",
   "✓ מאשרים": "✓ Approve",
   "עוד לא אישרתם. לחיצה על \"תעצבו לי\" ממשיכה מכאן": "Not approved yet. Tap \"Design it for me\" to continue from here",
+  "לוחצים על התמונות שרוצים במשחק": "Tap the photos you want in the game",
+  "לבחור את כולן": "Choose all",
+  "לנקות בחירה": "Clear selection",
+  "✓ ממשיכים": "✓ Continue",
+  "🖼️ לבחור תמונות אחרות": "🖼️ Choose other photos",
 });
