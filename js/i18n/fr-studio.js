@@ -2289,4 +2289,13 @@ ITZ_I18N.add('fr', {
   "לוחצים על תמונה, והיא נכנסת למשחק": "Touchez une photo pour l'ajouter au jeu",
   "התמונה ירדה מהמשחק": "La photo a été retirée du jeu",
   "✨ בונה את המשחק…": "✨ Création du jeu…",
+  "📷 מביא את התמונות שלכם…": "📷 Chargement de vos photos…",
+  "הקישור כבר לא פעיל": "Ce lien n'est plus actif",
+  "כתבו לנו, ונשלח לכם קישור חדש.": "Écrivez-nous et nous vous enverrons un nouveau lien.",
+  "🟢 לכתוב לנו בוואטסאפ": "🟢 Nous écrire sur WhatsApp",
+  "התמונות לא הגיעו": "Les photos n'ont pas pu être chargées",
+  "בדקו את החיבור לאינטרנט ונסו שוב.": "Vérifiez votre connexion Internet et réessayez.",
+  "פינות עגולות": "Coins arrondis",
+  "פינות ישרות": "Coins droits",
+  "צורת הפינות": "Forme des coins",
 });
