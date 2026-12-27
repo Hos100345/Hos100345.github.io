@@ -4,12 +4,14 @@
    החיתוך נשמר ליד התמונה (f.sq) והמקור נשאר שלם. */
 (function(){
 'use strict';
-const MAX=60,POOL=200,SIDE=1600,THUMB=360,GOOD=8; // MAX = זוגות במשחק, POOL = תמונות שאפשר להעלות. העלו יותר מ-MAX? המערכת בוחרת לבד (S-342)
-const LOOK={shape:'rounded',fit:'full',mode:'same',capPos:'over',capSize:85,capFrame:'plate',capFrameColor:'#14294D',capBg:'#FFFFFF',color:'#14294D',font:'Secular One',capOutline:false};
+const MAX=60,POOL=200,SIDE=1600,THUMB=480,GOOD=8; // MAX = זוגות במשחק, POOL = תמונות שאפשר להעלות. העלו יותר מ-MAX? המערכת בוחרת לבד (S-342)
+const LOOK={capPos:'over',capSize:85,capFrame:'plate',capFrameColor:'#14294D',capBg:'#FFFFFF',color:'#14294D',capOutline:false}; // המראה המוכן של השמות, כשלא בחרו אחר בעורך המלא
 const css=`.ezw .fsheet{max-width:900px;height:94vh;max-height:94vh}.ezw .obody{grid-template-columns:minmax(0,1fr);flex:1;min-height:0}
 .ezw .ezt{font-size:1.15rem;margin:0;color:var(--navy);font-weight:700}
 .ezw .ezh{line-height:1.7;margin:0;font-size:1rem}
 .ezw .shbig{min-height:64px;font-size:1.2rem}
+.ezw .fhead .ezfull{width:auto;min-height:44px;padding:6px 12px;font-size:.95rem;white-space:nowrap}
+.ezsv{color:#1B6B33;font-weight:700}
 .ezw a.shbig{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .ezgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
 .ezc{display:grid;gap:6px;min-width:0;align-content:start}
@@ -33,6 +35,7 @@ const css=`.ezw .fsheet{max-width:900px;height:94vh;max-height:94vh}.ezw .obody{
 .ezundo{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#EEF4FF;border-radius:10px;padding:6px 10px}.fsheet>.ezundo{border-radius:0;padding:6px 14px}`;
 if(!document.getElementById('ezCss'))document.head.append(el('style',{id:'ezCss'},css));
 // pool = כל מה שהועלה; items = מה שנכנס למשחק (o.on); o.nw = עוד לא הוחלט עליה. תמונה שלא נכנסה מחזיקה רק קובץ דחוס ותמונה קטנה, כדי ש-200 תמונות לא יכבידו על הטלפון
+let look=null,base=[],baseD='';
 let pool=[],picking=false,spare=[],okd=false,link=null,linkBad='',made=null;const sync=()=>{items=pool.filter(o=>o.on);};
 let win=null,ret=null,items=[],ed=null,run=0,ac=null,busy=null,undo=null,undoT=0,raf=0,noFaces=false,swallow=0,onBack=null;
 
@@ -57,7 +60,7 @@ function clampSq(o){const[W,H]=WH(o),q=o.sq;q.s=Math.max(.2,Math.min(1,q.s));con
 // מה כדאי לבדוק בקלף הזה (null = הכול טוב)
 function warn(o){const[W,H]=WH(o),S=Math.min(W,H)*o.sq.s;if(o.seen)return null;
   if(o.faces&&o.faces.length){const l=o.sq.x*W-S/2,t=o.sq.y*H-S/2;if(mainFaces(o.faces).some(b=>b.x<l-b.w*.12||b.x+b.w>l+S+b.w*.12||b.y<t-b.h*.12||b.y+b.h>t+S+b.h*.12))return 'לא כולם נכנסו לקלף';}
-  if(S*25.4/MM.size<150)return 'תמונה קטנה, אולי לא תצא חדה';
+  if(S*25.4/(look||MM).size<150)return 'תמונה קטנה, אולי לא תצא חדה';
   return null;}
 function place(o){if(o.man)return;const[W,H]=WH(o);o.sq=plan(W,H,o.faces,!!o.name);}
 
@@ -67,8 +70,8 @@ async function shrink(r){const im=r.img,W=natW(im),H=natH(im),k=Math.min(1,SIDE/
   const orig=k===1&&!(im instanceof HTMLCanvasElement)&&r.file?await plainJpeg(r.file):null;
   if(im instanceof HTMLCanvasElement)im.width=im.height=0;else if(/^blob:/.test(im.src))URL.revokeObjectURL(im.src); // קנבסים ששוכחים לשחרר ממלאים את הזיכרון של טלפון
   const png=!orig&&canvasHasAlpha(c),blob=orig||await toBlob(c,png?'image/png':'image/jpeg',.92),t=thumb(c);
-  const look=measure(t),th=URL.createObjectURL(await toBlob(t,'image/jpeg',.8));t.width=t.height=0;
-  return{c,z:{blob,th,png,name:r.name||'',W:c.width,H:c.height,...look}};}
+  const look=measure(t),tb=await toBlob(t,'image/jpeg',.8),th=URL.createObjectURL(tb);t.width=t.height=0;
+  return{c,z:{blob,tb,th,png,name:r.name||'',W:c.width,H:c.height,...look}};}
 // חדות (שונות של לפלסיאן) וטביעת אצבע 8×8 לזיהוי צילומים כמעט זהים
 function measure(t){const w=t.width,h=t.height,g=gray(t,w,h);let n=0,a=0,b=0;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,v=4*g[i]-g[i-1]-g[i+1]-g[i-w]-g[i+w];n++;a+=v;b+=v*v;}
   const m=gray(t,9,8),hash=[];for(let y=0;y<8;y++)for(let x=0;x<8;x++)hash.push(m[y*9+x]>m[y*9+x+1]?1:0);return{sharp:n?b/n-(a/n)**2:0,hash};}
@@ -86,7 +89,7 @@ function choose(){const N=pool.filter(o=>o.nw),room=MAX-pool.filter(o=>o.on).len
 // תמונה מוואטסאפ כבר קטנה ודחוסה: שומרים את הקובץ כמו שהוא. עם Exif (סיבוב, מיקום) — מציירים מחדש
 async function plainJpeg(f){const b=await f.arrayBuffer(),u=new Uint8Array(b);if(u[0]!==255||u[1]!==216)return null;for(let i=2;i<Math.min(u.length,65536)-3;i++)if(u[i]===69&&u[i+1]===120&&u[i+2]===105&&u[i+3]===102)return null;return b.byteLength<9e5?new Blob([b],{type:'image/jpeg'}):null;}
 const fresh1=z=>({z,f:null,on:false,nw:true,faces:null,sq:{x:.5,y:.5,s:1},man:false,name:'',seen:false});
-async function ensure(o){if(!o.f)o.f={img:await blobToImg(o.z.blob),name:o.z.name,edited:o.z.png,_blob:o.z.blob,up:1};}
+async function ensure(o){if(!o.f)o.f={img:await blobToImg(o.z.blob),name:o.z.name,edited:o.z.png,_blob:o.z.blob,up:1};const tb=o.z&&o.z.tb||o.tb;if(tb&&o.pvOf!==o.f.img)try{o.pv=await blobToImg(tb);o.pvOf=o.f.img;}catch(e){}}
 // הפנים נמצאות מיד כשהתמונה נפתחת, לפני שהמערכת בוחרת. תקלה ברשת או בטלפון חלש = חיתוך בלי פנים, והמשחק מוכן בכל מקרה
 async function add(files,at=null){let fs=[...files];if(!fs.length||busy)return;const room=at!=null?1:POOL-pool.length;if(room<=0){toast('אפשר להעלות עד '+POOL+' תמונות');return;}
   const over=fs.length>room;fs=fs.slice(0,room);const my=++run,n=fs.length;let bad=0,ai=true,one=null;ac=new AbortController();const sig=ac.signal;noFaces=false;picking=false;
@@ -113,12 +116,14 @@ function step(t,p,read){clearTimeout(slowT);slow=false;if(!read)slowT=setTimeout
   const first=!busy;busy={t,p};if(!win)return;if(first||!win.querySelector('.ezwait'))paint();const w=win.querySelector('.ezwait');w.querySelector('span').textContent=t;w.querySelector('i').style.width=Math.round(p*100)+'%';w.querySelector('.ezskip').hidden=true;}
 
 // ── ציור: אותו קלף בדיוק כמו בהדפסה ──
-const M2=()=>Object.assign({},MM,LOOK),dim=()=>({w:MM.size,h:MM.size,shape:LOOK.shape,r:MM.r});
+const M2=()=>Object.assign({},MM,look),dim=()=>{const ar=look.shape==='custom'?mmCutAr():1,S=look.size;return{w:ar>=1?S:S*ar,h:ar>=1?S/ar:S,shape:look.shape,r:look.r};};
 function drawItem(c,it){const x=c.getContext('2d'),k=c.width/it.w;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.scale(k,k);x.save();x.clip(pathOf(it.pts));it.draw(x,k);x.restore();}
-function draw(c,o){drawItem(c,photoCard(dim(),{img:{img:o.f.img,sq:o.sq},name:o.name,symIdx:null},MM.front,mmOpt(M2())));}
+function fitC(c){const d=dim(),h=Math.round(c.width*d.h/d.w);if(c.height!==h)c.height=h;}
+// הקלפים הקטנים מצוירים מתמונה קטנה: 60 תמונות מלאות פתוחות יחד הפילו את הדף באייפון
+function draw(c,o){fitC(c);const big=c.width>400;if(!big&&(!o.pv||o.pvOf!==o.f.img)){o.pv=thumb(o.f.img);o.pvOf=o.f.img;}drawItem(c,photoCard(dim(),{img:{img:big?o.f.img:o.pv,sq:o.sq},name:look.mode==='same'?o.name:'',symIdx:null},look.front,mmOpt(M2())));}
 const shop=()=>mmShop();
 function redraw(){if(!win)return;cancelAnimationFrame(raf);const L=[...win.querySelectorAll('canvas[data-i]')];let n=0;const go=()=>{for(let q=0;q<4&&n<L.length;q++,n++){const o=items[+L[n].dataset.i];if(o)draw(L[n],o);}if(n<L.length)raf=requestAnimationFrame(go);};go();
-  const b=win.querySelector('canvas.ezb');if(b)drawItem(b,backItem(dim(),MM.back));}
+  const b=win.querySelector('canvas.ezb');if(b){fitC(b);drawItem(b,backItem(dim(),look.back));}}
 
 // ── החלון ──
 const picker=(multi,cb)=>el('input',{type:'file',accept:IMG_ACC.split(',')[0],multiple:multi?'':undefined,hidden:'','aria-label':'בחירת תמונות',on:{change:e=>{const f=[...e.target.files];e.target.value='';cb(f);}}});
@@ -126,12 +131,12 @@ const pairs=n=>n===1?'זוג אחד':n+' זוגות';
 const price=()=>picked()==='home'?'חינם':saleP(deckPrice(items.length*2),'memory')+' ₪';
 function card(o,i){const w=warn(o),W=el('p',{class:'ezw1'},w?'⚠️ '+w:''),box=el('div',{class:'ezc'+(w?' warn':'')});W.hidden=!w;
   const c=o.cv||(o.cv=el('canvas',{width:320,height:320}));c.dataset.i=i; // אותו קנבס בכל ציור מחדש, כדי שהורדת תמונה לא תהבהב
-  const inp=el('input',{type:'text',value:o.name,maxlength:24,placeholder:'שם (לא חובה)','aria-label':'שם לתמונה '+(i+1),enterkeyhint:'next',on:{input:e=>{o.name=e.target.value.trim();place(o);draw(c,o);},
+  const inp=el('input',{type:'text',value:o.name,maxlength:24,placeholder:'שם (לא חובה)','aria-label':'שם לתמונה '+(i+1),enterkeyhint:'next',on:{input:e=>{o.name=e.target.value.trim();place(o);draw(c,o);later();},
     keydown:e=>{if(e.key!=='Enter')return;const L=[...win.querySelectorAll('.ezc input[type=text]')],n=L[L.indexOf(e.target)+1];if(n)n.focus();else e.target.blur();}}});
   box.append(el('div',{class:'ezcv'},el('button',{type:'button',class:'ezp','data-open':i,'aria-label':'לשנות תמונה '+(i+1)+(w?'. '+w:''),on:{click:()=>{ed=i;paint();}}},c),el('button',{type:'button',class:'ezx','aria-label':'להוריד תמונה '+(i+1),on:{click:()=>del(i)}})),W,inp);return box;}
 function editor(i){const o=items[i],c=el('canvas',{width:640,height:640,tabindex:'0',role:'img','aria-label':'גוררים את התמונה עם האצבע, או עם החיצים במקלדת'}),P=new Map();let pinch=0,q=0;
-  const paintC=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;draw(c,o);});};
-  const move=(dx,dy)=>{const[W,H]=WH(o),S=Math.min(W,H)*o.sq.s,r=c.getBoundingClientRect().width||1;o.sq.x-=dx/r*S/W;o.sq.y-=dy/r*S/H;o.man=true;clampSq(o);paintC();},zoom=f=>{o.sq.s/=f;o.man=true;clampSq(o);paintC();};
+  const paintC=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;draw(c,o);});later();};
+  const move=(dx,dy)=>{const[W,H]=WH(o),S=Math.min(W,H)*o.sq.s,R=c.getBoundingClientRect(),r=Math.max(R.width,R.height)||1;o.sq.x-=dx/r*S/W;o.sq.y-=dy/r*S/H;o.man=true;clampSq(o);paintC();},zoom=f=>{o.sq.s/=f;o.man=true;clampSq(o);paintC();};
   const dist=()=>{const[a,b]=[...P.values()];return Math.hypot(a.x-b.x,a.y-b.y);};
   c.addEventListener('pointerdown',e=>{P.set(e.pointerId,{x:e.clientX,y:e.clientY});try{c.setPointerCapture(e.pointerId);}catch(x){}if(P.size===2)pinch=dist();});
   c.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(P.size===1)move(dx,dy);else if(P.size===2){const d=dist();if(pinch>0&&d>0)zoom(d/pinch);pinch=d;}});
@@ -143,7 +148,7 @@ function editor(i){const o=items[i],c=el('canvas',{width:640,height:640,tabindex
     el('div',{class:'ezrow'},B('➖ להקטין',()=>zoom(1/1.12)),B('➕ להגדיל',()=>zoom(1.12))),
     el('div',{class:'ezrow'},B('🔄 להחליף תמונה',()=>inp.click()),B('🗑 למחוק',()=>del(i)),inp));}
 function back(){const o=items[ed],i=ed;if(o&&o.man)o.seen=true;ed=null;paint();const b=win.querySelector('[data-open="'+i+'"]');if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'center'});}} // מי שהזיז תמונה כבר ראה אותה — הסימון יורד
-function del(i){const o=items[i];o.on=false;o.cv=null;sync();ed=null;clearTimeout(undoT);undo={o};undoT=setTimeout(()=>{undo=null;const u=win&&win.querySelector('.ezundo');if(u)u.remove();},10000);paint();const b=win.querySelector('.ezundo button');if(b)b.focus();}
+function del(i){const o=items[i];o.on=false;o.cv=o.pv=o.pvOf=null;sync();ed=null;clearTimeout(undoT);undo={o};undoT=setTimeout(()=>{undo=null;const u=win&&win.querySelector('.ezundo');if(u)u.remove();},10000);paint();const b=win.querySelector('.ezundo button');if(b)b.focus();}
 function unDel(){const u=undo;if(!u)return;clearTimeout(undoT);undo=null;u.o.on=true;sync();paint();}
 // ── התמונות שלא נכנסו: לחיצה מוסיפה. רשות, המשחק כבר מוכן ──
 const more=()=>pool.length-items.length;
@@ -160,6 +165,8 @@ const sum=()=>el('div',{'aria-live':'polite'},el('b',{},pairs(items.length)),el(
 // הקבצים ב-studio-orders/batch/easy/ (באקט פרטי, רק מנהל מעלה), והקישור נושא חתימה לשבועיים אחרי ה-# — כך הוא לא נשלח לשרת האתר ולא ל"שלחו לחבר"
 const BKT='studio-orders',DIR='batch/easy',DAYS=14,PART=18e6;
 async function sweep(){try{const{data}=await withTimeout(sb.storage.from(BKT).list(DIR,{limit:1000}),20000,'timeout'),old=(data||[]).filter(f=>f.created_at&&Date.now()-Date.parse(f.created_at)>(DAYS+1)*864e5).map(f=>DIR+'/'+f.name);if(old.length)await withTimeout(sb.storage.from(BKT).remove(old),20000,'timeout');}catch(e){console.warn('easy sweep',e);}}
+// העיצוב שנוסע עם הקישור. בלי הגב: מה שמגיע ללקוחה מודפס אצלנו, בלי גב
+const linkLook=()=>{const d=JSON.parse(JSON.stringify(look));delete d.back;delete d.backs;return d;};
 async function putPart(name,z){const path=DIR+'/'+name,blob=await z.generateAsync({type:'blob'});const{error}=await withTimeout(sb.storage.from(BKT).upload(path,blob,{contentType:'application/zip',upsert:false}),180000,'timeout');if(error)throw new Error(error.message);
   const{data,error:e}=await withTimeout(sb.storage.from(BKT).createSignedUrl(path,DAYS*86400),20000,'timeout');if(e||!data)throw new Error('sign');return new URL(data.signedUrl,SB_URL).searchParams.get('token');}
 async function makeLink(){if(busy||!items.length)return;if(!window.JSZip||!sb){toast('צריך חיבור לאינטרנט');return;}
@@ -168,7 +175,7 @@ async function makeLink(){if(busy||!items.length)return;if(!window.JSZip||!sb){t
     for(let i=0;i<n;i++){const o=pool[i],b=o.z?o.z.blob:(o.f._blob||(o.f._blob=await imgBlob(o.f))),k=o.z||{};if(!z||sz+b.size>PART){z=new JSZip();zips.push(z);sz=0;}sz+=b.size;const file=i+(b.type==='image/png'?'.png':'.jpg');z.file(file,b,{compression:'STORE'});
       meta.push({p:zips.length-1,file,on:o.on?1:0,name:o.name,sq:o.sq,man:o.man?1:0,seen:o.seen?1:0,faces:o.faces,sharp:k.sharp||0,hash:k.hash||null});}
     const parts=[];for(let i=1;i<zips.length;i++){step('⬆️ מעלה תמונות…',.05+.9*(i-1)/zips.length,true);parts.push(await putPart(id+'-'+i+'.zip',zips[i]));if(run!==my)return;}
-    zips[0].file('easy.json',JSON.stringify({v:1,shape:LOOK.shape,parts,items:meta}));step('⬆️ מעלה תמונות…',.05+.9*(zips.length-1)/zips.length,true);const tok=await putPart(id+'.zip',zips[0]);if(run!==my)return;
+    zips[0].file('easy.json',JSON.stringify({v:1,shape:look.shape,look:linkLook(),parts,items:meta}));step('⬆️ מעלה תמונות…',.05+.9*(zips.length-1)/zips.length,true);const tok=await putPart(id+'.zip',zips[0]);if(run!==my)return;
     made='https://www.hoshaya.co.il/studio/?p=memory&easy=1#z='+tok+'&k='+id+'&e=1'; // הסוף הקבוע: חתימה יכולה להסתיים ב-"-", ווואטסאפ היה חותך אותו מהקישור
     try{aiTrack('easy-link',String(n));}catch(e){}}
   catch(e){if(run!==my)return;console.error(e);toast('הקישור לא נוצר. בדקו שאתם מחוברים כמנהל ונסו שוב.');}
@@ -184,10 +191,12 @@ async function loadLink(){const{tok,id}=link,my=++run;linkBad='';const say=p=>st
     for(const t of m.parts){say(.05+.4*Z.length/(m.parts.length+1));Z.push(await getPart(id+'-'+Z.length,t));if(run!==my)return;}
     const L=[];for(let i=0;i<m.items.length;i++){const q=m.items[i];say(.45+.5*i/m.items.length);const f=Z[q.p].file(q.file);if(!f)continue;
       const png=/\.png$/.test(q.file),blob=new Blob([await f.async('arraybuffer')],{type:png?'image/png':'image/jpeg'});let img;try{img=await withTimeout(blobToImg(blob),15000,'decode');}catch(e){continue;}if(run!==my)return;
-      const W=natW(img),H=natH(img),t=thumb(img),th=URL.createObjectURL(await toBlob(t,'image/jpeg',.8));t.width=t.height=0;
-      const o=fresh1({blob,th,png,name:'',W,H,sharp:q.sharp,hash:q.hash||Array(64).fill(0)});Object.assign(o,{on:!!q.on,nw:false,name:String(q.name||''),sq:q.sq,man:!!q.man,seen:!!q.seen,faces:q.faces});
-      if(o.on)o.f={img,name:'',edited:png,_blob:blob,up:1};else URL.revokeObjectURL(img.src);L.push(o);}
-    if(!L.length)throw new Error('expired');pool=L;LOOK.shape=m.shape==='rect'?'rect':'rounded';sync();okd=false;try{aiTrack('easy-link-open',String(L.length));}catch(e){}}
+      const W=natW(img),H=natH(img),t=thumb(img),tb=await toBlob(t,'image/jpeg',.8),th=URL.createObjectURL(tb);t.width=t.height=0;
+      const o=fresh1({blob,tb,th,png,name:'',W,H,sharp:q.sharp,hash:q.hash||Array(64).fill(0)});Object.assign(o,{on:!!q.on,nw:false,name:String(q.name||''),sq:q.sq,man:!!q.man,seen:!!q.seen,faces:q.faces});
+      URL.revokeObjectURL(img.src);img.src='';if(o.on)await ensure(o);if(run!==my)return;L.push(o);}
+    if(!L.length)throw new Error('expired');pool=L;poolLk=id;look=lookFor(MM_DEF); // מתחילים נקי ולא ממה שהיה בטלפון של הלקוחה
+    if(m.look)KEYS.forEach(k=>{if(k in m.look&&typeof m.look[k]===typeof look[k])look[k]=m.look[k];});else look.shape=m.shape; // קישור מלפני S-345: רק הפינות
+    fixShop(look);loadFont(look.font).then(redraw);sync();okd=false;try{aiTrack('easy-link-open',String(L.length));}catch(e){}}
   catch(e){if(run!==my)return;console.warn('easy link',e);linkBad=e.message==='expired'?'expired':'network';}
   busy=null;clearTimeout(slowT);paint();}
 const badView=()=>linkBad==='expired'?[el('p',{class:'ezt'},'הקישור כבר לא פעיל'),el('p',{},'כתבו לנו, ונשלח לכם קישור חדש.'),el('a',{class:'btn gold shbig',href:'https://wa.me/'+ORDER_WA,target:'_blank',rel:'noopener'},'🟢 לכתוב לנו בוואטסאפ')]
@@ -203,46 +212,99 @@ function paint(){if(!win)return;const old=win.querySelector('.obody'),top=old&&o
   else{const inp=picker(true,f=>add(f)),w=items.filter(warn).length;
     body=!n?[el('p',{class:'ezt'},'בוחרים את כל התמונות ביחד. אנחנו נעצב את המשחק.'),el('button',{type:'button',class:'btn gold shbig',on:{click:()=>inp.click()}},'📷 לבחור תמונות'),inp,
         el('p',{class:'hint'},'כל תמונה היא זוג קלפים. הכי כיף עם '+GOOD+' תמונות או יותר.'),el('p',{class:'hint'},'יש לכם הרבה תמונות? מעלים עד '+POOL+', ואנחנו בוחרים '+MAX+'.'),el('p',{class:'hint'},'🔒 התמונות נשארות במכשיר שלכם עד ששולחים הזמנה.')]
-      :[el('p',{class:'ezt'},'המשחק שלכם מוכן! 🎉'),el('div',{class:'hint ezh'},more()?el('div',{},'נכנסו '+n+' תמונות מתוך '+pool.length+'.'):'',el('div',{},'לא רוצים תמונה? לוחצים על ✕ והיא יורדת.'),el('div',{},'רוצים לשנות? לוחצים על התמונה.')),
+      :[el('p',{class:'ezt'},'המשחק שלכם מוכן! 🎉'),el('div',{class:'hint ezh'},more()?el('div',{},'נכנסו '+n+' תמונות מתוך '+pool.length+'.'):'',el('div',{},'לא רוצים תמונה? לוחצים על ✕ והיא יורדת.'),el('div',{},'רוצים לשנות? לוחצים על התמונה.'),el('div',{class:'ezsv',hidden:savedOK?undefined:''},'✓ נשמר במכשיר הזה. אפשר לצאת ולחזור.')),
         w?el('p',{class:'ezt',style:'color:#7A4A00;font-size:1rem'},w===1?'⚠️ תמונה אחת מסומנת. כדאי לבדוק אותה.':'⚠️ '+w+' תמונות מסומנות. כדאי לבדוק אותן.'):null,
-        el('div',{class:'seg',role:'group','aria-label':'צורת הפינות'},MM_CORNERS.map(([v,t])=>el('button',{type:'button','aria-pressed':String(LOOK.shape===v),on:{click:()=>{LOOK.shape=v;paint();}}},t))),
+        MM_CORNERS.some(c=>c[0]===look.shape)?el('div',{class:'seg',role:'group','aria-label':'צורת הפינות'},MM_CORNERS.map(([v,t])=>el('button',{type:'button','aria-pressed':String(look.shape===v),on:{click:()=>{look.shape=v;paint();}}},t))):null,
         isAdmin?el('button',{type:'button',class:'btn ghost',on:{click:makeLink}},'🔗 קישור ללקוחה (מנהל)'):null,
         noFaces?el('div',{class:'ezundo'},el('span',{},'לא הצלחנו לחפש פנים. כדאי לבדוק את התמונות.'),el('button',{type:'button',class:'btn ghost',on:{click:retryFaces}},'🔄 לנסות שוב')):null,
-        el('div',{class:'ezgrid'},items.map(card),shop()?'':el('div',{class:'ezback'},el('canvas',{class:'ezb',width:320,height:320,role:'img','aria-label':'הגב של הקלפים'}),el('b',{},'הגב של הקלפים'))),
+        el('div',{class:'ezgrid'},items.map(card),!look.backs?'':el('div',{class:'ezback'},el('canvas',{class:'ezb',width:320,height:320,role:'img','aria-label':'הגב של הקלפים'}),el('b',{},'הגב של הקלפים'))),
         n<GOOD?el('p',{class:'hint'},'הכי כיף עם '+GOOD+' תמונות או יותר.'):null,
         el('button',{type:'button',class:'btn ghost',on:{click:()=>inp.click()}},'📷 להוסיף תמונות'),inp];
     if(more())body.push(el('button',{type:'button',class:'btn ghost',on:{click:openSpare}},'🖼️ לראות תמונות שלא נכנסו ('+more()+')'));
     if(n)foot=[el('div',{},el('b',{},pairs(n)),el('div',{},price())),el('button',{type:'button',class:'btn gold',on:{click:approve}},'✓ מאשרים')];}
   const B=el('div',{class:'obody','data-v':view},body.filter(Boolean));
-  win.append(el('div',{class:'fsheet'},el('div',{class:'fhead'},el('h2',{},'✨ תעצבו לי'),el('span',{style:'flex:1'}),el('button',{type:'button','aria-label':'סגירה',on:{click:()=>view==='edit'?back():view==='pick'?shutSpare():view==='link'?(made=null,paint()):close()}},'✕')),B,undo&&view==='grid'?el('div',{class:'ezundo',role:'status'},el('span',{},'התמונה ירדה מהמשחק'),el('button',{type:'button',class:'btn ghost',on:{click:unDel}},'↶ להחזיר')):'',foot?el('div',{class:'ezfoot'},foot):null));
-  if(view==='grid')B.scrollTop=top;else if(view==='pick')B.scrollTop=pt;redraw();}
+  win.append(el('div',{class:'fsheet'},el('div',{class:'fhead'},el('h2',{},'✨ תעצבו לי'),el('span',{style:'flex:1'}),view==='grid'?el('button',{type:'button',class:'btn ghost ezfull',on:{click:toFull}},'⚙️ לעורך המלא'):'',el('button',{type:'button','aria-label':'סגירה',on:{click:()=>view==='edit'?back():view==='pick'?shutSpare():view==='link'?(made=null,paint()):close()}},'✕')),B,undo&&view==='grid'?el('div',{class:'ezundo',role:'status'},el('span',{},'התמונה ירדה מהמשחק'),el('button',{type:'button',class:'btn ghost',on:{click:unDel}},'↶ להחזיר')):'',foot?el('div',{class:'ezfoot'},foot):null));
+  if(view==='grid')B.scrollTop=top;else if(view==='pick')B.scrollTop=pt;redraw();if(!busy&&!linkBad)later();}
 
 const esc=e=>{if(e.key!=='Escape'||!win)return;e.stopPropagation();if(ed!=null)back();else if(picking&&!busy)shutSpare();else close();};
 // כפתור "חזרה" של הטלפון: מהעריכה — לכל התמונות; מכל התמונות — סוגר את החלון, ולא יוצא מהאתר
 addEventListener('popstate',e=>{if(swallow){swallow--;e.stopImmediatePropagation();if(onBack)onBack();return;}if(!win)return;e.stopImmediatePropagation();if(ed!=null||picking&&!busy){ed!=null?back():shutSpare();try{history.pushState({easy:1},'');}catch(x){}}else close(true);},true);
-function open(){if(win)return;ret=document.activeElement;
-  const N=mmNames();
-  if(okd&&items.length===MM.images.length&&items.every((o,i)=>o.f===MM.images[i]))items.forEach((o,i)=>{o.name=N[i]||'';}); // חזרו אחרי אישור: גם התמונות שלא נבחרו עדיין כאן
-  else if(okd||!pool.length){pool=MM.images.map((f,i)=>({z:null,f,on:true,faces:null,sq:f.sq?{...f.sq}:{x:.5,y:.5,s:1},man:!!f.sq,name:N[i]||'',seen:!!f.sq}));sync();}
-  okd=false;picking=false;made=null;linkBad='';const h=new URLSearchParams(location.hash.slice(1)),lk=/^[0-9a-f-]{36}$/.test(h.get('k')||'')&&h.get('z')?{id:h.get('k'),tok:h.get('z')}:null,seenLk=()=>{try{return localStorage.getItem('easy_ok');}catch(e){return '';}};let fromLink=false;
-  if(lk&&!(link&&link.id===lk.id)&&!(MM.images.length&&seenLk()===lk.id)){link=lk;fromLink=true;}
-  if(!pool.length||okd||items.some(o=>!o.z))LOOK.shape=MM.shape==='rect'?'rect':'rounded';
-  ed=null;win=el('div',{class:'fmodal ezw',id:'easyModal',role:'dialog','aria-modal':'true','aria-label':'תעצבו לי'});document.body.append(win);document.body.style.overflow='hidden';document.addEventListener('keydown',esc,true);
+// ── S-346: שום דבר לא הולך לאיבוד. לקוחה עבדה 8 דקות, הדף נטען מחדש, והכול "נעלם" ──
+// כל שינוי נשמר במסד נפרד (studio-easy): התמונות פעם אחת, והסידור בכל שינוי. MM נשמר כרגיל, אבל רק אחרי אישור.
+let _edb=null,poolLk='',before=null,tried=false,saveOff=false,savedOK=false,saveT=0,saving=null,again=false,dirty=false,stamp=0;
+function edb(){if(_edb)return _edb;_edb=withTimeout(new Promise((ok,no)=>{const r=indexedDB.open('studio-easy',1);r.onupgradeneeded=()=>r.result.createObjectStore('d');
+    r.onsuccess=()=>{r.result.onversionchange=()=>{r.result.close();_edb=null;};ok(r.result);};r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error('idb blocked'));}),5000,'easy idb');_edb.catch(()=>{_edb=null;});return _edb;}
+const etx=(mode,fn)=>edb().then(d=>withTimeout(new Promise((ok,no)=>{const tx=d.transaction('d',mode),r=fn(tx.objectStore('d'));tx.oncomplete=()=>ok(r&&r.result);tx.onerror=tx.onabort=()=>no(tx.error);}),15000,'easy tx'));
+const ids=L=>L.map(f=>f.id||(f.id=newImgId())).join();
+function later(){if(!tried||saveOff)return;dirty=true;clearTimeout(saveT);saveT=setTimeout(save,400);}
+function save(){clearTimeout(saveT);if(!tried||saveOff||!dirty||!pool.length||!look)return;if(saving){again=true;return saving;}
+  return saving=(async()=>{do{again=dirty=false;
+      for(const o of [...pool]){const b=o.z?o.z.blob:(o.f._blob||(o.f._blob=await imgBlob(o.f)));if(o.sb===b)continue;const id=newImgId();if(!o.z&&!o.tb&&o.pv instanceof HTMLCanvasElement)o.tb=await toBlob(o.pv,'image/jpeg',.8);await etx('readwrite',s=>s.put({b,tb:o.z?o.z.tb:o.tb||null},'i'+id));o.sid=id;o.sb=b;}
+      const L=pool.filter(o=>o.sid),t=Date.now()+Math.random(),m={v:1,t,ok:okd,stale:okd&&!_imgReady,link:poolLk,look,base:ids(base),before,D:baseD,items:L.map(o=>({sid:o.sid,fid:o.f&&o.f.id||'',on:o.on,nw:o.nw,name:o.name,sq:o.sq,man:o.man,seen:o.seen,faces:o.faces,z:o.z?{png:o.z.png,name:o.z.name,W:o.z.W,H:o.z.H,sharp:o.z.sharp,hash:o.z.hash}:null}))},live=new Set(L.map(o=>'i'+o.sid));
+      let other=false;await etx('readwrite',s=>{const g=s.get('m');g.onsuccess=()=>{if(g.result&&g.result.t!==stamp){other=true;return;}s.put(m,'m');const k=s.getAllKeys();k.onsuccess=()=>k.result.forEach(x=>{if(x!=='m'&&!live.has(x))s.delete(x);});};});
+      if(other){saveOff=true;throw new Error('newer draft in another tab');}stamp=t;
+      try{m.ok?localStorage.removeItem('easy_draft'):localStorage.setItem('easy_draft','1');}catch(e){}
+    }while(again);
+    savedOK=true;const h=win&&win.querySelector('.ezsv');if(h)h.hidden=false;if(!win)easyBoxFresh();})().catch(e=>{console.warn('easy save',e);savedOK=false;const h=win&&win.querySelector('.ezsv');if(h)h.hidden=true;}).finally(()=>{saving=null;});}
+addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)return save();
+  if(!tried||!stamp||CART.busy)return;etx('readonly',s=>s.get('m')).then(m=>{if(m&&m.t!==stamp){saveOff=true;location.reload();}}).catch(()=>{});}); // המשיכו בחלון אחר (כל לחיצה על הקישור בוואטסאפ פותחת חלון חדש): מביאים משם // בטלפון הדף נזרק מהזיכרון בלי אזהרה
+// פעם אחת בביקור: מחזירים את מה שהיה. קריאה שנכשלה = לא שומרים בביקור הזה, כדי לא לדרוס עבודה שאולי עוד שם
+async function restore(lk,okLk){const my=++run;await loadImages();let m,R={};
+  try{m=await etx('readonly',s=>s.get('m'));if(m&&m.items.length&&(!lk||m.link===lk.id||okLk))await etx('readonly',s=>{m.items.forEach(q=>{const x=s.get('i'+q.sid);x.onsuccess=()=>{if(x.result)R[q.sid]=x.result;};});});else{if(m)stamp=m.t;m=null;}}
+  catch(e){console.warn('easy restore',e);saveOff=true;m=null;}
+  if(run!==my)return false;if(!m){tried=true;return true;}
+  stamp=m.t;const mm=new Map(MM.images.map(f=>[f.id,f])),L=[];let edited=false;
+  for(let i=0;i<m.items.length;i++){const q=m.items[i],x=R[q.sid];if(!x)continue;step('📷 מביא את התמונות שלכם…',i/m.items.length,true);
+    let f=mm.get(q.fid)||null;if(f&&f._blob&&f._blob.size!==x.b.size){edited=true;continue;} // נערכה בעורך המלא: לוקחים אותה משם
+    if(!f&&(q.on||!q.z))try{f={id:q.fid||undefined,img:await withTimeout(blobToImg(x.b),15000,'decode'),name:q.z?q.z.name:'',edited:x.b.type==='image/png',_blob:x.b,up:1};}catch(e){continue;}
+    if(run!==my)return false;
+    const{z,sid,fid,...o}=q;L.push({...o,sid,tb:x.tb,sb:q.z?x.b:f._blob||x.b,f,im:m.ok&&f?f.img:undefined,z:z?{...z,blob:x.b,tb:x.tb,th:URL.createObjectURL(x.tb||x.b)}:null});if(f)await ensure(L[L.length-1]);}
+  if(L.length){pool=L;poolLk=m.link||'';link=poolLk?{id:poolLk}:null;look=m.look;sync();const now=ids(MM.images);
+    if(L.length<m.items.length&&!edited){saveOff=true;toast('חלק מהתמונות לא נפתחו. הן עדיין שמורות. סגרו את הדף ופתחו אותו שוב.');} // תמונה בטיוטה לא נפתחה: לא דורסים
+    if(L.length===m.items.length&&now===m.base&&!_imgPartial){base=[...MM.images];baseD=m.D;okd=m.ok;}
+    else if(!MM.images.length||_imgPartial||m.stale||m.ok&&now===m.before){base=[...MM.images];baseD=JSON.stringify(designOf(MM));okd=false;pool.forEach(o=>{o.im=undefined;});} // אישרו, והדף נסגר לפני שהעורך המלא הספיק לשמור
+    else base=[null];} // התמונות השתנו בעורך המלא: open() לוקח משם
+  tried=true;return true;}
+
+// ── S-345: עורך פשוט ↔ עורך מלא. העיצוב תמיד בא מהעורך המלא (MM) וחוזר אליו; כאן רק מסדרים תמונות ──
+const KEYS=['size','r','shape','front','back','backs','mode','fit','font','color','capSize','capPos','capFrame','capFrameColor','capBg','capOutline','capOutlineColor'],CAP=['color','capSize','capPos','capFrame','capFrameColor','capBg','capOutline','capOutlineColor'];
+const designOf=o=>Object.fromEntries(KEYS.map(k=>[k,o[k]]));
+// מה שהלקוח שינה בעורך המלא נשאר. מה שלא נגע בו מקבל את המראה המוכן (LOOK). הכיתוב הוא קבוצה אחת: צבע לבן שבחר עם תווית לבנה שלנו = שם שלא רואים
+function lookFor(M){const d=designOf(M),diff=k=>JSON.stringify(M[k])!==JSON.stringify(MM_DEF[k]),framed=diff('front');
+  if(!M.easyOn){if(CAP.some(diff))d.capPos=mmCapPos(M);else CAP.forEach(k=>{if(k in LOOK)d[k]=LOOK[k];});}
+  if((d.fit||'whole')==='whole')d.fit=framed?'fill':'full'; // כאן התמונה תמיד ממלאת את הקלף; בחרו מסגרת או רקע? משאירים להם מקום
+  return fixShop(d);}
+function fixShop(d){if(shop()){d.backs=false;if(!MM_CORNERS.some(c=>c[0]===d.shape))d.shape='rounded';}return d;}
+// התמונות השתנו בעורך המלא: לוקחים אותן משם, ומה שהיה כאן ולא נכנס נשאר ב"תמונות שלא נכנסו"
+function fromFull(N){const old=new Map(pool.filter(o=>o.f&&(!o.im||o.f.img===o.im)).map(o=>[o.f,o])),on=MM.images.slice(0,MAX).map((f,i)=>{const o=old.get(f)||{z:null,f,im:f.img,nw:false,faces:null,sq:f.sq?{...f.sq}:{x:.5,y:.5,s:1},man:!!f.sq,seen:!!f.sq};o.on=true;o.name=N[i]||'';return o;});
+  const rest=pool.filter(o=>!on.includes(o)&&!(o.f&&MM.images.includes(o.f)));rest.forEach(o=>{o.on=false;o.nw=false;});pool=[...on,...rest];sync();}
+async function open(){if(win)return;ret=document.activeElement;const h=new URLSearchParams(location.hash.slice(1)),lk=/^[0-9a-f-]{36}$/.test(h.get('k')||'')&&h.get('z')?{id:h.get('k'),tok:h.get('z')}:null;let okLk=false;try{okLk=!!lk&&localStorage.getItem('easy_ok')===lk.id;}catch(e){}
+  ed=null;picking=false;made=null;linkBad='';win=el('div',{class:'fmodal ezw',id:'easyModal',role:'dialog','aria-modal':'true','aria-label':'תעצבו לי'});document.body.append(win);document.body.style.overflow='hidden';document.addEventListener('keydown',esc,true);
   try{history.pushState({easy:1},'');}catch(e){}
-  paint();const b=win.querySelector('.shbig')||win.querySelector('.fhead button');if(b)b.focus({preventScroll:true});loadFont(LOOK.font).then(redraw);
+  if(!tried){step('📷 מביא את התמונות שלכם…',0,true);if(!await restore(lk,okLk))return;busy=null;clearTimeout(slowT);}
+  const N=mmNames(),D=JSON.stringify(designOf(MM)),same=pool.length>0&&base.length===MM.images.length&&base.every((f,i)=>f===MM.images[i])&&items.every(o=>!o.f||!o.im||o.f.img===o.im);
+  if(!same)fromFull(N);else if(okd)items.forEach((o,i)=>{o.name=N[i]||'';});
+  if(!look||okd||D!==baseD)look=lookFor(MM); // סגרו בלי לאשר ולא נגעו בעורך המלא? גם הפינות שנבחרו כאן נשארות
+  fixShop(look);base=[...MM.images];ids(base);baseD=D;okd=false;let fromLink=false;
+  if(MM.nameRows&&String(MM.names).split('\n').length>MM.images.length)okLk=false; // שורת שם לכל תמונה: פחות תמונות משורות = תמונות שאבדו לפני v3.32, אז מביאים שוב מהקישור
+  if(lk&&!(link&&link.id===lk.id)&&!(MM.images.length&&okLk)){link=lk;fromLink=true;}
+  if(!fromLink)paint();const b=win.querySelector('.shbig')||win.querySelector('.fhead button');if(b)b.focus({preventScroll:true});loadFont(look.font).then(redraw);
   if(fromLink)loadLink();else if(pool.some(o=>o.nw)||items.some(o=>!o.f))resume();else if(items.some(o=>!o.man&&!o.faces))retryFaces(); // תמונות שכבר הועלו בעורך הרגיל
   try{aiTrack('easy-open','memory');}catch(e){}}
-function close(fromPop){if(!win)return;run++;if(ac)ac.abort();ac=null;busy=null;clearTimeout(slowT);const keep=pool.length;if(!pool.length)link=null;win.remove();win=null;ed=null;undo=null;document.removeEventListener('keydown',esc,true);document.body.style.overflow='';
+function close(fromPop){if(!win)return;save();run++;if(ac)ac.abort();ac=null;busy=null;clearTimeout(slowT);const keep=pool.length;if(link&&poolLk!==link.id)link=poolLk?{id:poolLk}:null;win.remove();win=null;ed=null;undo=null;document.removeEventListener('keydown',esc,true);document.body.style.overflow='';
   if(!fromPop&&history.state&&history.state.easy){swallow++;history.back();}
-  if(ret&&ret.isConnected)ret.focus({preventScroll:true});if(keep)toast('עוד לא אישרתם. לחיצה על "תעצבו לי" ממשיכה מכאן');}
-async function approve(){if(!items.length||busy)return;const L=items;
-  Object.assign(MM,LOOK,{backs:!shop(),images:L.map(o=>{o.f.sq={...o.sq};o.f._stored=false;return o.f;}),names:L.map(o=>o.name).join('\n'),nameRows:true});
-  run++;try{aiTrack('easy-ok',String(L.length));}catch(e){}
+  if(ret&&ret.isConnected)ret.focus({preventScroll:true});if(keep)toast('עוד לא אישרתם. אפשר להמשיך מכאן אחר כך.');}
+// מה שכאן עובר לעורך המלא: התמונות, החיתוך, השמות והעיצוב
+async function commit(){before=ids(base);Object.assign(MM,look,{easyOn:true});if(items.length||MM.images.length)Object.assign(MM,{images:items.map(o=>{o.f.sq={...o.sq};o.f._stored=false;o.im=o.f.img;return o.f;}),names:items.map(o=>o.name).join('\n'),nameRows:true});
+  base=[...MM.images];ids(base);baseD=JSON.stringify(designOf(MM));run++;
   const u=()=>{try{const x=new URL(location.href);if(x.searchParams.has('easy')){x.searchParams.delete('easy');if(link&&/[#&]z=/.test(x.hash)){x.hash='';try{localStorage.setItem('easy_ok',link.id);}catch(e){}} // נכנסה שוב לקישור אחרי שאישרה: רואה את מה שאישרה
       history.replaceState(history.state,'',x);}}catch(e){}};
-  const st=history.state&&history.state.easy;win.remove();win=null;ed=null;undo=null;okd=true;document.removeEventListener('keydown',esc,true);
+  const st=history.state&&history.state.easy;win.remove();win=null;ed=null;undo=null;okd=true;dirty=true;save();pool.forEach(o=>{o.cv=null;});document.removeEventListener('keydown',esc,true);
   if(st){swallow++;history.back();await new Promise(ok=>{onBack=ok;setTimeout(ok,600);});onBack=null;}
-  u();document.body.style.overflow='';const z=WZ.memory;if(z)z.step=Math.max(0,(z.n||1)-1);rebuild();
-  await withTimeout(loadFont(LOOK.font),6000,'font').catch(()=>{});openOrder();}
-window.studioEasy={open,plan,refresh:()=>{if(win&&!busy&&ed==null&&!picking)paint();}};
+  u();document.body.style.overflow='';}
+async function toFull(){if(busy)return;try{aiTrack('easy-full',String(items.length));}catch(e){}await commit();try{history.replaceState(null,'');}catch(e){}rebuild();window.scrollTo(0,0);loadFont(MM.font).then(()=>rerender()).catch(()=>{});}
+async function approve(){if(!items.length||busy)return;try{aiTrack('easy-ok',String(items.length));}catch(e){}await commit();const z=WZ.memory;if(z)z.step=Math.max(0,(z.n||1)-1);rebuild();
+  try{history.replaceState({easy:1},'');}catch(e){} // הדף נטען מחדש באמצע ההזמנה? חוזרים לתמונות
+  await withTimeout(loadFont(MM.font),6000,'font').catch(()=>{});openOrder();EZ_BACK=true;}
+window.studioEasy={off:()=>{saveOff=true;},open,plan,refresh:()=>{if(win&&!busy&&ed==null&&!picking)paint();}};
 })();
