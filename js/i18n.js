@@ -248,7 +248,10 @@
   }
   function walk(node) {
     if (node.nodeType === 3) { if (node.parentNode && !skipped(node.parentNode)) doText(node); return; }
-    if (node.nodeType !== 1 || skipped(node)) return;
+    if (node.nodeType !== 1) return;
+    /* a text box: its typed content is the customer's, but its label and placeholder are ours */
+    if (node.tagName === 'TEXTAREA' && !(node.parentNode && skipped(node.parentNode)) && !node.closest('[data-i18n-skip],[translate="no"],.notranslate')) { doAttrs(node); return; }
+    if (skipped(node)) return;
     doAttrs(node);
     if (!hasHeb(node)) { var q = node.querySelectorAll ? node.querySelectorAll('[placeholder],[title],[aria-label],[alt],[data-share-text],[data-names],a[href*="wa.me"],input[type=button],input[type=submit]') : []; for (var j = 0; j < q.length; j++) if (!skipped(q[j])) doAttrs(q[j]); return; }
     if (isUnit(node)) {
