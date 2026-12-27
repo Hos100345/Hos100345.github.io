@@ -10,7 +10,7 @@ const css=`.ezw .fsheet{max-width:900px;height:94vh;max-height:94vh}.ezw .obody{
 .ezw .ezt{font-size:1.15rem;margin:0;color:var(--navy);font-weight:700}
 .ezw .ezh{line-height:1.7;margin:0;font-size:1rem}
 .ezw .shbig{min-height:64px;font-size:1.2rem}
-.ezw .fhead .ezfull{width:auto;min-height:44px;padding:6px 12px;font-size:.95rem;white-space:nowrap}
+.ezw .fhead .ezfull{width:auto;min-height:44px;padding:6px 12px;font-size:.95rem}
 .ezsv{color:#1B6B33;font-weight:700}
 .ezw a.shbig{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .ezgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
