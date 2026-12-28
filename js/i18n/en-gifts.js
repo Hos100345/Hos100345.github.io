@@ -636,6 +636,7 @@ ITZ_I18N.add('en', {
   "את שאר התמונות שולחים לנו בוואטסאפ": "Send us the other pictures on WhatsApp",
   "כל אבן יוצאת קצת אחרת": "Every stone looks a little different",
   "ההדפסה באמצע": "The print is in the middle",
+  "ההדפסה באמצע, ושאר הכיסוי לבן": "The print is in the middle; the rest of the cover is white",
   "ההדפסה על הכיס": "The print is on the pocket",
   "ההדפסה על הפס": "The print is on the band",
   "את המידה כותבים בהזמנה": "Write the size in the order",
