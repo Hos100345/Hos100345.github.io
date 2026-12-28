@@ -4,7 +4,7 @@
    החיתוך נשמר ליד התמונה (f.sq) והמקור נשאר שלם. */
 (function(){
 'use strict';
-const MAX=60,POOL=200,SIDE=1600,THUMB=480,GOOD=8; // MAX = זוגות במשחק, POOL = תמונות שאפשר להעלות. העלו יותר מ-MAX? המערכת בוחרת לבד (S-342)
+const MAX=MM_MAX,POOL=MM_MAX,SIDE=1600,THUMB=480,GOOD=8; // MAX = זוגות במשחק, POOL = תמונות שאפשר להעלות. העלו יותר מ-MAX? המערכת בוחרת לבד (S-342)
 const LOOK={capPos:'over',capSize:85,capFrame:'plate',capFrameColor:'#14294D',capBg:'#FFFFFF',color:'#14294D',capOutline:false}; // המראה המוכן של השמות, כשלא בחרו אחר בעורך המלא
 const css=`.ezw .fsheet{max-width:900px;height:94vh;max-height:94vh}.ezw .obody{grid-template-columns:minmax(0,1fr);flex:1;min-height:0}
 .ezw .ezt{font-size:1.15rem;margin:0;color:var(--navy);font-weight:700}
@@ -128,7 +128,8 @@ function redraw(){if(!win)return;cancelAnimationFrame(raf);const L=[...win.query
 // ── החלון ──
 const picker=(multi,cb)=>el('input',{type:'file',accept:IMG_ACC.split(',')[0],multiple:multi?'':undefined,hidden:'','aria-label':'בחירת תמונות',on:{change:e=>{const f=[...e.target.files];e.target.value='';cb(f);}}});
 const pairs=n=>n===1?'זוג אחד':n+' זוגות';
-const price=()=>picked()==='home'?'חינם':saleP(deckPrice(items.length*2),'memory')+' ₪';
+const sheets=()=>{const d=dim();return memSheets(items.length*2,d.w,d.h);},sheetsT=()=>{const s=sheets();return s===1?'נייר אחד':s+' ניירות';};
+const price=()=>picked()==='home'?'חינם':saleP(memPrice(sheets()),'memory')+' ₪';
 function card(o,i){const w=warn(o),W=el('p',{class:'ezw1'},w?'⚠️ '+w:''),box=el('div',{class:'ezc'+(w?' warn':'')});W.hidden=!w;
   const c=o.cv||(o.cv=el('canvas',{width:320,height:320}));c.dataset.i=i; // אותו קנבס בכל ציור מחדש, כדי שהורדת תמונה לא תהבהב
   const inp=el('input',{type:'text',value:o.name,maxlength:24,placeholder:'שם (לא חובה)','aria-label':'שם לתמונה '+(i+1),enterkeyhint:'next',on:{input:e=>{o.name=e.target.value.trim();place(o);draw(c,o);later();},
@@ -159,7 +160,7 @@ function crop(o){const[W,H]=WH(o),S=Math.min(W,H)*o.sq.s,P=v=>(v*100).toFixed(2)
 function spareView(){const tick=(o,b)=>{if(!o.on&&items.length>=MAX){toast('יש כבר '+MAX+' תמונות במשחק. קודם מורידים תמונה.');return;}o.on=!o.on;sync();b.setAttribute('aria-pressed',String(o.on));win.querySelector('.ezfoot').firstChild.replaceWith(sum());};
   return[el('p',{class:'ezt'},'לוחצים על תמונה, והיא נכנסת למשחק'),
     el('div',{class:'ezpick'},spare.map((o,i)=>{const b=el('button',{type:'button','aria-pressed':String(o.on),'aria-label':'להוסיף תמונה '+(i+1)},crop(o));b.addEventListener('click',()=>tick(o,b));return b;}))];}
-const sum=()=>el('div',{'aria-live':'polite'},el('b',{},pairs(items.length)),el('div',{},items.length?price():''));
+const sum=()=>el('div',{'aria-live':'polite'},el('b',{},pairs(items.length)),items.length&&picked()!=='home'?el('small',{style:'display:block'},sheetsT()):'',el('div',{},items.length?price():''));
 
 // ── S-343: קישור ללקוחה. המנהל מעלה את התמונות שהיא שלחה, והיא פותחת קישור שהכול כבר בפנים ──
 // הקבצים ב-studio-orders/batch/easy/ (באקט פרטי, רק מנהל מעלה), והקישור נושא חתימה לשבועיים אחרי ה-# — כך הוא לא נשלח לשרת האתר ולא ל"שלחו לחבר"
@@ -211,7 +212,7 @@ function paint(){if(!win)return;const old=win.querySelector('.obody'),top=old&&o
   else if(picking){view='pick';body=spareView();foot=[sum(),el('button',{type:'button',class:'btn gold',on:{click:shutSpare}},'✓ סיימתי')];}
   else{const inp=picker(true,f=>add(f)),w=items.filter(warn).length;
     body=!n?[el('p',{class:'ezt'},'בוחרים את כל התמונות ביחד. אנחנו נעצב את המשחק.'),el('button',{type:'button',class:'btn gold shbig',on:{click:()=>inp.click()}},'📷 לבחור תמונות'),inp,
-        el('p',{class:'hint'},'כל תמונה היא זוג קלפים. הכי כיף עם '+GOOD+' תמונות או יותר.'),el('p',{class:'hint'},'יש לכם הרבה תמונות? מעלים עד '+POOL+', ואנחנו בוחרים '+MAX+'.'),el('p',{class:'hint'},'🔒 התמונות נשארות במכשיר שלכם עד ששולחים הזמנה.')]
+        el('p',{class:'hint'},'כל תמונה היא זוג קלפים. הכי כיף עם '+GOOD+' תמונות או יותר.'),el('p',{class:'hint'},'אפשר להעלות עד '+POOL+' תמונות'),el('p',{class:'hint'},'🔒 התמונות נשארות במכשיר שלכם עד ששולחים הזמנה.')]
       :[el('p',{class:'ezt'},'המשחק שלכם מוכן! 🎉'),el('div',{class:'hint ezh'},more()?el('div',{},'נכנסו '+n+' תמונות מתוך '+pool.length+'.'):'',el('div',{},'לא רוצים תמונה? לוחצים על ✕ והיא יורדת.'),el('div',{},'רוצים לשנות? לוחצים על התמונה.'),el('div',{class:'ezsv',hidden:savedOK?undefined:''},'✓ נשמר במכשיר הזה. אפשר לצאת ולחזור.')),
         w?el('p',{class:'ezt',style:'color:#7A4A00;font-size:1rem'},w===1?'⚠️ תמונה אחת מסומנת. כדאי לבדוק אותה.':'⚠️ '+w+' תמונות מסומנות. כדאי לבדוק אותן.'):null,
         MM_CORNERS.some(c=>c[0]===look.shape)?el('div',{class:'seg',role:'group','aria-label':'צורת הפינות'},MM_CORNERS.map(([v,t])=>el('button',{type:'button','aria-pressed':String(look.shape===v),on:{click:()=>{look.shape=v;paint();}}},t))):null,
@@ -221,7 +222,7 @@ function paint(){if(!win)return;const old=win.querySelector('.obody'),top=old&&o
         n<GOOD?el('p',{class:'hint'},'הכי כיף עם '+GOOD+' תמונות או יותר.'):null,
         el('button',{type:'button',class:'btn ghost',on:{click:()=>inp.click()}},'📷 להוסיף תמונות'),inp];
     if(more())body.push(el('button',{type:'button',class:'btn ghost',on:{click:openSpare}},'🖼️ לראות תמונות שלא נכנסו ('+more()+')'));
-    if(n)foot=[el('div',{},el('b',{},pairs(n)),el('div',{},price())),el('button',{type:'button',class:'btn gold',on:{click:approve}},'✓ מאשרים')];}
+    if(n)foot=[sum(),el('button',{type:'button',class:'btn gold',on:{click:approve}},'✓ מאשרים')];}
   const B=el('div',{class:'obody','data-v':view},body.filter(Boolean));
   win.append(el('div',{class:'fsheet'},el('div',{class:'fhead'},el('h2',{},'✨ תעצבו לי'),el('span',{style:'flex:1'}),view==='grid'?el('button',{type:'button',class:'btn ghost ezfull',on:{click:toFull}},'⚙️ לעורך המלא'):'',el('button',{type:'button','aria-label':'סגירה',on:{click:()=>view==='edit'?back():view==='pick'?shutSpare():view==='link'?(made=null,paint()):close()}},'✕')),B,undo&&view==='grid'?el('div',{class:'ezundo',role:'status'},el('span',{},'התמונה ירדה מהמשחק'),el('button',{type:'button',class:'btn ghost',on:{click:unDel}},'↶ להחזיר')):'',foot?el('div',{class:'ezfoot'},foot):null));
   if(view==='grid')B.scrollTop=top;else if(view==='pick')B.scrollTop=pt;redraw();if(!busy&&!linkBad)later();}
@@ -299,7 +300,7 @@ async function commit(){before=ids(base);Object.assign(MM,look,{easyOn:true});if
   base=[...MM.images];ids(base);baseD=JSON.stringify(designOf(MM));run++;
   const u=()=>{try{const x=new URL(location.href);if(x.searchParams.has('easy')){x.searchParams.delete('easy');if(link&&/[#&]z=/.test(x.hash)){x.hash='';try{localStorage.setItem('easy_ok',link.id);}catch(e){}} // נכנסה שוב לקישור אחרי שאישרה: רואה את מה שאישרה
       history.replaceState(history.state,'',x);}}catch(e){}};
-  const st=history.state&&history.state.easy;win.remove();win=null;ed=null;undo=null;okd=true;dirty=true;save();pool.forEach(o=>{o.cv=null;});document.removeEventListener('keydown',esc,true);
+  const st=history.state&&history.state.easy;win.remove();win=null;ed=null;undo=null;okd=true;dirty=true;save();pool.forEach(o=>{if(o.cv)o.cv.width=0;o.cv=null;});document.removeEventListener('keydown',esc,true);
   if(st){swallow++;history.back();await new Promise(ok=>{onBack=ok;setTimeout(ok,600);});onBack=null;}
   u();document.body.style.overflow='';}
 async function toFull(){if(busy)return;try{aiTrack('easy-full',String(items.length));}catch(e){}await commit();try{history.replaceState(null,'');}catch(e){}rebuild();window.scrollTo(0,0);loadFont(MM.font).then(()=>rerender()).catch(()=>{});}

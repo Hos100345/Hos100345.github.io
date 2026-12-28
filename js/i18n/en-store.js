@@ -2,6 +2,8 @@
  * Glossary: see the top of js/i18n/en-site.js. Specific patterns come first (the first match wins). */
 ITZ_I18N.add('en', {
   "{0} · מ-{1} ₪ עד {2} ₪": "{0} · {1} ₪ to {2} ₪",
+  "{0} · חינם או מ-{1} ₪": "{0} · free or from {1} ₪",
+  "חינם או מ-{0} ₪": "Free, or from {0} ₪",
   "{0} · חינם עד {1} ₪": "{0} · free up to {1} ₪",
   "חינם עד {0} ₪": "Free up to {0} ₪",
   /* W-103: ספלים ובקבוקים */
