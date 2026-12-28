@@ -360,9 +360,9 @@ ITZ_I18N.add('en', {
   "40×33 ס״מ — הדפסה על כל התיק, לגן, לחוג ולטיול": "40×33 cm — print on the whole bag, for preschool, clubs and trips",
   "שתי מזוודות עם כיסוי מודפס: אחת עם תמונות מטיולים ואחת עם שם": "Two suitcases with printed covers: one with travel photos and one with a name",
   "🆕 כיסוי למזוודה": "🆕 Suitcase cover",
-  "מזוודה בינונית 24״ — מזהים אותה מיד על המסוע": "Medium 24″ suitcase — spot it right away on the carousel",
+  "מזוודה בינונית 24״ — הדפסה 34×38 ס״מ באמצע, מזהים אותה מיד על המסוע": "Medium 24″ suitcase — 34×38 cm print in the middle, spot it right away on the carousel",
   "כיסוי למזוודה 24״": "Suitcase cover 24″",
-  "53×73 ס״מ · הדפסה מלאה, שני הצדדים": "53×73 cm · full print, both sides",
+  "53×73 ס״מ · הדפסה 34×38 ס״מ באמצע, שני הצדדים": "53×73 cm · 34×38 cm print in the middle, both sides",
   "40×33 ס״מ · הדפסה מלאה": "40×33 cm · full print",
   /* S-298: וילון צד לרכב */
   "זוג וילונות צד לרכב עם שוליים שחורים, על אחד מהם תמונת משפחה": "A pair of car side shades with black edges, one with a family photo",

@@ -346,9 +346,9 @@ ITZ_I18N.add('fr', {
   "40×33 ס״מ — הדפסה על כל התיק, לגן, לחוג ולטיול": "40×33 cm — impression sur tout le sac, pour la crèche, les activités et les sorties",
   "שתי מזוודות עם כיסוי מודפס: אחת עם תמונות מטיולים ואחת עם שם": "Deux valises avec housse imprimée : l’une avec des photos de voyage, l’autre avec un prénom",
   "🆕 כיסוי למזוודה": "🆕 Housse de valise",
-  "מזוודה בינונית 24״ — מזהים אותה מיד על המסוע": "Valise moyenne 24″ — on la repère tout de suite sur le tapis",
+  "מזוודה בינונית 24״ — הדפסה 34×38 ס״מ באמצע, מזהים אותה מיד על המסוע": "Valise moyenne 24″ — impression 34×38 cm au centre, on la repère tout de suite sur le tapis",
   "כיסוי למזוודה 24״": "Housse de valise 24″",
-  "53×73 ס״מ · הדפסה מלאה, שני הצדדים": "53×73 cm · impression complète, des deux côtés",
+  "53×73 ס״מ · הדפסה 34×38 ס״מ באמצע, שני הצדדים": "53×73 cm · impression 34×38 cm au centre, des deux côtés",
   "40×33 ס״מ · הדפסה מלאה": "40×33 cm · impression complète",
   /* S-298: וילון צד לרכב */
   "זוג וילונות צד לרכב עם שוליים שחורים, על אחד מהם תמונת משפחה": "Une paire de pare-soleil latéraux à bord noir, l’un avec une photo de famille",

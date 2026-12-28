@@ -101,8 +101,8 @@
     '7363-5': { kind: 'pouch', name: 'אריזת מתנה פשתן 15×20', bw: 150, bh: 200, w: 150, h: 200, fabric: 'linen', base: '#E6D9C2' },
     // S-283: תיק שרוכים בד (זיקית 7307-4) — קטלוג: 40×33, בד לבן, שרוכים לבנים, הדפסה מלאה. שרוכים יוצאים מהמנהרה למעלה ונקשרים בפינות התחתונות
     '7307-4': { kind: 'drawstring', name: 'תיק שרוכים בד 40×33', w: 330, h: 400, base: '#FAFAF7', cord: '#F4F2EC' },
-    // S-283: כיסוי למזוודה 24״ (זיקית 7300-2) — קטלוג: 53×73 (הבד), לבן, הדפסה מלאה דו־צדדית. מולבש על מזוודה ~44×66×26 עם ידיות דרך פתחים וגלגלים
-    '7300-2': { kind: 'suitcase', name: 'כיסוי למזוודה 24״', w: 530, h: 730, bw: 440, bh: 660, d: 250, base: '#FAFAF7', two: true },
+    // S-283: כיסוי למזוודה 24״ (זיקית 7300-2) — קטלוג: 53×73 (הבד), לבן, לבן. מולבש על מזוודה ~44×66×26 עם ידיות דרך פתחים וגלגלים. S-349: w/h = שטח ההדפסה בגודל אמיתי (34×38, מה שנכנס במכבש ובגליל), באמצע; שאר הכיסוי בלי הדפסה
+    '7300-2': { kind: 'suitcase', name: 'כיסוי למזוודה 24״', w: 340, h: 380, bw: 440, bh: 660, d: 250, base: '#FAFAF7', two: true },
     '7331': { kind: 'pouch', name: 'קלמר דו־צדדי בד', bw: 230, bh: 145, w: 200, h: 125, fabric: 'canvas', base: '#F4EFE4', two: true },
     '8519': { kind: 'mug', name: 'עציץ קרמיקה', w: 243, h: 100, mh: 100, r: 32.5, top: 45, full: true, noHandle: true }, // S-297: עציץ קוני — ההדפסה מסביב לכל הגוף (הקובץ לגליל = קשת, studio coneWarp)
     '8714-2': { kind: 'mug', name: 'האג מאג טרמי פנינה', w: 200, h: 90, mh: 120, r: 40, top: 43, metal: true, lid: 'clear', hr: .24, body: '#F4F1EC' },
@@ -881,10 +881,10 @@
     return { group: G, spin: 'full' };
   }
 
-  /* S-283: כיסוי למזוודה — "כרית" עמוקה בצורת מזוודה (פינות מעוגלות), ההדפסה על החזית והגב, ידית טרולי, ידית עליונה וגלגלים */
+  /* S-283: כיסוי למזוודה — "כרית" עמוקה בצורת מזוודה (פינות מעוגלות), ההדפסה בגודל אמיתי באמצע החזית והגב (S-349), ידית טרולי, ידית עליונה וגלגלים */
   function buildSuitcase(it, art) {
     const TH = T(), G = new TH.Group(), bw = it.bw, bh = it.bh, D = it.d, P = roundRectPts(bw, bh, 46, 10);
-    const face = side => { const pr = art(it.w, it.h, side); return faceCanvas(bw, bh, it.base, pr, bh * 1.04 * it.w / it.h, bh * 1.04, 'canvas', { weave: .25, pp: ppFor(bw, bh, 2000) }); };
+    const face = side => faceCanvas(bw, bh, it.base, art(it.w, it.h, side), it.w, it.h, 'canvas', { weave: .25, pp: ppFor(bw, bh, 2000) });
     const B = pillowPair(P, { depth: D / 2, soft: 34, wrinkle: .8, kind: 'canvas', front: face('front'), back: face(it.two ? 'back' : null), mat: { rep: 5 }, step: 3.2 });
     G.add(B);
     // רוכסן תחתון + פספול בשפה

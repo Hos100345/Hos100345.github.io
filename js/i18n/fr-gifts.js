@@ -636,6 +636,7 @@ ITZ_I18N.add('fr', {
   "את שאר התמונות שולחים לנו בוואטסאפ": "Envoyez-nous les autres photos sur WhatsApp",
   "כל אבן יוצאת קצת אחרת": "Chaque pierre est un peu différente",
   "ההדפסה באמצע": "L'impression est au centre",
+  "ההדפסה באמצע, ושאר הכיסוי לבן": "L'impression est au centre, le reste de la housse est blanc",
   "ההדפסה על הכיס": "L'impression est sur la poche",
   "ההדפסה על הפס": "L'impression est sur la bande",
   "את המידה כותבים בהזמנה": "Indiquez la taille dans la commande",
