@@ -2354,4 +2354,7 @@ ITZ_I18N.add('en', {
 "לבחור מידה": "Choose a size",
 "עוד רגע: בוחרים מידה": "One more thing: choose a size",
 "התמונות שלכם כבר על החולצה. בשלב הבא מסדרים אותן.": "Your photos are already on the shirt. In the next step you arrange them.",
+"נייר אחד": "1 sheet",
+"{0} ניירות": "{0} sheets",
+"יותר מדי דפים להזמנה אחת. אפשר עד {0} דפים.": "Too many pages for one order. You can order up to {0} pages.",
 });
