@@ -2326,4 +2326,7 @@ ITZ_I18N.add('fr', {
 "לבחור מידה": "Choisir une taille",
 "עוד רגע: בוחרים מידה": "Encore un instant : choisissez une taille",
 "התמונות שלכם כבר על החולצה. בשלב הבא מסדרים אותן.": "Vos photos sont déjà sur le t-shirt. À l’étape suivante, vous les placez.",
+"נייר אחד": "1 feuille",
+"{0} ניירות": "{0} feuilles",
+"יותר מדי דפים להזמנה אחת. אפשר עד {0} דפים.": "Trop de pages pour une seule commande. Le maximum est de {0} pages.",
 });

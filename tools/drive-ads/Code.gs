@@ -22,6 +22,7 @@
 //   template_get {id}                             template.json + רשימת הקבצים בתיקייה
 //   template_save {step:'begin'|'file'|'finish'}  שמירה בכמה קריאות (תבנית גדולה) — ראו README
 //   template_delete {id} · file_delete {id}       לפח. מותר למנהל או למי שיצר (description "by:…")
+//   order_put / order_send / order_drop           הזמנות שהסתיימו (S-351) — רק מ-order-drive, ראו README
 // ============================================================
 const FOLDER_ID = '1JydT_5VV_BSZYPqn9cRqofbnVdPc6Jmb'; // "מודעות עיצובישי" בדרייב של הושעיה
 const PARTNERS = 'שותפים';          // שותף שומר תחת שותפים/<השם שלו>/
@@ -266,6 +267,57 @@ function save(b, w) {
   return out({ ok: true, id: f.getId(), url: f.getUrl(), name: name, folder: folder.getId() });
 }
 
+// ── הזמנות שהסתיימו (S-351): הקבצים הגדולים עוברים מ-Supabase לתיקייה פרטית נפרדת בדרייב ──
+// ⛔ לא בתוך "מודעות עיצובישי": שם שותפים עם קוד רואים הכול. inRoot/fileIn לא מגיעים לתיקייה הזו.
+// הקבצים עוברים ישר בין Supabase לכאן בקישור חתום (בלי base64), רק לכתובות של הבאקט studio-orders.
+const ORDERS = 'הזמנות שהסתיימו';
+const ORDER_URL = /^https:\/\/sccivxenkyzxolpraexf\.supabase\.co\/storage\/v1\/object\/(?:upload\/)?sign\/studio-orders\/[\w\/.-]+\?token=[\w.-]+$/;
+function md5(bytes) { return Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, bytes).map(x => ((x + 256) % 256).toString(16).padStart(2, '0')).join(''); }
+function ordersRoot() {
+  const P = PropertiesService.getScriptProperties(), id = P.getProperty('ORDERS_FOLDER');
+  if (id) { try { const f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (e) {} }
+  const f = DriveApp.createFolder(ORDERS); tag(f, 'admin', 'קבצים של הזמנות מהסטודיו שהסתיימו'); P.setProperty('ORDERS_FOLDER', f.getId());
+  return f;
+}
+function inOrders(item, root) { // קובץ ← תיקיית הזמנה ← הזמנות שהסתיימו
+  const up = x => { const it = x.getParents(); return it.hasNext() ? it.next() : null; };
+  const a = up(item); if (!a) return false; if (a.getId() === root.getId()) return true;
+  const b = up(a); return !!b && b.getId() === root.getId();
+}
+// {folder:'ST-0123 שם', name, mime, size, md5, url} → מוריד, שומר, קורא בחזרה ומאמת. ok רק כשהקובץ בדרייב זהה למקור.
+function orderPut(b) {
+  if (!ORDER_URL.test(String(b.url || ''))) return fail('bad_url');
+  const root = ordersRoot(), fname = safe(b.folder, 100), name = safe(b.name, 60);
+  const folder = first(root.getFoldersByName(fname)) || root.createFolder(fname);
+  const old = first(folder.getFilesByName(name));
+  if (old && old.getSize() === b.size && md5(old.getBlob().getBytes()) === b.md5) return out({ ok: true, id: old.getId(), folderId: folder.getId(), md5: b.md5, size: b.size });
+  const r = UrlFetchApp.fetch(b.url, { muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) return fail('fetch_' + r.getResponseCode());
+  const bytes = r.getBlob().getBytes();
+  if (bytes.length !== b.size || md5(bytes) !== b.md5) return fail('source_mismatch');
+  const f = folder.createFile(Utilities.newBlob(bytes, String(b.mime || 'application/octet-stream'), name));
+  const back = f.getBlob().getBytes(), sum = md5(back);
+  if (back.length !== b.size || sum !== b.md5) { f.setTrashed(true); return fail('drive_mismatch'); }
+  if (old) old.setTrashed(true);
+  return out({ ok: true, id: f.getId(), folderId: folder.getId(), md5: sum, size: back.length });
+}
+// {id, mime, url} → מחזיר את הקובץ ל-Supabase (קישור העלאה חתום). העותק בדרייב נשאר.
+function orderSend(b) {
+  if (!ORDER_URL.test(String(b.url || ''))) return fail('bad_url');
+  const f = DriveApp.getFileById(String(b.id));
+  if (f.isTrashed() || !inOrders(f, ordersRoot())) return fail('not_found');
+  const bytes = f.getBlob().getBytes();
+  const r = UrlFetchApp.fetch(b.url, { method: 'put', contentType: String(b.mime || 'application/octet-stream'), headers: { 'x-upsert': 'true' }, payload: bytes, muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) return fail('put_' + r.getResponseCode());
+  return out({ ok: true, size: bytes.length, md5: md5(bytes) });
+}
+// {folderId} → תיקיית ההזמנה לפח (כשמוחקים הזמנה לתמיד בסטודיו)
+function orderDrop(b) {
+  const root = ordersRoot(), f = DriveApp.getFolderById(String(b.folderId));
+  if (f.getId() === root.getId() || !inOrders(f, root)) return fail('not_found');
+  f.setTrashed(true); return out({ ok: true });
+}
+
 function doPost(e) {
   try {
     const b = JSON.parse((e && e.postData && e.postData.contents) || '{}');
@@ -273,6 +325,14 @@ function doPost(e) {
     if (!tok || b.token !== tok) return fail('forbidden');
     // בלי admin/by (קריאה ישנה מ-S-190) = מנהל — רק ads-drive מחזיק את הטוקן
     const w = (b.admin === undefined && b.by === undefined) ? { admin: true, by: 'admin', label: '' } : who(b);
+    if (/^order_/.test(String(b.action))) { // S-351: מנהל בלבד, ובמפורש
+      if (b.admin !== true) return fail('forbidden');
+      if (b.action === 'order_status') return out({ ok: true });
+      if (b.action === 'order_put') return orderPut(b);
+      if (b.action === 'order_send') return orderSend(b);
+      if (b.action === 'order_drop') return orderDrop(b);
+      return fail('bad_action');
+    }
     const folder = DriveApp.getFolderById(FOLDER_ID);
 
     if (b.action === 'save') return save(b, w);
