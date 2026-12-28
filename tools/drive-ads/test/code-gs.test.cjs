@@ -106,4 +106,27 @@ ok(call(A, { action: 'bogus' }).error === 'bad_action', 'bad action');
 // no network → thumbnails fall back without throwing
 const D2 = make(code, { noNet: true }); D2.add({ name: 'q.png', mime: 'image/png', bytes: Buffer.from(PNG, 'base64'), parents: [D2.ROOT] });
 r = D2.call({ action: 'browse', admin: true, by: 'admin' }); ok(r.ok && r.files[0].thumb, 'no UrlFetch → fallback thumb');
+// ── הזמנות שהסתיימו (S-351) ──
+{
+  const O = make(code), bytes = require('crypto').randomBytes(5000), sum = require('crypto').createHash('md5').update(bytes).digest('hex');
+  const U = 'https://sccivxenkyzxolpraexf.supabase.co/storage/v1/object/', url = U + 'sign/studio-orders/a-1/design.zip?token=x.y-z', up = U + 'upload/sign/studio-orders/a-1/design.zip?token=q';
+  O.net.get.set(url, bytes);
+  const put = x => O.call(Object.assign({ admin: true, by: 'admin', action: 'order_put', folder: 'ST-1 דנה', name: 'design.zip', mime: 'application/zip', size: 5000, md5: sum, url }, x));
+  ok(put({ admin: undefined, by: undefined }).error === 'forbidden', 'order: explicit admin only');
+  ok(put({ admin: false, by: 'p-' + 'a'.repeat(24) }).error === 'forbidden', 'order: partner blocked');
+  ok(put({ url: 'https://evil.com/' + url }).error === 'bad_url' && put({ url: url.replace('studio-orders', 'symbols') }).error === 'bad_url', 'order: only our bucket');
+  ok(put({ md5: '0'.repeat(32) }).error === 'source_mismatch', 'order: bad source refused');
+  O.net.corrupt = true; ok(put().error === 'drive_mismatch', 'order: damaged copy refused'); O.net.corrupt = false;
+  const a = put(); ok(a.ok && a.md5 === sum && a.size === 5000, 'order put verified');
+  ok(put().id === a.id, 'order put again → same file');
+  const root = O.items.get(O.items.get(a.folderId).parents[0]); ok(root.name === 'הזמנות שהסתיימו' && root.parents[0] === 'MYDRIVE', 'own private folder, outside ads');
+  const pv = { admin: false, by: 'p-' + 'a'.repeat(24), label: 'x' };
+  ok(O.call(Object.assign({ action: 'file_get', id: a.id }, pv)).error === 'not_found' && O.call(Object.assign({ action: 'browse', folderId: a.folderId }, pv)).error === 'not_found', 'partner cannot reach orders');
+  const send = id => O.call({ admin: true, by: 'admin', action: 'order_send', id, mime: 'application/zip', url: up });
+  ok(send(a.id).ok && O.net.put.get(up).equals(bytes), 'order send returns same bytes');
+  const ad = O.add({ name: 'ad.png', mime: 'image/png', bytes, parents: [O.ROOT] }); ok(send(ad.id).error === 'not_found', 'order send only from orders');
+  const drop = folderId => O.call({ admin: true, by: 'admin', action: 'order_drop', folderId });
+  ok(drop(O.ROOT).error === 'not_found' && drop(root.id).error === 'not_found', 'drop refuses other folders');
+  ok(drop(a.folderId).ok && O.items.get(a.folderId).trashed, 'drop trashes the order');
+}
 console.log('Code.gs unit: ' + n + ' checks passed');
