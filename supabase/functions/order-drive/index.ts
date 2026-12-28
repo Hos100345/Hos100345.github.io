@@ -1,5 +1,5 @@
 // order-drive (S-351): הקבצים הגדולים של הזמנות שהודפסו ← תיקייה פרטית בדרייב של הושעיה, ובחזרה.
-//   run              פעם ביום מ-pg_cron. מה עובר נקבע רק ב-SQL (order_drive_claim) — אין קלט מהקורא.
+//   run {max?}       פעם ביום מ-pg_cron. מה עובר נקבע רק ב-SQL (order_drive_claim); max רק מקטין (ריצת ניסיון).
 //   restore {id}     מנהל: מחזיר את קבצי ההזמנה ל-studio-orders (פתיחה / הדפסה מחדש). חוזרים לדרייב לבד אחרי שבוע.
 //   drop {id}        מנהל: תיקיית ההזמנה בדרייב לפח (לפני מחיקה לתמיד).
 // ⛔ מוחקים מ-Supabase רק אחרי ש-Code.gs קרא את הקובץ בחזרה מהדרייב והחזיר אותו גודל ואותו md5, ואחרי שהמזהים נשמרו ב-DB.
@@ -82,8 +82,8 @@ Deno.serve(async (req) => {
   try {
     const body = await req.json().catch(() => ({})), action = String(body.action || "");
     if (action === "run") {
-      const t0 = Date.now(), out: string[] = [], failed: string[] = []; let bytes = 0;
-      while (Date.now() - t0 < RUN_MS && failed.length < 3) {
+      const t0 = Date.now(), max = Number(body.max) || Infinity, out: string[] = [], failed: string[] = []; let bytes = 0;
+      while (Date.now() - t0 < RUN_MS && failed.length < 3 && out.length + failed.length < max) {
         const { data, error } = await db.rpc("order_drive_claim", { p_limit: 1 });
         if (error) throw new Error("claim: " + error.message);
         const o = data?.[0]; if (!o) break;
