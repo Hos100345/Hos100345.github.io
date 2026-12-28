@@ -2,10 +2,16 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <script src="../js/i18n.js?v=61" data-dicts="site,store,gifts"></script>
+  <script src="../js/i18n.js?v=62" data-dicts="site,store,gifts"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>משחק עיצובישי | הושעיה</title>
-  <meta name="description" content="משחקים אישיים מהתמונות שלכם: זיכרון, פאזל, מצא את הזהה ועוד — לשחק בטלפון או להזמין מודפס.">
+  <title>מתנות ומשחקים עם התמונות שלכם — ספלים, חולצות ופאזלים | עיצובישי</title>
+  <meta name="description" content="מתנות אישיות עם התמונה שלכם: ספלים, חולצות, פאזלים, מחזיקי מפתחות ומשחקי קלפים. מעצבים בטלפון, רואים איך זה ייצא, ואנחנו מדפיסים. מצפה יריחו ומעלה אדומים.">
+  <link rel="canonical" href="https://www.hoshaya.co.il/store/">
+  <meta property="og:title" content="מתנות ומשחקים עם התמונות שלכם — עיצובישי">
+  <meta property="og:description" content="ספלים, חולצות, פאזלים ומשחקי קלפים עם התמונה שלכם. מעצבים בטלפון, ואנחנו מדפיסים.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.hoshaya.co.il/store/">
+  <meta property="og:locale" content="he_IL">
   <meta property="og:image" content="https://www.hoshaya.co.il/images/games/og-card-games.jpg">
   <meta name="theme-color" content="#0F172A">
   <link rel="manifest" href="manifest.webmanifest">
@@ -27,6 +33,29 @@
   <script src="../js/zikit-3d.js?v=13" defer></script>
   <script src="../js/print-fit.js?v=11" defer></script>
   <script src="../js/zikit-products.js?v=4" defer></script>
+  <!-- W-115: פרטי העסק לגוגל. ⛔ בלי aggregateRating/review: גוגל לא מציג כוכבים מהמלצות שעסק מפרסם על עצמו -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "@id": "https://www.hoshaya.co.il/store/#store",
+  "name": "עיצובישי",
+  "description": "מתנות ומשחקים בעיצוב אישי עם התמונות של הלקוח: ספלים, חולצות, פאזלים, מחזיקי מפתחות ומשחקי קלפים.",
+  "url": "https://www.hoshaya.co.il/store/",
+  "telephone": "+972505918734",
+  "image": "https://www.hoshaya.co.il/images/games/og-card-games.jpg",
+  "logo": "https://www.hoshaya.co.il/images/brand/itzuvishi-logo-192.png",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "בכניסה ליישוב, ליד תחנת הדלק",
+    "addressLocality": "מצפה יריחו",
+    "addressCountry": "IL"
+  },
+  "areaServed": ["מצפה יריחו", "מעלה אדומים", "כפר אדומים", "בקעת הירדן"],
+  "founder": { "@type": "Person", "name": "הושעיה וולמן" },
+  "sameAs": ["https://www.facebook.com/hoshaya1"]
+}
+  </script>
   <style>
     /* S-174: הצבעים מגיעים מ-css/tokens.css (שפה עיצובית אחידה). השמות הישנים נשארים ככינויים כדי לא לשבור את הקוד */
     :root{
@@ -101,6 +130,14 @@
     @keyframes floatUp{0%,100%{transform:translateY(0) rotate(0) scale(1)}33%{transform:translateY(-18px) rotate(4deg) scale(1.03)}66%{transform:translateY(-10px) rotate(-3deg) scale(.98)}}
     #scr-home h2{text-align:center;font-size:clamp(1.35rem,4vw,1.8rem);font-weight:800;margin:2.4rem 0 1rem}
     #scr-home h2::after{content:'';display:block;width:56px;height:4px;margin:.55rem auto 0;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--purple))}
+    /* W-115: המלצות לקוחות */
+    .revs{max-width:1100px;margin:2.5rem auto 0;padding:0 16px}
+    .revs-list{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+    .revs-list li{display:flex;flex-direction:column;background:var(--c-surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1);padding:1rem 1.1rem}
+    .revs-list blockquote{flex:1;line-height:1.6}
+    .revs-list b{margin-top:.7rem;color:var(--c-brand)}
+    .revs-list small{color:var(--muted);font-size:.88rem}
+    html:not([lang=he]) .revs-list{display:none} /* ההמלצות נכתבו בעברית ולא מתרגמים מילים של לקוח */
     .site-foot{background:var(--navy);color:rgba(255,255,255,.88);padding:2.2rem 16px calc(2.2rem + env(safe-area-inset-bottom));margin-top:2.5rem;text-align:center}
     .site-foot img{width:48px;height:48px;border-radius:50%;background:#fff;padding:3px;object-fit:contain;margin:0 auto .8rem;display:block}
     .site-foot p{font-size:.9rem;line-height:1.6}
@@ -510,6 +547,18 @@
   </div>
   </section>
 </div>
+<!-- W-115: המלצות לקוחות. ⛔ רק מילים אמיתיות של לקוחות, מילה במילה, ועם מה שהזמינו (<small>). המלצה חדשה = <li> חדש -->
+<section class="revs" aria-labelledby="revs-t">
+  <h2 id="revs-t">לקוחות מרוצים מספרים</h2>
+  <p class="psub">מה כתבו על הושעיה אחרי אירועים עם בלונים</p>
+  <ul class="revs-list" translate="no">
+    <li><blockquote>הזמנו את הושעיה לעצב את הבת-מצווה. במקצועיות ומיומנות מדהימה המועדון הפך לאולם אירועים יפהפה. חילק כתרים מבלונים מעוצבים, שידרג את האירוע ברמות. ממליצה בחום!</blockquote><b>עינב צברי</b><small>בלונים לבת מצווה</small></li>
+    <li><blockquote>ממליצה בחום! שידרג לנו את הבר מצווה. הכל היה מוכן בזמן. מענה מהיר וזמינות. מחכים כבר לאירוע הבא!</blockquote><b>איתן ויפעת חובב</b><small>בר מצווה</small></li>
+    <li><blockquote>הושעיה היה אצלנו בברית. הפך את האירוע להרבה יותר משמח ומיוחד. בעל גישה נהדרת לילדים. זורם וכמובן שמוכשר בעבודתו. ממליצה עליו בגדול!</blockquote><b>חנה אור</b><small>ברית</small></li>
+    <li><blockquote>הושעיה היה מפעיל בלונים בחתונה שלנו, וזה היה מדהים. הגיע עם בלונים מוכנים מראש ועם המכונה להוסיף עוד. חוויה מדהימה, הילדים נהנו המבוגרים נהנו. הכל במקצועיות ורוחב לב, ממליצים בחום</blockquote><b>אריה לייב שפירא</b><small>בלונים לחתונה</small></li>
+  </ul>
+  <a class="btn pcta" href="https://maps.app.goo.gl/Bd8kUYHAc3KXrB5c6?g_st=ac" target="_blank" rel="noopener noreferrer">⭐ כתבו עלינו בגוגל</a>
+</section>
 <footer class="site-foot">
   <img src="../images/brand/itzuvishi-logo-192.webp" alt="עיצובישי" width="48" height="48" loading="lazy">
   <p>© 2026 הושעיה וולמן — עיצוב, יצירה והפעלות · בקעת הירדן וצפון ים המלח</p>
