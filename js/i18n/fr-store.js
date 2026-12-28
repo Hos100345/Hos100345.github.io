@@ -464,4 +464,11 @@ ITZ_I18N.add('fr', {
   "🆕 קלפים עם שמות": "🆕 Cartes avec prénoms",
   "כותבים רשימת שמות, וכל שם מקבל קלף משלו": "Écrivez une liste de prénoms, chacun a sa carte",
   "📝 איך מכינים את הקלפים עם השמות?": "📝 Comment faire les cartes avec prénoms ?",
+  "מתנות ומשחקים עם התמונות שלכם — ספלים, חולצות ופאזלים | עיצובישי": "Cadeaux et jeux avec vos photos — mugs, t-shirts et puzzles | Itzuvishi",
+  "מתנות אישיות עם התמונה שלכם: ספלים, חולצות, פאזלים, מחזיקי מפתחות ומשחקי קלפים. מעצבים בטלפון, רואים איך זה ייצא, ואנחנו מדפיסים. מצפה יריחו ומעלה אדומים.": "Des cadeaux personnalisés avec votre photo : mugs, t-shirts, puzzles, porte-clés et jeux de cartes. Créez sur votre téléphone, voyez le résultat, et nous imprimons. Mitzpé Yéricho et Maalé Adoumim.",
+  "לקוחות מרוצים מספרים": "Des clients satisfaits racontent",
+  "מה כתבו על הושעיה אחרי אירועים עם בלונים": "Ce qu’on a écrit sur Hoshaya après des fêtes avec ballons",
+  "⭐ כתבו עלינו בגוגל": "⭐ Laissez un avis sur Google",
+  "מתנות ומשחקים עם התמונות שלכם — עיצובישי": "Cadeaux et jeux avec vos photos — Itzuvishi",
+  "ספלים, חולצות, פאזלים ומשחקי קלפים עם התמונה שלכם. מעצבים בטלפון, ואנחנו מדפיסים.": "Mugs, t-shirts, puzzles et jeux de cartes avec votre photo. Créez sur votre téléphone, nous imprimons.",
 });
