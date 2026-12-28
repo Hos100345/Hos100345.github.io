@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="../js/i18n.js?v=60" data-dicts="site,store,studio,gifts"></script>
+<script src="../js/i18n.js?v=61" data-dicts="site,store,studio,gifts"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>סטודיו משחקים ומדבקות מהתמונות שלכם — זיכרון, רביעיות, דומינו, פאזל | הושעיה</title>
 <meta name="description" content="מעצבים בעצמכם משחקים מודפסים מהתמונות שלכם: משחק זיכרון, רביעיות, דומינו, קלפים, פאזל וקוביות, ומדבקות שם. מורידים להדפסה או מזמינים מודפס וחתוך.">
@@ -27,7 +27,7 @@
 <script src="../js/mikdash-library.js?v=6"></script>
 <script src="snakes.js?v=10"></script>
 <script src="../js/openers.js?v=1"></script>
-<script src="../js/gift-catalog.js?v=5"></script>
+<script src="../js/gift-catalog.js?v=6"></script>
 <script src="../js/studio-tour.js?v=3" defer></script>
 <style>
 :root{
@@ -3789,6 +3789,8 @@ const PRINT_POLICY={
   '8703-2':{m:'lim',src:'כמו 8703-1 · לא נבדק על המכבש'},
   '7309-1':{m:'lim',src:'קטלוג: קלפה 19×23.5 · S-287: בעורך לרוחב 23.5×19 כמו שהתיק עומד — לאמת מול הקלפה',ok:1},
   'apron-p':{m:'lim',src:'כיס בלבד 18×25.5'},
+  /* S-349: כיסוי למזוודה — הדפסה 34×38 באמצע בד גדול, בלי גלישה. מכבש או גליל גדולים יותר = לשנות גם w/h (כאן, js/subl-3d.js, js/gift-catalog.js, js/print-fit.js) */
+  '7300-1':{m:'lim',src:'המכבש 38×38, הגליל 34.4'},'7300-2':{m:'lim',src:'המכבש 38×38, הגליל 34.4'},'7300-3':{m:'lim',src:'המכבש 38×38, הגליל 34.4'},
   '6443':{m:'lim',src:'קטלוג 23×18 · מסגרת מראה — לא לגלוש עליה'},
   '7331':{m:'unv',src:'המידות זהות ל-7331-1 בקטלוג (125×200 לצד) — לא אומת שזה אותו דגם, נשאר כמו שהיה'},
   '8360-1':{m:'edge',ink:5,paper:5,src:'קטלוג: "שטח הדפסה מלא" · הכרעת הושעיה 7/12: 5 צבע + 5 לבן',ok:1},
@@ -6014,7 +6016,7 @@ function shBarBtn(){const st=SH.step||1;if(st<4)shGo(st+1);else shConfirm();} //
 const SUBL3D_IDS=new Set(["8519","7318-4", "7331-3", "7331-2", "7318-7", "7324-1", "7324-2", "7324-4", "7324-5", "7622", "7410-13", "7410-16", "7410-14", "7410-11", "7410-23", "7410-22", "7410-24", "7410-25", "7410-32", "7410-33", "8501", "8517", "8672", "8671", "8678", "8705-1", "8705-2", "8705-3", "8705-4", "8705-5", "7611", "6442","8724-3","8514","8503-1","8510","8714-1","8714-3","8715-1","8706-1","8703-2","8703-1","8582","8589","8360-4","6452","6458","6424","8022-3","6101-H20","8707-3","9172-1","8670-1","8381","8609","9608","7603","apron-p","7602","7410-17","7413","wood-stand","7309-1","7326-1","8585","8360-1","6451","6443","6422","6101-R20","6115-1","6115-2","8310-4","8310-3","8201","6111","9613","9609","9802-4","8193","7175-11","7362-5","7363-5","7307-4","7300-2","7331","8714-2","7402-2"].concat(GIFTS.items.map(i=>i.id))); /* S-131: המתנות מזיקית עם תמונה נקייה — js/print-fit.js */let sbView='edit';const sbV=()=>sbView==='3d'&&!sb3dOk()?'edit':sbView;const SB3={st:null,key:'',t:0,p:null};
 const sb3dOk=()=>SUBL3D_IDS.has(SB.item)&&(!NO3D||stOn()); /* S-276: בלי WebGL — רק למעמד יש הדמיה קבועה */
 function loadScriptOnce(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error(src));document.head.append(s);});}
-function loadSubl3d(){return SB3.p||(SB3.p=loadThree().then(()=>window.PRINTFIT?0:loadScriptOnce('../js/print-fit.js?v=10')).then(()=>window.SUBL3D?0:new Promise((ok,no)=>{const s=document.createElement('script');s.src='../js/subl-3d.js?v=25';s.onload=ok;s.onerror=()=>{SB3.p=null;no(new Error('subl3d'));};document.head.append(s);})).then(()=>loadScriptOnce('../js/gift-3d.js?v=3')).catch(e=>{SB3.p=null;throw e;}));} // S-310: אחרי subl-3d — הבונים של קטלוג המתנות
+function loadSubl3d(){return SB3.p||(SB3.p=loadThree().then(()=>window.PRINTFIT?0:loadScriptOnce('../js/print-fit.js?v=11')).then(()=>window.SUBL3D?0:new Promise((ok,no)=>{const s=document.createElement('script');s.src='../js/subl-3d.js?v=26';s.onload=ok;s.onerror=()=>{SB3.p=null;no(new Error('subl3d'));};document.head.append(s);})).then(()=>loadScriptOnce('../js/gift-3d.js?v=3')).catch(e=>{SB3.p=null;throw e;}));} // S-310: אחרי subl-3d — הבונים של קטלוג המתנות
 function sbArt(w,h,side){if(side==null)return null;const it=subItem();if(side==='back'&&!(it.two&&SB.both))return null;const B=it.bleed||0,pp=Math.min(12,1400/Math.max(it.w+2*B,it.h+2*B)),c=document.createElement('canvas');c.width=Math.round((it.w+2*B)*pp);c.height=Math.round((it.h+2*B)*pp);const x=c.getContext('2d');x.scale(pp,pp);x.translate(B,B);subArt(x,it,B);return c;} // S-242: bleed — קנבס עם השוליים (מעמד: ה-UV של החזית ממופה עליו)
 function sb3dShow(){const box=document.getElementById('sb3d');if(NO3D){stFallback();return;}loadSubl3d().then(()=>{if(!SB3.st){try{SB3.st=SUBL3D.stage(box,{keep:true});}catch(e){if(!stFallback())no3d(e);return;}let dn=null;box.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY};});box.addEventListener('pointerup',e=>{if(dn&&box.classList.contains('inset')&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6){sbView='3d';showStage();drawPagebar();}dn=null;});}sb3dUpdate();}).catch(()=>{if(stFallback())return;box.textContent='לא הצלחתי לטעון את התלת־ממד — בדקו חיבור ונסו שוב';});}
 function sb3dUpdate(){if(SB3.fb){stFallback();return;}if(!SB3.st)return;sgEnsure();const st=stOn()?stPre()+':'+(stPre()>=0&&ST_IMG[stPre()+(stEn()?'en':'')]&&ST_IMG[stPre()+(stEn()?'en':'')].ok?1:0)+':'+stBgN()+':'+(stBgN()>=0&&ST_IMG['b'+stBgN()]&&ST_IMG['b'+stBgN()].ok?1:0):'',sig=[SB.item,SB.variant,SB.bg,SB.bgt,BG_N,SB.both,JSON.stringify(SB.layers),(SB.img||[]).map(phId).join(','),st,DECO_N,grpSig()].join('|');if(sig===SB3.key)return;
@@ -6268,7 +6270,7 @@ const SUB_ITEMS=[
   {id:'7315-9',cat:'bags',name:'תיק קניות קנווס עם תחתית',w:240,h:500,shape:'rect',two:true,time:60,temp:200,cost:'24',size:'40×52',color:'אופוויט',note:'גדול מדף A3'},
   {id:'7307-4',cat:'bags',name:'תיק שרוכים בד 40×33',w:330,h:400,shape:'rect',two:true,time:30,temp:200,cost:'7',size:'40×33',color:'לבן',note:''},
   {id:'7309-1',cat:'kids',name:'תיק גב לגן עם קלפה',variants:[['7309-r','אדום','#C62A24'],['7309-1','ורוד','#D9849A'],['7309-m','פוקסיה','#D63384'],['7309-2','כחול כהה','#3A3F55'],['7309-3','אפור','#8A8D93']],w:235,h:190,shape:'rounded',two:false,time:30,temp:200,cost:'20',size:'הדפסה 23.5×19',color:'אדום / ורוד / פוקסיה / כחול כהה / אפור',note:''},
-  {id:'7300-2',cat:'bags',name:'כיסוי למזוודה M',w:530,h:730,shape:'rounded',two:true,time:45,temp:200,cost:'29',size:'53×73',color:'לבן',note:'גדול מדף A3'},
+  {id:'7300-2',cat:'bags',name:'כיסוי למזוודה M',w:340,h:380,pm:'fabric',shape:'rect',two:true,time:45,temp:200,cost:'29',size:'53×73 · הדפסה 34×38',color:'לבן',note:'ההדפסה באמצע, ושאר הכיסוי לבן'} /* S-349: רק מה שנכנס במכבש 38×38 ובגליל 35 (34.4 שימושי) */,
   {id:'7326-1',cat:'kids',name:'קלמר 3 תאים עם קלפה',variants:[['7326-5','ירוק','#6BD84A'],['7326-1','כחול','#2F6FD6'],['7326-2','ורוד','#F06AA6'],['7326-3','אדום','#D6332B'],['7326-6','ג׳ינס','#5A7397']],w:198,h:118,shape:'rounded',two:false,time:30,temp:200,cost:'10',size:'21.5×14.5×7',color:'ירוק / כחול / ורוד / אדום / ג׳ינס',note:''},
   {id:'7331',cat:'kids',name:'קלמר דו־צדדי בד',w:200,h:125,shape:'rounded',two:true,time:60,temp:200,cost:'9',size:'23×14.5',color:'אופוויט',note:''},
   {id:'7318-4',cat:'bags',name:'תיק איפור בד קנבס',w:220,h:170,shape:'rounded',two:true,time:45,temp:200,cost:'9 (מעל 30: 8 · מעל 100: 7.5)',size:'25×17.5',color:'אופוויט',note:'לחץ חזק'},
@@ -9417,7 +9419,7 @@ async function openGiftWait(){if(!isAdmin||document.getElementById('gwModal'))re
         [['','כל הסוגים ('+inTab.length+')'],...GIFTS.groups.filter(g=>inTab.some(x=>x.g===g)).map(g=>[g.id,g.icon+' '+g.name+' ('+inTab.filter(x=>x.g===g).length+')'])].map(([v,t])=>{const o=el('option',{value:v},t);o.selected=v===GW.g;return o;})),GW.tab==='wait'&&list.length>1?all:null):null,
       list.length?null:el('p',{class:'hint'},GW.tab==='live'?'עוד לא העליתם מוצרים מהרשימה.':'כל המוצרים כבר באתר 🎉'),
       el('div',{class:'gwgrid'},list.map(({f})=>{const on=live({f}),b=el('button',{type:'button',class:'btn '+(on?'ghost':'gold'),'aria-label':(on?'להוריד מהאתר: ':'להעלות לאתר: ')+f.name,on:{click:()=>go([f.id],!on,b)}},on?'⬇️ להוריד מהאתר':'⬆️ להעלות לאתר');
-        return el('div',{class:'gwcard'},giftPicBox(f.items,f.name,'../images/games/gifts/'+f.id+'.webp?v=3'),el('b',{},f.name),el('small',{},f.desc+(f.items.length>1?' · '+f.items.length+' סוגים וגדלים':'')),giftSupBox(f.items),
+        return el('div',{class:'gwcard'},giftPicBox(f.items,f.name,'../images/games/gifts/'+f.id+'.webp?v=4'),el('b',{},f.name),el('small',{},f.desc+(f.items.length>1?' · '+f.items.length+' סוגים וגדלים':'')),giftSupBox(f.items),
           el('a',{class:'btn ghost',href:'./?p=subl&item='+encodeURIComponent(f.items[0]),target:'_blank',rel:'noopener','aria-label':'לראות את המוצר: '+f.name},'👁 לראות'),b);}))].filter(Boolean));body.scrollTop=y;};
   x.onclick=close;m.addEventListener('click',e=>{if(e.target===m)close();});document.addEventListener('keydown',key,true);document.body.append(m);document.body.style.overflow='hidden';const sup=giftSupLoad();draw();document.getElementById('gwT').focus();sup.then(ok=>{if(!document.body.contains(m))return;draw();if(!ok)toast('מחירי הספק לא נטענו. סגרו ופתחו שוב');});
   if(await giftLoad()){if(document.body.contains(m))draw();}else toast('אין תשובה מהשרת. יכול להיות שהרשימה לא מעודכנת');}
