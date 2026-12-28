@@ -9434,7 +9434,7 @@ const LINK_PRODS=['cards','memory','quartets'],STUDIO_SHIP={pickup:0,registered:
 const SHIP_HE={pickup:'איסוף עצמי',registered:'דואר ישראל / תיבת חלוקה',express:'שליח עד הבית'};
 // הושעיה 13/12: מחירים זהים להדפסת מאצ'טו (printOrderPrice) — מחיר לחפיסה לפי מספר הקלפים. השרת מחשב אותו דבר (studio_deck_price)
 /* S-350 (הושעיה 28/12: "נעשה תמחור לכל נייר"): משחק זיכרון שמודפס אצלנו = מחיר לפי ניירות A4. השרת מחשב אותו דבר (studio_memory_price) */
-const MEM_MIN=70,MEM_BASE=50,MEM_PER=10,memPrice=s=>Math.max(MEM_MIN,MEM_BASE+MEM_PER*s),memSheets=(cards,w,h)=>Math.ceil(cards/Math.max(1,gridSlots(w,h,false).n));
+const MEM_MIN=70,MEM_PER=20,memPrice=s=>Math.max(MEM_MIN,MEM_PER*s),memSheets=(cards,w,h)=>Math.ceil(cards/Math.max(1,gridSlots(w,h,false).n));
 const MAX_SHEETS=40,FILE_CAP=22e6; // מה שהשרת מקבל: עד 40 ניירות בהזמנה, ועד 25MB לקובץ
 const deckPrice=n=>n>57?110:n>31?80:70,cardCount=b=>b.pages.filter(p=>p.kind==='front').reduce((a,p)=>a+(p.placed||[]).length,0);
 const linkPay=price=>LINK_PRODS.includes(cur.id)&&!isQuote()&&!cartEditing()&&price>0;
