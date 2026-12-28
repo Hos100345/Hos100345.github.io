@@ -33,7 +33,7 @@ function make(codeText, opts = {}) {
       getFoldersByName: n => iter(children(it.id).filter(x => x.folder && x.name === n)),
       getFilesByName: n => iter(children(it.id).filter(x => !x.folder && x.name === n)),
       createFolder: n => wrap(add({ id: newId(), name: n, folder: true, parents: [it.id] })),
-      createFile: b => wrap(add({ id: newId(), name: b._n, mime: b._m, bytes: b._b, parents: [it.id] })),
+      createFile: b => wrap(add({ id: newId(), name: b._n, mime: b._m, bytes: net.corrupt ? b._b.subarray(1) : b._b, parents: [it.id] })),
     }) : Object.assign(common, {
       getMimeType: () => it.mime, getSize: () => it.bytes.length,
       getBlob: () => blob(it.bytes, it.mime, it.name),
@@ -42,20 +42,24 @@ function make(codeText, opts = {}) {
     return w;
   }
   const notFound = () => { throw new Error('No item with the given ID could be found. Possibly because you have not edited this item or you do not have permission to access it.'); };
-  const stats = { thumbFetch: 0 };
+  const stats = { thumbFetch: 0 }, props = { TOKEN: 'TOK' }, net = { get: new Map(), put: new Map(), corrupt: false };
+  add({ id: 'MYDRIVE', name: 'My Drive', folder: true });
   const G = {
     DriveApp: {
+      createFolder: n => wrap(add({ id: newId(), name: n, folder: true, parents: ['MYDRIVE'] })),
       getFolderById: id => { const it = items.get(id); if (!it || !it.folder) notFound(); return wrap(it); },
       getFileById: id => { const it = items.get(id); if (!it || it.folder) notFound(); return wrap(it); },
       continueFileIterator: t => { const ids = String(t).replace(/^F:/, '').split(',').filter(Boolean); return iter(ids.map(i => items.get(i)).filter(Boolean), 'F'); },
     },
     Utilities: {
+      DigestAlgorithm: { MD5: 'md5' },
+      computeDigest: (a, b) => [...require('crypto').createHash(a).update(Buffer.from(b)).digest()].map(x => (x > 127 ? x - 256 : x)), // בייטים עם סימן, כמו ב-Apps Script
       getUuid: () => require('crypto').randomUUID(),
       base64Encode: b => Buffer.from(b).toString('base64'),
       base64Decode: s => Buffer.from(s, 'base64'),
       newBlob: (d, m, n) => blob(typeof d === 'string' ? Buffer.from(d, 'utf8') : d, m, n),
     },
-    PropertiesService: { getScriptProperties: () => ({ getProperty: k => (k === 'TOKEN' ? 'TOK' : null), setProperty() {} }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] || null, setProperty: (k, v) => { props[k] = v; } }) },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: s => ({ setMimeType() { return this; }, getContent: () => s }) },
     ScriptApp: { getOAuthToken: () => 'oauth' },
     UrlFetchApp: {
@@ -66,7 +70,10 @@ function make(codeText, opts = {}) {
         const it = t && items.get(t[1]);
         return { getResponseCode: () => (it ? 200 : 404), getBlob: () => blob(it.thumbOnline, 'image/jpeg', 't') };
       }),
-      fetch: () => ({}),
+      fetch: (url, o = {}) => {
+        if (o.method === 'put') { net.put.set(url, Buffer.from(o.payload)); return { getResponseCode: () => 200 }; }
+        const b = net.get.get(url); return { getResponseCode: () => (b ? 200 : 404), getBlob: () => blob(b, 'x', 'x') };
+      },
     },
     Logger: { log() {} },
     console,
@@ -75,7 +82,7 @@ function make(codeText, opts = {}) {
   const ctx = vm.createContext(G);
   vm.runInContext(codeText, ctx, { filename: 'Code.gs' });
   return {
-    items, stats, ROOT, add: o => add(Object.assign({ id: newId() }, o)),
+    items, stats, ROOT, net, add: o => add(Object.assign({ id: newId() }, o)),
     call: body => JSON.parse(ctx.doPost({ postData: { contents: JSON.stringify(Object.assign({ token: 'TOK' }, body)) } }).getContent()),
   };
 }
