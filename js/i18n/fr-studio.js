@@ -2322,4 +2322,8 @@ ITZ_I18N.add('fr', {
   "תמונה וצבע": "Photo et couleur",
   "העיצוב שלי": "Ma création",
   "3 עיצובים לבחירה": "3 créations au choix",
+"👕 איזו מידה?": "👕 Quelle taille ?",
+"לבחור מידה": "Choisir une taille",
+"עוד רגע: בוחרים מידה": "Encore un instant : choisissez une taille",
+"התמונות שלכם כבר על החולצה. בשלב הבא מסדרים אותן.": "Vos photos sont déjà sur le t-shirt. À l’étape suivante, vous les placez.",
 });
