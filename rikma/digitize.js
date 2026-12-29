@@ -231,6 +231,27 @@ function fills(g, F, deg, border) {
   return R;
 }
 
+// שכבת קווים מעל הצבעים (S-355): line = מסכה באותה רשת. 'black' = סאטן צר, 'pencil' = תפר ישר הלוך ושוב. נרקמת אחרונה, בחוט אחד
+function lineBlock(line, sewn, w, h, mm, F, kind, k) {
+  const N = w*h, near = edt(w, h, i => sewn(i)), M = new Uint8Array(N), minLen = 8;
+  for (let i = 0; i < N; i++) { const x = i % w; if (line[i] && near[i]*mm < .8 && x > 2 && x < w-3 && i > w*3 && i < w*(h-3)) M[i] = 1; }
+  const D = edt(w, h, i => !M[i]), hw = kind === 'pencil' ? .3 : F.minW >= 1.5 ? .65 : .5, out = [];
+  // כל כתם בנפרד, כדי שהגיזום של השלד יתאים לעובי שלו
+  const seen = new Uint8Array(N), q = new Int32Array(N);
+  for (let s = 0; s < N; s++) { if (!M[s] || seen[s]) continue; let a = 0, b = 0, x0 = w, x1 = 0, y0 = h, y1 = 0; q[b++] = s; seen[s] = 1;
+    while (a < b) { const i = q[a++], x = i % w, y = i / w | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; for (const j of [i-1, i+1, i-w, i+w, i-w-1, i-w+1, i+w-1, i+w+1]) if (M[j] && !seen[j]) { seen[j] = 1; q[b++] = j; } }
+    if (hyp(x1-x0, y1-y0)*mm < minLen*.7) continue;
+    const cw = x1-x0+5, ch = y1-y0+5, m = new Uint8Array(cw*ch), d = new Float32Array(cw*ch); for (let z = 0; z < b; z++) { const i = q[z], u = (i % w)-x0+2 + ((i / w | 0)-y0+2)*cw; m[u] = 1; d[u] = D[i]; }
+    for (const B of branches(m, cw, ch, d)) { let P = B.pts.map(p => [(p[0]+x0-2)*mm, (p[1]+y0-2)*mm]); if (lenOf(P) < (B.free[0] && B.free[1] ? minLen : 3.5)) continue;
+      if (B.closed) P.pop(); P = smooth(P, B.closed, Math.max(1.5, Math.min(P.length/7, .7/mm))); if (B.closed) P.push(P[0]);
+      if (kind === 'pencil') { P = resample(P, 2); if (P.length < 3) continue; out.push(P.concat(P.slice(0, -1).reverse())); }
+      else { P = resample(P, F.sat/2); if (P.length < 8) continue; const n = P.length, tip = 2.2/(F.sat/2), W = i => B.closed ? hw : hw*Math.min(1, .45 + .55*Math.min(i, n-1-i)/tip); out.push(satin(P, false, W, F, true)); } } }
+  if (!out.length) return null;
+  const way = router(i => M[i], w, h, mm), seq = [];
+  for (const p of order(out)) { const pv = seq[seq.length-1], t = pv && way(pv.at(-1), p[0]); if (t) { for (let j = 1; j < t.length; j++) { const a = t[j-1], c = t[j], n = Math.ceil(hyp(c[0]-a[0], c[1]-a[1])/2.5); for (let z = 1; z <= n - (j === t.length-1); z++) pv.push([a[0]+(c[0]-a[0])*z/n, a[1]+(c[1]-a[1])*z/n]); } pv.push(...p); } else seq.push(p.slice()); }
+  return { k, runs: seq.map(clean).filter(x => x.length > 2) };
+}
+
 // ───────── 3. כתיבת DST ─────────
 function dst(blocks, name) {
   let x0 = INF, x1 = -INF, y0 = INF, y1 = -INF; for (const b of blocks) for (const r of b.runs) for (const p of r) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
@@ -249,10 +270,12 @@ function dst(blocks, name) {
   const u = new Uint8Array(512 + B.length).fill(32, 0, 512); for (let i = 0; i < H.length; i++) u[i] = H.charCodeAt(i); u.set(B, 512); return { file: u, trims, box: [x0, y0, x1, y1] }; // box = איפה הרקמה יושבת בתמונה, במ"מ
 }
 const nearest = (pal, x) => { const v = [1, 3, 5].map(i => parseInt(x.slice(i, i+2), 16)), a = toLab(...v); let b = 0, bd = INF; pal.forEach((p, i) => { const c = toLab(...[1, 3, 5].map(j => parseInt(p.hex.slice(j, j+2), 16))), d = hyp(a[0]-c[0], a[1]-c[1], a[2]-c[2]); if (d < bd) { bd = d; b = i; } }); return b; };
-function run(o) { // {rgba,w,h,mm,colors,fabric,border,offHex:null|[צבעים שלא לרקום]} → {file,pal,used,off,trims,lost,box}
+function run(o) { // {rgba,w,h,mm,colors,fabric,border,offHex:null|[צבעים שלא לרקום], line:מסכת קווים, lineKind:'black'|'pencil', only:רק קווים} → {file,pal,used,off,trims,lost,box}
   const F = FAB[o.fabric] || FAB.towel, seg = segment(o.rgba, o.w, o.h, o.mm, o.colors, o.text ? .5 : F.minMm, o.text ? 0 : o.detail || 0);
   let off = o.offHex ? [...new Set(o.offHex.map(x => nearest(seg.pal, x)))] : seg.pal.map((p, i) => p.bg ? i : -1).filter(i => i >= 0); if (off.length >= seg.pal.length) off = [];
-  const bl = stitch(seg, o.w, o.h, o.mm, { fabric: o.fabric, border: o.border, off }); if (!bl.length) throw new Error('empty');
+  const bl = o.only ? [] : stitch(seg, o.w, o.h, o.mm, { fabric: o.fabric, border: o.border, off });
+  if (o.line) { const cloth = new Uint8Array(256); cloth[255] = 1; for (const k of off) cloth[k] = 1; const b = lineBlock(o.line, i => !cloth[seg.L[i]], o.w, o.h, o.mm, F, o.lineKind, seg.pal.length); if (b && b.runs.length) { bl.push(b); seg.pal.push({ hex: o.lineKind === 'pencil' ? '#4a4744' : '#161616', share: 0, bg: false, line: true }); } }
+  if (!bl.length) throw new Error('empty');
   return { ...dst(bl, 'rikma'), pal: seg.pal, used: bl.map(b => b.k), off, lost: bl.reduce((a, b) => a + seg.gone[b.k], 0) / Math.max(1, bl.reduce((a, b) => a + seg.all[b.k], 0)) };
 }
 root.DIG = { run };

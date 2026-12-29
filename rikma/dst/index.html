@@ -57,9 +57,9 @@ async function readImages(files,max,maxSide){const f=files[0];if(!f)return[];if(
 const FOC='button,input,textarea,summary';
 function rebuild(){const p=$('panel'),a=document.activeElement,i=p.contains(a)?[...p.querySelectorAll(FOC)].indexOf(a):-1,st=$('stage'),R=RikmaUI.R;
   p.replaceChildren(...RikmaUI.panel());if(i>=0){const f=p.querySelectorAll(FOC)[i];if(f)f.focus({preventScroll:true});}
-  st.className=(R.cv||R.busy?'':'empty')+(R.busy?' busy':'');
+  st.className=(!R.erasing&&(R.cv||R.busy)?'':'empty')+(R.busy?' busy':'');
   if(R.cv){R.cv.setAttribute('role','img');R.cv.setAttribute('aria-label','כך תיראה הרקמה');st.replaceChildren(R.cv);}else st.replaceChildren(el('p',{},R.busy?'🧵 מכין את הרקמה…':'כאן תופיע הרקמה'));}
-(function open(){withTimeout(Promise.all([loadScript('../dst.js?v=1'),loadScript('../../studio/rikma.js?v=4')]),20000).then(rebuild,()=>$('panel').replaceChildren(el('p',{role:'alert'},'הדף לא נטען. בדקו את האינטרנט.'),el('button',{type:'button',class:'btn',on:{click:()=>location.reload()}},'לנסות שוב')));})();
+(function open(){withTimeout(Promise.all([loadScript('../dst.js?v=1'),loadScript('../../studio/rikma.js?v=5')]),20000).then(rebuild,()=>$('panel').replaceChildren(el('p',{role:'alert'},'הדף לא נטען. בדקו את האינטרנט.'),el('button',{type:'button',class:'btn',on:{click:()=>location.reload()}},'לנסות שוב')));})();
 </script>
 </body>
 </html>
