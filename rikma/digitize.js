@@ -134,10 +134,10 @@ const FAB = { // הגדרות לפי בד. במגבת הסיבים בולטים,
 const SATMAX = 7;
 
 function stitch(seg, w, h, mm, opt) {
-  const F = FAB[opt.fabric] || FAB.towel, { L, pal } = seg, on = pal.map((p, k) => ({ k, share: p.share })).filter(o => !opt.off.includes(o.k) && o.share > 0);
+  const F = tuneFab(opt), { L, pal } = seg, on = pal.map((p, k) => ({ k, share: p.share })).filter(o => !opt.off.includes(o.k) && o.share > 0);
   // קודם שטחים גדולים, ובסוף קווים דקים: קו המתאר מכסה את הקצה של המילוי
   for (const o of on) { const D = edt(w, h, i => L[i] !== o.k); let s = 0, n = 0; for (let i = 0; i < L.length; i++) if (L[i] === o.k) { s += D[i]; n++; } o.fat = n ? s/n : 0; }
-  on.sort((a, b) => b.fat - a.fat);
+  on.sort((a, b) => b.fat - a.fat); if (opt.order) { const at = k => { const i = opt.order.indexOf(k); return i < 0 ? 99 : i; }; on.sort((a, b) => at(a.k) - at(b.k)); } // סדר ידני של הרוקמת
   const rank = new Int16Array(256).fill(-1); on.forEach((o, i) => rank[o.k] = i);
   const blocks = [];
   on.forEach((o, oi) => {
@@ -148,22 +148,29 @@ function stitch(seg, w, h, mm, opt) {
     for (let s = 0; s < M.length; s++) if (M[s] && !comp[s]) { const id = C.length+1; let a = 0, b = 0, x0 = w, x1 = 0, y0 = h, y1 = 0; q[b++] = s; comp[s] = id;
       while (a < b) { const i = q[a++], x = i % w, y = i / w | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; for (const j of [i-1, i+1, i-w, i+w]) if (M[j] && !comp[j]) { comp[j] = id; q[b++] = j; } }
       C.push({ id, n: b, x0: x0-3, y0: y0-3, w: x1-x0+7, h: y1-y0+7 }); }
+    const st = (opt.styles || {})[o.k] || {}, runs2 = []; // st = סוג תפר שנבחר ביד, runs2 = החוט השני שלו
     const runs = []; // כל run = {pts, comp}. בין runs: תפר ישר אם אפשר, אחרת חיתוך
     for (const c of C) { if (c.n*mm*mm < F.minMm*F.minMm*1.3) continue;
       const cw = c.w, ch = c.h, m = new Uint8Array(cw*ch), d = new Float32Array(cw*ch); let mx = 0;
       for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) { const X = x+c.x0, Y = y+c.y0; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const i = Y*w+X; if (comp[i] === c.id) { m[y*cw+x] = 1; const v = d[y*cw+x] = D[i]; if (v > mx) mx = v; } }
       const g = { m, d, w: cw, h: ch, mm, ox: c.x0*mm, oy: c.y0*mm }, wide = 2*mx*mm;
       let R = null;
-      if (wide < SATMAX * 1.25) R = satins(g, F, wide);
-      if (!R) R = fills(g, F, [25, 115, 65, 155, 45, 135][oi % 6], opt.border);
+      const deg = st.angle === 'shape' ? axis(g) : st.angle != null ? st.angle : [25, 115, 65, 155, 45, 135][oi % 6], pattern = st.type && wide > 5;
+      if (!pattern && wide < SATMAX * 1.25) R = satins(g, F, wide);
+      let R2 = null; if (!R && pattern) { const z = pattern2(g, F, st, deg, opt.border, mx*mm); if (z) { R = z.a; R2 = z.b; } }
+      if (!R || !R.length) R = fills(g, F, deg, opt.border, st.dens);
       const inside = (a, b) => { const l = hyp(b[0]-a[0], b[1]-a[1]), n = Math.ceil(l/mm/1.5) || 1; if (l > 14) return false; for (let i = 0; i <= n; i++) if (!at(g, a[0]+(b[0]-a[0])*i/n, a[1]+(b[1]-a[1])*i/n)) return false; return true; };
-      if (R.length) runs.push({ R, inside, a: R[0][0], b: R[R.length-1].at(-1) }); }
+      if (R.length) runs.push({ R, inside, a: R[0][0], b: R[R.length-1].at(-1) }); if (R2 && R2.length) runs2.push({ R: R2, inside, a: R2[0][0], b: R2[R2.length-1].at(-1) }); }
     // סדר: השכן הקרוב, מתחילים מימין (כמו כתיבה בעברית)
     const way = router(i => L[i] === o.k || rank[L[i]] > oi, w, h, mm);
-    const seq = []; let cur = runs.length ? [Math.max(...runs.map(r => r.a[0])), Math.min(...runs.map(r => r.a[1]))] : null;
-    while (runs.length) { let b = 0, bd = INF; runs.forEach((r, i) => { const e = hyp(r.a[0]-cur[0], r.a[1]-cur[1]); if (e < bd) { bd = e; b = i; } }); const r = runs.splice(b, 1)[0]; cur = r.b;
-      r.R.forEach((p, i) => { const pv = seq[seq.length-1]; const t = pv && (i && r.inside(pv.at(-1), p[0]) ? [pv.at(-1), p[0]] : way(pv.at(-1), p[0])); if (t) { for (let j = 1; j < t.length; j++) { const a = t[j-1], c = t[j], n = Math.ceil(hyp(c[0]-a[0], c[1]-a[1])/2.5); for (let k = 1; k <= n - (j === t.length-1); k++) pv.push([a[0]+(c[0]-a[0])*k/n, a[1]+(c[1]-a[1])*k/n]); } pv.push(...p); } else seq.push(p.slice()); }); }
-    if (seq.length) blocks.push({ k: o.k, runs: seq.map(clean).filter(r => r.length > 2) });
+    const loose = st.type === 'cross' || st.type === 'meander'; // תפר פתוח: מעבר ארוך היה נראה לעין, אז עדיף לחתוך
+    const chain = runs => { const seq = []; let cur = runs.length ? [Math.max(...runs.map(r => r.a[0])), Math.min(...runs.map(r => r.a[1]))] : null;
+          while (runs.length) { let b = 0, bd = INF; runs.forEach((r, i) => { const e = hyp(r.a[0]-cur[0], r.a[1]-cur[1]); if (e < bd) { bd = e; b = i; } }); const r = runs.splice(b, 1)[0]; cur = r.b;
+            r.R.forEach((p, i) => { const pv = seq[seq.length-1]; const t = pv && !(loose && hyp(p[0][0]-pv.at(-1)[0], p[0][1]-pv.at(-1)[1]) > 4) && (i && r.inside(pv.at(-1), p[0]) ? [pv.at(-1), p[0]] : way(pv.at(-1), p[0])); if (t) { for (let j = 1; j < t.length; j++) { const a = t[j-1], c = t[j], n = Math.ceil(hyp(c[0]-a[0], c[1]-a[1])/2.5); for (let k = 1; k <= n - (j === t.length-1); k++) pv.push([a[0]+(c[0]-a[0])*k/n, a[1]+(c[1]-a[1])*k/n]); } pv.push(...p); } else seq.push(p.slice()); }); }
+      return seq.map(clean).filter(r => r.length > 2); };
+    const one = chain(runs), two = chain(runs2);
+    if (one.length) blocks.push({ k: o.k, runs: one });
+    if (two.length) { pal.push({ hex: st.hex2 || '#ffffff', share: 0, bg: false, line: true }); blocks.push({ k: pal.length-1, runs: two }); }
   });
   return blocks.filter(b => b.runs.length);
 }
@@ -211,7 +218,7 @@ function satins(g, F, wide) {
 function order(R) { const o = [R.shift()]; while (R.length) { const e = o[o.length-1].at(-1); let b = 0, bd = INF; R.forEach((r, i) => { const d = hyp(r[0][0]-e[0], r[0][1]-e[1]); if (d < bd) { bd = d; b = i; } }); o.push(R.splice(b, 1)[0]); } return o; }
 
 // מילוי: שורות מקבילות בזווית, מחולקות לתאים בלי הסתעפות
-function rows(g, deg, gap, inset, comp, maxLen) {
+function rows(g, deg, gap, inset, comp, maxLen, keep) { // keep(0..1 לאורך השטח, מספר שורה, מ"מ) = אילו שורות נשארות
   const a = deg*Math.PI/180, c = Math.cos(a), s = Math.sin(a), W = g.w*g.mm, H = g.h*g.mm, cs = [[0, 0], [W, 0], [0, H], [W, H]].map(([x, y]) => [(x+g.ox)*c + (y+g.oy)*s, -(x+g.ox)*s + (y+g.oy)*c]);
   const u0 = Math.min(...cs.map(p => p[0])), u1 = Math.max(...cs.map(p => p[0])), v0 = Math.min(...cs.map(p => p[1])), v1 = Math.max(...cs.map(p => p[1])), st = Math.min(.12, g.mm), lim = inset/g.mm;
   const XY = (u, v) => [u*c - v*s, u*s + v*c], cells = []; let act = [];
@@ -221,21 +228,26 @@ function rows(g, deg, gap, inset, comp, maxLen) {
     sp.forEach((q, i) => { let k = hit[i].length === 1 && sp.filter((_, j) => hit[j].includes(hit[i][0])).length === 1 ? hit[i][0] : null; if (!k) { k = { rows: [] }; cells.push(k); } k.l = q; k.rows.push([r, q[0]-comp, q[1]+comp]); nx.push(k); }); act = nx; }
   const lay = (rs, d0) => { const o = []; let d = d0; for (const [r, a1, b1] of rs) { const v = r*gap, P = [a1], o2 = [0, .5, .25, .75][(r % 4 + 4) % 4]*maxLen;
       for (let u = Math.ceil((a1+.6-o2)/maxLen)*maxLen + o2; u < b1-.6; u += maxLen) P.push(u); P.push(b1); if (d) P.reverse(); for (const u of P) o.push(XY(u, v)); d = !d; } return o; };
-  const out = []; let cur = null; const left = cells.filter(k => k.rows.length > 1 || k.rows[0][2]-k.rows[0][1] > 2);
+  if (keep) { let a = INF, b = -INF; for (const k of cells) for (const q of k.rows) { a = Math.min(a, q[0]); b = Math.max(b, q[0]); } for (const k of cells) k.rows = k.rows.filter(q => keep((q[0]-a)/Math.max(1, b-a), q[0]-a, (q[0]-a)*gap)); }
+  const out = []; let cur = null; const left = cells.filter(k => k.rows.length).filter(k => k.rows.length > 1 || k.rows[0][2]-k.rows[0][1] > 2);
   while (left.length) { let best = null; left.forEach((k, i) => { for (const rv of [0, 1]) for (const d of [0, 1]) { const q = rv ? k.rows[k.rows.length-1] : k.rows[0], p = XY(d ? q[2] : q[1], q[0]*gap), e = cur ? hyp(p[0]-cur[0], p[1]-cur[1]) : i*1e3 + rv*2 + d; if (!best || e < best[0]) best = [e, i, rv, d]; } }); const k = left.splice(best[1], 1)[0], o = lay(best[2] ? k.rows.slice().reverse() : k.rows, best[3]); out.push(o); cur = o[o.length-1]; }
   return out;
 }
-function fills(g, F, deg, border) {
-  const R = [...rows(g, deg+90, F.under, .7, 0, 3.2), ...rows(g, deg, F.row, border ? .35 : 0, border ? 0 : F.comp/2, 3.6)];
+const base = (g, F, deg) => F.base === 0 ? [] : [...(F.base === 2 ? rows(g, deg+45, F.under*1.3, .7, 0, 3.2) : []), ...rows(g, deg+90, F.under, .7, 0, 3.2)];
+function fills(g, F, deg, border, dens) {
+  const R = [...base(g, F, deg), ...rows(g, deg, F.row*(dens || 1), border ? .35 : 0, border ? 0 : F.comp/2, 3.6)];
+  return R.concat(edges(g, F, border));
+}
+function edges(g, F, border) { const R = [];
   if (border) { const hw = .75; for (const c of contours(g.d, g.w, g.h, hw/g.mm)) { let P = c.map(p => [p[0]*g.mm+g.ox, p[1]*g.mm+g.oy]); if (lenOf(P) < 5) continue; P = smooth(P, true, Math.min(P.length/8, .5/g.mm)); P.push(P[0], P[1]); P = resample(P, F.sat/2); if (P.length > 8) R.push(satin(P, false, () => hw + F.comp/2, F, false)); } }
   return R;
 }
 
 // שכבת קווים מעל הצבעים (S-355): line = מסכה באותה רשת. 'black' = סאטן צר, 'pencil' = תפר ישר הלוך ושוב. נרקמת אחרונה, בחוט אחד
-function lineBlock(line, sewn, w, h, mm, F, kind, k) {
+function lineBlock(line, sewn, w, h, mm, F, kind, k, thick) {
   const N = w*h, near = edt(w, h, i => sewn(i)), M = new Uint8Array(N), minLen = 8;
   for (let i = 0; i < N; i++) { const x = i % w; if (line[i] && near[i]*mm < .8 && x > 2 && x < w-3 && i > w*3 && i < w*(h-3)) M[i] = 1; }
-  const D = edt(w, h, i => !M[i]), hw = kind === 'pencil' ? .3 : F.minW >= 1.5 ? .65 : .5, out = [];
+  const D = edt(w, h, i => !M[i]), hw = kind === 'pencil' ? .3 : (F.minW >= 1.5 ? .65 : .5)*thick, out = [];
   // כל כתם בנפרד, כדי שהגיזום של השלד יתאים לעובי שלו
   const seen = new Uint8Array(N), q = new Int32Array(N);
   for (let s = 0; s < N; s++) { if (!M[s] || seen[s]) continue; let a = 0, b = 0, x0 = w, x1 = 0, y0 = h, y1 = 0; q[b++] = s; seen[s] = 1;
@@ -244,12 +256,47 @@ function lineBlock(line, sewn, w, h, mm, F, kind, k) {
     const cw = x1-x0+5, ch = y1-y0+5, m = new Uint8Array(cw*ch), d = new Float32Array(cw*ch); for (let z = 0; z < b; z++) { const i = q[z], u = (i % w)-x0+2 + ((i / w | 0)-y0+2)*cw; m[u] = 1; d[u] = D[i]; }
     for (const B of branches(m, cw, ch, d)) { let P = B.pts.map(p => [(p[0]+x0-2)*mm, (p[1]+y0-2)*mm]); if (lenOf(P) < (B.free[0] && B.free[1] ? minLen : 3.5)) continue;
       if (B.closed) P.pop(); P = smooth(P, B.closed, Math.max(1.5, Math.min(P.length/7, .7/mm))); if (B.closed) P.push(P[0]);
-      if (kind === 'pencil') { P = resample(P, 2); if (P.length < 3) continue; out.push(P.concat(P.slice(0, -1).reverse())); }
+      if (kind === 'pencil') { P = resample(P, 2); if (P.length < 3) continue; let q = P; for (let t = 0; t < (thick > 1 ? 3 : 1); t++) q = q.concat((t & 1 ? P.slice(1) : P.slice(0, -1).reverse())); out.push(q); }
       else { P = resample(P, F.sat/2); if (P.length < 8) continue; const n = P.length, tip = 2.2/(F.sat/2), W = i => B.closed ? hw : hw*Math.min(1, .45 + .55*Math.min(i, n-1-i)/tip); out.push(satin(P, false, W, F, true)); } } }
   if (!out.length) return null;
   const way = router(i => M[i], w, h, mm), seq = [];
   for (const p of order(out)) { const pv = seq[seq.length-1], t = pv && way(pv.at(-1), p[0]); if (t) { for (let j = 1; j < t.length; j++) { const a = t[j-1], c = t[j], n = Math.ceil(hyp(c[0]-a[0], c[1]-a[1])/2.5); for (let z = 1; z <= n - (j === t.length-1); z++) pv.push([a[0]+(c[0]-a[0])*z/n, a[1]+(c[1]-a[1])*z/n]); } pv.push(...p); } else seq.push(p.slice()); }
   return { k, runs: seq.map(clean).filter(x => x.length > 2) };
+}
+
+// ───────── סוגי תפר לבחירה ידנית (S-356). כתיבה עצמאית, בלי קוד מתוכנות אחרות ─────────
+function tuneFab(o) { const F = { ...(FAB[o.fabric] || FAB.towel) }; F.base = o.base == null ? 1 : o.base; if (o.pull) F.comp *= o.pull; if (F.base === 0) F.under = 3; return F; }
+function axis(g) { // הכיוון הארוך של הצורה, במעלות
+  let n = 0, sx = 0, sy = 0; for (let i = 0; i < g.m.length; i++) if (g.m[i]) { n++; sx += i % g.w; sy += i / g.w | 0; } sx /= n; sy /= n; let a = 0, b = 0, c = 0; for (let i = 0; i < g.m.length; i++) if (g.m[i]) { const x = i % g.w - sx, y = (i / g.w | 0) - sy; a += x*x; b += y*y; c += x*y; }
+  return (Math.atan2(2*c, a-b)/2*180/Math.PI + 180) % 180; }
+// מחבר קטעים לפי הקרוב, וקטע מותר להפוך. טבעת סגורה מתחילה מהנקודה הקרובה
+function nearestRuns(R) { const o = [], left = R.slice(); let cur = null; while (left.length) { let b = null; for (let i = 0; i < left.length; i++) { const p = left[i]; if (!cur) { b = [0, i, 0]; break; } if (p.loop) { for (let j = 0; j < p.length; j += 2) { const e = hyp(p[j][0]-cur[0], p[j][1]-cur[1]); if (!b || e < b[0]) b = [e, i, j]; } } else for (const j of [0, -1]) { const q = j ? p[p.length-1] : p[0], e = hyp(q[0]-cur[0], q[1]-cur[1]); if (!b || e < b[0]) b = [e, i, j]; } }
+    let p = left.splice(b[1], 1)[0]; if (p.loop) { p = p.slice(b[2]).concat(p.slice(0, b[2])); p.push(p[0]); } else if (b[2] === -1) p = p.slice().reverse(); o.push(p); cur = p[p.length-1]; } return o; }
+function pattern2(g, F, st, deg, border, mx) { // → {a: תפרים, b: תפרי החוט השני}
+  const dens = st.dens || 1, gap = F.row*dens, inset = border ? .35 : .1, B = base(g, F, deg), E = edges(g, F, border), W = g.w*g.mm, H = g.h*g.mm;
+  const inn = (x, y, d) => { const X = Math.round((x-g.ox)/g.mm), Y = Math.round((y-g.oy)/g.mm); return X >= 0 && Y >= 0 && X < g.w && Y < g.h && g.m[Y*g.w+X] > 0 && g.d[Y*g.w+X]*g.mm > d; };
+  if (st.type === 'satin') return { a: [...B, ...rows(g, deg, gap*.92, border ? .35 : 0, border ? 0 : F.comp/2, 6.8), ...E] };
+  if (st.type === 'contour') { const R = []; for (let lv = border ? .6 : .2; lv < mx; lv += gap) for (const c of contours(g.d, g.w, g.h, lv/g.mm)) { let P = c.map(p => [p[0]*g.mm+g.ox, p[1]*g.mm+g.oy]); if (lenOf(P) < 3) continue; P = resample(smooth(P, true, Math.min(P.length/8, .35/g.mm)), 1.8); if (P.length < 4) continue; P.loop = true; R.push(P); } return { a: [...B, ...nearestRuns(R), ...E] }; }
+  if (st.type === 'circle') { let n = 0, cx = 0, cy = 0; for (let i = 0; i < g.m.length; i++) if (g.m[i]) { n++; cx += i % g.w; cy += i / g.w | 0; } cx = cx/n*g.mm+g.ox; cy = cy/n*g.mm+g.oy; const R = [], max = hyp(W, H);
+    for (let q = gap; q < max; q += gap) { const k = Math.max(8, Math.ceil(2*Math.PI*q/.5)), on = Array.from({ length: k }, (_, i) => { const a = i/k*2*Math.PI; return inn(cx+q*Math.cos(a), cy+q*Math.sin(a), inset); }), s0 = on.indexOf(false), P = i => { const a = i/k*2*Math.PI; return [cx+q*Math.cos(a), cy+q*Math.sin(a)]; }, sp = Math.max(1, Math.round(Math.min(2.6, q*.9)/(2*Math.PI*q/k)));
+      if (s0 < 0) { const p = []; for (let i = 0; i < k; i += sp) p.push(P(i)); p.loop = true; if (p.length > 3) R.push(p); continue; }
+      let b = null; for (let i = s0; i <= s0+k; i++) { const v = on[i % k]; if (v && b === null) b = i; if (!v && b !== null) { if ((i-b)*.5 > 1) { const p = []; for (let j = b; j < i-1; j += sp) p.push(P(j)); p.push(P(i-1)); R.push(p); } b = null; } } }
+    return { a: [...B, ...nearestRuns(R), ...E] }; }
+  if (st.type === 'cross') { const s = 2.8*(dens > 1 ? Math.min(1.7, dens) : dens), R = []; let flip = false; // זיגזג הלוך, וזיגזג משלים חזור = איקס בכל משבצת, בלי תפר מיותר
+    for (let y = g.oy + s/2; y < g.oy+H; y += s) { let b = null; const row = []; for (let x = g.ox; x <= g.ox+W+s; x += s) { const v = inn(x+s/2, y+s/2, s*.32); if (v && b === null) b = x; if (!v && b !== null) { row.push([b, Math.round((x-b)/s)]); b = null; } } if (flip) row.reverse();
+      for (const [x, n] of row) { let P = []; for (let t = 0; t < 2; t++) { for (let i = 0; i <= n; i++) P.push([x+i*s, y + (i & 1 ? 0 : s)]); for (let i = n; i >= 0; i--) P.push([x+i*s, y + (i & 1 ? s : 0)]); } if (flip) P = P.map(p => [2*x+n*s-p[0], p[1]]); R.push(P); } flip = !flip; }
+    return R.length ? { a: nearestRuns(R).concat(E) } : null; }
+  if (st.type === 'meander') { const c = 1.3*Math.max(.7, Math.min(2, dens)), nx = Math.ceil(W/2/c), ny = Math.ceil(H/2/c), ok = new Uint8Array(nx*ny), up = new Uint8Array(nx*ny), lf = new Uint8Array(nx*ny), seen = new Uint8Array(nx*ny); let rs = 11; const rnd = k => (rs = rs*16807 % 2147483647) % k; // עץ אקראי על משבצות, והליכה סביבו = קו אחד מתפתל שלא חוצה את עצמו
+    for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) ok[y*nx+x] = [[.5, .5], [1.5, .5], [.5, 1.5], [1.5, 1.5]].every(q => inn(g.ox+(2*x+q[0])*c, g.oy+(2*y+q[1])*c, inset)) ? 1 : 0;
+    const R = []; for (let s0 = 0; s0 < ok.length; s0++) { if (!ok[s0] || seen[s0]) continue; const S = [s0]; seen[s0] = 1; let cnt = 1; while (S.length) { const i = S[S.length-1], x = i % nx, o = [x ? i-1 : -1, x < nx-1 ? i+1 : -1, i-nx, i+nx].filter(j => j >= 0 && j < ok.length && ok[j] && !seen[j]); if (!o.length) { S.pop(); continue; } const j = o[rnd(o.length)]; seen[j] = 1; cnt++; if (j === i-1) lf[i] = 1; else if (j === i+1) lf[j] = 1; else if (j === i-nx) up[i] = 1; else up[j] = 1; S.push(j); }
+      const go = (X, Y) => { const x = X >> 1, y = Y >> 1, i = y*nx+x, e = X & 1, f = Y & 1, o = []; // שני שכנים בדיוק לכל תת-משבצת
+        const U = up[i], D = y < ny-1 && up[i+nx], Lf = lf[i], Rt = x < nx-1 && lf[i+1]; if (f ? !D : !U) o.push([X + (e ? -1 : 1), Y]); if (e ? !Rt : !Lf) o.push([X, Y + (f ? -1 : 1)]); if (f ? D : U) o.push([X, Y + (f ? 1 : -1)]); if (e ? Rt : Lf) o.push([X + (e ? 1 : -1), Y]); return o; };
+      const a = [2*(s0 % nx), 2*(s0 / nx | 0)]; let p = a, pv = null; const P = []; for (let k = 0; k < cnt*4+4; k++) { P.push([g.ox+(p[0]+.5)*c, g.oy+(p[1]+.5)*c]); const n = go(...p).find(q => !pv || q[0] !== pv[0] || q[1] !== pv[1]); if (!n) break; pv = p; p = n; if (p[0] === a[0] && p[1] === a[1]) break; }
+      if (P.length > 7) { const f = resample(P.concat([P[0]]), c/4); f.pop(); const q = resample(smooth(f, true, 3.4), 1.3); if (q.length > 4) { q.loop = true; R.push(q); } } }
+    if (!R.length) return null; const o = nearestRuns(R); return { a: o.concat(o.map(p => p.slice().reverse()), E) }; }
+  if (st.type === 'fade') { const w = (t, r) => (r*.61803 % 1) < t; return { a: [...B, ...rows(g, deg, gap, inset, 0, 3.6, (t, r) => !w(t, r))], b: [...rows(g, deg, gap, inset, 0, 3.6, w), ...E] }; }
+  if (st.type === 'plaid') { const k = (t, r, v) => v % 12 < 4 || (v % 12 > 6.4 && v % 12 < 7.4); return { a: fills(g, F, deg, border, dens), b: [...rows(g, deg, .9, .8, 0, 3, k), ...rows(g, deg+90, .9, .8, 0, 3, k)] }; }
+  return null;
 }
 
 // ───────── 3. כתיבת DST ─────────
@@ -270,11 +317,12 @@ function dst(blocks, name) {
   const u = new Uint8Array(512 + B.length).fill(32, 0, 512); for (let i = 0; i < H.length; i++) u[i] = H.charCodeAt(i); u.set(B, 512); return { file: u, trims, box: [x0, y0, x1, y1] }; // box = איפה הרקמה יושבת בתמונה, במ"מ
 }
 const nearest = (pal, x) => { const v = [1, 3, 5].map(i => parseInt(x.slice(i, i+2), 16)), a = toLab(...v); let b = 0, bd = INF; pal.forEach((p, i) => { const c = toLab(...[1, 3, 5].map(j => parseInt(p.hex.slice(j, j+2), 16))), d = hyp(a[0]-c[0], a[1]-c[1], a[2]-c[2]); if (d < bd) { bd = d; b = i; } }); return b; };
-function run(o) { // {rgba,w,h,mm,colors,fabric,border,offHex:null|[צבעים שלא לרקום], line:מסכת קווים, lineKind:'black'|'pencil', only:רק קווים} → {file,pal,used,off,trims,lost,box}
+function run(o) { // {rgba,w,h,mm,colors,fabric,border,offHex:null|[צבעים שלא לרקום], line:מסכת קווים, lineW, styles:{צבע:{type,angle,dens,hex2}}, order:[צבעים], base:0|1|2, pull, lineKind:'black'|'pencil', only:רק קווים} → {file,pal,used,off,trims,lost,box}
   const F = FAB[o.fabric] || FAB.towel, seg = segment(o.rgba, o.w, o.h, o.mm, o.colors, o.text ? .5 : F.minMm, o.text ? 0 : o.detail || 0);
   let off = o.offHex ? [...new Set(o.offHex.map(x => nearest(seg.pal, x)))] : seg.pal.map((p, i) => p.bg ? i : -1).filter(i => i >= 0); if (off.length >= seg.pal.length) off = [];
-  const bl = o.only ? [] : stitch(seg, o.w, o.h, o.mm, { fabric: o.fabric, border: o.border, off });
-  if (o.line) { const cloth = new Uint8Array(256); cloth[255] = 1; for (const k of off) cloth[k] = 1; const b = lineBlock(o.line, i => !cloth[seg.L[i]], o.w, o.h, o.mm, F, o.lineKind, seg.pal.length); if (b && b.runs.length) { bl.push(b); seg.pal.push({ hex: o.lineKind === 'pencil' ? '#4a4744' : '#161616', share: 0, bg: false, line: true }); } }
+  const base0 = seg.pal.slice(), pick = x => nearest(base0, x), styles = {}; for (const x in o.styles || {}) { const k = pick(x), z = o.styles[x]; if (z && (z.type || z.angle != null || z.dens)) styles[k] = z; }
+  const bl = o.only ? [] : stitch(seg, o.w, o.h, o.mm, { fabric: o.fabric, border: o.border, off, styles, order: o.order && o.order.length ? o.order.map(pick) : null, base: o.base, pull: o.pull });
+  if (o.line) { const cloth = new Uint8Array(256); cloth[255] = 1; for (const k of off) cloth[k] = 1; const b = lineBlock(o.line, i => !cloth[seg.L[i]], o.w, o.h, o.mm, F, o.lineKind, seg.pal.length, o.lineW || 1); if (b && b.runs.length) { bl.push(b); seg.pal.push({ hex: o.lineKind === 'pencil' ? '#4a4744' : '#161616', share: 0, bg: false, line: true }); } }
   if (!bl.length) throw new Error('empty');
   return { ...dst(bl, 'rikma'), pal: seg.pal, used: bl.map(b => b.k), off, lost: bl.reduce((a, b) => a + seg.gone[b.k], 0) / Math.max(1, bl.reduce((a, b) => a + seg.all[b.k], 0)) };
 }
