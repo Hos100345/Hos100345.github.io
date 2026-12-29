@@ -7,14 +7,20 @@ const HOOP=[200,300],MAXCOL=10,MAXCM=30;
 // הפונטים: אותו מאגר כמו בכל האתר (js/hebrew-fonts.js), בלי "אפקטים" — הם נרקמים כהרבה נקודות וחיתוכים (נבדק 29/12)
 const LIB=(f,v)=>new URL('../js/'+f+'?v='+v,ENGINE).href, FCAT=[['friendly','ידידותי ועגול'],['daily','רגיל'],['display','כותרות'],['serif','קלאסי'],['hand','כתב יד']];
 const STY=[['','ללא'],['oil_painting','🖼️ ציור שמן'],['acrylic','🎨 אקריליק'],['watercolor','💧 צבעי מים']], DET=[[1,'כל הפרטים'],[5,'רגיל'],[14,'רק הגדולים']];
-const R={mode:'pic',img:null,name:'',font:'Fredoka',fcat:'friendly',thick:0,cut:null,style:'',con:0,bri:0,sat:0,detail:1,wait:'',cm:18,colors:0,fabric:'towel',cloth:'#ece3d2',border:true,offHex:null,thr:{},crop:null,res:null,cv:null,busy:false,err:'',job:0};
+const R={mode:'pic',img:null,name:'',font:'Fredoka',fcat:'friendly',thick:0,cut:null,style:'',con:0,bri:0,sat:0,detail:1,wait:'',cm:18,colors:0,fabric:'towel',cloth:'#ece3d2',border:true,offHex:null,thr:{},tune:{con:0,bri:0,sat:0,warm:0},raw:false,crop:null,res:null,cv:null,busy:false,err:'',job:0};
 document.head.append(el('style',{},'.rkp .btn{min-height:44px;min-width:44px;border:2px solid #0A2A5C}.rkp .btn.ghost{border-color:#7C8CA3}.rkp .btn[aria-pressed=true]{background:#0A2A5C;color:#fff}.rkp .rkgo{background:#0A2A5C;color:#fff}.rkp input[type=color]{width:52px;min-width:52px;height:44px;padding:2px;flex:none}.rkp input[type=text],.rkp input[type=number]{min-height:44px;min-width:0;flex:1;border:1px solid #6B7A90;border-radius:8px;padding:6px 10px;font:inherit}.rkp input[type=text]{width:0}.rkp input[type=number]{flex:none}.rkp input[type=file]{min-height:44px;max-width:100%}.rkp .rkrow{display:flex;gap:8px;align-items:center;margin:6px 0}.rkp .rkrow .btn{flex:none;padding:8px 10px;white-space:nowrap}.rkp p.hint{margin:6px 0}.rkp .rkrow>.hint:nth-child(2){flex:1}.rkp .rkstep{display:flex;gap:8px;align-items:center;margin:6px 0}.rkp .rkstep span{flex:1}.rkp .rkstep output{min-width:52px;text-align:center;font-weight:700}.rkp .rkfonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:10px 0}.rkp .rkfonts .btn{display:grid;gap:2px;justify-items:center;padding:8px 4px;overflow:hidden}.rkp .rkfonts span{font-size:1.5rem;line-height:1.3;white-space:nowrap}.rkp .rkfonts small{font-weight:400;font-size:.82rem}.rkp .rkpics{display:grid;gap:8px;border-top:1px solid #CFE4F4;padding-top:10px}.rkp h3{margin:0;font-size:1.05rem;color:#0A2A5C}.rkp .rklb{font-weight:700;margin-top:4px}.rkp .rkth canvas{display:block;max-width:100%;max-height:170px;border-radius:8px;background:repeating-conic-gradient(#fff 0 25%,#E1E7EE 0 50%) 0 0/16px 16px}.rkp input[type=checkbox]{width:24px;height:24px}'));
 let W=null,tmr=0,ac=null,painted={},libP={};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-const nameOf=x=>{const[r,g,b]=rgb(x).map(v=>v/255),M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,c=M-m;if(c<.1)return l>.88?'לבן':l<.16?'שחור':l>.6?'אפור בהיר':'אפור';if(l<.09)return'שחור';
+const nameOf=x=>{const[r,g,b]=rgb(x).map(v=>v/255),M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,c=M-m;if(c<.1)return l>.88?'לבן':l<.16?'שחור':l>.6?'אפור בהיר':l<.35?'אפור כהה':'אפור';if(l<.09)return'שחור';
   const h=60*(M===r?((g-b)/c+6)%6:M===g?(b-r)/c+2:(r-g)/c+4),t=c/(1-Math.abs(2*l-1));if(l>.87&&h>20&&h<75)return'שמנת';
-  if(h<14||h>=345)return l<.25?'בורדו':l>.68?'ורוד':'אדום';if(h<42)return l<.42||l<.48&&t<.75||t<.45&&l<.6?(l>.36?'חום בהיר':'חום'):l>.7?'גוון עור':'כתום';if(h<68)return l<.36?'זית':t<.6&&l<.6?'זהב':'צהוב';if(h<165)return l<.24?'ירוק כהה':l>.55?'ירוק בהיר':'ירוק';if(h<190)return'טורקיז';if(h<255)return l<.24?'כחול כהה':l>.6?'תכלת':'כחול';if(h<290)return'סגול';return'ורוד';};
-const thread=h=>R.thr[h]||{hex:h,name:nameOf(h)};
+  if((h<14||h>=345)&&t<.38)return l>.5?'ורוד עתיק':'חום';if(h<14||h>=345)return l<.25?'בורדו':l>.68?'ורוד':'אדום';if(h<42)return l<.42||l<.48&&t<.75||t<.45&&l<.6?(l>.36?'חום בהיר':'חום'):l>.7?'גוון עור':'כתום';if(h<68)return l<.36?'זית':t<.6&&l<.6?'זהב':'צהוב';if(h<165)return l<.24?'ירוק כהה':l>.55?'ירוק בהיר':'ירוק';if(h<190)return'טורקיז';if(h<255)return l<.24?'כחול כהה':l>.6?'תכלת':'כחול';if(h<290)return'סגול';return'ורוד';};
+// משחק עם הרקמה עצמה: משנה רק את צבעי החוטים, לא את התפרים. חוט שנבחר ביד (R.thr) לא זז
+const LOOK=[['המקור',0,0,0,0],['חזק וחי',1,0,2,0],['רך ועדין',-2,2,-2,0],['חם',0,0,1,3],['קר',0,0,0,-3],['ישן',0,1,-3,3],['שחור לבן',1,0,-5,0]]; // שם, ניגודיות, תאורה, חוזק צבע, חם/קר
+const tuned=h=>{const t=R.tune;if(R.mode!=='pic'||!(t.con||t.bri||t.sat||t.warm))return h;const c=rgb(h),g=.299*c[0]+.587*c[1]+.114*c[2],s=t.sat<0?1+t.sat*.2:1+t.sat*.28,k=1+t.con*(t.con<0?.12:.16),w=t.warm*9;
+  return'#'+c.map((v,q)=>Math.max(0,Math.min(255,Math.round((g+(v-g)*s+[w,w*.25,-w][q]-128)*k+128+t.bri*15))).toString(16).padStart(2,'0')).join('');};
+const thread=h=>{if(R.thr[h])return R.thr[h];const x=tuned(h);return{hex:x,name:nameOf(x)};};
+const played=()=>Object.values(R.tune).some(Boolean)||Object.keys(R.thr).length>0;
+const same=()=>{const a=hexes().map(rgb);return a.some((p,i)=>a.some((q,j)=>j>i&&Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])<16));};
 const minutes=r=>Math.max(1,Math.round(r.d.stitches/650+r.trims*.1+r.used.length*.5));
 
 function lib(g,file,v){if(window[g])return Promise.resolve();return libP[g]||(libP[g]=withTimeout(new Promise((ok,no)=>{const e=document.createElement('script');e.src=LIB(file,v);e.onload=ok;e.onerror=()=>no(new Error('load'));document.head.append(e);}),20000,'load').catch(e=>{delete libP[g];throw e;}));}
@@ -73,7 +79,7 @@ async function make(){
   finally{if(id===R.job){R.busy=false;rebuild();}}
 }
 const hexes=()=>R.res.used.map(k=>thread(R.res.pal[k].hex).hex);
-function paint(){const c=document.createElement('canvas');DST.draw(c,R.res.d,hexes(),1500,R.cloth);R.cv=c;}
+function paint(){const c=document.createElement('canvas');DST.draw(c,R.res.d,R.raw?R.res.used.map(k=>R.res.pal[k].hex):hexes(),1500,R.cloth);R.cv=c;}
 function warns(r){const o=[],a=Math.min(r.d.w,r.d.h),b=Math.max(r.d.w,r.d.h);
   if(a>HOOP[0]||b>HOOP[1])o.push('הרקמה גדולה מהחישוק (20 על 30 ס״מ). הקטינו אותה.');
   if(r.used.length>MAXCOL)o.push('יש יותר מ-10 צבעים. הורידו צבעים.');
@@ -91,10 +97,10 @@ return{
   panel(){
     const B=(t,fn,on)=>el('button',{type:'button',class:on===undefined?'btn rkgo':on?'btn':'btn ghost','aria-pressed':on===true||on===0?'true':undefined,on:{click:fn}},t);
     const pick=(label,k,opts,fn)=>el('div',{class:'inline',role:'group','aria-label':label},opts.map(([v,t])=>B(t,()=>{if(R[k]===v)return;R[k]=v;fn();},R[k]===v)));
-    const step=(label,k,min,max,fn,show)=>el('div',{class:'rkstep',role:'group','aria-label':label},el('span',{},label),B('−',()=>{if(R[k]>min){R[k]--;fn();}},false),el('output',{},show?show(R[k]):R[k]>0?'+'+R[k]:R[k]),B('+',()=>{if(R[k]<max){R[k]++;fn();}},false));
+    const step=(label,k,min,max,fn,show)=>el('div',{class:'rkstep',role:'group','aria-label':label},el('span',{},label),B('−',()=>{if(R[k]>min){R[k]--;fn();}},false),el('output',{dir:'ltr'},show?show(R[k]):R[k]>0?'+'+R[k]:R[k]),B('+',()=>{if(R[k]<max){R[k]++;fn();}},false));
     const redo=()=>{fresh();rebuild();later();};
     const pics=()=>{const base=painted[(R.cut?'c':'o')+R.style],th=base?adjust(base):null;if(th){th.setAttribute('role','img');th.setAttribute('aria-label','התמונה אחרי התיקונים');}
-      return el('div',{class:'rkpics'},el('h3',{},'שיפור התמונה'),th?el('div',{class:'rkth'},th):null,
+      return el('div',{class:'rkpics'},el('h3',{},'התמונה, לפני שהיא הופכת לתפרים'),th?el('div',{class:'rkth'},th):null,
         el('div',{class:'inline',role:'group','aria-label':'הסרת רקע'},ac?B('עצור',()=>ac&&ac.abort(),false):[B('✂️ להסיר רקע: אנשים',()=>cutBg('person'),false),B('✂️ להסיר רקע: חפץ',()=>cutBg('object'),false),R.cut?B('להחזיר רקע',()=>{R.cut=null;painted={};fresh();make();},false):null]),
         R.wait?el('p',{class:'hint',role:'status',id:'rkwait'},R.wait):null,
         step('ניגודיות','con',-4,6,redo),step('בהירות','bri',-5,5,redo),step('עוצמת צבע','sat',-4,5,redo),
@@ -104,7 +110,7 @@ return{
       const word=(R.name.trim().split('\n')[0]||'שלום').slice(0,14),box=el('div',{class:'rkfonts',role:'group','aria-label':'פונט'},HebrewFonts.list(R.fcat).map(r=>{const w=el('span',{style:`font-family:"${r.f}",Arial;font-weight:${r.b?700:400}`},word);HebrewFonts.load(r.f).catch(()=>{b.hidden=true;});
         const b=el('button',{type:'button',class:'btn '+(R.font===r.f?'':'ghost'),'aria-pressed':String(R.font===r.f),on:{click:()=>{R.font=r.f;ready()?make():rebuild();}}},w,el('small',{},r.he));return b;}));
       return el('div',{},el('div',{class:'inline',role:'group','aria-label':'סוג פונט'},FCAT.map(([c,t])=>B(t,()=>{R.fcat=c;rebuild();},R.fcat===c))),box,step('עובי האותיות','thick',0,6,()=>{rebuild();later();},v=>v?'+'+v:'רגיל'));};
-    const src=R.mode==='pic'?[el('input',{type:'file',accept:IMG_ACC,'aria-label':'בחירת תמונה לרקמה',on:{change:ev=>{const fl=[...ev.target.files];ev.target.value='';readImages(fl,1,2400).then(a=>{if(!a.length)return;if(ac)ac.abort();R.img=a[0].img;R.cut=null;painted={};R.style='';R.con=R.bri=R.sat=0;R.detail=1;fresh();R.colors=0;R.thr={};R.res=R.cv=null;make();});}}}),
+    const src=R.mode==='pic'?[el('input',{type:'file',accept:IMG_ACC,'aria-label':'בחירת תמונה לרקמה',on:{change:ev=>{const fl=[...ev.target.files];ev.target.value='';readImages(fl,1,2400).then(a=>{if(!a.length)return;if(ac)ac.abort();R.img=a[0].img;R.cut=null;painted={};R.style='';R.con=R.bri=R.sat=0;R.detail=1;fresh();R.colors=0;R.thr={};R.tune={con:0,bri:0,sat:0,warm:0};R.raw=false;R.res=R.cv=null;make();});}}}),
         el('p',{class:'hint'},'הכי יפה: לוגו, ציור או איור עם צבעים ברורים. בצילום של אנשים כדאי להסיר רקע ולבחור "ציור שמן".'),R.img?pics():null]
       :[(()=>{const t=el('textarea',{rows:2,dir:'auto',maxlength:60,placeholder:'למשל: הושעיה','aria-label':'השם או הכיתוב',style:'font-size:1.2rem',on:{input:e=>{R.name=e.target.value;},change:()=>make()}});t.value=R.name;return t;})(),
         fontBox(),el('div',{class:'inline'},B('להכין',make))];
@@ -117,14 +123,21 @@ return{
       ...warns(r).map(t=>el('p',{class:'hint',role:'alert',style:'color:#8A5A00;font-weight:700'},'⚠ '+t)),
       pick('סוג הבד','fabric',[['towel','מגבת או חלוק'],['smooth','בד חלק']],make),
       el('label',{class:'inline'},'צבע הבד בתצוגה ',el('input',{type:'color',value:R.cloth,on:{change:e=>{R.cloth=e.target.value;paint();rebuild();}}})));
-    const off=new Set(r.off),row=k=>{const h=r.pal[k].hex,t=thread(h),on=!off.has(k),set=p=>{R.thr[h]={...thread(h),...p};paint();rebuild();};
+    const off=new Set(r.off),row=k=>{const h=r.pal[k].hex,t=thread(h),on=!off.has(k),set=p=>{R.thr[h]={...thread(h),...p};R.raw=false;paint();rebuild();};
       return el('div',{class:'rkrow'},on?el('span',{class:'hint'},(r.used.indexOf(k)+1||'')+'.'):null,el('input',{type:'color',value:t.hex,disabled:on?undefined:'','aria-label':'צבע החוט',on:{change:e=>set({hex:e.target.value,name:nameOf(e.target.value)})}}),
         on?el('input',{type:'text',maxlength:40,value:t.name,'aria-label':'שם או מספר החוט',on:{change:e=>set({name:e.target.value.trim()||nameOf(t.hex)})}}):el('span',{class:'hint'},t.name+' · נשאר בד'),
         R.mode==='pic'?B(on?'לא לרקום':'לרקום',()=>{const o=new Set(off);on?o.add(k):o.delete(k);if(o.size>=r.pal.length){toast('חייב להישאר צבע אחד');return;}R.offHex=[...o].map(i=>r.pal[i].hex);R.crop=[0,0,1,1,1];make();},false):null);};
+    const show=()=>{R.raw=false;paint();rebuild();},T=R.tune,tw=(label,k)=>el('div',{class:'rkstep',role:'group','aria-label':label},el('span',{},label),B('−',()=>{if(T[k]>-5){T[k]--;show();}},false),el('output',{dir:'ltr'},T[k]>0?'+'+T[k]:T[k]),B('+',()=>{if(T[k]<5){T[k]++;show();}},false));
+    const play=R.mode==='pic'?sec('🎨 לשחק עם הרקמה',true,el('p',{class:'hint'},'כאן משתנים רק צבעי החוטים. התפרים נשארים אותו דבר, ורואים את השינוי מיד.'),
+      el('div',{class:'inline',role:'group','aria-label':'מראה מוכן'},LOOK.map(([t,con,bri,sat,warm])=>B(t,()=>{Object.assign(T,{con,bri,sat,warm});show();},T.con===con&&T.bri===bri&&T.sat===sat&&T.warm===warm))),
+      tw('תאורה','bri'),tw('חוזק הצבע','sat'),tw('ניגודיות','con'),tw('חם או קר','warm'),
+      played()?el('div',{class:'inline'},B(R.raw?'👁 לחזור לשינוי שלי':'👁 לראות איך היה לפני',()=>{R.raw=!R.raw;paint();rebuild();},R.raw),B('להחזיר הכול',()=>{Object.assign(T,{con:0,bri:0,sat:0,warm:0});R.thr={};show();},false)):null,
+      same()?el('p',{class:'hint',role:'alert',style:'color:#8A5A00;font-weight:700'},'⚠ יש חוטים שיוצאים כמעט באותו צבע, ופרטים עלולים להיעלם. כדאי להחזיר קצת.'):null,
+      el('p',{class:'hint'},'להחלפת חוט אחד: לוחצים על הצבע שלו ברשימת החוטים למטה.')):null;
     const cols=sec('חוטים, לפי סדר הרקמה',true,...r.used.map(row),...r.off.map(row),
       R.mode==='pic'?el('div',{class:'inline'},B('פחות צבעים',()=>{const n=r.pal.length-1;if(n<1)return;R.colors=n;R.offHex=null;R.crop=null;make();},false),B('יותר צבעים',()=>{if(r.pal.length>=12)return;R.colors=r.pal.length+1;R.offHex=null;R.crop=null;make();},false)):null,
       el('label',{class:'hint',style:'display:flex;gap:8px;align-items:center'},el('input',{type:'checkbox',checked:R.border?'':undefined,on:{change:e=>{R.border=e.target.checked;make();}}}),'קו רקום מסביב לשטחים גדולים'));
     const out=sec('הקובץ',true,el('div',{class:'inline'},B('⬇️ קובץ למכונה (DST)',save),B('תמונה של הרקמה',savePic,false)),el('p',{class:'hint'},'קובץ DST לא שומר צבעים. את החוטים בוחרים במכונה, לפי הסדר שלמעלה. לפני עבודה ללקוח כדאי לרקום פעם אחת לניסיון.'));
-    return[el('div',{class:'rkp'},what,size,cols,out)];}
+    return[el('div',{class:'rkp'},what,play,size,cols,out)];}
 };
 })();
