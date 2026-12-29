@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>מתמונה לקובץ רקמה · עיצובישי</title>
+<!-- W-120: תוכנת הרקמה לבד, לרוקמת. בלי כניסה, בלי שרת ובלי קישור לסטודיו. המסך עצמו הוא studio/rikma.js (S-352), אותו קובץ שהלשונית בסטודיו טוענת;
+     כאן יש רק את הכלים שהוא מצפה להם: el, sec, toast, readImages, download, rebuild, withTimeout, natW, natH, IMG_ACC. -->
+<link rel="icon" href="../../images/favicon-32.png" type="image/png" sizes="32x32">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/tokens.css?v=1">
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--c-bg);color:var(--c-text);font:400 1.06rem/1.55 var(--font-ui)}
+header{background:var(--c-surface);border-bottom:1.5px solid var(--c-line)}
+.bar{max-width:1120px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px}.bar img{height:52px;width:auto}.bar h1{font:600 1.4rem/1.2 var(--font-display);color:var(--c-brand);margin:0}
+main{max-width:1120px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+#stage{position:sticky;top:12px;margin:0;background:#ece3d2;border:1.5px solid var(--c-line);border-radius:var(--r-md);overflow:hidden;text-align:center}
+#stage canvas{display:block;max-width:100%;max-height:78vh;margin:auto}#stage p{margin:0;padding:70px 20px;color:#4A4233;font-weight:500}
+#stage.busy canvas{opacity:.45}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}#stage{order:-1;top:0;z-index:2}#stage canvas{max-height:36vh}#stage.empty{display:none}}
+details.sec{background:var(--c-surface);border:1.5px solid var(--c-line);border-radius:var(--r-md);margin-bottom:12px}
+.sec summary{min-height:48px;padding:10px 14px;font:600 1.15rem/1.4 var(--font-display);color:var(--c-brand);cursor:pointer}.sec .body{padding:0 14px 14px;display:grid;gap:10px}
+.inline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.hint{font-size:.95rem;color:var(--c-muted)}
+.btn{border-radius:10px;padding:10px 14px;font:700 1rem var(--font-ui);cursor:pointer;background:var(--c-surface);color:var(--c-brand)}
+textarea{width:100%;border:1px solid #6B7A90;border-radius:8px;padding:10px;font:inherit;background:#fff;color:inherit}input[type=file]{font:inherit}
+:focus-visible{outline:3px solid var(--c-focus);outline-offset:2px}
+#toast{position:fixed;inset-inline:16px;bottom:16px;margin:auto;max-width:440px;background:var(--c-brand);color:#fff;border-radius:var(--r-md);padding:14px 18px;font-weight:500;z-index:9;text-align:center}#toast:empty{display:none}
+footer{text-align:center;padding:0 16px 30px;font-size:.92rem;color:var(--c-muted)}footer a{color:var(--c-primary-2);display:inline-block;padding:10px}
+</style>
+</head>
+<body>
+<header><div class="bar"><img src="../../studio/logos/itzuvishi.png" alt="עיצובישי"><h1>מתמונה לקובץ רקמה</h1></div></header>
+<main><div id="panel"><p role="status">פותח…</p></div><figure id="stage" class="empty" aria-live="polite"></figure></main>
+<footer>התמונות נשארות במכשיר הזה. הן לא נשלחות לאף אחד.<br><a href="../../accessibility.html">הצהרת נגישות</a></footer>
+<div id="toast" role="status"></div>
+<noscript>צריך להפעיל JavaScript בדפדפן.</noscript>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),IMG_ACC='image/*',natW=i=>i.naturalWidth||i.width,natH=i=>i.naturalHeight||i.height;
+function el(tag,attrs={},...kids){const e=document.createElement(tag);for(const k in attrs){if(k==='on')for(const ev in attrs.on)e.addEventListener(ev,attrs.on[ev]);else if(attrs[k]!==undefined&&attrs[k]!==null)e.setAttribute(k,attrs[k]);}
+  kids.flat().forEach(c=>{if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(c));});return e;}
+const shut=new Set();
+function sec(title,open,...kids){const d=el('details',{class:'sec',open:open&&!shut.has(title)?'':undefined},el('summary',{},title),el('div',{class:'body'},...kids));d.addEventListener('toggle',()=>d.open?shut.delete(title):shut.add(title));return d;}
+let toastT=0;function toast(m,stay){$('toast').textContent=m;clearTimeout(toastT);if(!stay)toastT=setTimeout(()=>{$('toast').textContent='';},3500);}
+function withTimeout(p,ms,msg){let t;return Promise.race([p,new Promise((_,no)=>{t=setTimeout(()=>no(new Error(msg||'timeout')),ms);})]).finally(()=>clearTimeout(t));}
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error(src));document.head.append(s);});}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.hidden=true;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},30000);}
+async function readImages(files,max,maxSide){const f=files[0];if(!f)return[];if(f.size>1.5e6)toast('טוען את התמונה…',true);
+  try{let b=f;const t=String.fromCharCode(...new Uint8Array(await f.slice(4,12).arrayBuffer()));
+    if(/^ftyp(hei|hev|mif1|msf1)/.test(t)){toast('טוען את התמונה…',true);if(!window.heic2any)await withTimeout(loadScript('../../vendor/heic2any.min.js'),20000);const o=await withTimeout(heic2any({blob:f,toType:'image/jpeg',quality:.9}),40000);b=Array.isArray(o)?o[0]:o;}
+    const im=new Image(),u=URL.createObjectURL(b);await withTimeout(new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(new Error('decode'));im.src=u;}),30000);
+    const w=im.naturalWidth||1000,h=im.naturalHeight||1000,s=Math.min(1,maxSide/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);$('toast').textContent='';return[{img:c,name:f.name}];
+  }catch(e){console.warn(e);toast('התמונה לא נפתחה. אפשר לנסות תמונה אחרת, או צילום מסך שלה.');return[];}}
+const FOC='button,input,textarea,summary';
+function rebuild(){const p=$('panel'),a=document.activeElement,i=p.contains(a)?[...p.querySelectorAll(FOC)].indexOf(a):-1,st=$('stage'),R=RikmaUI.R;
+  p.replaceChildren(...RikmaUI.panel());if(i>=0){const f=p.querySelectorAll(FOC)[i];if(f)f.focus({preventScroll:true});}
+  st.className=(R.cv||R.busy?'':'empty')+(R.busy?' busy':'');
+  if(R.cv){R.cv.setAttribute('role','img');R.cv.setAttribute('aria-label','כך תיראה הרקמה');st.replaceChildren(R.cv);}else st.replaceChildren(el('p',{},R.busy?'🧵 מכין את הרקמה…':'כאן תופיע הרקמה'));}
+(function open(){withTimeout(Promise.all([loadScript('../dst.js?v=1'),loadScript('../../studio/rikma.js?v=2')]),20000).then(rebuild,()=>$('panel').replaceChildren(el('p',{role:'alert'},'הדף לא נטען. בדקו את האינטרנט.'),el('button',{type:'button',class:'btn',on:{click:()=>location.reload()}},'לנסות שוב')));})();
+</script>
+</body>
+</html>
