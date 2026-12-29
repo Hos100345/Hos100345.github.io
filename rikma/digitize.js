@@ -32,7 +32,7 @@ const hex = c => '#' + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toSt
 
 // ───────── 1. תמונה → מעט צבעים ─────────
 // rgba בגודל הרשת, mm = מ"מ לפיקסל, colors = מספר צבעים או 0 לאוטומטי. 255 = בד
-function segment(rgba, w, h, mm, colors, minMm) {
+function segment(rgba, w, h, mm, colors, minMm, detail) {
   const N = w*h, lab = new Float32Array(N*3), op = new Uint8Array(N); let nOp = 0;
   const memo = new Map();
   for (let i = 0; i < N; i++) if (rgba[i*4+3] > 127) { op[i] = 1; nOp++;
@@ -69,6 +69,12 @@ function segment(rgba, w, h, mm, colors, minMm) {
   // החלקת קצוות: רוב מקומי
   { const R = Math.max(1, Math.round(.22/mm)), best = new Float32Array(N), out = new Uint8Array(N).fill(255), one = new Float32Array(N);
     for (const k of [...Array(K).keys(), 255]) { for (let i = 0; i < N; i++) one[i] = L[i] === k ? 1 : 0; const B = boxBlur(boxBlur(one, w, h, R), w, h, R); for (let i = 0; i < N; i++) if (B[i] > best[i]) { best[i] = B[i]; out[i] = k; } } L = out; }
+  // ניקוי: כתם שקטן מ-detail (מ"מ מרובע) מקבל את הצבע שמסביבו. פחות נקודות = פחות חיתוכי חוט
+  if (detail) for (let turn = 0; turn < 2; turn++) { const lim = detail/mm/mm, seen = new Uint8Array(N), q = new Int32Array(N); let any = 0;
+    for (let s0 = 0; s0 < N; s0++) { if (seen[s0]) continue; const k = L[s0], cnt = new Map(); let a = 0, b = 0; q[b++] = s0; seen[s0] = 1;
+      while (a < b) { const i = q[a++], x = i % w; for (const j of [x ? i-1 : -1, x < w-1 ? i+1 : -1, i-w, i+w]) if (j >= 0 && j < N) { if (L[j] === k) { if (!seen[j]) { seen[j] = 1; q[b++] = j; } } else cnt.set(L[j], (cnt.get(L[j]) || 0) + 1); } }
+      if (b < lim && cnt.size) { let m = k, c = 0; for (const [z, n] of cnt) if (n > c) { c = n; m = z; } for (let i = 0; i < b; i++) L[q[i]] = m; any++; } }
+    if (!any) break; }
   const sum = C.map(() => [0, 0, 0, 0]), edge = new Array(256).fill(0); let nE = 0;
   for (let i = 0; i < N; i++) { const k = L[i]; if (k !== 255) { const s = sum[k]; if (op[i] && (s[3] < 9 || d2([lab[i*3], lab[i*3+1], lab[i*3+2]], C[k]) < 500)) { s[0] += rgba[i*4]; s[1] += rgba[i*4+1]; s[2] += rgba[i*4+2]; s[3]++; } }
     const x = i % w; if (x === 0 || x === w-1 || i < w || i >= N-w) { edge[k]++; nE++; } }
@@ -153,12 +159,25 @@ function stitch(seg, w, h, mm, opt) {
       const inside = (a, b) => { const l = hyp(b[0]-a[0], b[1]-a[1]), n = Math.ceil(l/mm/1.5) || 1; if (l > 14) return false; for (let i = 0; i <= n; i++) if (!at(g, a[0]+(b[0]-a[0])*i/n, a[1]+(b[1]-a[1])*i/n)) return false; return true; };
       if (R.length) runs.push({ R, inside, a: R[0][0], b: R[R.length-1].at(-1) }); }
     // סדר: השכן הקרוב, מתחילים מימין (כמו כתיבה בעברית)
+    const way = router(i => L[i] === o.k || rank[L[i]] > oi, w, h, mm);
     const seq = []; let cur = runs.length ? [Math.max(...runs.map(r => r.a[0])), Math.min(...runs.map(r => r.a[1]))] : null;
     while (runs.length) { let b = 0, bd = INF; runs.forEach((r, i) => { const e = hyp(r.a[0]-cur[0], r.a[1]-cur[1]); if (e < bd) { bd = e; b = i; } }); const r = runs.splice(b, 1)[0]; cur = r.b;
-      r.R.forEach((p, i) => { const pv = seq[seq.length-1]; if (i && pv && r.inside(pv.at(-1), p[0])) { const a = pv.at(-1), l = hyp(p[0][0]-a[0], p[0][1]-a[1]), n = Math.ceil(l/2.5); for (let k = 1; k < n; k++) pv.push([a[0]+(p[0][0]-a[0])*k/n, a[1]+(p[0][1]-a[1])*k/n]); pv.push(...p); } else seq.push(p.slice()); }); }
+      r.R.forEach((p, i) => { const pv = seq[seq.length-1]; const t = pv && (i && r.inside(pv.at(-1), p[0]) ? [pv.at(-1), p[0]] : way(pv.at(-1), p[0])); if (t) { for (let j = 1; j < t.length; j++) { const a = t[j-1], c = t[j], n = Math.ceil(hyp(c[0]-a[0], c[1]-a[1])/2.5); for (let k = 1; k <= n - (j === t.length-1); k++) pv.push([a[0]+(c[0]-a[0])*k/n, a[1]+(c[1]-a[1])*k/n]); } pv.push(...p); } else seq.push(p.slice()); }); }
     if (seq.length) blocks.push({ k: o.k, runs: seq.map(clean).filter(r => r.length > 2) });
   });
   return blocks.filter(b => b.runs.length);
+}
+// מעבר בלי חיתוך: דרך נסתרת מנקודה לנקודה, רק מעל אותו צבע או מעל שטח שצבע אחר יכסה אחר כך. עד 40 מ"מ, אחרת null = חיתוך
+function router(ok, w, h, mm) {
+  const q = Math.max(1, Math.round(.5/mm)), W = Math.ceil(w/q), H = Math.ceil(h/q), A = new Uint8Array(W*H), from = new Int32Array(W*H), stamp = new Int32Array(W*H), st = q*mm, max = Math.round(40/st); let id = 0;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const X = Math.min(w-1, x*q), Y = Math.min(h-1, y*q); A[y*W+x] = ok(Y*w+X) ? 1 : 0; }
+  const cell = p => { const x = Math.round(p[0]/st), y = Math.round(p[1]/st); for (let r = 0; r < 4; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { const X = x+dx, Y = y+dy; if (Math.max(Math.abs(dx), Math.abs(dy)) === r && X >= 0 && Y >= 0 && X < W && Y < H && A[Y*W+X]) return Y*W+X; } return -1; };
+  const clear = (a, b) => { const x0 = a % W, y0 = a / W | 0, x1 = b % W, y1 = b / W | 0, n = Math.max(Math.abs(x1-x0), Math.abs(y1-y0))*2 || 1; for (let i = 1; i < n; i++) if (!A[Math.round(y0+(y1-y0)*i/n)*W + Math.round(x0+(x1-x0)*i/n)]) return false; return true; };
+  return (p, z) => { if (hyp(p[0]-z[0], p[1]-z[1]) > 40) return null; const a = cell(p), b = cell(z); if (a < 0 || b < 0) return null; if (a === b) return [p, z];
+    id++; let L0 = [a], hit = false; stamp[a] = id; from[a] = -1;
+    for (let k = 0; k < max && L0.length && !hit; k++) { const nx = []; for (const i of L0) { const x = i % W; for (const j of [x ? i-1 : -1, x < W-1 ? i+1 : -1, i-W, i+W, x && i >= W ? i-W-1 : -1, x < W-1 ? i-W+1 : -1, x ? i+W-1 : -1, x < W-1 ? i+W+1 : -1]) if (j >= 0 && j < A.length && A[j] && stamp[j] !== id) { stamp[j] = id; from[j] = i; if (j === b) hit = true; nx.push(j); } } L0 = nx; }
+    if (!hit) return null; const c = []; for (let i = b; i >= 0; i = from[i]) c.push(i); c.reverse(); const o = [p]; let i = 0; while (i < c.length-1) { let j = Math.min(c.length-1, i+40); while (j > i+1 && !clear(c[i], c[j])) j--; i = j; if (i < c.length-1) o.push([(c[i] % W)*st, (c[i] / W | 0)*st]); } o.push(z);
+    let l = 0; for (let k = 1; k < o.length; k++) l += hyp(o[k][0]-o[k-1][0], o[k][1]-o[k-1][1]); return l > 40 ? null : o; };
 }
 const at = (g, x, y) => { const X = Math.round((x-g.ox)/g.mm), Y = Math.round((y-g.oy)/g.mm); return X >= 0 && Y >= 0 && X < g.w && Y < g.h && g.m[Y*g.w+X]; };
 const clean = p => { const o = [p[0]]; for (let i = 1; i < p.length; i++) { const e = o[o.length-1]; if (hyp(p[i][0]-e[0], p[i][1]-e[1]) >= .35) o.push(p[i]); } return o; };
@@ -231,7 +250,7 @@ function dst(blocks, name) {
 }
 const nearest = (pal, x) => { const v = [1, 3, 5].map(i => parseInt(x.slice(i, i+2), 16)), a = toLab(...v); let b = 0, bd = INF; pal.forEach((p, i) => { const c = toLab(...[1, 3, 5].map(j => parseInt(p.hex.slice(j, j+2), 16))), d = hyp(a[0]-c[0], a[1]-c[1], a[2]-c[2]); if (d < bd) { bd = d; b = i; } }); return b; };
 function run(o) { // {rgba,w,h,mm,colors,fabric,border,offHex:null|[צבעים שלא לרקום]} → {file,pal,used,off,trims,lost,box}
-  const F = FAB[o.fabric] || FAB.towel, seg = segment(o.rgba, o.w, o.h, o.mm, o.colors, o.text ? .5 : F.minMm);
+  const F = FAB[o.fabric] || FAB.towel, seg = segment(o.rgba, o.w, o.h, o.mm, o.colors, o.text ? .5 : F.minMm, o.text ? 0 : o.detail || 0);
   let off = o.offHex ? [...new Set(o.offHex.map(x => nearest(seg.pal, x)))] : seg.pal.map((p, i) => p.bg ? i : -1).filter(i => i >= 0); if (off.length >= seg.pal.length) off = [];
   const bl = stitch(seg, o.w, o.h, o.mm, { fabric: o.fabric, border: o.border, off }); if (!bl.length) throw new Error('empty');
   return { ...dst(bl, 'rikma'), pal: seg.pal, used: bl.map(b => b.k), off, lost: bl.reduce((a, b) => a + seg.gone[b.k], 0) / Math.max(1, bl.reduce((a, b) => a + seg.all[b.k], 0)) };
