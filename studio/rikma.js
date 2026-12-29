@@ -1,7 +1,8 @@
-/* S-352: 🧵 רקמה — המסך (מנהל בלבד). נטען מתוך studio/index.html (rkReady) ומשתמש בכלים שלו: el, sec, toast, readImages, download, rebuild.
+/* S-352: 🧵 רקמה — המסך. נטען מתוך studio/index.html (rkReady, מנהל בלבד) וגם מ-rikma/dst/index.html (W-120, דף לרוקמת; שינוי כאן = להעלות ?v= בשניהם) ומשתמש בכלים שלו: el, sec, toast, readImages, download, rebuild.
    כל שינוי מריץ את המנוע מחדש ב-Worker, והתצוגה מצוירת מקובץ ה-DST עצמו. שום דבר לא נשלח לשרת. */
 window.RikmaUI=(()=>{
 'use strict';
+const ENGINE=new URL('../rikma/digitize.js?v=1',document.currentScript.src).href; // הקובץ נטען גם מ-/rikma/dst/
 const HOOP=[200,300],MAXCOL=10,MAXCM=30;
 const FONTS=[['Fredoka',600],['Rubik',700],['Varela Round',400],['Secular One',400],['Suez One',400]];
 const R={mode:'pic',img:null,name:'',font:0,cm:18,colors:0,fabric:'towel',cloth:'#ece3d2',border:true,offHex:null,thr:{},crop:null,res:null,cv:null,busy:false,err:'',job:0};
@@ -29,7 +30,7 @@ async function raster(rough){ // → {rgba,w,h,mm} ברוחב המבוקש
   return{rgba:x.getImageData(0,0,w,h).data,w,h,mm};
 }
 const textLeft=(x,s)=>x.measureText(s).actualBoundingBoxLeft; // הטקסט מתחיל בדיוק בקצה
-function engine(msg){return new Promise((ok,no)=>{if(W)W.terminate();W=new Worker('../rikma/digitize.js?v=1');const w=W,t=setTimeout(()=>{w.terminate();if(W===w)W=null;no(new Error('time'));},90000);
+function engine(msg){return new Promise((ok,no)=>{if(W)W.terminate();W=new Worker(ENGINE);const w=W,t=setTimeout(()=>{w.terminate();if(W===w)W=null;no(new Error('time'));},90000);
   const end=()=>{clearTimeout(t);w.terminate();if(W===w)W=null;};
   w.onmessage=e=>{end();if(e.data.error){if(e.data.detail)console.warn('rikma',e.data.detail);no(new Error(e.data.error));}else ok(e.data);};w.onerror=e=>{end();no(new Error('load'));};
   w.postMessage(msg,[msg.rgba.buffer]);});}
@@ -88,7 +89,7 @@ return{
     const cols=sec('חוטים, לפי סדר הרקמה',true,...r.used.map(row),...r.off.map(row),
       R.mode==='pic'?el('div',{class:'inline'},B('פחות צבעים',()=>{const n=r.pal.length-1;if(n<1)return;R.colors=n;R.offHex=null;R.crop=null;make();},false),B('יותר צבעים',()=>{if(r.pal.length>=12)return;R.colors=r.pal.length+1;R.offHex=null;R.crop=null;make();},false)):null,
       el('label',{class:'hint',style:'display:flex;gap:8px;align-items:center'},el('input',{type:'checkbox',checked:R.border?'':undefined,on:{change:e=>{R.border=e.target.checked;make();}}}),'קו רקום מסביב לשטחים גדולים'));
-    const out=sec('הקובץ',true,el('div',{class:'inline'},B('⬇️ קובץ למכונה (DST)',save),B('תמונה של הרקמה',savePic,false)),el('p',{class:'hint'},'קובץ DST לא שומר צבעים. הרוקמת בוחרת את החוטים במכונה, לפי הסדר שלמעלה. לפני עבודה ללקוח כדאי לרקום פעם אחת לניסיון.'));
+    const out=sec('הקובץ',true,el('div',{class:'inline'},B('⬇️ קובץ למכונה (DST)',save),B('תמונה של הרקמה',savePic,false)),el('p',{class:'hint'},'קובץ DST לא שומר צבעים. את החוטים בוחרים במכונה, לפי הסדר שלמעלה. לפני עבודה ללקוח כדאי לרקום פעם אחת לניסיון.'));
     return[el('div',{class:'rkp'},what,size,cols,out)];}
 };
 })();
