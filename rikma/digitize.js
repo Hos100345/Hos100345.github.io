@@ -32,7 +32,9 @@ const hex = c => '#' + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toSt
 
 // ───────── 1. תמונה → מעט צבעים ─────────
 // rgba בגודל הרשת, mm = מ"מ לפיקסל, colors = מספר צבעים או 0 לאוטומטי. 255 = בד
-function segment(rgba, w, h, mm, colors, minMm, detail) {
+// גוון עור: צבע חם ורך. גם קיר בז' או עץ עוברים, ולכן זה רק רמז
+const skinny = (l, a, b) => { const c = hyp(a, b), t = Math.atan2(b, a)*180/Math.PI; return l > 32 && l < 97 && c > 7 && c < 46 && t > 18 && t < 78; };
+function segment(rgba, w, h, mm, colors, minMm, detail, photo) { // photo = צילום: גוון חשוב יותר מבהירות, כדי שעור מואר לא יהפוך לאפור או לבד
   const N = w*h, lab = new Float32Array(N*3), op = new Uint8Array(N); let nOp = 0;
   const memo = new Map();
   for (let i = 0; i < N; i++) if (rgba[i*4+3] > 127) { op[i] = 1; nOp++;
@@ -45,7 +47,7 @@ function segment(rgba, w, h, mm, colors, minMm, detail) {
     for (const j of [i-e, i+e, i-e*w, i+e*w]) g += op[j] ? Math.abs(lab[i*3]-lab[j*3]) + Math.abs(lab[i*3+1]-lab[j*3+1]) + Math.abs(lab[i*3+2]-lab[j*3+2]) : 6; S.push([lab[i*3], lab[i*3+1], lab[i*3+2], g, i]); }
   if (!S.length) for (let i = 0; i < N; i++) if (op[i]) S.push([lab[i*3], lab[i*3+1], lab[i*3+2], 0, i]);
   S.sort((a, b) => a[3] - b[3]); const P = S.slice(0, Math.max(30, Math.ceil(S.length * .7)));
-  const d2 = (a, b) => (a[0]-b[0])**2*.7 + (a[1]-b[1])**2 + (a[2]-b[2])**2;
+  const wl = photo ? .85 : .7, wc = photo ? 1.6 : 1, d2 = (a, b) => (a[0]-b[0])**2*wl + ((a[1]-b[1])**2 + (a[2]-b[2])**2)*wc;
   const want = Math.max(10, colors || 0); let C = [[0, 1, 2].map(k => P.reduce((s, p) => s + p[k], 0) / P.length)];
   { let b = P[0], bd = INF; for (const p of P) { const d = d2(p, C[0]); if (d < bd) { bd = d; b = p; } } C = [b.slice(0, 3)]; }
   while (C.length < want) { // הכי רחוק, אבל רק אם יש לו חברים (לא רעש)
@@ -75,11 +77,17 @@ function segment(rgba, w, h, mm, colors, minMm, detail) {
       while (a < b) { const i = q[a++], x = i % w; for (const j of [x ? i-1 : -1, x < w-1 ? i+1 : -1, i-w, i+w]) if (j >= 0 && j < N) { if (L[j] === k) { if (!seen[j]) { seen[j] = 1; q[b++] = j; } } else cnt.set(L[j], (cnt.get(L[j]) || 0) + 1); } }
       if (b < lim && cnt.size) { let m = k, c = 0; for (const [z, n] of cnt) if (n > c) { c = n; m = z; } for (let i = 0; i < b; i++) L[q[i]] = m; any++; } }
     if (!any) break; }
+  if (photo) { // אור חזק על הפנים: כתם בצבע הרקע שסגור בתוך עור, ובעצמו נראה עור, מקבל את צבע העור שסביבו
+    const ed = new Array(256).fill(0); for (let i = 0; i < N; i++) { const x = i % w; if (x === 0 || x === w-1 || i < w || i >= N-w) ed[L[i]]++; }
+    const sk = C.map(c => skinny(c[0], c[1], c[2])), seen = new Uint8Array(N), q = new Int32Array(N), lim = 900/mm/mm;
+    for (let s0 = 0; s0 < N; s0++) { if (seen[s0] || L[s0] === 255 || ed[L[s0]] < (w+h)*.4) continue; const k = L[s0], cnt = new Array(256).fill(0); let a = 0, b = 0, warm = 0, rim = false, t = 0; q[b++] = s0; seen[s0] = 1;
+      while (a < b) { const i = q[a++], x = i % w; if (lab[i*3+1] > 2 && lab[i*3+2] > 4) warm++; if (x === 0 || x === w-1 || i < w || i >= N-w) rim = true; for (const j of [x ? i-1 : -1, x < w-1 ? i+1 : -1, i-w, i+w]) if (j >= 0 && j < N) { if (L[j] === k) { if (!seen[j]) { seen[j] = 1; q[b++] = j; } } else { cnt[L[j]]++; t++; } } }
+      if (rim || b > lim || warm < b*.5) continue; let m = -1, c = 0; for (let z = 0; z < K; z++) if (sk[z] && cnt[z] > c) { c = cnt[z]; m = z; } if (m >= 0 && c > t*.35) for (let i = 0; i < b; i++) L[q[i]] = m; } }
   const sum = C.map(() => [0, 0, 0, 0]), edge = new Array(256).fill(0); let nE = 0;
   for (let i = 0; i < N; i++) { const k = L[i]; if (k !== 255) { const s = sum[k]; if (op[i] && (s[3] < 9 || d2([lab[i*3], lab[i*3+1], lab[i*3+2]], C[k]) < 500)) { s[0] += rgba[i*4]; s[1] += rgba[i*4+1]; s[2] += rgba[i*4+2]; s[3]++; } }
     const x = i % w; if (x === 0 || x === w-1 || i < w || i >= N-w) { edge[k]++; nE++; } }
   const pal = sum.map((s, k) => ({ hex: hex(s[3] ? [s[0]/s[3], s[1]/s[3], s[2]/s[3]] : [128, 128, 128]), share: s[3]/N, bg: edge[k] > nE*.5 }));
-  return { L, pal, gone, all };
+  return { L, pal, gone, all, skin: C.map(c => photo && skinny(c[0], c[1], c[2])) };
 }
 
 // ───────── 2. צורה → תפרים (כל המידות במ"מ) ─────────
@@ -244,17 +252,19 @@ function edges(g, F, border) { const R = [];
 }
 
 // שכבת קווים מעל הצבעים (S-355): line = מסכה באותה רשת. 'black' = סאטן צר, 'pencil' = תפר ישר הלוך ושוב. נרקמת אחרונה, בחוט אחד
-function lineBlock(line, sewn, w, h, mm, F, kind, k, thick) {
-  const N = w*h, near = edt(w, h, i => sewn(i)), M = new Uint8Array(N), minLen = 8;
-  for (let i = 0; i < N; i++) { const x = i % w; if (line[i] && near[i]*mm < .8 && x > 2 && x < w-3 && i > w*3 && i < w*(h-3)) M[i] = 1; }
-  const D = edt(w, h, i => !M[i]), hw = kind === 'pencil' ? .3 : (F.minW >= 1.5 ? .65 : .5)*thick, out = [];
+function lineBlock(line, sewn, w, h, mm, F, kind, k, thick, face) { // face(i) = עור מסביב: שם גם קו קצר חשוב (עין, גבה, פה)
+  const N = w*h, near = edt(w, h, i => sewn(i)), M = new Uint8Array(N), minF = kind === 'pencil' ? 3.5 : 4;
+  for (let i = 0; i < N; i++) { const x = i % w; if (line[i] && (line[i] === 2 || near[i]*mm < 9) && x > 2 && x < w-3 && i > w*3 && i < w*(h-3)) M[i] = 1; }
+  const D = edt(w, h, i => !M[i]), hw = kind === 'pencil' ? .3 : (F.minW >= 1.5 ? .5 : .42)*thick, out = [];
   // כל כתם בנפרד, כדי שהגיזום של השלד יתאים לעובי שלו
   const seen = new Uint8Array(N), q = new Int32Array(N);
   for (let s = 0; s < N; s++) { if (!M[s] || seen[s]) continue; let a = 0, b = 0, x0 = w, x1 = 0, y0 = h, y1 = 0; q[b++] = s; seen[s] = 1;
     while (a < b) { const i = q[a++], x = i % w, y = i / w | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; for (const j of [i-1, i+1, i-w, i+w, i-w-1, i-w+1, i+w-1, i+w+1]) if (M[j] && !seen[j]) { seen[j] = 1; q[b++] = j; } }
-    if (hyp(x1-x0, y1-y0)*mm < minLen*.7) continue;
+    let nr = 0, fc = 0, man = 0; for (let z = 0; z < b; z++) { if (near[q[z]]*mm < .8) nr++; if (face && face(q[z])) fc++; if (line[q[z]] === 2) man++; }
+    const minLen = man ? 1.5 : !face ? 4.5 : fc > b*.4 ? minF : 8, size = hyp(x1-x0, y1-y0)*mm;
+    if (size < minLen*.7 || !man && nr < b*.3 && size < 25) continue; // קו קטן שמרחף על הבד לבד = לכלוך
     const cw = x1-x0+5, ch = y1-y0+5, m = new Uint8Array(cw*ch), d = new Float32Array(cw*ch); for (let z = 0; z < b; z++) { const i = q[z], u = (i % w)-x0+2 + ((i / w | 0)-y0+2)*cw; m[u] = 1; d[u] = D[i]; }
-    for (const B of branches(m, cw, ch, d)) { let P = B.pts.map(p => [(p[0]+x0-2)*mm, (p[1]+y0-2)*mm]); if (lenOf(P) < (B.free[0] && B.free[1] ? minLen : 3.5)) continue;
+    for (const B of branches(m, cw, ch, d)) { let P = B.pts.map(p => [(p[0]+x0-2)*mm, (p[1]+y0-2)*mm]); if (lenOf(P) < (B.free[0] && B.free[1] ? minLen : Math.min(minLen, 3.5))) continue;
       if (B.closed) P.pop(); P = smooth(P, B.closed, Math.max(1.5, Math.min(P.length/7, .7/mm))); if (B.closed) P.push(P[0]);
       if (kind === 'pencil') { P = resample(P, 2); if (P.length < 3) continue; let q = P; for (let t = 0; t < (thick > 1 ? 3 : 1); t++) q = q.concat((t & 1 ? P.slice(1) : P.slice(0, -1).reverse())); out.push(q); }
       else { P = resample(P, F.sat/2); if (P.length < 8) continue; const n = P.length, tip = 2.2/(F.sat/2), W = i => B.closed ? hw : hw*Math.min(1, .45 + .55*Math.min(i, n-1-i)/tip); out.push(satin(P, false, W, F, true)); } } }
@@ -299,6 +309,25 @@ function pattern2(g, F, st, deg, border, mx) { // → {a: תפרים, b: תפר�
   return null;
 }
 
+// ───────── ציור הקווים מהתמונה (S-357): הפרש של שני טשטושים, לאורך הזרימה של הצורה (שיטת Flow-based DoG של Kang ואחרים, כתיבה עצמאית).
+// הקו רציף יותר, והסף מקומי: בפנים הכול רך ולכן מספיק ניגוד קטן, ובשיער צריך יותר ─────────
+function flowLines(rgba,w,h,o={}){const n=w*h,A=Math,g=new Float32Array(n);for(let i=0;i<n;i++){const a=rgba[i*4+3]/255;g[i]=((.35*rgba[i*4]+.55*rgba[i*4+1]+.1*rgba[i*4+2])/255)*a+(1-a);}
+  const blur=(a,s)=>{const r=A.ceil(s*2.6),k=[];let t=0;for(let i=-r;i<=r;i++){k.push(A.exp(-i*i/2/s/s));t+=k[k.length-1];}const b=new Float32Array(n),c=new Float32Array(n);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let v=0;for(let i=-r;i<=r;i++)v+=a[y*w+A.min(w-1,A.max(0,x+i))]*k[i+r];b[y*w+x]=v/t;}for(let y=0;y<h;y++)for(let x=0;x<w;x++){let v=0;for(let i=-r;i<=r;i++)v+=b[A.min(h-1,A.max(0,y+i))*w+x]*k[i+r];c[y*w+x]=v/t;}return c;};
+  const S=w>h?w:h,u=S/900,G=blur(g,(o.pre||1.3)*u),E=new Float32Array(n),F=new Float32Array(n),H=new Float32Array(n);
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,p=G[i-w-1],q=G[i-w],r=G[i-w+1],s=G[i-1],t=G[i+1],a=G[i+w-1],b=G[i+w],c=G[i+w+1],gx=r+2*t+c-p-2*s-a,gy=a+2*b+c-p-2*q-r;E[i]=gx*gx;F[i]=gx*gy;H[i]=gy*gy;}
+  const e=blur(E,(o.ten||4)*u),f=blur(F,(o.ten||4)*u),k=blur(H,(o.ten||4)*u),tx=new Float32Array(n),ty=new Float32Array(n);
+  for(let i=0;i<n;i++){const a=A.atan2(2*f[i],e[i]-k[i])/2;tx[i]=-A.sin(a);ty[i]=A.cos(a);}
+  const at=(a,x,y)=>{x=A.min(w-1.001,A.max(0,x));y=A.min(h-1.001,A.max(0,y));const X=x|0,Y=y|0,p=x-X,q=y-Y,i=Y*w+X;return(a[i]*(1-p)+a[i+1]*p)*(1-q)+(a[i+w]*(1-p)+a[i+w+1]*p)*q;};
+  const sc=(o.sc||2)*u,ss=sc*1.8,T=A.ceil(ss*2.4),wc=[],ws=[];let a1=0,a2=0;for(let i=-T;i<=T;i++){wc.push(A.exp(-i*i/2/sc/sc));ws.push(A.exp(-i*i/2/ss/ss));a1+=wc[i+T];a2+=ws[i+T];}
+  const D=new Float32Array(n);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,nx=ty[i],ny=-tx[i];let v=0;for(let j=-T;j<=T;j++)v+=at(G,x+nx*j,y+ny*j)*(ws[j+T]/a2-wc[j+T]/a1);D[i]=v;} // חיובי = קו כהה
+  const L=A.round((o.len||9)*u),R=new Float32Array(n);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;let v=D[i],t=1;for(const d of[1,-1]){let X=x,Y=y,ux=tx[i]*d,uy=ty[i]*d;for(let j=1;j<=L;j++){X+=ux;Y+=uy;if(X<0||Y<0||X>=w-1||Y>=h-1)break;const m=(Y+.5|0)*w+(X+.5|0);let vx=tx[m],vy=ty[m];if(vx*ux+vy*uy<0){vx=-vx;vy=-vy;}ux=vx;uy=vy;const q=A.exp(-j*j/(L*L*.5));v+=D[m]*q;t+=q;}}R[i]=v/t;}
+  // ניגוד מקומי: בפנים הכול רך ולכן הסף יורד, בשיער הוא עולה
+  const ab=new Float32Array(n);for(let i=0;i<n;i++)ab[i]=R[i]*R[i];const loc=blur(ab,(o.loc||28)*u);let gm=0;for(let i=0;i<n;i++)gm+=ab[i];gm=A.sqrt(gm/n);
+  for(let i=0;i<n;i++)R[i]/=A.pow(A.sqrt(loc[i])+gm*.12,o.pw??.65)*A.pow(gm,1-(o.pw??.65));
+  return R;}
+function mask(R,w,h,lo,hi,minHot){const n=w*h,ok=new Uint8Array(n),st=[],one=[];for(let i=0;i<n;i++){if(ok[i]||R[i]<lo)continue;st.push(i);ok[i]=1;one.length=0;let hot=0;while(st.length){const j=st.pop(),q=j%w;one.push(j);if(R[j]>hi)hot++;for(const m of[q?j-1:-1,q<w-1?j+1:-1,j-w,j+w])if(m>=0&&m<n&&!ok[m]&&R[m]>=lo){ok[m]=1;st.push(m);}}if(hot<minHot)for(const j of one)ok[j]=2;}return ok;}
+function sketch(o) { const t = [[1.1, 2.6], [.72, 1.9], [.5, 1.25]][o.level ?? 1], R = flowLines(o.rgba, o.w, o.h), m = mask(R, o.w, o.h, t[0], t[1], Math.max(o.w, o.h)*.018), a = new Uint8Array(m.length); for (let i = 0; i < m.length; i++) if (m[i] === 1) a[i] = Math.min(255, 128+(R[i]-t[0])*400); return { alpha: a }; }
+
 // ───────── 3. כתיבת DST ─────────
 function dst(blocks, name) {
   let x0 = INF, x1 = -INF, y0 = INF, y1 = -INF; for (const b of blocks) for (const r of b.runs) for (const p of r) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
@@ -318,14 +347,15 @@ function dst(blocks, name) {
 }
 const nearest = (pal, x) => { const v = [1, 3, 5].map(i => parseInt(x.slice(i, i+2), 16)), a = toLab(...v); let b = 0, bd = INF; pal.forEach((p, i) => { const c = toLab(...[1, 3, 5].map(j => parseInt(p.hex.slice(j, j+2), 16))), d = hyp(a[0]-c[0], a[1]-c[1], a[2]-c[2]); if (d < bd) { bd = d; b = i; } }); return b; };
 function run(o) { // {rgba,w,h,mm,colors,fabric,border,offHex:null|[צבעים שלא לרקום], line:מסכת קווים, lineW, styles:{צבע:{type,angle,dens,hex2}}, order:[צבעים], base:0|1|2, pull, lineKind:'black'|'pencil', only:רק קווים} → {file,pal,used,off,trims,lost,box}
-  const F = FAB[o.fabric] || FAB.towel, seg = segment(o.rgba, o.w, o.h, o.mm, o.colors, o.text ? .5 : F.minMm, o.text ? 0 : o.detail || 0);
+  const F = FAB[o.fabric] || FAB.towel, seg = segment(o.rgba, o.w, o.h, o.mm, o.colors, o.text ? .5 : F.minMm, o.text ? 0 : o.detail || 0, o.photo);
   let off = o.offHex ? [...new Set(o.offHex.map(x => nearest(seg.pal, x)))] : seg.pal.map((p, i) => p.bg ? i : -1).filter(i => i >= 0); if (off.length >= seg.pal.length) off = [];
   const base0 = seg.pal.slice(), pick = x => nearest(base0, x), styles = {}; for (const x in o.styles || {}) { const k = pick(x), z = o.styles[x]; if (z && (z.type || z.angle != null || z.dens)) styles[k] = z; }
   const bl = o.only ? [] : stitch(seg, o.w, o.h, o.mm, { fabric: o.fabric, border: o.border, off, styles, order: o.order && o.order.length ? o.order.map(pick) : null, base: o.base, pull: o.pull });
-  if (o.line) { const cloth = new Uint8Array(256); cloth[255] = 1; for (const k of off) cloth[k] = 1; const b = lineBlock(o.line, i => !cloth[seg.L[i]], o.w, o.h, o.mm, F, o.lineKind, seg.pal.length, o.lineW || 1); if (b && b.runs.length) { bl.push(b); seg.pal.push({ hex: o.lineKind === 'pencil' ? '#4a4744' : '#161616', share: 0, bg: false, line: true }); } }
+  if (o.line) { const cloth = new Uint8Array(256); cloth[255] = 1; for (const k of off) cloth[k] = 1; let face = null; if (o.photo) { const one = new Float32Array(o.w*o.h); for (let i = 0; i < one.length; i++) one[i] = seg.skin[seg.L[i]] ? 1 : 0; const B = boxBlur(one, o.w, o.h, Math.round(5/o.mm)); face = i => B[i] > .45; }
+    const b = lineBlock(o.line, i => !cloth[seg.L[i]], o.w, o.h, o.mm, F, o.lineKind, seg.pal.length, o.lineW || 1, face); if (b && b.runs.length) { bl.push(b); seg.pal.push({ hex: o.lineHex || (o.lineKind === 'pencil' ? '#4a4744' : '#161616'), share: 0, bg: false, line: true }); } }
   if (!bl.length) throw new Error('empty');
   return { ...dst(bl, 'rikma'), pal: seg.pal, used: bl.map(b => b.k), off, lost: bl.reduce((a, b) => a + seg.gone[b.k], 0) / Math.max(1, bl.reduce((a, b) => a + seg.all[b.k], 0)) };
 }
-root.DIG = { run };
-if (typeof WorkerGlobalScope !== 'undefined' && root instanceof WorkerGlobalScope) root.onmessage = e => { try { root.postMessage({ id: e.data.id, ...run(e.data) }); } catch (x) { root.postMessage({ id: e.data.id, error: x.message === 'empty' ? 'empty' : 'fail', detail: String(x && x.stack) }); } };
+root.DIG = { run, sketch };
+if (typeof WorkerGlobalScope !== 'undefined' && root instanceof WorkerGlobalScope) root.onmessage = e => { try { root.postMessage({ id: e.data.id, ...(e.data.sketch ? sketch(e.data) : run(e.data)) }); } catch (x) { root.postMessage({ id: e.data.id, error: x.message === 'empty' ? 'empty' : 'fail', detail: String(x && x.stack) }); } };
 })(typeof self !== 'undefined' ? self : globalThis);
