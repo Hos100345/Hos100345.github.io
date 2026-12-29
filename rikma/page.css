@@ -1,0 +1,18 @@
+/* הדפים של הרקמה: rikma/dst (רוקמת) ו-rikma/try (לקוח). שינוי = להעלות ?v= בשניהם */
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--c-bg);color:var(--c-text);font:400 1.06rem/1.55 var(--font-ui)}
+header{background:var(--c-surface);border-bottom:1.5px solid var(--c-line)}
+.bar{max-width:1120px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px}.bar img{height:52px;width:auto}.bar h1{font:600 1.4rem/1.2 var(--font-display);color:var(--c-brand);margin:0}
+main{max-width:1120px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+#stage{position:sticky;top:12px;margin:0;background:#ece3d2;border:1.5px solid var(--c-line);border-radius:var(--r-md);overflow:hidden;text-align:center}
+#stage canvas{display:block;max-width:100%;max-height:78vh;margin:auto}#stage p{margin:0;padding:70px 20px;color:#4A4233;font-weight:500}
+#stage.busy canvas{opacity:.45}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}#stage{order:-1;top:0;z-index:2}#stage canvas{max-height:36vh}#stage.empty{display:none}}
+details.sec{background:var(--c-surface);border:1.5px solid var(--c-line);border-radius:var(--r-md);margin-bottom:12px}
+.sec summary{min-height:48px;padding:10px 14px;font:600 1.15rem/1.4 var(--font-display);color:var(--c-brand);cursor:pointer}.sec .body{padding:0 14px 14px;display:grid;gap:10px}
+.inline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.hint{font-size:.95rem;color:var(--c-muted)}
+.btn{border-radius:10px;padding:10px 14px;font:700 1rem var(--font-ui);cursor:pointer;background:var(--c-surface);color:var(--c-brand)}
+textarea{width:100%;border:1px solid #6B7A90;border-radius:8px;padding:10px;font:inherit;background:#fff;color:inherit}input[type=file]{font:inherit}
+:focus-visible{outline:3px solid var(--c-focus);outline-offset:2px}
+#toast{position:fixed;inset-inline:16px;bottom:16px;margin:auto;max-width:440px;background:var(--c-brand);color:#fff;border-radius:var(--r-md);padding:14px 18px;font-weight:500;z-index:9;text-align:center}#toast:empty{display:none}
+footer{text-align:center;padding:0 16px 30px;font-size:.92rem;color:var(--c-muted)}footer a{color:var(--c-primary-2);display:inline-block;padding:10px}
