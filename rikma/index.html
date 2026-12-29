@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>עבודות רקמה · עיצובישי</title>
+<!-- W-119: מסך עבודה לרוקמת. קישור אישי: /rikma/#k=<מפתח> · הושעיה: הכניסה הרגילה של הניהול · ניסיון בלי שרת: /rikma/?demo=1
+     ההרשאה האמיתית בשרת (Edge Function rikma). אין כאן פרטי לקוח ולא מחירים. -->
+<link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css?v=1">
+<style>
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--c-bg);color:var(--c-text);font:400 1.06rem/1.55 var(--font-ui)}
+header{background:var(--c-surface);border-bottom:1.5px solid var(--c-line)}
+.bar{max-width:1080px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar img{height:52px;width:auto}.bar h1{font-size:1.45rem;margin:0;flex:1}
+main{max-width:1080px;margin:auto;padding:18px 16px 60px}
+h2{font-family:var(--font-display);color:var(--c-brand);font-size:1.6rem;line-height:1.2;margin:0 0 6px}
+h3{font-family:var(--font-display);color:var(--c-brand);font-size:1.15rem;margin:22px 0 8px}
+p{margin:0 0 10px}.muted{color:var(--c-muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tabs{margin:0 0 16px}
+.tabs button{min-height:48px;padding:0 20px;border-radius:var(--r-pill);border:2px solid var(--c-line);background:var(--c-surface);color:var(--c-brand);font:700 1rem var(--font-ui);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--c-brand);border-color:var(--c-brand);color:#fff}
+.ds-btn{min-height:52px}.wide{width:100%}
+.list{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));list-style:none;margin:0;padding:0}
+.job{width:100%;height:100%;display:flex;flex-direction:column;text-align:start;padding:0;overflow:hidden;border:1.5px solid var(--c-line);border-radius:var(--r-md);background:var(--c-surface);color:inherit;font:inherit;cursor:pointer;box-shadow:var(--sh-1)}
+.job:hover{border-color:var(--c-primary)}
+.job .pic{display:block;width:100%;height:150px;object-fit:contain;background:#ece3d2}
+.job .txt{display:block;padding:12px 14px 14px}.job b{display:block;font-size:1.15rem;color:var(--c-brand)}.job .l{display:block}
+.st{display:inline-block;border-radius:var(--r-pill);padding:3px 12px;font-weight:700;font-size:.95rem;margin-bottom:6px}
+.st.new{background:var(--c-accent);color:var(--c-brand)}.st.work{background:var(--c-primary-soft);color:var(--c-brand)}
+.st.problem{background:var(--c-bad-soft);color:var(--c-bad)}.st.done,.st.delivered{background:var(--c-ok-soft);color:#17603C}.st.cancelled{background:#eee;color:#444}
+.late{color:var(--c-bad);font-weight:700}
+.two{display:grid;gap:22px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.stage{background:#ece3d2;border-radius:var(--r-md);overflow:hidden;border:1.5px solid var(--c-line)}
+.stage canvas,.stage img{display:block;width:100%;height:auto}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;margin:0}dt{color:var(--c-muted)}dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+ol.th{list-style:none;margin:0;padding:0;display:grid;gap:8px}ol.th li{display:flex;align-items:center;gap:10px}
+.sw{width:30px;height:30px;flex:none;border-radius:50%;border:1.5px solid rgba(0,0,0,.35)}
+.box{border-radius:var(--r-md);padding:12px 14px;margin:0 0 14px}.box.bad{background:var(--c-bad-soft);color:var(--c-bad)}.box.ok{background:var(--c-ok-soft);color:#17603C}.box.note{background:var(--c-accent-soft);color:var(--c-brand)}
+.acts{display:grid;gap:10px;margin-top:18px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.photos img{width:100%;border-radius:var(--r-sm);display:block}
+label{display:block;font-weight:700;margin:14px 0 4px;color:var(--c-brand)}label small{font-weight:400;color:var(--c-muted)}
+input,textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid #7F93A8;border-radius:var(--r-sm);font:inherit;background:#fff;color:inherit}
+input[type=color]{width:52px;flex:none;padding:3px}input[type=file]{padding:9px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.demo{background:var(--c-accent);color:var(--c-brand)}.demo div{max-width:1080px;margin:auto;padding:8px 16px;display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}
+.demo button{min-height:44px;border-radius:var(--r-pill);border:2px solid var(--c-brand);background:transparent;color:var(--c-brand);font:700 .95rem var(--font-ui);padding:0 16px;cursor:pointer}.demo button[aria-pressed=true]{background:var(--c-brand);color:#fff}
+#msg{position:fixed;inset-inline:16px;bottom:18px;margin:auto;max-width:460px;background:var(--c-brand);color:#fff;border-radius:var(--r-md);padding:14px 18px;font-weight:500;box-shadow:var(--sh-3);z-index:9}
+#msg:empty{display:none}
+footer{text-align:center;padding:0 16px 30px;font-size:.9rem}footer a{color:var(--c-primary-2)}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden><div><b>זה ניסיון. שום דבר לא נשמר.</b><span class="row">
+<button type="button" id="as-w" aria-pressed="true">מה הרוקמת רואה</button><button type="button" id="as-a" aria-pressed="false">מה הושעיה רואה</button></span></div></div>
+<header><div class="bar"><img src="../images/brand/itzuvishi-logo-192.webp" alt="עיצובישי"><h1 class="ds-title">עבודות רקמה</h1><span id="who" class="muted"></span></div></header>
+<main id="main" tabindex="-1" style="outline:none"><p>רגע, טוען…</p></main>
+<footer><a href="../accessibility.html">הצהרת נגישות</a></footer>
+<div id="msg" role="status" aria-live="polite"></div>
+<script src="../js/supabase-config.js?v=3"></script>
+<script src="dst.js?v=1"></script>
+<script>
+'use strict';
+const $=i=>document.getElementById(i),main=$('main');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DEMO=!!window.RIKMA_DEMO||/[?&]demo\b/.test(location.search);
+const ST={new:'חדש',work:'בעבודה',problem:'יש בעיה',done:'הרקמה מוכנה',delivered:'הגיע להושעיה',cancelled:'בוטל'};
+const HOOP=[200,300],MAXCOL=10; // החישוק הגדול של הרוקמת במ"מ, ומספר המחטים
+const PAL=[['#1f4fa8','כחול'],['#c3141b','אדום'],['#f2b705','צהוב'],['#0a2a5c','כחול כהה'],['#1f7a4d','ירוק'],['#ffffff','לבן'],['#111111','שחור'],['#d66a9b','ורוד'],['#7a4a24','חום'],['#8a8f98','אפור']];
+const ERR={bad_key:'הקישור לא פעיל. בקשו מהושעיה קישור חדש.',changed:'משהו השתנה בינתיים. פתחו את העבודה שוב.',file_size:'הקובץ גדול מדי.',bad_dst:'זה לא קובץ DST. בחרו קובץ שנגמר ב-dst.',not_dst:'זה לא קובץ DST. בחרו קובץ שנגמר ב-dst.',empty_dst:'אין תפרים בקובץ הזה.',bad_file:'הקובץ לא נפתח. נסו קובץ אחר.',too_many:'אפשר עד 6 תמונות לעבודה.',no_product:'כתבו איזה מוצר.',no_file:'צריך לבחור קובץ DST או תמונה.',no_problem_text:'כתבו מה הבעיה.',not_found:'העבודה לא נמצאה.'};
+let jobs=[],admin=false,tab='todo',view='list',key='',token='',busy=false,timer;
+const say=t=>{$('msg').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',6000);};
+const fail=e=>say(ERR[e&&e.message]||'לא הצליח. בדקו את האינטרנט ונסו שוב.');
+const day=d=>new Date(d).toLocaleString('he-IL',{weekday:'long',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jerusalem'});
+const cm=v=>+(v/10).toFixed(1);
+const size=j=>j.width_mm?`${cm(j.width_mm)} על ${cm(j.height_mm)} ס״מ (רוחב על גובה)`:'';
+const active=j=>['new','work','problem'].includes(j.status);
+
+// ── שרת / ניסיון ──
+async function api(action,data={}){
+  if(DEMO)return demoApi(action,data);
+  const c=window.SUPABASE_CONFIG,h={'Content-Type':'application/json',apikey:c.anonKey};
+  if(key)h['x-rikma-key']=key;else h.Authorization='Bearer '+token;
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),45000);
+  try{const r=await fetch(c.url+'/functions/v1/rikma',{method:'POST',headers:h,body:JSON.stringify({action,...data}),signal:ac.signal});
+    const o=await r.json();if(!r.ok||o.error)throw new Error(o.error||'server');return o;}finally{clearTimeout(t);}
+}
+const D={jobs:[],files:{},pics:{},shots:{}};
+async function demoInit(){
+  const get=async n=>window.RIKMA_FILES?un64(window.RIKMA_FILES[n]):new Uint8Array(await(await fetch('demo/'+n+'.dst')).arrayBuffer());
+  const h=36e5,now=Date.now(),base={qty:1,photos:[],problem:null,note:null,ref_path:null,created_at:new Date(now).toISOString()};
+  const mk=async(num,file,threads,o)=>{const u=await get(file),d=DST.parse(u),id='d'+num;D.files[id]=b64(u);
+    D.jobs.push({...base,id,num,dst_path:'x',dst_by:'הושעיה',stitches:d.stitches,width_mm:d.w,height_mm:d.h,threads,thumb:thumbOf(d,threads),...o});};
+  const t=i=>({hex:PAL[i][0],name:PAL[i][1]});
+  await mk(1003,'hoshaya',[t(0)],{status:'new',product:'מגבת פנים 50×90',item_color:'שמנת',place:'באמצע, 8 ס״מ מהקצה',wording:'הושעיה',due_at:new Date(now+47*h).toISOString()});
+  await mk(1002,'itzuvishi',[{hex:'#1c8be0',name:'תכלת'},t(1),t(2),t(3)],{status:'work',product:'חלוק מגבת בלי כובע',item_color:'לבן',place:'על הגב, במרכז',wording:'הלוגו של עיצובישי',note:'לשים לב שהאותיות הקטנות למטה יוצאות ברורות.',due_at:new Date(now+20*h).toISOString()});
+  await mk(1001,'hoshaya',[t(7)],{status:'done',qty:2,product:'מגבת ידיים 30×30',item_color:'לבן',place:'בפינה',wording:'הושעיה',due_at:new Date(now-5*h).toISOString()});
+}
+async function demoApi(a,d){
+  const j=D.jobs.find(x=>x.id===d.id),info=()=>({stitches:d.stitches,width_mm:d.width_mm,height_mm:d.height_mm,threads:d.threads,thumb:d.thumb});
+  if(a==='list')return{jobs:D.jobs.filter(x=>admin||x.status!=='cancelled'),admin,who:admin?'הושעיה':'הרוקמת'};
+  if(a==='get')return{job:j,dst:D.files[j.id]||null,ref:D.pics[j.id]||null,photos:D.shots[j.id]||[]};
+  if(a==='status'){j.status=d.status;j.problem=d.problem||null;}
+  if(a==='photo'){(D.shots[j.id]=D.shots[j.id]||[]).push('data:image/jpeg;base64,'+d.file);j.photos=D.shots[j.id];}
+  if(a==='dst'){Object.assign(j,info(),{dst_path:'x',dst_by:admin?'הושעיה':'הרוקמת'});D.files[j.id]=d.file;if(admin&&j.status==='problem'){j.status='new';j.problem=null;}}
+  if(a==='edit')Object.assign(j,d);
+  if(a==='create'){const n=Math.max(...D.jobs.map(x=>x.num))+1,o={photos:[],problem:null,threads:[],...d,id:'d'+n,num:n,status:'new',created_at:new Date().toISOString(),dst_path:d.file?'x':null,dst_by:'הושעיה'};
+    delete o.file;delete o.ref;if(d.file)D.files[o.id]=d.file;if(d.ref){D.pics[o.id]='data:image/jpeg;base64,'+d.ref;o.ref_path='x';}D.jobs.unshift(o);return{job:o};}
+  if(a==='keys')return{keys:[]};if(a==='new_key')return{key:'demo'};
+  return{job:j};
+}
+
+// ── קבצים ──
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s);};
+const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const thumbOf=(d,th)=>{const c=document.createElement('canvas');DST.draw(c,d,th.map(t=>t.hex),420);return c.toDataURL('image/jpeg',.72);};
+const readDst=async f=>{const u=new Uint8Array(await f.arrayBuffer());return{u,d:DST.parse(u)};};
+const defThreads=n=>Array.from({length:n},(_,i)=>({hex:PAL[i%PAL.length][0],name:PAL[i%PAL.length][1]}));
+const dstData=(u,d,threads)=>({file:b64(u),stitches:d.stitches,width_mm:d.w,height_mm:d.h,threads,thumb:thumbOf(d,threads)});
+async function jpg(f,max){
+  const url=URL.createObjectURL(f);
+  try{const im=await new Promise((ok,no)=>{const i=new Image(),t=setTimeout(()=>no(new Error('bad_file')),30000);i.onload=()=>{clearTimeout(t);ok(i);};i.onerror=()=>{clearTimeout(t);no(new Error('bad_file'));};i.src=url;});
+    const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85);
+  }finally{URL.revokeObjectURL(url);}
+}
+function checks(j){const out=[];if(!j.width_mm)return out;
+  const a=Math.min(j.width_mm,j.height_mm),b=Math.max(j.width_mm,j.height_mm);
+  if(a>HOOP[0]||b>HOOP[1])out.push('הרקמה גדולה מהחישוק (20 על 30 ס״מ).');
+  if(j.threads.length>MAXCOL)out.push('יש יותר מ-10 צבעים.');return out;}
+// פעולה אחת בכל רגע, כדי שלחיצה כפולה לא תשלח פעמיים
+async function run(fn){if(busy)return;busy=true;document.body.style.cursor='progress';try{await fn();}catch(e){fail(e);}finally{busy=false;document.body.style.cursor='';}}
+const on=(id,fn,ev='click')=>{const e=$(id);if(e)e.addEventListener(ev,x=>{x.preventDefault();run(()=>fn(x));});};
+function show(html,v){view=v;main.innerHTML=html;scrollTo(0,0);main.focus({preventScroll:true});}
+const go=v=>{try{history.pushState({v},'');}catch(e){}};
+addEventListener('popstate',()=>{if(view!=='list'&&view!=='gate')run(list);});
+
+// ── רשימה ──
+async function list(){const o=await api('list');jobs=o.jobs;admin=!!o.admin;$('who').textContent=o.who?'שלום, '+o.who:'';drawList();}
+function drawList(){
+  const todo=jobs.filter(active),fin=jobs.filter(j=>!active(j)),rows=(tab==='todo'?todo:fin).slice();
+  if(tab==='todo')rows.sort((a,b)=>(a.due_at||'9').localeCompare(b.due_at||'9'));
+  show(`${admin?`<div class="row" style="margin-bottom:16px"><button class="ds-btn ds-btn--primary" id="add">➕ הזמנת רקמה חדשה</button><button class="ds-btn ds-btn--secondary" id="link">🔗 קישור לרוקמת</button></div>`:''}
+  <div class="row tabs"><button type="button" id="t1" aria-pressed="${tab==='todo'}">לעשות (${todo.length})</button><button type="button" id="t2" aria-pressed="${tab!=='todo'}">מוכנות (${fin.length})</button></div>
+  ${rows.length?`<ul class="list">${rows.map(card).join('')}</ul>`:`<div class="ds-card"><p>${tab==='todo'?'אין עכשיו עבודות לעשות.':'עוד אין עבודות מוכנות.'}</p></div>`}`,'list');
+  on('t1',()=>{tab='todo';drawList();$('t1').focus();});on('t2',()=>{tab='fin';drawList();$('t2').focus();});on('add',form);on('link',links);
+  main.querySelectorAll('.job').forEach(b=>b.addEventListener('click',()=>run(()=>open(b.dataset.id))));
+}
+function card(j){const late=active(j)&&j.due_at&&new Date(j.due_at)<new Date();
+  return `<li><button type="button" class="job" data-id="${esc(j.id)}">${j.thumb?`<img class="pic" alt="" src="${esc(j.thumb)}">`:'<span class="pic"></span>'}<span class="txt"><span class="st ${esc(j.status)}">${ST[j.status]}</span>
+  <b>${esc(j.wording||j.product)}</b><span class="l">${esc(j.product)}${j.qty>1?` · ${j.qty} יחידות`:''}</span>
+  <span class="l ${late?'late':'muted'}">${j.due_at&&active(j)?(late?'⚠ היה צריך להיות מוכן ':'עד ')+esc(day(j.due_at)):'מספר '+j.num}</span></span></button></li>`;}
+
+// ── עבודה אחת ──
+async function open(id){const o=await api('get',{id});go('job');drawJob(o);}
+async function again(id,text){const o=await api('get',{id});drawJob(o);if(text)say(text);}
+function drawJob(o){
+  const j=o.job,u=o.dst?un64(o.dst):null,d=u?DST.parse(u):null,bad=checks(j);
+  const facts=[['מספר',j.num],['מוצר',j.product],['צבע המוצר',j.item_color],['כמה',j.qty],['איפה לרקום',j.place],['מה כתוב',j.wording],['גודל הרקמה',size(j)],['תפרים',j.stitches?j.stitches.toLocaleString('he-IL'):''],['מוכן עד',j.due_at?day(j.due_at):''],['הקובץ מאת',d?j.dst_by:'']].filter(x=>x[1]!=null&&x[1]!=='');
+  const s=j.status,A=[];
+  if(d)A.push(`<button class="ds-btn ds-btn--secondary" id="dl">⬇️ להוריד קובץ למכונה (DST)</button>`);
+  if(!admin){
+    if(s==='new')A.unshift('<button class="ds-btn ds-btn--primary" id="work">קיבלתי, מתחילה</button>');
+    if(s==='problem')A.unshift('<button class="ds-btn ds-btn--primary" id="work">הסתדר, ממשיכה</button>');
+    if(s==='work')A.unshift('<button class="ds-btn ds-btn--primary" id="done">✓ הרקמה מוכנה</button>');
+    if(s==='done')A.push('<button class="ds-btn ds-btn--ghost" id="work">טעות, עוד לא מוכן</button>');
+  }else{
+    if(s==='done')A.unshift('<button class="ds-btn ds-btn--primary" id="deliv">✓ הגיע אליי</button>');
+    if(active(j))A.push('<button class="ds-btn ds-btn--ghost" id="cancel">לבטל את ההזמנה</button>');
+    if(s==='cancelled'||s==='delivered')A.push('<button class="ds-btn ds-btn--ghost" id="reopen">להחזיר ל"לעשות"</button>');
+  }
+  show(`<p><button class="ds-btn ds-btn--ghost" id="back" style="padding-inline:0">→ לכל העבודות</button></p><div class="two"><div>
+  <div class="stage" id="stage">${d?`<canvas id="cv" role="img" aria-label="${esc('תמונת הרקמה: '+(j.wording||j.product))}"></canvas>`:o.ref?`<img alt="התמונה שצריך לרקום" src="${esc(o.ref)}">`:''}</div>
+  <p class="muted" style="margin-top:6px">${d?'התמונה מצוירת מהתפרים שבקובץ. על הבד זה יכול לצאת קצת שונה.':'עוד אין קובץ למכונה. צריך להכין אותו מהתמונה.'}</p>
+  ${d&&o.ref?`<h3>התמונה המקורית</h3><div class="photos"><img alt="התמונה המקורית" src="${esc(o.ref)}"></div>`:''}
+  ${o.photos.length?`<h3>תמונות של הרקמה המוכנה</h3><div class="photos">${o.photos.map((p,i)=>`<img alt="הרקמה המוכנה, תמונה ${i+1}" src="${esc(p)}">`).join('')}</div>`:''}
+  </div><div><span class="st ${esc(s)}">${ST[s]}</span><h2>${esc(j.wording||j.product)}</h2>
+  ${j.problem?`<div class="box bad"><b>הבעיה:</b> ${esc(j.problem)}</div>`:''}${bad.map(t=>`<div class="box bad">⚠ ${t}</div>`).join('')}
+  ${j.note?`<div class="box note"><b>הערה:</b> ${esc(j.note)}</div>`:''}
+  <dl>${facts.map(f=>`<dt>${f[0]}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl>
+  ${d?`<h3>החוטים, לפי הסדר</h3><ol class="th">${j.threads.map((t,i)=>`<li><span class="sw" style="background:${/^#[0-9a-f]{6}$/i.test(t.hex)?t.hex:'#888'}"></span>${i+1}. ${esc(t.name)}</li>`).join('')}</ol>`:''}
+  <div class="acts">${A.join('')}</div>
+  ${s!=='cancelled'&&s!=='delivered'?`<h3>עוד</h3>
+  ${s==='work'||s==='done'?`<label for="ph">📷 להוסיף תמונה של הרקמה</label><input type="file" id="ph" accept="image/*">`:''}
+  ${active(j)?`<label for="fx">${d?'להעלות קובץ DST מתוקן':'להעלות קובץ DST'}</label><input type="file" id="fx">`:''}
+  ${!admin&&(s==='new'||s==='work')?`<label for="pr">יש בעיה? כתבי מה</label><textarea id="pr" rows="2" maxlength="1000"></textarea><button class="ds-btn ds-btn--secondary wide" id="prb" style="margin-top:8px">לשלוח להושעיה</button>`:''}`:''}
+  </div></div>`,'job');
+  if(d)DST.draw($('cv'),d,j.threads.map(t=>t.hex));
+  const st=(x,t,extra)=>async()=>{await api('status',{id:j.id,status:x,...extra});await again(j.id,t);};
+  on('back',async()=>{await list();});
+  on('work',st('work','סימנו: בעבודה.'));on('done',st('done','כל הכבוד! הושעיה יראה שזה מוכן.'));on('deliv',st('delivered','סומן שהגיע אליך.'));
+  on('reopen',st('new','חזר לרשימה.'));
+  let sure=false;on('cancel',async()=>{if(!sure){sure=true;$('cancel').textContent='בטוח? ללחוץ שוב כדי לבטל';return;}await st('cancelled','ההזמנה בוטלה.')();});
+  on('prb',async()=>{const t=$('pr').value.trim();if(!t){$('pr').focus();throw new Error('no_problem_text');}await st('problem','נשלח. הושעיה יראה את זה.',{problem:t})();});
+  on('ph',async e=>{const f=e.target.files[0];if(!f)return;say('מעלה…');await api('photo',{id:j.id,file:(await jpg(f,1600)).split(',')[1]});await again(j.id,'התמונה נשמרה.');},'change');
+  on('fx',async e=>{const f=e.target.files[0];if(!f)return;const r=await readDst(f);say('מעלה…');const th=defThreads(r.d.colors).map((t,i)=>j.threads[i]||t);await api('dst',{id:j.id,...dstData(r.u,r.d,th)});await again(j.id,'הקובץ החדש נשמר.');},'change');
+  on('dl',()=>{if(window.RIKMA_DEMO){say('באתר הקובץ יורד עכשיו למחשב. בניסיון הזה אין הורדה.');return;}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u],{type:'application/octet-stream'}));a.download='rikma-'+j.num+'.dst';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000);say('הקובץ ירד: rikma-'+j.num+'.dst');});
+}
+
+// ── הושעיה: הזמנה חדשה ──
+function form(){
+  go('form');let cur=null,ref='';const due=new Date(Date.now()+48*36e5),loc=new Date(due-due.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+  show(`<p><button class="ds-btn ds-btn--ghost" id="back" style="padding-inline:0">→ לכל העבודות</button></p><h2>הזמנת רקמה חדשה</h2><form id="f" class="two" novalidate><div>
+  <label for="file">קובץ הרקמה (DST)</label><input type="file" id="file"><label for="pic">או תמונה <small>אם עוד אין קובץ, והרוקמת תכין</small></label><input type="file" id="pic" accept="image/*">
+  <div class="stage" id="pv" style="margin-top:14px" hidden></div><div id="info" aria-live="polite"></div><div id="ths"></div></div><div>
+  <label for="product">איזה מוצר?</label><input id="product" list="pl" maxlength="120" autocomplete="off"><datalist id="pl">${['מגבת ידיים 30×30','מגבת ידיים 30×50','מגבת פנים 50×90','מגבת גוף 70×130','מגבת ענק 100×140','חלוק מגבת בלי כובע','חלוק מגבת לילדים','חלוק קטיפה','כרית נפתחת לכירבולית','כירבולית שכמייה','מפיות בד','ערכת חינה','עוגת מגבות'].map(x=>`<option value="${x}">`).join('')}</datalist>
+  <div class="g2"><div><label for="item_color">צבע המוצר</label><input id="item_color" maxlength="60"></div><div><label for="qty">כמה</label><input id="qty" type="number" min="1" max="999" value="1" inputmode="numeric"></div></div>
+  <label for="wording">מה כתוב ברקמה?</label><input id="wording" maxlength="200"><label for="place">איפה לרקום?</label><input id="place" maxlength="120" placeholder="למשל: באמצע, למטה">
+  <label for="due_at">מוכן עד</label><input id="due_at" type="datetime-local" value="${loc}"><label for="note">הערה לרוקמת <small>בלי פרטים של הלקוח</small></label><textarea id="note" rows="2" maxlength="1000"></textarea>
+  <button class="ds-btn ds-btn--primary wide" style="margin-top:18px" id="sv">לשמור ולהעביר לרוקמת</button></div></form>`,'form');
+  const paint=()=>{const c=document.createElement('canvas');c.setAttribute('role','img');c.setAttribute('aria-label','תצוגת הרקמה');DST.draw(c,cur.d,cur.th.map(t=>t.hex),900);$('pv').replaceChildren(c);$('pv').hidden=false;};
+  on('back',list);
+  on('file',async e=>{const f=e.target.files[0];cur=null;$('ths').innerHTML=$('info').innerHTML='';if(!f){$('pv').hidden=true;return;}
+    try{const r=await readDst(f);cur={...r,th:defThreads(r.d.colors)};}catch(x){e.target.value='';$('pv').hidden=true;throw x;}
+    paint();const w=checks({width_mm:cur.d.w,height_mm:cur.d.h,threads:cur.th});
+    $('info').innerHTML=`<div class="box ${w.length?'bad':'ok'}" style="margin-top:10px">${w.length?'⚠ '+w.join(' '):'✓ מתאים לחישוק ולמכונה.'}<br>${size({width_mm:cur.d.w,height_mm:cur.d.h})} · ${cur.d.stitches.toLocaleString('he-IL')} תפרים</div>`;
+    $('ths').innerHTML='<h3>צבעי החוטים, לפי הסדר</h3>'+cur.th.map((t,i)=>`<div class="row" style="flex-wrap:nowrap;margin-bottom:8px"><input type="color" id="c${i}" value="${t.hex}" aria-label="צבע חוט ${i+1}"><input id="n${i}" value="${t.name}" maxlength="60" aria-label="שם חוט ${i+1}"></div>`).join('');
+    cur.th.forEach((t,i)=>{$('c'+i).addEventListener('change',x=>{t.hex=x.target.value;const p=PAL.find(q=>q[0]===t.hex);if($('n'+i).value===t.name){t.name=$('n'+i).value=p?p[1]:'';}paint();});$('n'+i).addEventListener('input',x=>t.name=x.target.value);});},'change');
+  on('pic',async e=>{const f=e.target.files[0];ref=f?await jpg(f,1600):'';if(!cur){$('pv').hidden=!ref;if(ref){const i=new Image();i.alt='התמונה שנבחרה';i.src=ref;$('pv').replaceChildren(i);}}},'change');
+  on('f',async()=>{const v=k=>$(k).value.trim();if(!v('product')){$('product').focus();throw new Error('no_product');}if(!cur&&!ref){$('file').focus();throw new Error('no_file');}
+    const body={product:v('product'),item_color:v('item_color'),qty:+v('qty')||1,wording:v('wording'),place:v('place'),note:v('note'),due_at:v('due_at')?new Date(v('due_at')).toISOString():null};
+    if(cur)Object.assign(body,dstData(cur.u,cur.d,cur.th));
+    if(ref){body.ref=ref.split(',')[1];if(!cur){const im=new Image();im.src=ref;await im.decode();const c=document.createElement('canvas'),k=420/im.naturalWidth;c.width=420;c.height=im.naturalHeight*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);body.thumb=c.toDataURL('image/jpeg',.7);}}
+    say('שומר…');const r=await api('create',body);tab='todo';await again(r.job.id,'נשמר. הרוקמת רואה את זה ברשימה שלה.');},'submit');
+}
+// ── הושעיה: קישור אישי לרוקמת ──
+async function links(){
+  const o=await api('keys');go('links');
+  show(`<p><button class="ds-btn ds-btn--ghost" id="back" style="padding-inline:0">→ לכל העבודות</button></p><h2>קישור לרוקמת</h2><p>מי שיש לו את הקישור רואה את עבודות הרקמה. הוא לא רואה לקוחות, מחירים או הזמנות אחרות.</p>
+  ${o.keys.length?`<h3>קישורים פעילים</h3><ul class="list">${o.keys.map((k,i)=>`<li class="ds-card"><b>${esc(k.name)}</b><p class="muted">${k.last_seen?'נכנסה לאחרונה: '+esc(day(k.last_seen)):'עוד לא נכנסה'}</p><button class="ds-btn ds-btn--secondary" id="rv${i}">לבטל את הקישור</button></li>`).join('')}</ul>`:''}
+  <form id="nk" style="max-width:420px"><label for="nm">שם הרוקמת</label><input id="nm" maxlength="60"><button class="ds-btn ds-btn--primary wide" style="margin-top:12px">ליצור קישור</button></form><div id="out"></div>`,'links');
+  on('back',list);
+  o.keys.forEach((k,i)=>{let sure=false;on('rv'+i,async()=>{if(!sure){sure=true;$('rv'+i).textContent='בטוח? ללחוץ שוב';return;}await api('revoke_key',{id:k.id});await links();say('הקישור בוטל.');});});
+  on('nk',async()=>{const name=$('nm').value.trim();if(!name){$('nm').focus();say('כתבו שם.');return;}
+    const r=await api('new_key',{name}),url=`https://www.hoshaya.co.il/rikma/#k=${r.key}`,txt=`היי ${name}, זה הקישור שלך לעבודות הרקמה. לא להעביר אותו הלאה: ${url}`;
+    $('out').innerHTML=`<div class="box ok" style="margin-top:14px"><p><b>הקישור מוכן.</b> הוא מוצג רק עכשיו.</p><input id="lk" readonly dir="ltr" aria-label="הקישור" value="${esc(url)}"><p class="row" style="margin:10px 0 0"><button class="ds-btn ds-btn--primary" id="cp" type="button">להעתיק</button><a class="ds-btn ds-btn--secondary" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">לשלוח בוואטסאפ</a></p></div>`;
+    on('cp',async()=>{try{await navigator.clipboard.writeText(url);say('הועתק.');}catch(e){$('lk').select();say('סמנו את הקישור והעתיקו.');}});},'submit');
+}
+
+// ── התחלה ──
+function gate(t){show(`<div class="ds-card" style="max-width:520px;margin:30px auto"><h2>כניסה</h2><p>${t}</p><p>רוקמת? נכנסים דרך הקישור האישי שקיבלת מהושעיה.</p><p><a class="ds-btn ds-btn--secondary" href="../manage.html">כניסת מנהל</a></p></div>`,'gate');}
+async function start(){
+  if(DEMO){$('demo').hidden=false;await demoInit();
+    const as=a=>{admin=a;$('as-a').setAttribute('aria-pressed',a);$('as-w').setAttribute('aria-pressed',!a);tab='todo';return list();};
+    on('as-a',()=>as(true));on('as-w',()=>as(false));return list();}
+  const m=location.hash.match(/k=([A-Za-z0-9_-]{32,80})/),K='rikma_key';
+  try{if(m)localStorage.setItem(K,m[1]);key=m?m[1]:'';
+    if(!key){ // הושעיה מחובר בניהול? קודם הוא. אחרת המפתח השמור במכשיר
+      const s=JSON.parse(localStorage.getItem('sb-sccivxenkyzxolpraexf-auth-token')||'null');
+      if(s){await new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';const t=setTimeout(no,15000);e.onload=()=>{clearTimeout(t);ok();};e.onerror=no;document.head.append(e);}).catch(()=>{throw new Error('net');});
+        const c=supabase.createClient(SUPABASE_CONFIG.url,SUPABASE_CONFIG.anonKey);token=(await c.auth.getSession()).data.session?.access_token||'';
+        c.auth.onAuthStateChange((_,x)=>{token=x?.access_token||token;});}
+      if(token){try{return await list();}catch(e){if(e.message!=='not_admin')throw e;token='';}}
+      key=localStorage.getItem(K)||'';}
+    if(!key)return gate('העמוד הזה פתוח רק למי שעובד עם עיצובישי.');
+    await list();
+  }catch(e){gate(ERR[e&&e.message]||'לא הצלחנו לטעון. בדקו את האינטרנט ורעננו את הדף.');}
+}
+start();
+</script>
+</body>
+</html>
