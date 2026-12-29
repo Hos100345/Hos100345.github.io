@@ -142,14 +142,18 @@ const other=h=>{const c=rgb(h),d=(c[0]*.3+c[1]*.59+c[2]*.11)>120;return'#'+c.map
 // ── הגרסה של הלקוח (rikma/try): תמונה ← 3 רקמות ← בוחרים ← עוד 2 דומות. בלי חוטים, דקות וקבצים ──
 const NEAR=[[{con:0,bri:0,sat:0,warm:0},'','זו שבחרתם'],[{con:1,bri:0,sat:1,warm:0},'#7a4a2b','דומה 1'],[{con:-2,bri:2,sat:-2,warm:0},'#1f3d73','דומה 2']];
 function near(i){const[t,c]=NEAR[i];if(R.kind!=='only')return[t,{}];return[NEAR[0][0],c?{[R.res.pal[R.res.used[0]].hex]:{hex:c,name:nameOf(c)}}:{}];}
+const WA='972505918734'; // הוואטסאפ של עיצובישי, כמו בחנות. קישור לא יכול לצרף תמונה, לכן קודם שומרים ואז שולחים
+const waText=()=>`שלום, הכנתי רקמה באתר.\nבחרתי: ${KIND[R.kind][0]}${R.look?', '+NEAR[R.look][2]:''}.\nמצורפות כאן שתי תמונות: הרקמה שבחרתי, והתמונה המקורית.`;
 function simple(B,src,photo){const r=R.res,go=i=>{const[t,h]=near(i);R.look=i;R.tune={...t};R.thr={...h};paint();rebuild();};
   const tile=(name,pic,on,fn)=>el('button',{type:'button',class:on?'btn':'btn ghost','aria-pressed':String(on),disabled:fn?undefined:'',on:fn?{click:fn}:{}},pic,el('span',{},name));
   const box=(t,...k)=>el('div',{class:'rkpick rkbig',role:'group','aria-label':t},...k);
   const up=sec('1. שמים תמונה',true,...src,R.busy?el('p',{class:'hint',role:'status'},'🧵 מכין את הרקמות… לפעמים זה לוקח חצי דקה.'):null,R.err?el('p',{class:'hint',role:'alert',style:'color:#b91c1c'},'⚠ '+R.err):null);
   const zero=NEAR[0][0],three=r?sec('2. בוחרים רקמה',true,box('שלוש גרסאות',kinds().map((k,i)=>{const here=k===R.kind,q=here?r:R.alts[k]&&R.alts[k].r;return tile('גרסה '+(i+1),q?thumb(q,zero,{}):el('i',{},'מכין…'),here&&R.picked,q?()=>{if(!here)choose(k);R.picked=true;go(0);}:null);}))):null;
   const two=r&&R.picked?sec('3. עוד שתיים דומות',true,box('גרסאות דומות',NEAR.map((n,i)=>{const[t,h]=near(i);return tile(n[2],thumb(r,t,h,1),R.look===i,()=>go(i));})),
-    el('div',{class:'inline'},B('⬇️ לשמור את התמונה של הרקמה',savePic)),el('p',{class:'hint'},'זו הדמיה מהמחשב. על הבד זה יכול לצאת קצת אחרת.')):null;
-  return[el('div',{class:'rkp'},...(R.erasing?[photo]:[up,three,two,photo]))];}
+    el('p',{class:'hint'},'זו הדמיה מהמחשב. על הבד זה יכול לצאת קצת אחרת.')):null;
+  const send=two?sec('4. שולחים אלינו',true,el('div',{class:'inline'},B('⬇️ קודם שומרים את תמונת הרקמה',savePic)),el('div',{class:'inline'},el('a',{class:'btn rkgo',style:'text-decoration:none;display:inline-flex;align-items:center',target:'_blank',rel:'noopener',href:`https://wa.me/${WA}?text=${encodeURIComponent(waText())}`},'💬 ואז שולחים בוואטסאפ')),
+    el('p',{class:'hint'},'בוואטסאפ מצרפים שתי תמונות: הרקמה ששמרתם, והתמונה המקורית.')):null;
+  return[el('div',{class:'rkp'},...(R.erasing?[photo]:[up,three,two,send,photo]))];}
 
 return{
   R,download:save,
