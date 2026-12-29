@@ -3,7 +3,7 @@
 // הדף והמנוע: רשת קודם (כל עדכון מגיע מיד), ומהמטמון רק כשאין רשת. פונטים מ-CDN: מהמטמון מיד, ומתעדכנים ברקע.
 // התמונות של הלקוחה לא עוברות כאן בכלל — הן ב-IndexedDB.
 // שינוי בקובץ הזה = להעלות את V, כדי לנקות מטמון ישן.
-const V = 'games-sw-57';
+const V = 'games-sw-58';
 const SHELL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', '../js/play-engine.js?v=10'];
 const CDN = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
@@ -12,7 +12,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(ks => Promise.all(ks.filter(k => k.startsWith('games-sw-57') && k !== V).map(k => caches.delete(k))))
+    .then(ks => Promise.all(ks.filter(k => k.startsWith('games-sw-58') && k !== V).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {

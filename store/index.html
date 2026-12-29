@@ -138,6 +138,10 @@
     .revs-list b{margin-top:.7rem;color:var(--c-brand)}
     .revs-list small{color:var(--muted);font-size:.88rem}
     html:not([lang=he]) .revs-list{display:none} /* ההמלצות נכתבו בעברית ולא מתרגמים מילים של לקוח */
+    .lp-links{max-width:1100px;margin:2rem auto 0;padding:0 16px;text-align:center}
+    .lp-links ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+    .lp-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;background:var(--c-surface);border:1.5px solid var(--line);border-radius:999px;color:var(--c-brand);font-weight:700;text-decoration:none}
+    html:not([lang=he]) .lp-links{display:none}
     .site-foot{background:var(--navy);color:rgba(255,255,255,.88);padding:2.2rem 16px calc(2.2rem + env(safe-area-inset-bottom));margin-top:2.5rem;text-align:center}
     .site-foot img{width:48px;height:48px;border-radius:50%;background:#fff;padding:3px;object-fit:contain;margin:0 auto .8rem;display:block}
     .site-foot p{font-size:.9rem;line-height:1.6}
@@ -418,8 +422,8 @@
   </div>
 </header>
 <section class="intro" aria-label="משחק עיצובישי">
-  <h1>משחק עיצובישי</h1>
-  <p>משחקים ומתנות עם התמונות שלכם</p>
+  <!-- W-116: הכותרת אומרת לגוגל מה מוכרים כאן. השם "עיצובישי" כבר בסרגל העליון -->
+  <h1>משחקים ומתנות עם התמונות שלכם</h1>
   <button type="button" class="share-btn" data-share data-share-text="משחק עיצובישי — משחקים ומתנות עם התמונות שלכם 🎲">📤 שלחו לחבר</button>
 </section>
 <div class="scr">
@@ -559,6 +563,19 @@
   </ul>
   <a class="btn pcta" href="https://maps.app.goo.gl/Bd8kUYHAc3KXrB5c6?g_st=ac" target="_blank" rel="noopener noreferrer">⭐ כתבו עלינו בגוגל</a>
 </section>
+<!-- W-116: דפי המוצר לגוגל (tools/build-landing.py). בעברית בלבד -->
+<nav class="lp-links" aria-label="הסבר על כל מוצר" translate="no">
+  <h2>הסבר ומחירים לכל מוצר</h2>
+  <ul>
+    <li><a href="photo-mug.html">☕ ספל עם תמונה</a></li>
+    <li><a href="memory-game.html">🧠 משחק זיכרון מתמונות</a></li>
+    <li><a href="photo-puzzle.html">🧩 פאזל מתמונה</a></li>
+    <li><a href="photo-shirt.html">👕 חולצה עם תמונה</a></li>
+    <li><a href="photo-bottle.html">🥤 בקבוק עם שם</a></li>
+    <li><a href="photo-keychain.html">🔑 מחזיק מפתחות עם תמונה</a></li>
+    <li><a href="kindergarten-bag.html">🎒 תיק גן עם שם</a></li>
+  </ul>
+</nav>
 <footer class="site-foot">
   <img src="../images/brand/itzuvishi-logo-192.webp" alt="עיצובישי" width="48" height="48" loading="lazy">
   <p>© 2026 הושעיה וולמן — עיצוב, יצירה והפעלות · בקעת הירדן וצפון ים המלח</p>
