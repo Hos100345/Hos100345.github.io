@@ -515,6 +515,9 @@
     .ob-card .hit{background:#FEF3C7;box-shadow:0 0 0 3px #F59E0B}
     .ob-cap{font-size:1.05rem;font-weight:700;color:var(--indigo);line-height:1.5}
     .up-tip{background:var(--gold-light);border:1.5px solid #fcd34d;color:#5B3A00;border-radius:12px;padding:.7rem .9rem;font-size:1rem;line-height:1.6;margin-bottom:.6rem}
+    /* D-125: ההסבר סגור לשורה אחת, נפתח בלחיצה */
+    .up-how summary{cursor:pointer}
+    .up-how>summary{font-weight:700;font-size:1rem;color:var(--indigo);padding:.55rem .3rem;min-height:44px;text-align:start}
     /* D-124: דוגמה — משחק לזוג מאורס */
     .up-ex{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:.2rem .9rem;font-size:1rem;line-height:1.6;margin-bottom:.6rem;color:var(--text)}
     .up-ex summary{cursor:pointer;font-weight:700;color:var(--indigo);padding:.6rem 0;min-height:44px;text-align:start}
@@ -524,6 +527,7 @@
     .ob-open{background:none;border:none;color:var(--indigo);font-family:inherit;font-size:1rem;font-weight:700;text-decoration:underline;cursor:pointer;padding:.55rem .3rem;min-height:44px;margin-bottom:.4rem}
     .ob-open.on-dark{color:#fff;margin:0}
     .box-h{font-size:1.25rem}
+    .up-how~.ob-open{display:block}
     .box-s,.uz-s,.rec-t,.ropt-h,.shape-lbl,.ref-table,.ob-s{font-size:1rem}
     .uz-hint{font-size:.95rem;opacity:1}
     .ropt-s,.ai-help,.crop-hint,.sbt,.og-t,.cnt-sub,.cnt-sug span,#exp-excess{font-size:.95rem}
@@ -1132,7 +1136,8 @@ const I18N={
     'onboard.demoAlt':'שני קלפים. סבתא מופיעה בשניהם, וכל שאר התמונות שונות.',
     'onboard.demoCap':'סבתא נמצאת בשני הקלפים. מצאתם? קוראים: "סבתא!"',
     'onboard.openLink':'❓ מה זה מאצ׳טו?',
-    'upload.tipHtml':'<b>כמה תמונות צריך?</b><br>7 תמונות — משחק קטן<br>21 תמונות — משחק משפחתי<br><b>אילו תמונות?</b><br>תמונה לכל אדם. אפשר לשים אותו אדם כמה פעמים, אם רואים הבדל. למשל: אבא עם כובע, אבא בלי כובע. לכל תמונה צריך שם אחר.',
+    'upload.tipTitle':'❓ כמה תמונות צריך?',
+    'upload.tipHtml':'7 תמונות — משחק קטן<br>21 תמונות — משחק משפחתי<br><b>אילו תמונות?</b><br>תמונה לכל אדם. אפשר לשים אותו אדם כמה פעמים, אם רואים הבדל. למשל: אבא עם כובע, אבא בלי כובע. לכל תמונה צריך שם אחר.',
     'upload.exTitle':'💍 אין 21 אנשים? דוגמה: משחק לזוג מאורס',
     'upload.exHtml':'<p>21 תמונות, והכול על שני אנשים:</p><ul><li>👩 👨 תמונות שלו ושלה</li><li>🎓 איפה הם למדו</li><li>⚽ 🎸 התחביבים שלהם</li><li>🏖️ 🗼 מקומות שטיילו בהם</li></ul><div class="ob-demo" role="img" aria-label="שני קלפים. הטיול לים מופיע בשניהם."><div class="ob-card" aria-hidden="true"><span>👩</span><span>🎓</span><span class="hit">🏖️</span><span>🎸</span></div><div class="ob-card" aria-hidden="true"><span class="hit">🏖️</span><span>⚽</span><span>👨</span><span>🗼</span></div></div><p class="ob-cap">הטיול לים נמצא בשני הקלפים.</p><p>אפשר גם לוגו או ציור, לא רק צילום. חסרות תמונות? יש ציורים מוכנים ב"ספריית סמלים".</p>',
     'header.homeLink':'→ האתר',
@@ -2051,7 +2056,8 @@ const I18N={
     'onboard.demoAlt':'Two cards. Grandma is on both; all the other pictures are different.',
     'onboard.demoCap':'Grandma is on both cards. Found her? Call out: "Grandma!"',
     'onboard.openLink':'❓ What is One Match?',
-    'upload.tipHtml':'<b>How many photos?</b><br>7 photos — a small game<br>21 photos — a family game<br><b>Which photos?</b><br>One for each person. The same person can appear several times, if you can see a difference: Dad with a hat, Dad without a hat. Each picture needs its own name.',
+    'upload.tipTitle':'❓ How many photos do I need?',
+    'upload.tipHtml':'7 photos — a small game<br>21 photos — a family game<br><b>Which photos?</b><br>One for each person. The same person can appear several times, if you can see a difference: Dad with a hat, Dad without a hat. Each picture needs its own name.',
     'upload.exTitle':'💍 Not 21 people? Example: a game for an engaged couple',
     'upload.exHtml':'<p>21 pictures, all about two people:</p><ul><li>👩 👨 photos of the two of them</li><li>🎓 where they studied</li><li>⚽ 🎸 their hobbies</li><li>🏖️ 🗼 places they visited</li></ul><div class="ob-demo" role="img" aria-label="Two cards. The beach trip is on both."><div class="ob-card" aria-hidden="true"><span>👩</span><span>🎓</span><span class="hit">🏖️</span><span>🎸</span></div><div class="ob-card" aria-hidden="true"><span class="hit">🏖️</span><span>⚽</span><span>👨</span><span>🗼</span></div></div><p class="ob-cap">The beach trip is on both cards.</p><p>A logo or a drawing works too, not only a photo. Short on pictures? The "Symbol library" has ready-made ones.</p>',
     'header.homeLink':'→ Website',
@@ -3389,11 +3395,14 @@ window.applyI18n=applyI18n;
       <button type="button" id="local-note-act" class="btn btn-ghost" style="padding:.25rem .6rem;min-height:auto;font-size:.86rem;font-weight:700;color:var(--indigo)"></button>
       <button type="button" id="local-note-x" class="btn btn-ghost" hidden style="padding:.25rem .55rem;min-height:auto;margin-inline-start:auto" aria-label="סגירה">✕</button>
     </div>
-    <p data-i18n="upload.desc" class="box-s">בחרו תמונות מהטלפון או מהמחשב. אפשר להוסיף עוד בכל רגע.</p>
-    <div class="up-tip" dir="auto" data-i18n-html="upload.tipHtml"><b>כמה תמונות צריך?</b><br>7 תמונות — משחק קטן<br>21 תמונות — משחק משפחתי<br><b>אילו תמונות?</b><br>תמונה לכל אדם. אפשר לשים אותו אדם כמה פעמים, אם רואים הבדל. למשל: אבא עם כובע, אבא בלי כובע. לכל תמונה צריך שם אחר.</div>
-    <details class="up-ex">
-      <summary dir="auto" data-i18n="upload.exTitle">💍 אין 21 אנשים? דוגמה: משחק לזוג מאורס</summary>
-      <div dir="auto" data-i18n-html="upload.exHtml"><p>21 תמונות, והכול על שני אנשים:</p><ul><li>👩 👨 תמונות שלו ושלה</li><li>🎓 איפה הם למדו</li><li>⚽ 🎸 התחביבים שלהם</li><li>🏖️ 🗼 מקומות שטיילו בהם</li></ul><div class="ob-demo" role="img" aria-label="שני קלפים. הטיול לים מופיע בשניהם."><div class="ob-card" aria-hidden="true"><span>👩</span><span>🎓</span><span class="hit">🏖️</span><span>🎸</span></div><div class="ob-card" aria-hidden="true"><span class="hit">🏖️</span><span>⚽</span><span>👨</span><span>🗼</span></div></div><p class="ob-cap">הטיול לים נמצא בשני הקלפים.</p><p>אפשר גם לוגו או ציור, לא רק צילום. חסרות תמונות? יש ציורים מוכנים ב"ספריית סמלים".</p></div>
+    <p data-i18n="upload.desc" class="box-s" style="margin-bottom:.4rem">בחרו תמונות מהטלפון או מהמחשב. אפשר להוסיף עוד בכל רגע.</p>
+    <details class="up-how">
+      <summary dir="auto" data-i18n="upload.tipTitle">❓ כמה תמונות צריך?</summary>
+      <div class="up-tip" dir="auto" data-i18n-html="upload.tipHtml">7 תמונות — משחק קטן<br>21 תמונות — משחק משפחתי<br><b>אילו תמונות?</b><br>תמונה לכל אדם. אפשר לשים אותו אדם כמה פעמים, אם רואים הבדל. למשל: אבא עם כובע, אבא בלי כובע. לכל תמונה צריך שם אחר.</div>
+      <details class="up-ex">
+        <summary dir="auto" data-i18n="upload.exTitle">💍 אין 21 אנשים? דוגמה: משחק לזוג מאורס</summary>
+        <div dir="auto" data-i18n-html="upload.exHtml"><p>21 תמונות, והכול על שני אנשים:</p><ul><li>👩 👨 תמונות שלו ושלה</li><li>🎓 איפה הם למדו</li><li>⚽ 🎸 התחביבים שלהם</li><li>🏖️ 🗼 מקומות שטיילו בהם</li></ul><div class="ob-demo" role="img" aria-label="שני קלפים. הטיול לים מופיע בשניהם."><div class="ob-card" aria-hidden="true"><span>👩</span><span>🎓</span><span class="hit">🏖️</span><span>🎸</span></div><div class="ob-card" aria-hidden="true"><span class="hit">🏖️</span><span>⚽</span><span>👨</span><span>🗼</span></div></div><p class="ob-cap">הטיול לים נמצא בשני הקלפים.</p><p>אפשר גם לוגו או ציור, לא רק צילום. חסרות תמונות? יש ציורים מוכנים ב"ספריית סמלים".</p></div>
+      </details>
     </details>
     <button type="button" class="ob-open" dir="auto" data-i18n="onboard.openLink">❓ מה זה מאצ׳טו?</button>
 
