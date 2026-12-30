@@ -2,12 +2,12 @@
    כל שינוי מריץ את המנוע מחדש ב-Worker, והתצוגה מצוירת מקובץ ה-DST עצמו. שום דבר לא נשלח לשרת. */
 window.RikmaUI=(()=>{
 'use strict';
-const ENGINE=new URL('../rikma/digitize.js?v=5',document.currentScript.src).href; // הקובץ נטען גם מ-/rikma/dst/
+const ENGINE=new URL('../rikma/digitize.js?v=6',document.currentScript.src).href; // הקובץ נטען גם מ-/rikma/dst/
 const HOOP=[200,300],MAXCOL=10,MAXCM=30;
 // הפונטים: אותו מאגר כמו בכל האתר (js/hebrew-fonts.js), בלי "אפקטים" — הם נרקמים כהרבה נקודות וחיתוכים (נבדק 29/12)
 const LIB=(f,v)=>new URL('../js/'+f+'?v='+v,ENGINE).href, FCAT=[['friendly','ידידותי ועגול'],['daily','רגיל'],['display','כותרות'],['serif','קלאסי'],['hand','כתב יד']];
 const DET=[[1,'כל הפרטים'],[5,'רגיל'],[14,'רק הגדולים']];
-const R={mode:'pic',img:null,name:'',font:'Fredoka',fcat:'friendly',thick:0,cut:null,con:0,bri:0,sat:0,detail:0,wait:'',cm:18,colors:0,fabric:'towel',cloth:'#ece3d2',border:true,offHex:null,thr:{},tune:{con:0,bri:0,sat:0,warm:0},raw:false,kind:'',alts:{},style:{},order:null,base:1,pull:1,lineW:1,lines:1,simple:false,page:false,picked:false,look:0,crop:null,res:null,cv:null,busy:false,err:'',job:0};
+const R={mode:'pic',img:null,name:'',font:'Fredoka',fcat:'friendly',thick:0,cut:null,con:0,bri:0,sat:0,detail:0,wait:'',cm:18,colors:0,fabric:'towel',cloth:'#ece3d2',border:true,offHex:null,thr:{},tune:{con:0,bri:0,sat:0,warm:0},raw:false,kind:'',alts:{},style:{},order:null,base:1,pull:1,lineW:1,lines:1,simple:false,page:false,pro:false,whole:null,picked:false,look:0,crop:null,res:null,cv:null,busy:false,err:'',job:0};
 document.head.append(el('style',{},'.rkp .btn{min-height:44px;min-width:44px;border:2px solid #0A2A5C}.rkp .btn.ghost{border-color:#7C8CA3}.rkp .btn[aria-pressed=true]{background:#0A2A5C;color:#fff}.rkp .rkgo{background:#0A2A5C;color:#fff}.rkp input[type=color]{width:52px;min-width:52px;height:44px;padding:2px;flex:none}.rkp input[type=text],.rkp input[type=number]{min-height:44px;min-width:0;flex:1;border:1px solid #6B7A90;border-radius:8px;padding:6px 10px;font:inherit}.rkp input[type=text]{width:0}.rkp input[type=number]{flex:none}.rkp input[type=file]{min-height:44px;max-width:100%}.rkp .rkrow{display:flex;gap:8px;align-items:center;margin:6px 0}.rkp .rkrow .btn{flex:none;padding:8px 10px;white-space:nowrap}.rkp p.hint{margin:6px 0}.rkp .rkrow>.hint:nth-child(2){flex:1}.rkp .rkstep{display:flex;gap:8px;align-items:center;margin:6px 0}.rkp .rkstep span{flex:1}.rkp .rkstep output{min-width:52px;text-align:center;font-weight:700}.rkp .rkfonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:10px 0}.rkp .rkfonts .btn{display:grid;gap:2px;justify-items:center;padding:8px 4px;overflow:hidden}.rkp .rkfonts span{font-size:1.5rem;line-height:1.3;white-space:nowrap}.rkp .rkfonts small{font-weight:400;font-size:.82rem}.rkp .rkpics{display:grid;gap:8px;border-top:1px solid #CFE4F4;padding-top:10px}.rkp h3{margin:0;font-size:1.05rem;color:#0A2A5C}.rkp .rklb{font-weight:700;margin-top:4px}.rkp .rker canvas{max-height:none!important;width:100%;touch-action:none;cursor:crosshair}.rkp .rkth canvas{display:block;max-width:100%;max-height:170px;border-radius:8px;background:repeating-conic-gradient(#fff 0 25%,#E1E7EE 0 50%) 0 0/16px 16px}.rkp .rkpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.rkp .rkpick .btn{display:grid;align-content:start;gap:4px;padding:5px;justify-items:center;font-size:.95rem;line-height:1.25}.rkp .rkpick canvas,.rkp .rkpick i{width:100%;aspect-ratio:1;object-fit:contain;border-radius:7px;background:#ece3d2;display:grid;place-items:center;font-style:normal;color:#4A4233;font-weight:500}.rkp .rkpick small{font-weight:400;font-size:.82rem}.rkp input[type=checkbox]{width:24px;height:24px}.rkp select{min-height:44px;font:inherit;border:1px solid #6B7A90;border-radius:8px;padding:6px 8px;background:#fff;color:inherit;flex:1;min-width:0}.rkp .rkfold{border:1px solid #CFE4F4;border-radius:10px;margin:0 0 6px}.rkp .rkfold summary{min-height:44px;padding:9px 12px;cursor:pointer;font:600 1rem/1.5 inherit;color:#0A2A5C}.rkp .rkfold>div{padding:0 12px 10px;display:grid;gap:8px}.rkp .rkfold label{display:flex;gap:8px;align-items:center}.rkp .rkfold label span{width:84px;flex:none}.rkp .rkbig{grid-template-columns:repeat(3,minmax(0,1fr))}.rkp .rkbig .btn{font-size:1rem}'));
 let W=null,tmr=0,ac=null,painted={},libP={};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -26,26 +26,31 @@ const minutes=r=>Math.max(1,Math.round(r.d.stitches/650+r.trims*.1+r.used.length
 function lib(g,file,v){if(window[g])return Promise.resolve();return libP[g]||(libP[g]=withTimeout(new Promise((ok,no)=>{const e=document.createElement('script');e.src=LIB(file,v);e.onload=ok;e.onerror=()=>no(new Error('load'));document.head.append(e);}),20000,'load').catch(e=>{delete libP[g];throw e;}));}
 // התמונה אחרי הסרת רקע ← ציור שמן ← בהירות/ניגודיות/צבע. עד 1400 פיקסל: יותר מזה המנוע לא רואה
 // ציור השמן נעשה לבד, ולא מוזכר ללקוח (הושעיה 29/12). לוגו ואיור שטוח נשארים כמו שהם: שמן מטשטש שם אותיות קטנות
+const lit=()=>!!painted[(R.cut?'c':'o')+'lit']; // נמצא אור על הפנים בתמונה הזאת
 async function picture(){const src=R.cut||R.img,key=R.cut?'c':'o';let c=painted[key];
   if(!c){const k=Math.min(1,1400/Math.max(natW(src),natH(src)));c=document.createElement('canvas');c.width=Math.max(1,Math.round(natW(src)*k));c.height=Math.max(1,Math.round(natH(src)*k));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);
     const flat=isFlat(c),was=painted;R.auto=flat?1:5;if(!R.detail)R.detail=R.auto;let ok=true;
-    if(!flat){const f=await faces(src);if(f.length)c=evenSkin(c,f.map(b=>['x','y','w','h'].map(q=>b[q]*c.width/natW(src))));}
+    if(!flat){const f=await faces(src);if(f.length){const e=evenSkin(c,f.map(b=>['x','y','w','h'].map(q=>b[q]*c.width/natW(src))));c=e.c;if(was===painted)painted[key+'lit']=e.lit;}}
     if(!flat)try{await lib('PaintStyles','paint-styles.js',1);c=(await withTimeout(PaintStyles.render(c,{style:'oil_painting',strength:.6,size:900}),90000,'time')).canvas;}catch(e){console.warn('rikma',e);ok=false;} // בלי הציור עדיין יש רקמה
     if(ok&&was===painted)painted[key]=c;}
   return adjust(c);}
 // פנים: מוצאים אותן במכשיר (YuNet, אותו כלי כמו בעריכת תמונה), ומיישרים את האור על העור. בלי זה צד מואר יוצא בחוט אחר, והפנים נחתכות לשניים
 // לא נטען או לאט? ממשיכים בלי
 async function faces(src){if(!painted.faces){const was=painted;let f=[];try{await lib('AIImage','ai-image.js',3);f=(await withTimeout(AIImage.detectFaces(src),15000,'faces')).slice(0,12);if(!ac)AIImage.cancelAll();}catch(e){console.warn('rikma faces',e);}if(was!==painted)return f;painted.faces=f;}return painted.faces;}
-function evenSkin(c,fs){const x=c.getContext('2d',{willReadFrequently:true}),W=c.width,H=c.height,im=x.getImageData(0,0,W,H),d=im.data,S=(v,a,b)=>{v=Math.max(0,Math.min(1,(v-a)/(b-a)));return v*v*(3-2*v);};
+// lit = איפה האור נופל על הפנים (אלפא), לגרסה "אור וצל": שם נרקם חוט בהיר
+function evenSkin(c,fs){const Z=document.createElement('canvas');Z.width=c.width;Z.height=c.height;let any=false;const x=c.getContext('2d',{willReadFrequently:true}),W=c.width,H=c.height,im=x.getImageData(0,0,W,H),d=im.data,S=(v,a,b)=>{v=Math.max(0,Math.min(1,(v-a)/(b-a)));return v*v*(3-2*v);};
   const ycc=i=>{const r=d[i],g=d[i+1],b=d[i+2],y=.299*r+.587*g+.114*b;return[y,(b-y)*.564,(r-y)*.713];},mid=a=>a.sort((p,q)=>p-q)[a.length>>1];
   for(const[X,Y,w,h]of fs){const cx=X+w/2,cy=Y+h/2,A=w*.56,B=h*.56,P=[[],[],[]];
     for(let y=Math.max(0,cy-B*.6|0);y<Math.min(H,cy+B*.6);y+=2)for(let q=Math.max(0,cx-A*.6|0);q<Math.min(W,cx+A*.6);q+=2){const v=ycc((y*W+q)*4);for(let k=0;k<3;k++)P[k].push(v[k]);}
     if(P[0].length<20)continue;const m=P.map(mid);if(m[2]<2)continue; // תמונה בשחור לבן: אין גוון עור ליישר
+    const n=Math.max(1,w/56),gw=Math.ceil(2*A/n),gh=Math.ceil(2*B/n),gy=new Float32Array(gw*gh),gn=new Float32Array(gw*gh),X0=cx-A,Y0=cy-B;
     for(let y=Math.max(0,cy-B|0);y<Math.min(H,cy+B);y++)for(let q=Math.max(0,cx-A|0);q<Math.min(W,cx+A);q++){const e=Math.hypot((q-cx)/A,(y-cy)/B);if(e>=1)continue;const i=(y*W+q)*4;if(d[i+3]<128)continue;const v=ycc(i);
       let t=S(1-e,0,.18)*S(v[0],m[0]-62,m[0]-28)*(1-S(v[2]-m[2],8,17)); // תווים כהים ושפתיים נשארים
       if(v[0]>m[0]+12&&v[2]<m[2]*.35&&y>cy+B*.15&&Math.abs(q-cx)<A*.6)t=0; // שיניים
-      if(!t)continue;const Yn=v[0]+(m[0]-v[0])*.78*t,b=v[1]+(m[1]-v[1])*.75*t,r=v[2]+(m[2]-v[2])*.75*t,R1=Yn+r/.713,B1=Yn+b/.564;d[i]=R1;d[i+2]=B1;d[i+1]=(Yn-.299*R1-.114*B1)/.587;}}
-  const o=document.createElement('canvas');o.width=W;o.height=H;o.getContext('2d').putImageData(im,0,0);return o;}
+      if(!t)continue;if(t>.5&&v[2]>m[2]*.3){const g=Math.min(gh-1,(y-Y0)/n|0)*gw+Math.min(gw-1,(q-X0)/n|0);if(g>=0){gy[g]+=v[0];gn[g]++;}}const Yn=v[0]+(m[0]-v[0])*.78*t,b=v[1]+(m[1]-v[1])*.75*t,r=v[2]+(m[2]-v[2])*.75*t,R1=Yn+r/.713,B1=Yn+b/.564;d[i]=R1;d[i+2]=B1;d[i+1]=(Yn-.299*R1-.114*B1)/.587;}
+    const soft=a=>{const o=new Float32Array(a.length);for(let y=0;y<gh;y++)for(let q=0;q<gw;q++){let s=0;for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++){const yy=y+j,qq=q+k;if(yy>=0&&qq>=0&&yy<gh&&qq<gw)s+=a[yy*gw+qq];}o[y*gw+q]=s;}return o;},sy=soft(gy),sn=soft(gn),V=[...sy.keys()].filter(i=>gn[i]).map(i=>sy[i]/sn[i]).sort((a,b)=>a-b);
+    if(V.length>60){const at=f=>V[V.length*f|0],hi=at(.95),lo=at(.5);if(hi-lo>=12){const T=Math.max(lo+(hi-lo)*.45,at(.7)),M=soft(sy.map((v,i)=>gn[i]&&v/sn[i]>T?1:0)),g=document.createElement('canvas');g.width=gw;g.height=gh;const gx=g.getContext('2d'),gi=gx.createImageData(gw,gh);for(let i=0;i<M.length;i++)gi.data[i*4+3]=M[i]*10.2;gx.putImageData(gi,0,0);const zx=Z.getContext('2d');zx.imageSmoothingQuality='high';zx.drawImage(g,X0,Y0,gw*n,gh*n);any=true;}}}
+  const o=document.createElement('canvas');o.width=W;o.height=H;o.getContext('2d').putImageData(im,0,0);return{c:o,lit:any?Z:null};}
 function isFlat(c){const k=Math.min(1,500/Math.max(c.width,c.height)),w=Math.max(2,Math.round(c.width*k)),h=Math.max(2,Math.round(c.height*k)),o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d',{willReadFrequently:true});x.drawImage(c,0,0,w,h);const d=x.getImageData(0,0,w,h).data;let n=0,t=0;
   for(let y=0;y<h-1;y++)for(let q=0;q<w-1;q++){const i=(y*w+q)*4,a=i+4,b=i+w*4;if(d[i+3]<250||d[a+3]<250||d[b+3]<250)continue;t++;let m=0;for(let z=0;z<3;z++)m=Math.max(m,Math.abs(d[i+z]-d[a+z]),Math.abs(d[i+z]-d[b+z]));if(m<=2)n++;}
   return t>0&&n/t>.62;}
@@ -67,6 +72,44 @@ function brush(src,label){const k=Math.min(1,1400/Math.max(natW(src),natH(src)))
   c.addEventListener('pointerdown',e=>{if(E.last)return;e.preventDefault();E.undo.push(x.getImageData(0,0,c.width,c.height));if(E.undo.length>6)E.undo.shift();try{c.setPointerCapture(e.pointerId);}catch(_){}E.id=e.pointerId;rub(e);});
   c.addEventListener('pointermove',e=>{if(E.last&&e.pointerId===E.id)rub(e);});for(const t of['pointerup','pointercancel'])c.addEventListener(t,e=>{if(e.pointerId===E.id)E.last=null;});
   E.back=()=>{const i=E.undo.pop();if(i)x.putImageData(i,0,0);else toast('אין מה לבטל');};return E;}
+// S-358: מה נכנס לרקמה. עיגול, מרובע או נקודות שמזיזים באצבע. מה שבחוץ לא נרקם
+function mark(kind){R.job++;R.busy=false;const src=R.cut||R.img,k=Math.min(1,1000/Math.max(natW(src),natH(src))),c=document.createElement('canvas'),x=c.getContext('2d');c.width=Math.round(natW(src)*k);c.height=Math.round(natH(src)*k);
+  const E=er={mark:true,c,kind,round:true,box:[.15,.12,.85,.88],pts:[],undo:[]},W0=c.width,H0=c.height;let drag=null;c.tabIndex=0;c.setAttribute('role','img');
+  const corners=()=>{const[a,b,d,e]=E.box;return[[a,b],[d,b],[d,e],[a,e]];},hand=()=>E.kind==='pts'?E.pts:corners();
+  // הצורה כמסלול, במידות w על h
+  E.path=(g,w,h)=>{g.beginPath();const[a,b,d,e]=E.box;if(E.kind==='rect')g.rect(a*w,b*h,(d-a)*w,(e-b)*h);else if(E.kind==='oval')g.ellipse((a+d)/2*w,(b+e)/2*h,(d-a)/2*w,(e-b)/2*h,0,0,7);
+    else{const P=E.pts,n=P.length;if(!n)return;g.moveTo(P[0][0]*w,P[0][1]*h);for(let i=0;i<n;i++){const p=P[(i-1+n)%n],q=P[i],r=P[(i+1)%n],s=P[(i+2)%n];if(E.round&&n>2)g.bezierCurveTo((q[0]+(r[0]-p[0])/6)*w,(q[1]+(r[1]-p[1])/6)*h,(r[0]-(s[0]-q[0])/6)*w,(r[1]-(s[1]-q[1])/6)*h,r[0]*w,r[1]*h);else if(i<n-1||n>2)g.lineTo(r[0]*w,r[1]*h);}if(n>2)g.closePath();}};
+  E.ok=()=>E.kind!=='pts'||E.pts.length>2;
+  const draw=E.draw=()=>{const z=W0/(c.getBoundingClientRect().width||W0);x.fillStyle='#fff';x.fillRect(0,0,W0,H0);x.drawImage(src,0,0,W0,H0);if(E.ok()){x.save();E.path(x,W0,H0);x.rect(0,0,W0,H0);x.fillStyle='rgba(10,42,92,.62)';x.fill('evenodd');x.restore();}
+    E.path(x,W0,H0);x.lineWidth=5*z;x.strokeStyle='#fff';x.stroke();x.lineWidth=2.5*z;x.strokeStyle='#0A2A5C';x.stroke();
+    hand().forEach((p,i)=>{x.beginPath();x.arc(p[0]*W0,p[1]*H0,(E.kind==='pts'?9:11)*z,0,7);x.fillStyle=E.kind==='pts'&&!i?'#F5B400':'#fff';x.fill();x.lineWidth=3*z;x.strokeStyle='#0A2A5C';x.stroke();});
+    c.setAttribute('aria-label',(E.kind==='pts'?'סימון בנקודות, '+E.pts.length+' נקודות':E.kind==='oval'?'סימון בעיגול':'סימון במרובע')+'. חצים מזיזים, פלוס ומינוס משנים גודל');};
+  const lim=v=>Math.max(0,Math.min(1,v)),at=e=>{const b=c.getBoundingClientRect();return[lim((e.clientX-b.left)/b.width),lim((e.clientY-b.top)/b.height),b];};
+  const keep=()=>{E.undo.push(JSON.stringify([E.box,E.pts]));if(E.undo.length>30)E.undo.shift();};
+  E.back=()=>{const u=E.undo.pop();if(u){[E.box,E.pts]=JSON.parse(u);draw();}else toast('אין מה לבטל');};
+  E.move=(dx,dy)=>{const P=hand(),X=P.map(p=>p[0]),Y=P.map(p=>p[1]);if(!P.length)return;dx=Math.max(-Math.min(...X),Math.min(1-Math.max(...X),dx));dy=Math.max(-Math.min(...Y),Math.min(1-Math.max(...Y),dy));if(E.kind==='pts')E.pts=E.pts.map(p=>[p[0]+dx,p[1]+dy]);else E.box=E.box.map((v,i)=>v+(i%2?dy:dx));draw();};
+  E.scale=f=>{const P=hand();if(!P.length)return;keep();const n=P.length,mx=P.reduce((s,p)=>s+p[0],0)/n,my=P.reduce((s,p)=>s+p[1],0)/n,g=p=>[lim(mx+(p[0]-mx)*f),lim(my+(p[1]-my)*f)];if(E.kind==='pts')E.pts=E.pts.map(g);else{const a=g(E.box.slice(0,2)),b=g(E.box.slice(2));if(b[0]-a[0]>.08&&b[1]-a[1]>.08)E.box=[...a,...b];}draw();};
+  c.addEventListener('pointerdown',e=>{if(drag)return;e.preventDefault();c.focus({preventScroll:true});const p=at(e),b=p[2],px=q=>Math.hypot((q[0]-p[0])*b.width,(q[1]-p[1])*b.height);keep();let i=-1,m=26;hand().forEach((q,j)=>{const d=px(q);if(d<m){m=d;i=j;}});
+    if(i<0&&E.kind==='pts'){const P=E.pts;i=P.length;if(P.length>2){let bd=18;P.forEach((q,j)=>{const r=P[(j+1)%P.length],vx=(r[0]-q[0])*b.width,vy=(r[1]-q[1])*b.height,t=Math.max(0,Math.min(1,((p[0]-q[0])*b.width*vx+(p[1]-q[1])*b.height*vy)/(vx*vx+vy*vy||1))),d=px([q[0]+(r[0]-q[0])*t,q[1]+(r[1]-q[1])*t]);if(d<bd){bd=d;i=j+1;}});}
+      if(P.length>=60){E.undo.pop();return;}P.splice(i,0,[p[0],p[1]]);}
+    try{c.setPointerCapture(e.pointerId);}catch(_){}drag={id:e.pointerId,i,p};draw();});
+  c.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const p=at(e),i=drag.i;if(E.kind==='pts')E.pts[i]=[p[0],p[1]];else if(i<0){E.move(p[0]-drag.p[0],p[1]-drag.p[1]);drag.p=p;}
+    else{const B=E.box,l=i===0||i===3?0:2,t=i<2?1:3;B[l]=l?Math.max(B[0]+.08,p[0]):Math.min(B[2]-.08,p[0]);B[t]=t===3?Math.max(B[1]+.08,p[1]):Math.min(B[3]-.08,p[1]);}draw();});
+  for(const t of['pointerup','pointercancel'])c.addEventListener(t,e=>{if(drag&&e.pointerId===drag.id){drag=null;const o=document.getElementById('rkmark');if(o)o.textContent=E.say();}});
+  c.addEventListener('keydown',e=>{const d={ArrowLeft:[-.02,0],ArrowRight:[.02,0],ArrowUp:[0,-.02],ArrowDown:[0,.02]}[e.key];if(d){e.preventDefault();keep();E.move(...d);}else if(e.key==='+'||e.key==='=')E.scale(1.1);else if(e.key==='-')E.scale(1/1.1);});
+  E.say=()=>E.kind!=='pts'?'גוררים את הפינות כדי לשנות גודל. גוררים מהאמצע כדי להזיז.':E.pts.length<3?'נוגעים בתמונה מסביב למה שרוצים לרקום. כל נגיעה היא נקודה.':'אפשר לגרור כל נקודה. נגיעה על הקו מוסיפה נקודה.';
+  rebuild();requestAnimationFrame(draw);}
+function markDone(){const E=er,src=R.cut||R.img;if(!E.ok()){toast('צריך לפחות שלוש נקודות');return;}
+  // גבולות הצורה, כדי שהרקמה תקבל את כל הרזולוציה של מה שסומן
+  const t=document.createElement('canvas'),n=t.width=t.height=200,g=t.getContext('2d',{willReadFrequently:true});E.path(g,n,n);g.fill();const d=g.getImageData(0,0,n,n).data;let a=n,b=n,u=0,v=0,sum=0;for(let y=0;y<n;y++)for(let q=0;q<n;q++)if(d[(y*n+q)*4+3]>20){sum++;a=Math.min(a,q);b=Math.min(b,y);u=Math.max(u,q+1);v=Math.max(v,y+1);}
+  if(sum<n*n*.01){toast('הסימון קטן מדי');return;}[a,b,u,v]=[a,b,u,v].map(z=>z/n);
+  const part=(s,clip)=>{const w=natW(s),h=natH(s),o=document.createElement('canvas');o.width=Math.max(8,Math.round((u-a)*w));o.height=Math.max(8,Math.round((v-b)*h));const z=o.getContext('2d');z.translate(-a*w,-b*h);if(clip){E.path(z,w,h);z.clip();}z.drawImage(s,0,0,w,h);return o;};
+  const cut=part(src,true),img=part(R.img,false);R.whole=R.whole||R.img;R.img=img;R.cut=cut;R.erased=true;er=null;painted={};fresh();make();}
+const unmark=()=>{if(R.whole)R.img=R.whole;R.whole=null;R.cut=null;R.erased=false;painted={};fresh();make();};
+function markBox(B,title){const E=er,go=k=>{E.kind=k;rebuild();E.draw();};return sec(title,true,el('div',{class:'inline',role:'group','aria-label':'איך מסמנים'},B('⚪ עיגול',()=>go('oval'),E.kind==='oval'),B('⬜ מרובע',()=>go('rect'),E.kind==='rect'),B('📍 נקודות',()=>go('pts'),E.kind==='pts')),
+  el('p',{class:'hint',id:'rkmark',role:'status'},E.say()),el('div',{class:'rkth rker'},E.c),
+  E.kind==='pts'?el('div',{class:'inline',role:'group','aria-label':'איך הנקודות מתחברות'},B('קו עגול',()=>{E.round=true;rebuild();E.draw();},E.round),B('קו ישר',()=>{E.round=false;rebuild();E.draw();},!E.round)):null,
+  el('div',{class:'inline'},B('✓ זה מה שנרקם',markDone),B('↩ צעד אחורה',()=>{E.back();const o=document.getElementById('rkmark');if(o)o.textContent=E.say();},false),B('➕ גדול',()=>E.scale(1.1),false),B('➖ קטן',()=>E.scale(1/1.1),false),B('לצאת בלי לשנות',()=>{er=null;rebuild();if(R.res)extras(R.job);else make();},false)));}
 // לתקן את הקווים ביד: מוסיפים קו או מוחקים, מעל התמונה
 async function lineEdit(){if(R.fixing)return;R.fixing=true;R.job++;R.busy=false;R.err='';rebuild();try{const L=await sketch(),E=brush(L,'הקווים של הרקמה, מעל התמונה. מעבירים אצבע או עכבר');E.line=true;E.add=true;er=E;}catch(e){console.warn('rikma',e);R.err='הקווים לא נטענו. נסו שוב.';}finally{R.fixing=false;rebuild();if(!er&&R.res)extras(R.job);}}
 function lineBox(B,title){const c=er.c,b=R.cut||R.img,bg=document.createElement('canvas');bg.width=c.width;bg.height=c.height;const x=bg.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,bg.width,bg.height);x.globalAlpha=.45;x.drawImage(b,0,0,bg.width,bg.height);
@@ -84,7 +127,7 @@ function tight(g){const q=Math.max(1,Math.round(.25/g.mm)),w=Math.ceil(g.w/q),h=
   const count=(M,v)=>{const s=new Uint8Array(w*h);let n=0;for(let a=0;a<M.length;a++){if(M[a]!==v||s[a])continue;let c=0;const st=[a];s[a]=1;while(st.length){const i=st.pop(),x=i%w;c++;for(const j of[x?i-1:-1,x<w-1?i+1:-1,i-w,i+w])if(j>=0&&j<M.length&&M[j]===v&&!s[j]){s[j]=1;st.push(j);}}if(c>3)n++;}return n;};
   const D=Uint8Array.from(m,(v,i)=>v||(i%w&&m[i-1])||(i%w<w-1&&m[i+1])||m[i-w]||m[i+w]?1:0);return count(D,1)<count(m,1)||count(D,0)<count(m,0);}
 
-async function raster(crop,line){ // → {rgba,w,h,mm} ברוחב המבוקש
+async function raster(crop,line,lit){ // → {rgba,w,h,mm} ברוחב המבוקש
   const mmW=R.cm*10,c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});let w,h,mm;
   if(R.mode==='name'){
     await lib('HebrewFonts','hebrew-fonts.js',1).catch(()=>{throw new Error('font');});await withTimeout(HebrewFonts.load(R.font),12000,'font').catch(()=>{throw new Error('font');});
@@ -97,6 +140,7 @@ async function raster(crop,line){ // → {rgba,w,h,mm} ברוחב המבוקש
     const pic=await picture(),iw=pic.width,ih=pic.height,q=crop||[0,0,1,1],sw=(q[2]-q[0])*iw,sh=(q[3]-q[1])*ih,mmR=mmW/(crop?crop[4]:1);
     mm=Math.max(.1,Math.max(mmR,mmR*sh/sw)/(crop?1400:450));w=Math.round(mmR/mm);h=Math.max(20,Math.round(w*sh/sw));c.width=w;c.height=h;x.imageSmoothingQuality='high';x.drawImage(pic,q[0]*iw,q[1]*ih,sw,sh,0,0,w,h);}
   const o={rgba:x.getImageData(0,0,w,h).data,w,h,mm};
+  const Z=lit&&painted[(R.cut?'c':'o')+'lit'];if(Z){const q=crop||[0,0,1,1];x.clearRect(0,0,w,h);x.drawImage(Z,q[0]*Z.width,q[1]*Z.height,(q[2]-q[0])*Z.width,(q[3]-q[1])*Z.height,0,0,w,h);const d=x.getImageData(0,0,w,h).data;o.lit=new Uint8Array(w*h);for(let i=0;i<o.lit.length;i++)o.lit[i]=d[i*4+3]>127?1:0;}
   if(line&&R.mode==='pic'){const L=await sketch(),q=crop||[0,0,1,1];x.clearRect(0,0,w,h);x.drawImage(L,q[0]*L.width,q[1]*L.height,(q[2]-q[0])*L.width,(q[3]-q[1])*L.height,0,0,w,h);const d=x.getImageData(0,0,w,h).data,m=o.line=new Uint8Array(w*h);for(let i=0;i<m.length;i++)m[i]=d[i*4+3]>127?(d[i*4]>90?2:1):0;}
   return o;
 }
@@ -112,9 +156,9 @@ function engine(msg){return new Promise((ok,no)=>{if(W)W.terminate();W=new Worke
 const ready=()=>R.mode==='pic'?!!R.img:!!R.name.trim();
 function later(){clearTimeout(tmr);tmr=setTimeout(make,450);}
 // שלוש דרכים להפוך את אותה תמונה לתפרים. הנוכחית מוכנה ראשונה, והאחרות ברקע
-const KIND={pencil:['עם קו עיפרון',{colors:0,line:'pencil'}],black:['עם קו שחור',{colors:0,line:'black'}],main:['כמו בתמונה',{colors:0}],only:['רק קווים',{colors:0,line:'black',only:true}],few:['מעט חוטים',{colors:4,detail:14}],full:['גם הרקע רקום',{colors:0,offHex:[]}]};
+const KIND={light:['אור וצל, קו עדין',{colors:0,line:'pencil',lit:true}],lightb:['אור וצל, קו חזק',{colors:0,line:'black',lit:true}],pencil:['עם קו עיפרון',{colors:0,line:'pencil'}],black:['עם קו שחור',{colors:0,line:'black'}],main:['כמו בתמונה',{colors:0}],only:['רק קווים',{colors:0,line:'black',only:true}],few:['מעט חוטים',{colors:4,detail:14}],full:['גם הרקע רקום',{colors:0,offHex:[]}]};
 async function compute(P,id){let r;
-  for(let turn=0;turn<3;turn++){const g=await raster(P.crop,P.line);if(id!==R.job)return null;const mmW=g.w*g.mm,mmH=g.h*g.mm,name=R.mode==='name',close=name&&tight(g);
+  for(let turn=0;turn<3;turn++){const g=await raster(P.crop,P.line,P.lit);if(id!==R.job)return null;const mmW=g.w*g.mm,mmH=g.h*g.mm,name=R.mode==='name',close=name&&tight(g);
     r=await engine({...g,lineKind:P.line,lineHex:P.line==='pencil'&&R.auto!==1&&!P.only?'#6a564a':undefined,only:P.only,id,colors:name?1:P.colors,fabric:R.fabric,border:R.border,offHex:name?[]:P.offHex,text:name,photo:!name&&R.auto!==1,detail:P.detail||R.detail||5,styles:R.style,order:R.order,base:R.base,pull:R.pull,lineW:R.lineW});if(id!==R.job)return null;r.tight=close;
     if(name)break;
     if(P.crop){const real=(r.box[2]-r.box[0])/(R.cm*10);if(Math.abs(real-1)<.015)break;P.crop[4]*=real;continue;}
@@ -122,8 +166,11 @@ async function compute(P,id){let r;
     const b=r.box,fw=(b[2]-b[0])/mmW;P.offHex=r.off.map(i=>r.pal[i].hex);const px=mmW*.02,a=[Math.max(0,(b[0]-px)/mmW),Math.max(0,(b[1]-px)/mmH),Math.min(1,(b[2]+px)/mmW),Math.min(1,(b[3]+px)/mmH)];P.crop=[...a,fw/(a[2]-a[0])];}
   r.d=DST.parse(r.file);return r;}
 // ללקוח: שלוש גרסאות בלבד. אם אחת לא הצליחה, הבאה בתור נכנסת במקומה
-const TRIO=()=>(R.auto===1?['main','pencil','black','few']:['pencil','black','only','few','main']).filter(k=>k===R.kind||!R.alts[k]||R.alts[k].r).slice(0,3);
-const kinds=()=>R.simple?TRIO():Object.keys(KIND).filter(k=>k==='only'?R.auto!==1||R.kind==='only':k!=='full'||R.kind==='full'||R.alts.full||R.res&&R.res.off.length);
+const TRIO=()=>(R.auto===1?['main','pencil','black','few']:lit()?['light','pencil','only','main']:['pencil','black','only','few','main']).filter(k=>k===root(R.kind)||k===R.kind||!R.alts[k]||R.alts[k].r).slice(0,3);
+// הגרסה הדומה: אותה רקמה עם קו חזק יותר. רק כשהיא לא אחת משלוש הגרסאות הראשיות
+const SIS={light:'lightb',pencil:'black'},sis=k=>R.auto!==1&&lit()&&SIS[k],root=k=>R.auto!==1&&lit()&&{lightb:'light',black:'pencil'}[k]||k;
+const got=k=>k===R.kind?R.res:R.alts[k]&&R.alts[k].r;
+const kinds=()=>R.simple?[...new Set([...TRIO(),...TRIO().map(sis).filter(Boolean),R.kind])]:Object.keys(KIND).filter(k=>k==='lightb'?k===R.kind:k==='light'?lit()||k===R.kind:k==='only'?R.auto!==1||R.kind==='only':k!=='full'||R.kind==='full'||R.alts.full||R.res&&R.res.off.length);
 async function extras(id){await new Promise(ok=>setTimeout(ok,900));
   for(;;){if(id!==R.job)return;const k=kinds().find(k=>k!==R.kind&&!R.alts[k]);if(!k)return;const same=k!=='full'&&R.kind!=='full',P={detail:0,offHex:same?R.offHex:null,crop:same&&R.crop?[...R.crop]:null,...KIND[k][1]};let r;try{r=await compute(P,id);if(!r)return;}catch(e){r=null;}
     if(id!==R.job)return;if(k!==R.kind)R.alts[k]={r,P};rebuild();}}
@@ -132,7 +179,8 @@ function choose(k){if(k!==R.kind){const a=R.alts[k];if(!a||!a.r)return;R.alts[R.
 async function make(){
   clearTimeout(tmr);const id=++R.job;R.err='';if(!ready()){R.res=R.cv=null;R.busy=false;rebuild();return;}
   R.busy=true;rebuild();
-  try{R.alts={};if(R.mode==='pic'&&!R.kind){await picture();if(id!==R.job)return;R.kind=R.auto===1?'main':'pencil';}const P={...KIND[R.mode==='pic'?R.kind:'main'][1],crop:R.crop&&[...R.crop],offHex:R.offHex,colors:R.colors,detail:R.detail},r=await compute(P,id);if(!r)return;
+  try{R.alts={};if(R.mode==='pic'&&!R.kind){await picture();if(id!==R.job)return;R.kind=R.auto===1?'main':R.simple&&lit()?'light':'pencil';}const P={...KIND[R.mode==='pic'?R.kind:'main'][1],crop:R.crop&&[...R.crop],offHex:R.offHex,colors:R.colors,detail:R.detail};const r=await compute(P,id);if(!r)return;
+    if(P.lit&&!r.lit&&lit()){painted[(R.cut?'c':'o')+'lit']=null;R.kind='pencil';} // האור קטן מדי לחוט: זו כבר גרסת העיפרון
     R.crop=P.crop;R.offHex=P.offHex;R.res=r;paint();if(R.mode==='pic')extras(id);
   }catch(e){if(id!==R.job)return;console.warn('rikma',e);R.res=R.cv=null;R.err=e.message==='empty'?'לא נשאר מה לרקום. נסו תמונה אחרת, או סמנו יותר צבעים.':e.message==='font'||e.message==='load'?'לא נטען. בדקו את האינטרנט ונסו שוב.':'לא הצליח עם התמונה הזאת. נסו תמונה פשוטה יותר או רקמה קטנה יותר.';}
   finally{if(id===R.job){R.busy=false;rebuild();}}
@@ -160,24 +208,29 @@ const TYPES=[['','מילוי רגיל'],['satin','סאטן, מבריק'],['conto
 const ANG=[['','לבד'],['shape','לאורך הצורה'],[0,'שוכב ↔'],[90,'עומד ↕'],[135,'אלכסון ↗'],[45,'אלכסון ↘']],DENS=[['','רגיל'],[.8,'צפוף'],[1.3,'דליל'],[1.8,'דליל מאוד']],openF=new Set();
 const other=h=>{const c=rgb(h),d=(c[0]*.3+c[1]*.59+c[2]*.11)>120;return'#'+c.map(v=>Math.round(d?v*.55:v+(255-v)*.55).toString(16).padStart(2,'0')).join('');}; // החוט השני: כהה או בהיר יותר. אפשר להחליף ברשימה
 // ── הגרסה של הלקוח (rikma/try): תמונה ← 3 רקמות ← בוחרים ← עוד 2 דומות. בלי חוטים, דקות וקבצים ──
-const NEAR=[[{con:0,bri:0,sat:0,warm:0},'','זו שבחרתם'],[{con:1,bri:0,sat:1,warm:0},'#7a4a2b','דומה 1'],[{con:-2,bri:2,sat:-2,warm:0},'#1f3d73','דומה 2']];
-function near(i){const[t,c]=NEAR[i];if(R.kind!=='only')return[t,{}];return[NEAR[0][0],c?{[R.res.pal[R.res.used[0]].hex]:{hex:c,name:nameOf(c)}}:{}];}
+// הדומות משנות דבר אחד בלבד, כדי שיישארו באמת אותה רקמה: קו חזק יותר, או צבעים רכים/חזקים יותר
+const T0={con:0,bri:0,sat:0,warm:0},WARM={con:1,bri:0,sat:1,warm:1},SOFT={con:-1,bri:1,sat:-1,warm:0};
+function near(){const k=root(R.kind),s=sis(k),ink=(h,n)=>{const r=got(k);return{k,t:T0,h:r?{[r.pal[r.used[0]].hex]:{hex:h,name:nameOf(h)}}:{},n};},col=(t,n)=>({k,t,h:{},n}),me={k,t:T0,h:{},n:'זו שבחרתם'};
+  if(k==='only')return[me,ink('#7a4a2b','קו חום'),ink('#1f3d73','קו כחול')];
+  return[me,s&&!(R.alts[s]&&!R.alts[s].r)?{k:s,t:T0,h:{},n:'קו חזק יותר'}:col(WARM,'צבעים חזקים'),col(SOFT,'צבעים רכים')];}
 const WA='972505918734'; // הוואטסאפ של עיצובישי, כמו בחנות. קישור לא יכול לצרף תמונה, לכן קודם שומרים ואז שולחים
-const waText=()=>`שלום, הכנתי רקמה באתר.\nבחרתי: ${KIND[R.kind][0]}${R.look?', '+NEAR[R.look][2]:''}.\nמצורפות כאן שתי תמונות: הרקמה שבחרתי, והתמונה המקורית.`;
-// בסטודיו בלבד: מצב לקוח (אותו מסך כמו rikma/try) או מצב מנהל
-function modes(B){if(R.page)return null;const go=v=>{if(R.simple===v)return;R.simple=v;if(er)er=null;if(v&&R.mode==='name'){R.mode='pic';R.res=R.cv=null;R.job++;R.busy=false;if(R.img){make();return;}}rebuild();if(R.res&&!R.busy&&R.mode==='pic')extras(++R.job);};
-  return el('div',{class:'inline',role:'group','aria-label':'איזה מצב',style:'margin-bottom:10px'},B('👤 מצב לקוח',()=>go(true),!!R.simple),B('🧵 מצב מנהל',()=>go(false),!R.simple));}
-function simple(B,src,photo){const r=R.res,go=i=>{const[t,h]=near(i);R.look=i;R.tune={...t};R.thr={...h};paint();rebuild();};
+const waText=()=>`שלום, הכנתי רקמה באתר.\nבחרתי: ${KIND[root(R.kind)][0]}${R.look?', '+near()[R.look].n:''}.\nמצורפות כאן שתי תמונות: הרקמה שבחרתי, והתמונה המקורית.`;
+// בסטודיו: מצב לקוח או מצב מנהל. בדף של הרוקמת (R.pro): קודם מסך הלקוח, ומשם "אפשרויות מתקדמות". בדף הלקוח אין מעבר
+function swap(v){if(R.simple===v)return;R.simple=v;if(er)er=null;if(v&&R.mode==='name'){R.mode='pic';R.res=R.cv=null;R.job++;R.busy=false;if(R.img){make();return;}}rebuild();if(R.pro)scrollTo(0,0);if(R.res&&!R.busy&&R.mode==='pic')extras(++R.job);}
+function modes(B){if(R.pro)return R.simple?null:el('div',{class:'inline',style:'margin-bottom:10px'},B('→ חזרה למסך הפשוט',()=>swap(true),false));if(R.page)return null;
+  return el('div',{class:'inline',role:'group','aria-label':'איזה מצב',style:'margin-bottom:10px'},B('👤 מצב לקוח',()=>swap(true),!!R.simple),B('🧵 מצב מנהל',()=>swap(false),!R.simple));}
+function simple(B,src,photo){const r=R.res,go=i=>{const o=near()[i];if(o.k!==R.kind)choose(o.k);R.look=i;R.tune={...o.t};R.thr={...o.h};paint();rebuild();};
   const tile=(name,pic,on,fn)=>el('button',{type:'button',class:on?'btn':'btn ghost','aria-pressed':String(on),disabled:fn?undefined:'',on:fn?{click:fn}:{}},pic,el('span',{},name));
   const box=(t,...k)=>el('div',{class:'rkpick rkbig',role:'group','aria-label':t},...k);
   const up=sec('1. שמים תמונה',true,...src,R.busy?el('p',{class:'hint',role:'status'},'🧵 מכין את הרקמות… לפעמים זה לוקח חצי דקה.'):null,R.err?el('p',{class:'hint',role:'alert',style:'color:#b91c1c'},'⚠ '+R.err):null);
-  const zero=NEAR[0][0],three=r?sec('2. בוחרים רקמה',true,box('שלוש גרסאות',kinds().map((k,i)=>{const here=k===R.kind,q=here?r:R.alts[k]&&R.alts[k].r;return tile('גרסה '+(i+1),q?thumb(q,zero,{}):el('i',{},'מכין…'),here&&R.picked,q?()=>{if(!here)choose(k);R.picked=true;go(0);}:null);}))):null;
-  const two=r&&R.picked?sec('3. עוד שתיים דומות',true,box('גרסאות דומות',NEAR.map((n,i)=>{const[t,h]=near(i);return tile(n[2],thumb(r,t,h,1),R.look===i,()=>go(i));})),
+  const three=r?sec('3. בוחרים רקמה',true,box('שלוש גרסאות',TRIO().map((k,i)=>{const here=k===root(R.kind),q=got(k);return tile('גרסה '+(i+1),q?thumb(q,T0,{}):el('i',{},'מכין…'),here&&R.picked,q?()=>{if(k!==R.kind)choose(k);R.picked=true;go(0);}:null);}))):null;
+  const two=r&&R.picked?sec('4. עוד שתיים דומות',true,box('גרסאות דומות',near().map((o,i)=>{const q=got(o.k);return tile(o.n,q?thumb(q,o.t,o.h,1):el('i',{},'מכין…'),R.look===i,q?()=>go(i):null);})),
     el('p',{class:'hint'},'זו הדמיה מהמחשב. על הבד זה יכול לצאת קצת אחרת.')):null;
   const lines=two&&KIND[R.kind][1].line?linesBox(B,'✏️ הקווים'):null;
-  const send=two?sec('4. שולחים אלינו',true,el('div',{class:'inline'},B('⬇️ קודם שומרים את תמונת הרקמה',savePic)),el('div',{class:'inline'},el('a',{class:'btn rkgo',style:'text-decoration:none;display:inline-flex;align-items:center',target:'_blank',rel:'noopener',href:`https://wa.me/${WA}?text=${encodeURIComponent(waText())}`},'💬 ואז שולחים בוואטסאפ')),
-    el('p',{class:'hint'},'בוואטסאפ מצרפים שתי תמונות: הרקמה ששמרתם, והתמונה המקורית.')):null;
-  return[el('div',{class:'rkp'},modes(B),...(R.erasing?[er.line?linesBox(B,'✏️ לתקן את הקווים'):photo]:[up,three,two,lines,send,photo]))];}
+  const send=!two?null:R.pro?sec('5. הקובץ למכונה',true,el('p',{class:'hint'},`${(r.d.w/10).toFixed(1)} על ${(r.d.h/10).toFixed(1)} ס״מ · ${r.used.length===1?'חוט אחד':r.used.length+' חוטים'} · בערך ${minutes(r)} דקות במכונה`),...warns(r).map(t=>el('p',{class:'hint',role:'alert',style:'color:#8A5A00;font-weight:700'},'⚠ '+t)),
+    el('div',{class:'inline'},B('⬇️ קובץ למכונה (DST)',save),B('תמונה של הרקמה',savePic,false)),el('p',{class:'hint'},'גודל, סוג בד, חוטים וסוגי תפר נמצאים באפשרויות המתקדמות.')):sec('5. שולחים אלינו',true,el('div',{class:'inline'},B('⬇️ קודם שומרים את תמונת הרקמה',savePic)),el('div',{class:'inline'},el('a',{class:'btn rkgo',style:'text-decoration:none;display:inline-flex;align-items:center',target:'_blank',rel:'noopener',href:`https://wa.me/${WA}?text=${encodeURIComponent(waText())}`},'💬 ואז שולחים בוואטסאפ')),
+    el('p',{class:'hint'},'בוואטסאפ מצרפים שתי תמונות: הרקמה ששמרתם, והתמונה המקורית.'));
+  return[el('div',{class:'rkp'},modes(B),...(R.erasing?[er.line?linesBox(B,'✏️ לתקן את הקווים'):photo]:[up,photo,three,two,lines,send,R.pro?el('div',{class:'inline'},B('⚙️ אפשרויות מתקדמות',()=>swap(false),false)):null]))];}
 
 return{
   R,download:save,
@@ -189,12 +242,13 @@ return{
     const pick=(label,k,opts,fn)=>el('div',{class:'inline',role:'group','aria-label':label},opts.map(([v,t])=>B(t,()=>{if(R[k]===v)return;R[k]=v;fn();},R[k]===v)));
     const step=(label,k,min,max,fn,show)=>el('div',{class:'rkstep',role:'group','aria-label':label},el('span',{},label),B('−',()=>{if(R[k]>min){R[k]--;fn();}},false),el('output',{dir:'ltr'},show?show(R[k]):R[k]>0?'+'+R[k]:R[k]),B('+',()=>{if(R[k]<max){R[k]++;fn();}},false));
     const redo=()=>{fresh();rebuild();later();};
-    const pics=()=>{if(er&&er.line)return null;const all=!R.simple,base=painted[R.cut?'c':'o'],th=base?adjust(base):null;if(th){th.setAttribute('role','img');th.setAttribute('aria-label','התמונה אחרי התיקונים');}
-      if(er)return sec('📷 לשנות את התמונה',true,el('p',{class:'hint'},'מעבירים אצבע על מה שרוצים למחוק.'),el('div',{class:'rkth rker'},er.c),
+    const pics=()=>{if(er&&er.line)return null;const all=!R.simple,T=all?'📷 לשנות את התמונה':'2. מה ייכנס לרקמה?';if(er&&er.mark)return markBox(B,T);const base=painted[R.cut?'c':'o'],th=base?adjust(base):null;if(th){th.setAttribute('role','img');th.setAttribute('aria-label','התמונה אחרי התיקונים');}
+      if(er)return sec(T,true,el('p',{class:'hint'},'מעבירים אצבע על מה שרוצים למחוק.'),el('div',{class:'rkth rker'},er.c),
         el('div',{class:'inline',role:'group','aria-label':'גודל המחק'},[[1,'קטן'],[2,'בינוני'],[3,'גדול']].map(([v,t])=>B(t,()=>{er.size=v;rebuild();},er.size===v))),
         el('div',{class:'inline'},B('✓ סיימתי',()=>{const c=er.c,did=er.undo.length;er=null;if(!did){rebuild();extras(R.job);return;}R.cut=c;R.erased=true;painted={};fresh();make();}),B('↩ בטל מחיקה',()=>er.back(),false),B('לצאת בלי למחוק',()=>{er=null;rebuild();extras(R.job);},false)));
-      return sec('📷 לשנות את התמונה',true,th?el('div',{class:'rkth'},th):null,
-        el('div',{class:'inline',role:'group','aria-label':'הסרת רקע'},ac?B('עצור',()=>ac&&ac.abort(),false):[B('✂️ להסיר רקע: אנשים',()=>cutBg('person'),false),B('✂️ להסיר רקע: חפץ',()=>cutBg('object'),false),B('🧽 מחק',eraser,false),R.cut?B('להחזיר את התמונה המלאה',()=>{R.cut=null;R.erased=false;painted={};fresh();make();},false):null]),
+      return sec(T,true,all?null:el('p',{class:'hint'},'אפשר לדלג. אז כל התמונה נכנסת.'),th?el('div',{class:'rkth'},th):null,
+        ac?null:el('div',{class:'inline',role:'group','aria-label':'לסמן ביד'},el('span',{class:'hint'},'לסמן ביד:'),B('⚪ עיגול',()=>mark('oval'),false),B('⬜ מרובע',()=>mark('rect'),false),B('📍 נקודות',()=>mark('pts'),false)),
+        el('div',{class:'inline',role:'group','aria-label':'הסרת רקע'},ac?B('עצור',()=>ac&&ac.abort(),false):[el('span',{class:'hint'},'לבד:'),B('✂️ להסיר רקע: אנשים',()=>cutBg('person'),false),B('✂️ להסיר רקע: חפץ',()=>cutBg('object'),false),B('🧽 מחק',eraser,false),R.cut?B('להחזיר את התמונה המלאה',unmark,false):null]),
         R.wait?el('p',{class:'hint',role:'status',id:'rkwait'},R.wait):null,
         all?step('ניגודיות','con',-4,6,redo):null,all?step('בהירות','bri',-5,5,redo):null,all?step('עוצמת צבע','sat',-4,5,redo):null,
         all?el('span',{class:'rklb'},'כמה פרטים לרקום'):null,all&&pick('כמה פרטים לרקום','detail',DET,make));};
@@ -202,7 +256,7 @@ return{
       const word=(R.name.trim().split('\n')[0]||'שלום').slice(0,14),box=el('div',{class:'rkfonts',role:'group','aria-label':'פונט'},HebrewFonts.list(R.fcat).map(r=>{const w=el('span',{style:`font-family:"${r.f}",Arial;font-weight:${r.b?700:400}`},word);HebrewFonts.load(r.f).catch(()=>{b.hidden=true;});
         const b=el('button',{type:'button',class:'btn '+(R.font===r.f?'':'ghost'),'aria-pressed':String(R.font===r.f),on:{click:()=>{R.font=r.f;ready()?make():rebuild();}}},w,el('small',{},r.he));return b;}));
       return el('div',{},el('div',{class:'inline',role:'group','aria-label':'סוג פונט'},FCAT.map(([c,t])=>B(t,()=>{R.fcat=c;rebuild();},R.fcat===c))),box,step('עובי האותיות','thick',0,6,()=>{rebuild();later();},v=>v?'+'+v:'רגיל'));};
-    const src=R.mode==='pic'?[el('input',{type:'file',accept:IMG_ACC,'aria-label':'בחירת תמונה לרקמה',on:{change:ev=>{const fl=[...ev.target.files];ev.target.value='';readImages(fl,1,2400).then(a=>{if(!a.length)return;if(ac)ac.abort();R.img=a[0].img;er=null;R.erased=false;R.cut=null;painted={};R.con=R.bri=R.sat=0;R.detail=0;R.kind='';R.alts={};R.style={};R.order=null;R.picked=false;R.look=0;R.lines=1;fresh();R.colors=0;R.thr={};R.tune={con:0,bri:0,sat:0,warm:0};R.raw=false;R.res=R.cv=null;make();});}}}),
+    const src=R.mode==='pic'?[el('input',{type:'file',accept:IMG_ACC,'aria-label':'בחירת תמונה לרקמה',on:{change:ev=>{const fl=[...ev.target.files];ev.target.value='';readImages(fl,1,2400).then(a=>{if(!a.length)return;if(ac)ac.abort();R.img=a[0].img;R.whole=null;er=null;R.erased=false;R.cut=null;painted={};R.con=R.bri=R.sat=0;R.detail=0;R.kind='';R.alts={};R.style={};R.order=null;R.picked=false;R.look=0;R.lines=1;fresh();R.colors=0;R.thr={};R.tune={con:0,bri:0,sat:0,warm:0};R.raw=false;R.res=R.cv=null;make();});}}}),
         el('p',{class:'hint'},'הכי יפה: תמונה ברורה, לוגו או איור. בצילום של אנשים כדאי להסיר רקע.')]
       :[(()=>{const t=el('textarea',{rows:2,dir:'auto',maxlength:60,placeholder:'למשל: הושעיה','aria-label':'השם או הכיתוב',style:'font-size:1.2rem',on:{input:e=>{R.name=e.target.value;},change:()=>make()}});t.value=R.name;return t;})(),
         fontBox(),el('div',{class:'inline'},B('להכין',make))];
