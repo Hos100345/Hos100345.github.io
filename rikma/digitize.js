@@ -34,7 +34,7 @@ const hex = c => '#' + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toSt
 // rgba בגודל הרשת, mm = מ"מ לפיקסל, colors = מספר צבעים או 0 לאוטומטי. 255 = בד
 // גוון עור: צבע חם ורך. גם קיר בז' או עץ עוברים, ולכן זה רק רמז
 const skinny = (l, a, b) => { const c = hyp(a, b), t = Math.atan2(b, a)*180/Math.PI; return l > 32 && l < 97 && c > 7 && c < 46 && t > 18 && t < 78; };
-function segment(rgba, w, h, mm, colors, minMm, detail, photo) { // photo = צילום: גוון חשוב יותר מבהירות, כדי שעור מואר לא יהפוך לאפור או לבד
+function segment(rgba, w, h, mm, colors, minMm, detail, photo, glow) { // photo = צילום: גוון חשוב יותר מבהירות, כדי שעור מואר לא יהפוך לאפור או לבד
   const N = w*h, lab = new Float32Array(N*3), op = new Uint8Array(N); let nOp = 0;
   const memo = new Map();
   for (let i = 0; i < N; i++) if (rgba[i*4+3] > 127) { op[i] = 1; nOp++;
@@ -83,11 +83,19 @@ function segment(rgba, w, h, mm, colors, minMm, detail, photo) { // photo = צי
     for (let s0 = 0; s0 < N; s0++) { if (seen[s0] || L[s0] === 255 || ed[L[s0]] < (w+h)*.4) continue; const k = L[s0], cnt = new Array(256).fill(0); let a = 0, b = 0, warm = 0, rim = false, t = 0; q[b++] = s0; seen[s0] = 1;
       while (a < b) { const i = q[a++], x = i % w; if (lab[i*3+1] > 2 && lab[i*3+2] > 4) warm++; if (x === 0 || x === w-1 || i < w || i >= N-w) rim = true; for (const j of [x ? i-1 : -1, x < w-1 ? i+1 : -1, i-w, i+w]) if (j >= 0 && j < N) { if (L[j] === k) { if (!seen[j]) { seen[j] = 1; q[b++] = j; } } else { cnt[L[j]]++; t++; } } }
       if (rim || b > lim || warm < b*.5) continue; let m = -1, c = 0; for (let z = 0; z < K; z++) if (sk[z] && cnt[z] > c) { c = cnt[z]; m = z; } if (m >= 0 && c > t*.35) for (let i = 0; i < b; i++) L[q[i]] = m; } }
+  let lit = -1; // האור על הפנים: שכבה בחוט שמנת, רק על עור. עור כהה מקבל גוון בהיר שלו: לבן ממש נראה כמו צבע על הפנים
+  if (glow && K < 250) { const sk = C.map(c => skinny(c[0], c[1], c[2])), at = new Uint8Array(N), seen = new Uint8Array(N), q = new Int32Array(N); for (let i = 0; i < N; i++) if (glow[i] && L[i] !== 255 && sk[L[i]]) at[i] = 1;
+    const s = new Array(K).fill(0), P = []; let n = 0; for (let s0 = 0; s0 < N; s0++) if (at[s0] && !seen[s0]) { let a = 0, b = 0; q[b++] = s0; seen[s0] = 1; while (a < b) { const i = q[a++], x = i % w; for (const j of [x ? i-1 : -1, x < w-1 ? i+1 : -1, i-w, i+w]) if (j >= 0 && j < N && at[j] && !seen[j]) { seen[j] = 1; q[b++] = j; } }
+      if (b*mm*mm >= 30) P.push(q.slice(0, b)); }
+    const big = Math.max(0, ...P.map(p => p.length)); // כתמים קטנים ליד כתם גדול נראים כמו נקודות על הפנים
+    for (const p of P) if (p.length > big*.2) for (const i of p) { s[L[i]]++; L[i] = K; n++; }
+    if (n) { const from = s.indexOf(Math.max(...s)); lit = { from, l: C[from][0] }; C.push([lit.l, 9, 14, n]); } }
   const sum = C.map(() => [0, 0, 0, 0]), edge = new Array(256).fill(0); let nE = 0;
   for (let i = 0; i < N; i++) { const k = L[i]; if (k !== 255) { const s = sum[k]; if (op[i] && (s[3] < 9 || d2([lab[i*3], lab[i*3+1], lab[i*3+2]], C[k]) < 500)) { s[0] += rgba[i*4]; s[1] += rgba[i*4+1]; s[2] += rgba[i*4+2]; s[3]++; } }
     const x = i % w; if (x === 0 || x === w-1 || i < w || i >= N-w) { edge[k]++; nE++; } }
   const pal = sum.map((s, k) => ({ hex: hex(s[3] ? [s[0]/s[3], s[1]/s[3], s[2]/s[3]] : [128, 128, 128]), share: s[3]/N, bg: edge[k] > nE*.5 }));
-  return { L, pal, gone, all, skin: C.map(c => photo && skinny(c[0], c[1], c[2])) };
+  if (lit !== -1) { const c = pal[lit.from].hex, f = lit.l > 66 ? .72 : lit.l > 50 ? .5 : .35; pal[K].hex = hex([255, 245, 230].map((v, z) => { const u = parseInt(c.substr(1+z*2, 2), 16); return u + (v-u)*f; })); pal[K].bg = false; }
+  return { L, pal, gone, all, lit: lit === -1 ? -1 : K, skin: C.map(c => photo && skinny(c[0], c[1], c[2])) };
 }
 
 // ───────── 2. צורה → תפרים (כל המידות במ"מ) ─────────
@@ -164,7 +172,7 @@ function stitch(seg, w, h, mm, opt) {
       const g = { m, d, w: cw, h: ch, mm, ox: c.x0*mm, oy: c.y0*mm }, wide = 2*mx*mm;
       let R = null;
       const deg = st.angle === 'shape' ? axis(g) : st.angle != null ? st.angle : [25, 115, 65, 155, 45, 135][oi % 6], pattern = st.type && wide > 5;
-      if (!pattern && wide < SATMAX * 1.25) R = satins(g, F, wide);
+      if (!pattern && o.k !== seg.lit && wide < SATMAX * 1.25) R = satins(g, F, wide);
       let R2 = null; if (!R && pattern) { const z = pattern2(g, F, st, deg, opt.border, mx*mm); if (z) { R = z.a; R2 = z.b; } }
       if (!R || !R.length) R = fills(g, F, deg, opt.border, st.dens);
       const inside = (a, b) => { const l = hyp(b[0]-a[0], b[1]-a[1]), n = Math.ceil(l/mm/1.5) || 1; if (l > 14) return false; for (let i = 0; i <= n; i++) if (!at(g, a[0]+(b[0]-a[0])*i/n, a[1]+(b[1]-a[1])*i/n)) return false; return true; };
@@ -347,14 +355,14 @@ function dst(blocks, name) {
 }
 const nearest = (pal, x) => { const v = [1, 3, 5].map(i => parseInt(x.slice(i, i+2), 16)), a = toLab(...v); let b = 0, bd = INF; pal.forEach((p, i) => { const c = toLab(...[1, 3, 5].map(j => parseInt(p.hex.slice(j, j+2), 16))), d = hyp(a[0]-c[0], a[1]-c[1], a[2]-c[2]); if (d < bd) { bd = d; b = i; } }); return b; };
 function run(o) { // {rgba,w,h,mm,colors,fabric,border,offHex:null|[צבעים שלא לרקום], line:מסכת קווים, lineW, styles:{צבע:{type,angle,dens,hex2}}, order:[צבעים], base:0|1|2, pull, lineKind:'black'|'pencil', only:רק קווים} → {file,pal,used,off,trims,lost,box}
-  const F = FAB[o.fabric] || FAB.towel, seg = segment(o.rgba, o.w, o.h, o.mm, o.colors, o.text ? .5 : F.minMm, o.text ? 0 : o.detail || 0, o.photo);
-  let off = o.offHex ? [...new Set(o.offHex.map(x => nearest(seg.pal, x)))] : seg.pal.map((p, i) => p.bg ? i : -1).filter(i => i >= 0); if (off.length >= seg.pal.length) off = [];
+  const F = FAB[o.fabric] || FAB.towel, seg = segment(o.rgba, o.w, o.h, o.mm, o.colors, o.text ? .5 : F.minMm, o.text ? 0 : o.detail || 0, o.photo, o.lit);
+  let off = o.offHex ? [...new Set(o.offHex.map(x => seg.lit >= 0 && x !== seg.pal[seg.lit].hex ? nearest(seg.pal.filter((_, i) => i !== seg.lit), x) : nearest(seg.pal, x)))] : seg.pal.map((p, i) => p.bg ? i : -1).filter(i => i >= 0); if (off.length >= seg.pal.length) off = [];
   const base0 = seg.pal.slice(), pick = x => nearest(base0, x), styles = {}; for (const x in o.styles || {}) { const k = pick(x), z = o.styles[x]; if (z && (z.type || z.angle != null || z.dens)) styles[k] = z; }
   const bl = o.only ? [] : stitch(seg, o.w, o.h, o.mm, { fabric: o.fabric, border: o.border, off, styles, order: o.order && o.order.length ? o.order.map(pick) : null, base: o.base, pull: o.pull });
   if (o.line) { const cloth = new Uint8Array(256); cloth[255] = 1; for (const k of off) cloth[k] = 1; let face = null; if (o.photo) { const one = new Float32Array(o.w*o.h); for (let i = 0; i < one.length; i++) one[i] = seg.skin[seg.L[i]] ? 1 : 0; const B = boxBlur(one, o.w, o.h, Math.round(5/o.mm)); face = i => B[i] > .45; }
     const b = lineBlock(o.line, i => !cloth[seg.L[i]], o.w, o.h, o.mm, F, o.lineKind, seg.pal.length, o.lineW || 1, face); if (b && b.runs.length) { bl.push(b); seg.pal.push({ hex: o.lineHex || (o.lineKind === 'pencil' ? '#4a4744' : '#161616'), share: 0, bg: false, line: true }); } }
   if (!bl.length) throw new Error('empty');
-  return { ...dst(bl, 'rikma'), pal: seg.pal, used: bl.map(b => b.k), off, lost: bl.reduce((a, b) => a + seg.gone[b.k], 0) / Math.max(1, bl.reduce((a, b) => a + seg.all[b.k], 0)) };
+  return { ...dst(bl, 'rikma'), pal: seg.pal, used: bl.map(b => b.k), off, lit: seg.lit >= 0, lost: bl.reduce((a, b) => a + seg.gone[b.k], 0) / Math.max(1, bl.reduce((a, b) => a + seg.all[b.k], 0)) };
 }
 root.DIG = { run, sketch };
 if (typeof WorkerGlobalScope !== 'undefined' && root instanceof WorkerGlobalScope) root.onmessage = e => { try { root.postMessage({ id: e.data.id, ...(e.data.sketch ? sketch(e.data) : run(e.data)) }); } catch (x) { root.postMessage({ id: e.data.id, error: x.message === 'empty' ? 'empty' : 'fail', detail: String(x && x.stack) }); } };
