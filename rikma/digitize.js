@@ -46,14 +46,16 @@ function segment(rgba, w, h, mm, colors, minMm, detail, photo, glow) { // photo 
   for (let y = e; y < h-e; y += st) for (let x = e; x < w-e; x += st) { const i = y*w+x; if (!op[i]) continue; let g = 0;
     for (const j of [i-e, i+e, i-e*w, i+e*w]) g += op[j] ? Math.abs(lab[i*3]-lab[j*3]) + Math.abs(lab[i*3+1]-lab[j*3+1]) + Math.abs(lab[i*3+2]-lab[j*3+2]) : 6; S.push([lab[i*3], lab[i*3+1], lab[i*3+2], g, i]); }
   if (!S.length) for (let i = 0; i < N; i++) if (op[i]) S.push([lab[i*3], lab[i*3+1], lab[i*3+2], 0, i]);
-  S.sort((a, b) => a[3] - b[3]); const P = S.slice(0, Math.max(30, Math.ceil(S.length * .7)));
+  S.sort((a, b) => a[3] - b[3]); let P = S.slice(0, Math.max(30, Math.ceil(S.length * .7)));
   const wl = photo ? .85 : .7, wc = photo ? 1.6 : 1, d2 = (a, b) => (a[0]-b[0])**2*wl + ((a[1]-b[1])**2 + (a[2]-b[2])**2)*wc;
-  const want = Math.max(10, colors || 0); let C = [[0, 1, 2].map(k => P.reduce((s, p) => s + p[k], 0) / P.length)];
+  const want = Math.max(10, colors || 0); let C;
+  for (const all of [0, 1]) { if (all) { if (C.length > 1 || photo) break; P = S; } // נמצא רק הרקע: כתב דק כולו 'קצה', אז מחפשים שוב בכל הנקודות
+  C = [[0, 1, 2].map(k => P.reduce((s, p) => s + p[k], 0) / P.length)];
   { let b = P[0], bd = INF; for (const p of P) { const d = d2(p, C[0]); if (d < bd) { bd = d; b = p; } } C = [b.slice(0, 3)]; }
   while (C.length < want) { // הכי רחוק, אבל רק אם יש לו חברים (לא רעש)
     const D = P.map(p => Math.min(...C.map(c => d2(p, c)))), o = D.map((_, i) => i).sort((a, b) => D[b] - D[a]);
     let f = null; for (let q = 0; q < Math.min(o.length, 400) && !f; q += 7) { const p = P[o[q]]; if (D[o[q]] < 40) break; let m = 0; for (const r of P) if (d2(p, r) < 90) m++; if (m > P.length * .002 + 2) f = p; }
-    if (!f) break; C.push(f.slice(0, 3)); }
+    if (!f) break; C.push(f.slice(0, 3)); } }
   const near = p => { let b = 0, bd = INF; for (let k = 0; k < C.length; k++) { const d = d2(p, C[k]); if (d < bd) { bd = d; b = k; } } return b; };
   const lloyd = () => { for (let it = 0; it < 12; it++) { const s = C.map(() => [0, 0, 0, 0]); for (const p of P) { const k = s[near(p)]; k[0] += p[0]; k[1] += p[1]; k[2] += p[2]; k[3]++; } C = s.map((k, i) => k[3] ? [k[0]/k[3], k[1]/k[3], k[2]/k[3], k[3]] : [...C[i].slice(0, 3), 0]); } };
   lloyd();
@@ -178,15 +180,16 @@ function stitch(seg, w, h, mm, opt) {
         const kin = opt.flow.kin, W = flowRows(seeds, opt.flow.V, (i, e) => comp[i] === c.id || e > 0 && L[i] !== 255 && near[i]*mm < e && (near[i]*mm < F.comp/2 && rank[L[i]] >= 0 || rank[L[i]] >= 0 && rank[L[i]] < oi && kin(o.k, L[i])), F.row*(st.dens || 1), 3.4, 2.2);
         const rim = contours(g.d, g.w, g.h, .55/mm).map(p => resample(smooth(p.map(z => [z[0]*mm+g.ox, z[1]*mm+g.oy]), true, Math.min(p.length/8, .4/mm)), 2.2)).filter(p => p.length > 4);
         if (W.length) R = [...base(g, F, axis(g)), ...rim, ...W]; }
-      if (!R || !R.length) R = fills(g, F, deg, opt.border, st.dens);
+      let hid = false; if (!R || !R.length) { R = fills(g, F, deg, opt.border, st.dens); hid = !!opt.border; }
       const inside = (a, b) => { const l = hyp(b[0]-a[0], b[1]-a[1]), n = Math.ceil(l/mm/1.5) || 1; if (l > 14) return false; for (let i = 0; i <= n; i++) if (!at(g, a[0]+(b[0]-a[0])*i/n, a[1]+(b[1]-a[1])*i/n)) return false; return true; };
-      if (R.length) runs.push({ R, inside, a: R[0][0], b: R[R.length-1].at(-1) }); if (R2 && R2.length) runs2.push({ R: R2, inside, a: R2[0][0], b: R2[R2.length-1].at(-1) }); }
+      if (R.length) runs.push({ R, inside, hid, a: R[0][0], b: R[R.length-1].at(-1) }); if (R2 && R2.length) runs2.push({ R: R2, inside, a: R2[0][0], b: R2[R2.length-1].at(-1) }); }
     // סדר: השכן הקרוב, מתחילים מימין (כמו כתיבה בעברית)
     const way = router(i => L[i] === o.k || rank[L[i]] > oi, w, h, mm);
+    const under = opt.border && runs.some(r => r.hid) ? router(i => M[i] && D[i]*mm < 1.3, w, h, mm) : null; // מעבר בין חלקי המילוי: לאורך הקצה, והמסגרת מכסה אותו
     const loose = st.type === 'cross' || st.type === 'meander'; // תפר פתוח: מעבר ארוך היה נראה לעין, אז עדיף לחתוך
     const chain = runs => { const seq = []; let cur = runs.length ? [Math.max(...runs.map(r => r.a[0])), Math.min(...runs.map(r => r.a[1]))] : null;
           while (runs.length) { let b = 0, bd = INF; runs.forEach((r, i) => { const e = hyp(r.a[0]-cur[0], r.a[1]-cur[1]); if (e < bd) { bd = e; b = i; } }); const r = runs.splice(b, 1)[0]; cur = r.b;
-            r.R.forEach((p, i) => { const pv = seq[seq.length-1]; const t = pv && !(loose && hyp(p[0][0]-pv.at(-1)[0], p[0][1]-pv.at(-1)[1]) > 4) && (i && r.inside(pv.at(-1), p[0]) ? [pv.at(-1), p[0]] : way(pv.at(-1), p[0])); if (t) { for (let j = 1; j < t.length; j++) { const a = t[j-1], c = t[j], n = Math.ceil(hyp(c[0]-a[0], c[1]-a[1])/2.5); for (let k = 1; k <= n - (j === t.length-1); k++) pv.push([a[0]+(c[0]-a[0])*k/n, a[1]+(c[1]-a[1])*k/n]); } pv.push(...p); } else seq.push(p.slice()); }); }
+            r.R.forEach((p, i) => { const pv = seq[seq.length-1]; const t = pv && !(loose && hyp(p[0][0]-pv.at(-1)[0], p[0][1]-pv.at(-1)[1]) > 4) && (i && r.hid && hyp(p[0][0]-pv.at(-1)[0], p[0][1]-pv.at(-1)[1]) > 1.5 && under(pv.at(-1), p[0]) || (i && r.inside(pv.at(-1), p[0]) ? [pv.at(-1), p[0]] : way(pv.at(-1), p[0]))); if (t) { for (let j = 1; j < t.length; j++) { const a = t[j-1], c = t[j], n = Math.ceil(hyp(c[0]-a[0], c[1]-a[1])/2.5); for (let k = 1; k <= n - (j === t.length-1); k++) pv.push([a[0]+(c[0]-a[0])*k/n, a[1]+(c[1]-a[1])*k/n]); } pv.push(...p); } else seq.push(p.slice()); }); }
       return seq.map(clean).filter(r => r.length > 2); };
     const one = chain(runs), two = chain(runs2);
     if (one.length) blocks.push({ k: o.k, runs: one });
@@ -216,7 +219,9 @@ function satin(P, closed, half, F, under) {
   const step = F.sat/2, z = Math.max(1, Math.round(F.under/2/step)), wide = Math.max(...P.map((_, i) => half(i, 1) + half(i, -1)));
   if (under) { const run = []; for (let i = 0; i < n; i += Math.round(2/step)) run.push(P[i]); run.push(P[n-1]);
     if (wide > 2.4) { out.push(...run); let s = 1; for (let i = n-1; i >= 0; i -= z, s = -s) out.push(side(i, s, .68)); } else out.push(...run, ...run.slice().reverse()); }
-  let s = 1; for (let i = 0; i < n; i++, s = -s) { const q = side(i, s); if (wide > SATMAX && out.length) { const e = out[out.length-1], l = hyp(q[0]-e[0], q[1]-e[1]); if (l > SATMAX) out.push([(q[0]+e[0])/2 + T[i][0]*((i % 3)-1)*.6, (q[1]+e[1])/2 + T[i][1]*((i % 3)-1)*.6]); } out.push(q); }
+  // בסיבוב הצד החיצוני ארוך יותר: מוסיפים שם תפרים כדי שלא ייפתח כמו מניפה, ובצד הפנימי כל תפר שני קצר יותר
+  const Z = []; for (let i = 0; i < n; i++) { const A = side(i, 1), B = side(i, -1); if (i) { const [a, b] = Z[Z.length-1], u = hyp(A[0]-a[0], A[1]-a[1]), v = hyp(B[0]-b[0], B[1]-b[1]), m = Math.min(6, Math.ceil(Math.max(u, v)/step/1.4)); for (let k = 1; k < m; k++) { const t = k/m, p = [a[0]+(A[0]-a[0])*t, a[1]+(A[1]-a[1])*t], q = [b[0]+(B[0]-b[0])*t, b[1]+(B[1]-b[1])*t]; Z.push([p, q, i, u > v ? -1 : 1]); } } Z.push([A, B, i, 0]); }
+  let s = 1, odd = 0; for (let j = 0; j < Z.length; j++, s = -s) { const [A, B, i, inn] = Z[j]; let q = s > 0 ? A : B; if (inn === s && (odd ^= 1)) { const o = s > 0 ? B : A; q = [q[0]+(o[0]-q[0])*.28, q[1]+(o[1]-q[1])*.28]; } if (wide > SATMAX && out.length) { const e = out[out.length-1], l = hyp(q[0]-e[0], q[1]-e[1]); if (l > SATMAX) out.push([(q[0]+e[0])/2 + T[i][0]*((i % 3)-1)*.6, (q[1]+e[1])/2 + T[i][1]*((i % 3)-1)*.6]); } out.push(q); }
   return out;
 }
 function satins(g, F, wide) {
@@ -230,7 +235,7 @@ function satins(g, F, wide) {
     P = resample(P, F.sat/2); if (P.length < 4) continue;
     // רוחב אמיתי בכל נקודה: קרן עד קצה הצורה, מוגבלת כדי לא לברוח לענף אחר בצומת
     const n = P.length, raw = [1, -1].map(s => P.map((p, i) => { const a = P[Math.max(0, i-3)], c = P[Math.min(n-1, i+3)], l = hyp(c[0]-a[0], c[1]-a[1]) || 1, u = [-(c[1]-a[1])/l*s, (c[0]-a[0])/l*s]; const X = Math.round((p[0]-g.ox)/g.mm), Y = Math.round((p[1]-g.oy)/g.mm), lim = Math.max(med, (g.d[Y*g.w+X] || 0)*g.mm)*1.22; let t = 0; while (t < lim && at(g, p[0]+u[0]*t, p[1]+u[1]*t)) t += .07; return t; }));
-    const W = raw.map(r => r.map((_, i) => { let s = 0, c = 0; for (let k = -2; k <= 2; k++) if (r[i+k] != null) { s += r[i+k]; c++; } return Math.max(F.minW/2, s/c) + F.comp/2; }));
+    const z = Math.max(2, Math.round(.9/(F.sat/2))), W = raw.map(r => r.map((_, i) => r.slice(Math.max(0, i-3), i+4).sort((a, c) => a-c)).map(v => v[v.length >> 1])).map(r => r.map((_, i) => { let s = 0, c = 0; for (let k = -z; k <= z; k++) if (r[i+k] != null) { s += r[i+k]; c++; } return Math.max(F.minW/2, s/c) + F.comp/2; }));
     out.push(satin(P, false, (i, s) => W[s > 0 ? 0 : 1][i], F, true)); }
   if (!out.length) return null;
   return order(out);
@@ -375,7 +380,11 @@ function flowLines(rgba,w,h,o={}){const n=w*h,A=Math,g=new Float32Array(n);for(l
   for(let i=0;i<n;i++)R[i]/=A.pow(A.sqrt(loc[i])+gm*.12,o.pw??.65)*A.pow(gm,1-(o.pw??.65));
   return R;}
 function mask(R,w,h,lo,hi,minHot){const n=w*h,ok=new Uint8Array(n),st=[],one=[];for(let i=0;i<n;i++){if(ok[i]||R[i]<lo)continue;st.push(i);ok[i]=1;one.length=0;let hot=0;while(st.length){const j=st.pop(),q=j%w;one.push(j);if(R[j]>hi)hot++;for(const m of[q?j-1:-1,q<w-1?j+1:-1,j-w,j+w])if(m>=0&&m<n&&!ok[m]&&R[m]>=lo){ok[m]=1;st.push(m);}}if(hot<minHot)for(const j of one)ok[j]=2;}return ok;}
-function sketch(o) { const t = [[1.1, 2.6], [.72, 1.9], [.5, 1.25]][o.level ?? 1], R = flowLines(o.rgba, o.w, o.h), m = mask(R, o.w, o.h, t[0], t[1], Math.max(o.w, o.h)*.018), a = new Uint8Array(m.length); for (let i = 0; i < m.length; i++) if (m[i] === 1) a[i] = Math.min(255, 128+(R[i]-t[0])*400); return { alpha: a }; }
+// ציור שטוח (כיתוב, לוגו): הקו יושב על הקצה של הצורה, מבחוץ, וכך הוא סוגר את הרקמה כמו מסגרת (S-363)
+function rims(o) { const { w, h } = o, N = w*h, mm = 180/Math.max(w, h), { L, pal } = segment(o.rgba, w, h, mm, 0, .5, [3, 1, .4][o.level ?? 1]), a = new Uint8Array(N), size = new Array(256).fill(0); for (let i = 0; i < N; i++) size[L[i]]++; size[255] = INF; pal.forEach((p, k) => { if (p.bg) size[k] = INF/2; });
+  for (let y = 1; y < h-1; y++) for (let x = 1; x < w-1; x++) { const i = y*w+x, s = size[L[i]]; for (const j of [i-1, i+1, i-w, i+w]) if (L[j] !== L[i] && size[L[j]] < s) a[i] = 255; }
+  const b = Uint8Array.from(a); for (let i = w; i < N-w; i++) if (!a[i] && (a[i-1] || a[i-w])) b[i] = 200; return { alpha: b }; }
+function sketch(o) { if (o.flat) return rims(o); const t = [[1.1, 2.6], [.72, 1.9], [.5, 1.25]][o.level ?? 1], R = flowLines(o.rgba, o.w, o.h), m = mask(R, o.w, o.h, t[0], t[1], Math.max(o.w, o.h)*.018), a = new Uint8Array(m.length); for (let i = 0; i < m.length; i++) if (m[i] === 1) a[i] = Math.min(255, 128+(R[i]-t[0])*400); return { alpha: a }; }
 
 // ───────── 3. כתיבת DST ─────────
 function dst(blocks, name) {
@@ -395,12 +404,22 @@ function dst(blocks, name) {
   const u = new Uint8Array(512 + B.length).fill(32, 0, 512); for (let i = 0; i < H.length; i++) u[i] = H.charCodeAt(i); u.set(B, 512); return { file: u, trims, box: [x0, y0, x1, y1] }; // box = איפה הרקמה יושבת בתמונה, במ"מ
 }
 const nearest = (pal, x) => { const v = [1, 3, 5].map(i => parseInt(x.slice(i, i+2), 16)), a = toLab(...v); let b = 0, bd = INF; pal.forEach((p, i) => { const c = toLab(...[1, 3, 5].map(j => parseInt(p.hex.slice(j, j+2), 16))), d = hyp(a[0]-c[0], a[1]-c[1], a[2]-c[2]); if (d < bd) { bd = d; b = i; } }); return b; };
+// קו שחור מסביב לאותיות קטנות סוגר אותן לכתם, לכן הן נשארות בלי קו. אם הכול דק כזה, הקו נשאר
+function slim(o, L, cloth, w, h, mm) {
+  const N = w*h, seen = new Uint8Array(N), T = new Uint8Array(N), q = new Int32Array(N); let any = 0;
+  for (let k = 0; k < 255; k++) { if (cloth[k] || !L.includes(k)) continue; const D = edt(w, h, i => L[i] !== k);
+    const near = edt(w, h, i => L[i] === k), lim = 3/mm; seen.fill(0); // מילה שלמה ביחד, לא כל אות: כך גם הרגל של ה' מקבלת אותו קו
+    for (let s = 0; s < N; s++) { if (L[s] !== k || seen[s]) continue; let a = 0, b = 0, sum = 0, c = 0; q[b++] = s; seen[s] = 1; while (a < b) { const i = q[a++], x = i % w; if (D[i] > 0) { sum += D[i]; c++; } for (const j of [x ? i-1 : -1, x < w-1 ? i+1 : -1, i-w, i+w]) if (j >= 0 && j < N && near[j] <= lim && !seen[j]) { seen[j] = 1; q[b++] = j; } }
+      if (4*sum/c*mm < 3.3) { any = 1; for (let z = 0; z < b; z++) if (L[q[z]] === k) T[q[z]] = 1; } } }
+  if (!any) return; const n = edt(w, h, i => T[i]); let all = 0, cut = 0; for (let i = 0; i < N; i++) if (o.line[i]) { all++; if (n[i]*mm < .9) cut++; } if (cut > all*.7) return;
+  for (let i = 0; i < N; i++) if (o.line[i] === 1 && n[i]*mm < .9) o.line[i] = 0; }
 function run(o) { // {rgba,w,h,mm,colors,fabric,border,offHex:null|[צבעים שלא לרקום], line:מסכת קווים, lineW, styles:{צבע:{type,angle,dens,hex2}}, order:[צבעים], base:0|1|2, pull, lineKind:'black'|'pencil', only:רק קווים} → {file,pal,used,off,trims,lost,box}
-  const F = FAB[o.fabric] || FAB.towel, seg = segment(o.rgba, o.w, o.h, o.mm, o.colors, o.text ? .5 : F.minMm, o.text ? 0 : o.detail || 0, o.photo, o.lit);
+  const F = FAB[o.fabric] || FAB.towel, seg = segment(o.rgba, o.w, o.h, o.mm, o.colors, o.text ? .5 : F.minMm * (o.thin || 1), o.text ? 0 : o.detail || 0, o.photo, o.lit);
   let off = o.offHex ? [...new Set(o.offHex.map(x => seg.lit >= 0 && x !== seg.pal[seg.lit].hex ? nearest(seg.pal.filter((_, i) => i !== seg.lit), x) : nearest(seg.pal, x)))] : seg.pal.map((p, i) => p.bg ? i : -1).filter(i => i >= 0); if (off.length >= seg.pal.length) off = [];
   const base0 = seg.pal.slice(), pick = x => nearest(base0, x), styles = {}; for (const x in o.styles || {}) { const k = pick(x), z = o.styles[x]; if (z && (z.type || z.angle != null || z.dens)) styles[k] = z; }
   const bl = o.only ? [] : stitch(seg, o.w, o.h, o.mm, { fabric: o.fabric, border: o.border, off, styles, order: o.order && o.order.length ? o.order.map(pick) : null, base: o.base, pull: o.pull, flow: o.flow && o.photo ? { V: flowField(o.rgba, o.w, o.h, o.mm), kin: (a, b) => { const [p, q] = [a, b].map(k => toLab(...[1, 3, 5].map(j => parseInt(seg.pal[k].hex.slice(j, j+2), 16)))); return hyp(p[0]-q[0], p[1]-q[1], p[2]-q[2]) < 34; } } : null });
   if (o.line) { const cloth = new Uint8Array(256); cloth[255] = 1; for (const k of off) cloth[k] = 1; let face = null; if (o.photo) { const one = new Float32Array(o.w*o.h); for (let i = 0; i < one.length; i++) one[i] = seg.skin[seg.L[i]] ? 1 : 0; const B = boxBlur(one, o.w, o.h, Math.round(5/o.mm)); face = i => B[i] > .45; }
+    if (!o.photo && o.lineKind === 'black' && !o.only) slim(o, seg.L, cloth, o.w, o.h, o.mm);
     const b = lineBlock(o.line, i => !cloth[seg.L[i]], o.w, o.h, o.mm, F, o.lineKind, seg.pal.length, o.lineW || 1, face); if (b && b.runs.length) { bl.push(b); seg.pal.push({ hex: o.lineHex || (o.lineKind === 'pencil' ? '#4a4744' : '#161616'), share: 0, bg: false, line: true }); } }
   if (!bl.length) throw new Error('empty');
   return { ...dst(bl, 'rikma'), pal: seg.pal, used: bl.map(b => b.k), off, lit: seg.lit >= 0, lost: bl.reduce((a, b) => a + seg.gone[b.k], 0) / Math.max(1, bl.reduce((a, b) => a + seg.all[b.k], 0)) };
