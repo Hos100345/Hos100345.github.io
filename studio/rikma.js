@@ -2,7 +2,7 @@
    כל שינוי מריץ את המנוע מחדש ב-Worker, והתצוגה מצוירת מקובץ ה-DST עצמו. שום דבר לא נשלח לשרת. */
 window.RikmaUI=(()=>{
 'use strict';
-const ENGINE=new URL('../rikma/digitize.js?v=7',document.currentScript.src).href; // הקובץ נטען גם מ-/rikma/dst/
+const ENGINE=new URL('../rikma/digitize.js?v=8',document.currentScript.src).href; // הקובץ נטען גם מ-/rikma/dst/
 const HOOP=[200,300],MAXCOL=10,MAXCM=30;
 // הפונטים: אותו מאגר כמו בכל האתר (js/hebrew-fonts.js), בלי "אפקטים" — הם נרקמים כהרבה נקודות וחיתוכים (נבדק 29/12)
 const LIB=(f,v)=>new URL('../js/'+f+'?v='+v,ENGINE).href, FCAT=[['friendly','ידידותי ועגול'],['daily','רגיל'],['display','כותרות'],['serif','קלאסי'],['hand','כתב יד']];
@@ -147,7 +147,7 @@ async function raster(crop,line,lit){ // → {rgba,w,h,mm} ברוחב המבוק
 // ציור הקווים: נעשה ב-Worker (sketch במנוע) מהתמונה עצמה, לפני ציור השמן. הקו = אלפא. קו שנוסף ביד = אדום, ונשאר תמיד
 const lineKey=()=>(R.cut?'c':'o')+'line';
 async function sketch(){const key=lineKey();if(painted[key])return painted[key];await picture();const src=R.cut||R.img,was=painted,k=720/Math.max(natW(src),natH(src)),w=Math.max(8,Math.round(natW(src)*k)),h=Math.max(8,Math.round(natH(src)*k)),c=document.createElement('canvas');c.width=w;c.height=h;
-  const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(src,0,0,w,h);const g=x.getImageData(0,0,w,h),a=(await engine({sketch:true,level:R.lines,rgba:g.data,w,h})).alpha,im=x.createImageData(w,h);for(let i=0;i<a.length;i++)im.data[i*4+3]=a[i];x.putImageData(im,0,0);if(was===painted)painted[key]=c;return c;}
+  const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(src,0,0,w,h);const g=x.getImageData(0,0,w,h),a=(await engine({sketch:true,flat:R.auto===1,level:R.lines,rgba:g.data,w,h})).alpha,im=x.createImageData(w,h);for(let i=0;i<a.length;i++)im.data[i*4+3]=a[i];x.putImageData(im,0,0);if(was===painted)painted[key]=c;return c;}
 const textLeft=(x,s)=>x.measureText(s).actualBoundingBoxLeft; // הטקסט מתחיל בדיוק בקצה
 function engine(msg){return new Promise((ok,no)=>{if(W)W.terminate();W=new Worker(ENGINE);const w=W,t=setTimeout(()=>{w.terminate();if(W===w)W=null;no(new Error('time'));},90000);
   const end=()=>{clearTimeout(t);w.terminate();if(W===w)W=null;};
@@ -159,7 +159,7 @@ function later(){clearTimeout(tmr);tmr=setTimeout(make,450);}
 const KIND={light:['אור וצל, קו עדין',{colors:0,line:'pencil',lit:true}],lightb:['אור וצל, קו חזק',{colors:0,line:'black',lit:true}],pencil:['עם קו עיפרון',{colors:0,line:'pencil'}],black:['עם קו שחור',{colors:0,line:'black'}],main:['כמו בתמונה',{colors:0}],only:['רק קווים',{colors:0,line:'black',only:true}],few:['מעט חוטים',{colors:4,detail:14}],full:['גם הרקע רקום',{colors:0,offHex:[]}]};
 async function compute(P,id){let r;
   for(let turn=0;turn<3;turn++){const g=await raster(P.crop,P.line,P.lit);if(id!==R.job)return null;const mmW=g.w*g.mm,mmH=g.h*g.mm,name=R.mode==='name',close=name&&tight(g);
-    r=await engine({...g,lineKind:P.line,lineHex:P.line==='pencil'&&R.auto!==1&&!P.only?'#6a564a':undefined,only:P.only,id,colors:name?1:P.colors,fabric:R.fabric,border:R.border,offHex:name?[]:P.offHex,text:name,photo:!name&&R.auto!==1,detail:P.detail||R.detail||5,styles:R.style,flow:R.flow!==false,order:R.order,base:R.base,pull:R.pull,lineW:R.lineW});if(id!==R.job)return null;r.tight=close;
+    r=await engine({...g,thin:!name&&!P.crop&&R.auto===1?.45:1,lineKind:P.line,lineHex:P.line==='pencil'&&R.auto!==1&&!P.only?'#6a564a':undefined,only:P.only,id,colors:name?1:P.colors,fabric:R.fabric,border:R.border,offHex:name?[]:P.offHex,text:name,photo:!name&&R.auto!==1,detail:P.detail||R.detail||5,styles:R.style,flow:R.flow!==false,order:R.order,base:R.base,pull:R.pull,lineW:R.lineW});if(id!==R.job)return null;r.tight=close;
     if(name)break;
     if(P.crop){const real=(r.box[2]-r.box[0])/(R.cm*10);if(Math.abs(real-1)<.015)break;P.crop[4]*=real;continue;}
     // הרוחב שביקשו הוא של הרקמה, לא של התמונה עם השוליים: חותכים את השוליים ומריצים שוב
