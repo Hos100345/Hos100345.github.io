@@ -117,7 +117,7 @@
         const d2 = direction(mx, my, d1);
         const nx = x + d2[0] * step * sign, ny = y + d2[1] * step * sign;
         if (!inside(nx, ny)) break;
-        x = nx; y = ny; prev = [d2[0] * sign, d2[1] * sign];
+        x = nx; y = ny; prev = [d2[0], d2[1]];
         points.push([x, y]);
       }
       return points;
