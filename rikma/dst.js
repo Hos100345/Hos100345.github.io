@@ -24,14 +24,16 @@
   }
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const css = (c, k) => `rgb(${c.map(v => Math.min(255, Math.round(v * k))).join()})`;
-  // מצייר על קנבס ברוחב maxPx לכל היותר
+  // מצייר על קנבס ברוחב maxPx לכל היותר. fabric=null: רק החוטים, רקע שקוף (המוצרים, S-359). השוליים: pad
+  const padOf = d => Math.max(d.w, d.h) * .09 + 2;
   function draw(cv, d, hexes, maxPx = 1200, fabric = '#ece3d2') {
-    const pad = Math.max(d.w, d.h) * .09 + 2, W = d.w + pad*2, H = d.h + pad*2;
+    const pad = padOf(d), W = d.w + pad*2, H = d.h + pad*2;
     const s = Math.min(maxPx / W, maxPx / H, 14);
     cv.width = Math.round(W*s); cv.height = Math.round(H*s);
-    const g = cv.getContext('2d'); g.fillStyle = fabric; g.fillRect(0, 0, cv.width, cv.height);
+    const g = cv.getContext('2d'); 
+    if (fabric) { g.fillStyle = fabric; g.fillRect(0, 0, cv.width, cv.height); }
     let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
-    const f = rgb(fabric), dots = Math.min(26000, cv.width * cv.height / 28);
+    const f = rgb(fabric || '#ffffff'), dots = !fabric ? 0 : Math.min(26000, cv.width * cv.height / 28);
     for (let i = 0; i < dots; i++) { g.fillStyle = css(f, .9 + rnd() * .17); g.fillRect(rnd()*cv.width, rnd()*cv.height, 2 + rnd()*4, 2 + rnd()*3); }
     g.lineCap = 'round';
     const X = x => (x - d.x0 + pad) * s, Y = y => (y - d.y0 + pad) * s;
@@ -43,5 +45,5 @@
       line(q, .44, css(c, .55*k)); line(q, .27, css(c, 1.08*k)); if (len > 1) line(q, .1, css(c.map(v => v + 22), 1.2*k), .25);
     }
   }
-  window.DST = { parse, draw };
+  window.DST = { parse, draw, pad: padOf };
 })();
