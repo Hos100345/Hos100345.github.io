@@ -23,7 +23,8 @@
     return { segs, w: (R-L)/10, h: (B-T)/10, x0: L/10, y0: T/10, stitches: n, colors: col + 1, ended };
   }
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-  const css = (c, k) => `rgb(${c.map(v => Math.min(255, Math.round(v * k))).join()})`;
+  // בהיר יותר בלי לשנות גוון: חיתוך ב-255 הפך צהוב לירקרק
+  const css = (c, k) => { const m = Math.max(1, ...c), q = Math.min(k, 255 / m), t = Math.min(.4, Math.max(0, k * m / 255 - 1)); return `rgb(${c.map(v => Math.max(0, Math.round(v * q + (255 - v * q) * t))).join()})`; };
   // מצייר על קנבס ברוחב maxPx לכל היותר. fabric=null: רק החוטים, רקע שקוף (המוצרים, S-361). השוליים: pad
   const padOf = d => Math.max(d.w, d.h) * .09 + 2;
   function draw(cv, d, hexes, maxPx = 1200, fabric = '#ece3d2') {

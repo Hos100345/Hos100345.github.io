@@ -2,7 +2,7 @@
    כל שינוי מריץ את המנוע מחדש ב-Worker, והתצוגה מצוירת מקובץ ה-DST עצמו. שום דבר לא נשלח לשרת. */
 window.RikmaUI=(()=>{
 'use strict';
-const ENGINE=new URL('../rikma/digitize.js?v=8',document.currentScript.src).href; // הקובץ נטען גם מ-/rikma/dst/
+const ENGINE=new URL('../rikma/digitize.js?v=9',document.currentScript.src).href; // הקובץ נטען גם מ-/rikma/dst/
 const HOOP=[200,300],MAXCOL=10,MAXCM=30;
 // הפונטים: אותו מאגר כמו בכל האתר (js/hebrew-fonts.js), בלי "אפקטים" — הם נרקמים כהרבה נקודות וחיתוכים (נבדק 29/12)
 const LIB=(f,v)=>new URL('../js/'+f+'?v='+v,ENGINE).href, FCAT=[['friendly','ידידותי ועגול'],['daily','רגיל'],['display','כותרות'],['serif','קלאסי'],['hand','כתב יד']];
@@ -159,12 +159,15 @@ function later(){clearTimeout(tmr);tmr=setTimeout(make,450);}
 const KIND={light:['אור וצל, קו עדין',{colors:0,line:'pencil',lit:true}],lightb:['אור וצל, קו חזק',{colors:0,line:'black',lit:true}],pencil:['עם קו עיפרון',{colors:0,line:'pencil'}],black:['עם קו שחור',{colors:0,line:'black'}],main:['כמו בתמונה',{colors:0}],only:['רק קווים',{colors:0,line:'black',only:true}],few:['מעט חוטים',{colors:4,detail:14}],full:['גם הרקע רקום',{colors:0,offHex:[]}]};
 async function compute(P,id){let r;
   for(let turn=0;turn<3;turn++){const g=await raster(P.crop,P.line,P.lit);if(id!==R.job)return null;const mmW=g.w*g.mm,mmH=g.h*g.mm,name=R.mode==='name',close=name&&tight(g);
-    r=await engine({...g,thin:!name&&!P.crop&&R.auto===1?.45:1,lineKind:P.line,lineHex:P.line==='pencil'&&R.auto!==1&&!P.only?'#6a564a':undefined,only:P.only,id,colors:name?1:P.colors,fabric:R.fabric,border:R.border,offHex:name?[]:P.offHex,text:name,photo:!name&&R.auto!==1,detail:P.detail||R.detail||5,styles:R.style,flow:R.flow!==false,order:R.order,base:R.base,pull:R.pull,lineW:R.lineW});if(id!==R.job)return null;r.tight=close;
+    r=await engine({...g,thin:!name&&!P.crop&&R.auto===1?.45:1,lineKind:P.line,lineHex:P.line==='pencil'&&R.auto!==1&&!P.only?'#6a564a':undefined,only:P.only,id,colors:name?1:P.colors,fabric:R.fabric,border:R.border,offHex:name?[]:P.offHex,offAuto:!name&&!!(P.offHex&&P.offHex.auto),text:name,photo:!name&&R.auto!==1,detail:P.detail||R.detail||5,styles:R.style,flow:R.flow!==false,order:R.order,base:R.base,pull:R.pull,lineW:R.lineW});if(id!==R.job)return null;r.tight=close;
     if(name)break;
     if(P.crop){const real=(r.box[2]-r.box[0])/(R.cm*10);if(Math.abs(real-1)<.015)break;P.crop[4]*=real;continue;}
     // הרוחב שביקשו הוא של הרקמה, לא של התמונה עם השוליים: חותכים את השוליים ומריצים שוב
-    const b=r.box,fw=(b[2]-b[0])/mmW;P.offHex=r.off.map(i=>r.pal[i].hex);const px=mmW*.02,a=[Math.max(0,(b[0]-px)/mmW),Math.max(0,(b[1]-px)/mmH),Math.min(1,(b[2]+px)/mmW),Math.min(1,(b[3]+px)/mmH)];P.crop=[...a,fw/(a[2]-a[0])];}
-  r.d=DST.parse(r.file);return r;}
+    const b=r.box,fw=(b[2]-b[0])/mmW;const mine=P.offHex&&!P.offHex.auto;P.offHex=r.off.map(i=>r.pal[i].hex);P.offHex.auto=!mine;const px=mmW*.02,o=R.auto===1?.03:0,a=[Math.max(-o,(b[0]-px)/mmW),Math.max(-o,(b[1]-px)/mmH),Math.min(1+o,(b[2]+px)/mmW),Math.min(1+o,(b[3]+px)/mmH)];P.crop=[...a,fw/(a[2]-a[0])];}
+  r.d=DST.parse(r.file);r.heavy=heavy(r.d);return r;}
+// כמה מהרקמה צפוף מדי: מ"מ חוט לכל מ"מ מרובע, בריבועים של חצי מ"מ. סאטן רגיל הוא בערך 6 (S-365)
+function heavy(d){const W=Math.ceil(d.w*2)+4,H=Math.ceil(d.h*2)+4,A=new Float32Array(W*H);for(const s of d.segs){const l=Math.hypot(s[2]-s[0],s[3]-s[1]),n=Math.ceil(l/.25)||1;for(let k=0;k<n;k++)A[(Math.round((s[1]+(s[3]-s[1])*(k+.5)/n-d.y0)*2)+1)*W+Math.round((s[0]+(s[2]-s[0])*(k+.5)/n-d.x0)*2)+1]+=l/n;}
+  let all=0,bad=0;for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){let v=0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++)v+=A[(y+b)*W+x+a];v*=4/9;if(v>1){all++;if(v>11)bad++;}}return all?bad/all:0;}
 // ללקוח: שלוש גרסאות בלבד. אם אחת לא הצליחה, הבאה בתור נכנסת במקומה
 const TRIO=()=>(R.auto===1?['main','pencil','black','few']:lit()?['light','pencil','only','main']:['pencil','black','only','few','main']).filter(k=>k===root(R.kind)||k===R.kind||!R.alts[k]||R.alts[k].r).slice(0,3);
 // הגרסה הדומה: אותה רקמה עם קו חזק יותר. רק כשהיא לא אחת משלוש הגרסאות הראשיות
@@ -198,7 +201,7 @@ function warns(r){const o=[],a=Math.min(r.d.w,r.d.h),b=Math.max(r.d.w,r.d.h);
   if(a>HOOP[0]||b>HOOP[1])o.push('הרקמה גדולה מהחישוק (20 על 30 ס״מ). הקטינו אותה.');
   if(r.used.length>MAXCOL)o.push('יש יותר מ-10 צבעים. הורידו צבעים.');
   if(r.lost>.025)o.push('חלק מהפרטים דקים מדי לחוט ונעלמו. אפשר להגדיל את הרקמה.');
-  if(r.tight)o.push('הרווחים בין חלקי האותיות קטנים, והם עלולים להיסגר על הבד. אפשר להגדיל, או לבחור פונט אחר.');if(R.mode==='pic'&&r.trims>160)o.push('יש הרבה נקודות קטנות, והמכונה תחתוך הרבה פעמים. כדאי לבחור "רק הגדולים" או להסיר רקע.');if(minutes(r)>60)o.push('זו עבודה ארוכה במכונה. רקמה קטנה יותר, או צבע שנשאר בד, יקצרו אותה.');return o;}
+  if(r.tight)o.push('הרווחים בין חלקי האותיות קטנים, והם עלולים להיסגר על הבד. אפשר להגדיל, או לבחור פונט אחר.');if(R.mode==='pic'&&r.trims>160)o.push('יש הרבה נקודות קטנות, והמכונה תחתוך הרבה פעמים. כדאי לבחור "רק הגדולים" או להסיר רקע.');if(r.heavy>.1)o.push('יש הרבה מקומות שהחוט צפוף בהם מאוד, והרקמה תצא קשה. אפשר להגדיל אותה, לבחור פחות צבעים, או גרסה בלי קו שחור.');if(minutes(r)>60)o.push('זו עבודה ארוכה במכונה. רקמה קטנה יותר, או צבע שנשאר בד, יקצרו אותה.');return o;}
 function save(){if(!R.res){toast(R.busy?'רגע, עוד מכין…':'קודם שמים תמונה או כותבים שם');return;}
   const f=(R.mode==='name'?'name':'picture')+'-'+Math.round(R.res.d.w/10)+'cm-'+new Date().toTimeString().slice(0,5).replace(':','')+'.dst';download(new Blob([R.res.file],{type:'application/octet-stream'}),f);toast('✓ הקובץ ירד: '+f);}
 function savePic(){if(!R.cv)return;R.cv.toBlob(b=>b?download(b,'rikma.jpg'):toast('לא הצליח'),'image/jpeg',.92);}
