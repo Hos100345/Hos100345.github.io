@@ -501,6 +501,51 @@
     @media(prefers-reduced-motion:reduce){.btn.attn{animation:none}}
     #local-note[hidden]{display:none!important}   /* D-89B: display:flex ב-inline גובר על [hidden] */
 
+    /* ── D-123: מאצ׳טו ברור וקל לקריאה — הסבר מצויר וכתב גדול יותר ללקוח (לוח הבקרה לא נוגע) ── */
+    #onboard-modal .modal-card{background:#fff}
+    #onboard-modal .ob-s{color:var(--text)}
+    #onboard-modal .ob-step strong{display:block;font-size:1.1rem}
+    .up-tip{text-align:start}
+    .stat-row,.stat-row *,.vfy-banner,.vfy-banner *{font-size:.95rem}
+    .vfy-banner .help-btn{font-size:.72rem}
+    .hdr-gear[hidden]{display:none}   /* כלל [hidden]: גלגל המנהל (D-100) הופיע לכל לקוח */
+    .ob-demo{display:flex;justify-content:center;gap:1rem;margin:.9rem 0 .4rem}
+    .ob-card{width:118px;height:118px;border-radius:50%;background:#fff;border:3px solid var(--indigo);display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:14px;box-shadow:0 4px 14px rgba(0,0,0,.14);font-size:1.7rem;line-height:1}
+    .ob-card span{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+    .ob-card .hit{background:#FEF3C7;box-shadow:0 0 0 3px #F59E0B}
+    .ob-cap{font-size:1.05rem;font-weight:700;color:var(--indigo);line-height:1.5}
+    .up-tip{background:var(--gold-light);border:1.5px solid #fcd34d;color:#5B3A00;border-radius:12px;padding:.7rem .9rem;font-size:1rem;line-height:1.6;margin-bottom:.6rem}
+    /* D-125: ההסבר סגור לשורה אחת, נפתח בלחיצה */
+    .up-how summary{cursor:pointer}
+    .up-how>summary{font-weight:700;font-size:1rem;color:var(--indigo);padding:.55rem .3rem;min-height:44px;text-align:start}
+    /* D-124: דוגמה — משחק לזוג מאורס */
+    .up-ex{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:.2rem .9rem;font-size:1rem;line-height:1.6;margin-bottom:.6rem;color:var(--text)}
+    .up-ex summary{cursor:pointer;font-weight:700;color:var(--indigo);padding:.6rem 0;min-height:44px;text-align:start}
+    .up-ex ul{list-style:none;margin:.3rem 0;padding:0}
+    .up-ex .ob-cap{text-align:center;margin-bottom:.5rem}
+    .up-ex>div{padding-bottom:.7rem;text-align:start}
+    .ob-open{background:none;border:none;color:var(--indigo);font-family:inherit;font-size:1rem;font-weight:700;text-decoration:underline;cursor:pointer;padding:.55rem .3rem;min-height:44px;margin-bottom:.4rem}
+    .ob-open.on-dark{color:#fff;margin:0}
+    .box-h{font-size:1.25rem}
+    .up-how~.ob-open{display:block}
+    .box-s,.uz-s,.rec-t,.ropt-h,.shape-lbl,.ref-table,.ob-s{font-size:1rem}
+    .uz-hint{font-size:.95rem;opacity:1}
+    .ropt-s,.ai-help,.crop-hint,.sbt,.og-t,.cnt-sub,.cnt-sug span,#exp-excess{font-size:.95rem}
+    .g-bulk-btn,.g-sel-count,.ropt-b{font-size:.9rem}
+    .g-bulk-btn{padding:.5rem .85rem;min-height:40px}
+    .ropt-b{top:-12px}
+    .sb-t,.dp-sec-hd,.sl-lbl,.sl-lbl *,.stat-r,.stat-r *,.tog-lbl,.dp-summary,.paper-info,.po-badge,.gallery-count,.legal-foot,.legal-foot a{font-size:.95rem}
+    /* טקסט קטן שנכתב inline (‎.7x/.8x rem) בשלושת מסכי הלקוח — !important כי אין דרך אחרת לגבור על inline */
+    #main [style*="font-size:.7"]{font-size:.92rem!important}
+    #main [style*="font-size:.8"]{font-size:.95rem!important}
+    @media(max-width:680px){
+      .hdr-title .sub{display:none}
+      .hdr-title h1{font-size:1.1rem}
+      .prev-layout{grid-template-columns:minmax(0,1fr)}   /* במסך 320 שלב 2 היה רחב מהמסך (368) */
+      .ref-table{font-size:.95rem}
+    }
+    @media(max-width:360px){.ob-demo{gap:.5rem}.ob-card{width:104px;height:104px;padding:9px}.hdr{gap:.5rem}.hdr-title h1{font-size:.95rem}}
+
     h1,h2,h3{font-family:var(--font-display)}
     </style>
 </head>
@@ -517,7 +562,7 @@
 <script src="js/cmyk-jpeg.js?v=1"></script>
 <script src="js/a11y-modal.js?v=1"></script>
 <script src="js/share-link.js?v=1"></script>
-<script src="js/matchito-tour.js?v=1" defer></script>   <!-- D-103: 🎬 סרטון הסבר מקיף -->
+<script src="js/matchito-tour.js?v=2" defer></script>   <!-- D-103: 🎬 סרטון הסבר מקיף -->
 <script>
 // קונפיג בזמן ריצה: ברירות מחדל ← קובץ הקונפיג ← עריכות מקומיות מפאנל הניהול
 window.DCFG=(function(){
@@ -541,6 +586,7 @@ function dcfgSave(patch){
   <div style="max-width:400px;width:100%;margin:auto;display:flex;flex-direction:column;align-items:center;gap:.85rem">
     <img src="images/games/matchito.webp" alt="קלפי מאצ׳טו מרובעים עם תמונות של בני המשפחה" width="800" height="600" style="width:100%;max-width:320px;height:auto;border-radius:1rem">
     <div data-i18n="lock.title" style="font-size:1.6rem;font-weight:900;color:#fff;letter-spacing:.05em">מחולל מאצ׳טו</div>
+    <button type="button" class="ob-open on-dark" dir="auto" data-i18n="onboard.openLink">❓ מה זה מאצ׳טו?</button>
 
     <div style="display:flex;gap:.35rem;background:rgba(255,255,255,.1);border-radius:100px;padding:.3rem;width:100%">
       <button data-i18n="lock.tabHaveCode" type="button" id="lock-tab-code" style="flex:1;padding:.55rem .3rem;border:none;border-radius:100px;font-family:inherit;font-size:.82rem;font-weight:700;cursor:pointer;background:#fff;color:#1e1b4b">יש לי קוד</button>
@@ -566,7 +612,7 @@ function dcfgSave(patch){
 
     <!-- טאב: הרשמה חינם -->
     <div id="lock-panel-free" style="display:none;flex-direction:column;align-items:center;gap:.65rem;width:100%">
-      <div style="display:flex;align-items:flex-start;gap:.4rem;width:100%"><div data-i18n="lock.freeDesc" style="color:#a5b4fc;font-size:.88rem;line-height:1.6;flex:1">גרסה חינמית מלאה — בנו משחק בכל גודל, עם כל האפשרויות. ההורדה להדפסה בתשלום. הרשמה עם אימייל ובחירת קוד אישי:</div><button type="button" class="help-btn" data-help="free" data-i18n-title="help.btnTitle" title="הסבר" style="color:#a5b4fc;margin-top:.15rem">?</button></div>
+      <div style="display:flex;align-items:flex-start;gap:.4rem;width:100%"><div data-i18n="lock.freeDesc" style="color:#c7d2fe;font-size:1rem;line-height:1.6;flex:1">גרסה חינמית מלאה — בנו משחק בכל גודל, עם כל האפשרויות. ההורדה להדפסה בתשלום. הרשמה עם אימייל ובחירת קוד אישי:</div><button type="button" class="help-btn" data-help="free" data-i18n-title="help.btnTitle" title="הסבר" style="color:#a5b4fc;margin-top:.15rem">?</button></div>
       <input id="free-email" type="email" inputmode="email" placeholder="name@example.com"
         style="width:100%;box-sizing:border-box;padding:.65rem .8rem;border-radius:14px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.94);font-family:inherit;font-size:1rem;direction:ltr;text-align:left">
       <input id="free-code" type="text" maxlength="20" placeholder="בחרו קוד אישי (4–20 תווים)"
@@ -814,6 +860,7 @@ function dcfgSave(patch){
 
   function doUserUnlock(code,label,maxOrder,expiresAt,fresh){
     sessionStorage.setItem('dobble_unlocked','1');
+    try{localStorage.setItem('dobble_had_code','1');}catch(e){}   // D-123: בפעם הבאה מסך הכניסה נפתח על "יש לי קוד"
     // ברירת מחדל 91 (גישה מלאה = החפיסה הגדולה ביותר) — למסלולי כניסה ישנים שלא מדווחים max_order (קוד מקומי/מנהל)
     sessionStorage.setItem('dobble_max_order',String(maxOrder!=null?maxOrder:91));
     // שומרים איזה מנוי נכנס — יצורף לכל אירוע מעקב
@@ -868,6 +915,7 @@ function dcfgSave(patch){
     const ls=document.getElementById('lock-screen');
     if(!ls)return;                      // כבר הוסר — המשתמש כבר מחובר בסשן הזה
     ls.style.opacity='';ls.style.display='flex';
+    lockShowTab('code');   // D-123: מגיעים לכאן מ"יש לי כבר קוד אחר"
     const cancelBtn=document.getElementById('lock-cancel');if(cancelBtn)cancelBtn.hidden=false;
     const i=document.getElementById('lock-inp'),e=document.getElementById('lock-err');
     if(i){i.value='';i.focus();}
@@ -893,6 +941,8 @@ function dcfgSave(patch){
   document.getElementById('lock-tab-code').addEventListener('click',()=>lockShowTab('code'));
   document.getElementById('lock-tab-free').addEventListener('click',()=>lockShowTab('free'));
   document.getElementById('lock-tab-buy').addEventListener('click',()=>lockShowTab('buy'));
+  // D-123: לקוח חדש רואה קודם "הרשמה חינם". מי שכבר נכנס, שילם, או ביקר לפני השינוי (dobble_onboarded='1') — "יש לי קוד" כרגיל
+  if(localStorage.getItem('dobble_onboarded')!=='1'&&!localStorage.getItem('dobble_had_code')&&!localStorage.getItem('dobble_pay_email'))lockShowTab('free');
 
   // ההסבר מוצג לפני הזנת הקוד — בביקור הראשון, מעל מסך הנעילה
   if(!localStorage.getItem('dobble_onboarded')){
@@ -1072,17 +1122,24 @@ const I18N={
     'lock.tierUpToCards':'עד {tier} קלפים · {price} ₪',
     'lock.tierIncludesSmaller':'כולל חפיסות של {included} קלפים',
     'lock.tierOneTimePayment':'תשלום חד-פעמי · חודש גישה',
-    'onboard.title':'ברוכים הבאים למחולל מאצ׳טו!',
-    'onboard.subtitle':'צרו משחק מאצ׳טו מותאם אישית בשלושה שלבים פשוטים',
-    'onboard.step1Title':'שלב 1 — העלאת סמלים',
-    'onboard.step1Desc':'גררו תמונות (PNG, JPG, SVG, HEIC) או בחרו חבילה מוכנה. ניתן לחתוך סמלים מתמונות גדולות עם כלי ✂️ וגם לבצע הסרת רקע אוטומטית',
-    'onboard.step2Title':'שלב 2 — יצירה ועיצוב',
-    'onboard.step2Desc':'המערכת מחשבת קלפים אוטומטית לפי מתמטיקה מדויקת. ניתן לעצב מסגרת, רקע ופריסת סמלים',
-    'onboard.step3Title':'שלב 3 — ייצוא',
-    'onboard.step3Desc':'PDF מוכן להדפסה בבית או ZIP של PNG בודדים — ואפשר גם להזמין הדפסה מקצועית בבית דפוס עם משלוח עד הבית (בתוספת תשלום) · או משחקים בטלפון בנגן, בלי להדפיס 📱',
+    'onboard.title':'מה זה מאצ׳טו?',
+    'onboard.subtitle':'משחק קלפים עם התמונות שלכם. בכל שני קלפים יש תמונה אחת זהה. מי שמוצא אותה ראשון וקורא בשמה — זכה.',
+    'onboard.step1Title':'1. מעלים תמונות',
+    'onboard.step1Desc':'תמונות של המשפחה, מהטלפון או מהמחשב. 7 תמונות למשחק קטן, 21 למשחק משפחתי.',
+    'onboard.step2Title':'2. האתר מכין את הקלפים',
+    'onboard.step2Desc':'לא צריך לחשב כלום. אפשר לבחור צבעים ומסגרת.',
+    'onboard.step3Title':'3. מדפיסים ומשחקים',
+    'onboard.step3Desc':'מדפיסים בבית, מזמינים מאיתנו הדפסה (בתוספת תשלום), או משחקים בטלפון.',
     'onboard.contactLabel':'💬 יש שאלה? אנחנו זמינים',
     'onboard.contactBtn':'📱 שאלות בוואטסאפ',
     'onboard.startBtn':'🚀 בואו נתחיל!',
+    'onboard.demoAlt':'שני קלפים. סבתא מופיעה בשניהם, וכל שאר התמונות שונות.',
+    'onboard.demoCap':'סבתא נמצאת בשני הקלפים. מצאתם? קוראים: "סבתא!"',
+    'onboard.openLink':'❓ מה זה מאצ׳טו?',
+    'upload.tipTitle':'❓ כמה תמונות צריך?',
+    'upload.tipHtml':'7 תמונות — משחק קטן<br>21 תמונות — משחק משפחתי<br><b>אילו תמונות?</b><br>תמונה לכל אדם. אפשר לשים אותו אדם כמה פעמים, אם רואים הבדל. למשל: אבא עם כובע, אבא בלי כובע. לכל תמונה צריך שם אחר.',
+    'upload.exTitle':'💍 אין 21 אנשים? דוגמה: משחק לזוג מאורס',
+    'upload.exHtml':'<p>21 תמונות, והכול על שני אנשים:</p><ul><li>👩 👨 תמונות שלו ושלה</li><li>🎓 איפה הם למדו</li><li>⚽ 🎸 התחביבים שלהם</li><li>🏖️ 🗼 מקומות שטיילו בהם</li></ul><div class="ob-demo" role="img" aria-label="שני קלפים. הטיול לים מופיע בשניהם."><div class="ob-card" aria-hidden="true"><span>👩</span><span>🎓</span><span class="hit">🏖️</span><span>🎸</span></div><div class="ob-card" aria-hidden="true"><span class="hit">🏖️</span><span>⚽</span><span>👨</span><span>🗼</span></div></div><p class="ob-cap">הטיול לים נמצא בשני הקלפים.</p><p>אפשר גם לוגו או ציור, לא רק צילום. חסרות תמונות? יש ציורים מוכנים ב"ספריית סמלים".</p>',
     'header.homeLink':'→ האתר',
     'sync.localOnly':'💾 המשחק שמור רק בדפדפן הזה.',
     'sync.localOnlyAct':'לגיבוי בענן ←',
@@ -1112,11 +1169,11 @@ const I18N={
     'header.adminBtnTitle':'פאנל ניהול',
     'confirm.defaultTitle':'אישור מחיקה',
     'confirm.defaultOkBtn':'מחק',
-    'upload.title':'העלאת סמלים',
-    'upload.desc':'גררו תמונות לכאן — כל העלאה נוספת מצטברת למאגר. לחצו ✂ על תמונה כדי להפיק ממנה סמלים נוספים.',
-    'upload.dropText':'גררו תמונות לכאן',
-    'upload.dropSubtext':'או לחצו לבחירת קבצים · כל העלאה מצטברת למאגר',
-    'upload.formatsNote':'JPG · PNG · HEIC (אייפון) · WebP · AVIF · GIF · BMP · TIFF · SVG · ניתן לבחור מספר קבצים',
+    'upload.title':'מעלים תמונות',
+    'upload.desc':'בחרו תמונות מהטלפון או מהמחשב. אפשר להוסיף עוד בכל רגע.',
+    'upload.dropText':'לחצו כאן לבחירת תמונות',
+    'upload.dropSubtext':'אפשר לבחור הרבה תמונות ביחד. במחשב אפשר גם לגרור לכאן.',
+    'upload.formatsNote':'כל סוגי התמונות מתאימים, גם מאייפון',
     'upload.multiPickBtn':'📁 בחירת קבצים מרובים (שיאומי / אנדרואיד)',
     'upload.emojiLibBtn':'🔎 ספריית סמלים',
     'upload.packsTitle':'🧰 או התחילו מחבילה מוכנה',
@@ -1140,7 +1197,7 @@ const I18N={
     'upload.designFileLoadBtn':'⬆️ טען מקובץ',
     'upload.designFileShareBtn':'📤 שמירה לקבצים / שיתוף',
     'upload.designFileDesc':'הקובץ מכיל את התמונות וההגדרות. שמרו אותו אצלכם — אפשר לטעון אותו בכל מכשיר.',
-    'upload.galleryTitle':'📦 מאגר נכסים',
+    'upload.galleryTitle':'📷 התמונות שלי',
     'upload.selectAllBtn':'☑️ סמן הכל',
     'upload.clearSelectionBtn':'◻️ נקה הכל',
     'upload.deleteSelectedBtn':'🗑 מחק מסומנים',
@@ -1148,12 +1205,12 @@ const I18N={
     'upload.cardShapeLabel':'צורת קלף:',
     'upload.cardShapeRound':'⭕ עגול',
     'upload.cardShapeSquare':'⬜ מרובע',
-    'upload.symbolShapeLabel':'צורת סמל:',
+    'upload.symbolShapeLabel':'צורת התמונה:',
     'upload.symbolShapeRound':'⭕ עגול',
     'upload.symbolShapeSquare':'⬜ מרובע',
-    'upload.sizesTitle':'גדלים אפשריים',
+    'upload.sizesTitle':'כמה תמונות צריך לכל משחק?',
     'upload.sizesColImages':'תמונות',
-    'upload.sizesColSymbolsPerCard':'סמלים/קלף',
+    'upload.sizesColSymbolsPerCard':'תמונות בקלף',
     'upload.sizesColCards':'קלפים',
     'upload.sizesColSuitableFor':'מתאים ל…',
     'upload.suitableToddlers':'ילדים קטנים',
@@ -1166,7 +1223,7 @@ const I18N={
     'upload.allAlreadyInPool':'כל {n} התמונות כבר קיימות במאגר — לא נוסף כלום',
     'upload.tooManyImagesBody':'אחרי ההעלאה יהיו במאגר {total} סמלים, אבל משחק מאצ׳טו משתמש לכל היותר ב-{max}. התמונות שמעבר לכך לא יופיעו באף משחק — הן רק יאטו את השמירה ואת הגלריה.\n\nאפשר להמשיך ולבחור אחר כך אילו סמלים ייכנסו, או לבטל ולהעלות פחות תמונות.',
     'upload.tooManyImagesWarn':'שים לב: {n} תמונות בהעלאה אחת — זה עלול לקחת זמן רב מאוד.',
-    'upload.imagesAdded':'נוספו {n} תמונות למאגר ✓',
+    'upload.imagesAdded':'נוספו {n} תמונות ✓',
     'upload.skippedAlreadyHadSuffix':' · דילגנו על {n} שכבר היו',
     'upload.dupInSources':'{n} מהתמונות כבר נמצאות בתיקייה 📷 תמונות מקוריות — פתחנו אותה בשבילך',
     'upload.skippedAlreadyInPool':'דילגנו על {n} תמונות שכבר קיימות במאגר',
@@ -1182,11 +1239,11 @@ const I18N={
     'upload.decodeErrorGeneric':'שגיאת פענוח',
     'upload.deleteFolderBtnTitle':'מחק את כל {n} הסמלים בתיקייה "{folder}"',
     'upload.galleryCountWithSources':'{n} סמלים · {nSrc} מקורות',
-    'upload.galleryCountPlain':'{n} סמלים',
+    'upload.galleryCountPlain':'{n} תמונות',
     'upload.selectedCountOfTotal':'נבחרו {n} מתוך {total}',
     'upload.needAtLeast7Add':'נדרשות לפחות 7 — הוסף עוד {need}',
-    'upload.createGameFromAssets':'ייצר משחק מ-{n} נכסים ✨',
-    'upload.exactMatch':'מדויק ✓',
+    'upload.createGameFromAssets':'להכין משחק מ-{n} תמונות ✨',
+    'upload.exactMatch':'מתאים ✓',
     'upload.addNeeded':'הוסף {need} תמונות',
     'upload.symbolsRestored':'{n} סמלים הוחזרו ↩',
     'upload.deleteSymbolBody':'למחוק את "{name}"?',
@@ -1200,13 +1257,13 @@ const I18N={
     'upload.noValidImagesInFile':'לא נמצאה אף תמונה תקינה בקובץ',
     'upload.missingImagesNotImported':'{n} תמונות חסרות בקובץ ולא ייובאו',
     'upload.importWillReplaceConfirm':'טעינת הקובץ תחליף את {n} התמונות שבמאגר כרגע. להמשיך?',
-    'upload.designLoadedFromFile':'"{name}" נטען מהקובץ — לחצו "ייצר משחק" 🎨',
+    'upload.designLoadedFromFile':'"{name}" נטען מהקובץ — לחצו "להכין משחק" 🎨',
     'upload.notADesignFile':'זה לא קובץ עיצוב של המחולל',
     'upload.designFileNewerVersion':'הקובץ נוצר בגרסה חדשה יותר — עדכנו את הדף ונסו שוב',
     'upload.designFileNoImages':'הקובץ לא מכיל תמונות',
     'upload.deleteDesignConfirm':'למחוק את העיצוב "{name}"?',
     'upload.imagesMissingFromLocalBackup':'{n} תמונות לא נמצאו בגיבוי המקומי ולא שוחזרו. חברו מייל כדי שהתמונות יגובו לחשבון, או העלו אותן מחדש.',
-    'upload.designLoaded':'"{name}" נטען — לחצו "ייצר משחק" 🎨',
+    'upload.designLoaded':'"{name}" נטען — לחצו "להכין משחק" 🎨',
     'upload.designLoadedFromAccount':'"{name}" נטען מהחשבון 🎨',
     'upload.designMetaCount':'{n} תמונות · {date}',
     'upload.designMetaCloudOnly':'{n} תמונות · בחשבון',
@@ -1780,7 +1837,7 @@ const I18N={
     'sh.bulkNone':'אין סמלי פנים מסומנים לחידוד',
     'faces.allBtn':'🙂 מצא פנים בכל התמונות',
     'upload.sourcesFolder':'📷 תמונות מקוריות ({n})',
-    'faces.checkDupes':'נוספו {n} פרצופים. בדקו שאין אדם שמופיע פעמיים — הורידו את הסימון ☑ מהכפולים.',
+    'faces.checkDupes':'נוספו {n} פרצופים. אותו אדם יכול להופיע שוב אם רואים הבדל. פרצופים שנראים אותו דבר — השאירו ☑ רק על אחד.',
     'faces.addedOne':'🙂 נוסף פרצוף אחד כסמל',
     'faces.noneFound':'לא נמצאו פנים בתמונות',
     'faces.allDone':'כל התמונות כבר עברו זיהוי פנים',
@@ -1794,7 +1851,7 @@ const I18N={
     'aiMsg.retry':'🔄 נסה שוב',
     'aiMsg.close':'סגור',
     'aihelp.title':'ℹ️ איך עובדים 🙂 ✨ 🔍',
-    'aihelp.bodyHtml':'🙂 <b>מצא פנים</b> — כל פרצוף בתמונה הופך לסמל נפרד.<br>⚠️ <b>בדקו שאותו אדם לא מופיע פעמיים:</b> אם סבתא מופיעה בשלוש תמונות, השאירו רק סמל אחד שלה — אחרת שני קלפים יראו אותה והמשחק יתבלבל.<br>✨ <b>הסר רקע</b> — מסיר את הרקע מהסמלים שבחרתם. 🖼 מחזיר אותו.<br>🔍 <b>חדד</b> — מחדד פרצוף מטושטש. לחיצה שנייה מבטלת.<br>📷 התמונות המקוריות שמורות בתיקייה הראשונה, כדי ש-🖼 יוכל להחזיר רקע.',
+    'aihelp.bodyHtml':'🙂 <b>מצא פנים</b> — כל פרצוף בתמונה הופך לסמל נפרד.<br>👤 <b>אותו אדם יכול להופיע כמה פעמים, אם רואים הבדל:</b> אבא עם כובע, אבא בלי כובע. לכל תמונה צריך שם אחר. שתי תמונות שנראות אותו דבר — השאירו רק אחת.<br>✨ <b>הסר רקע</b> — מסיר את הרקע מהסמלים שבחרתם. 🖼 מחזיר אותו.<br>🔍 <b>חדד</b> — מחדד פרצוף מטושטש. לחיצה שנייה מבטלת.<br>📷 התמונות המקוריות שמורות בתיקייה הראשונה, כדי ש-🖼 יוכל להחזיר רקע.',
     'unit.mm':'{v} מ"מ',
     'account.title':'☁️ חשבון וסנכרון',
     'account.desc':'התחברו כדי לגבות את העיצובים שלכם לחשבון האישי — כך הם לא ייעלמו אם תחליפו מכשיר או תנקו את הדפדפן. הכניסה במייל, בלי סיסמה.',
@@ -1853,7 +1910,7 @@ const I18N={
     'msg.magicLinkSentCloudsave':'📩 שלחנו קישור כניסה למייל — פִּתחו אותו מהמכשיר הזה. העיצוב יישמר אוטומטית ברגע שתתחברו.',
     'msg.needCodeToSendStuck':'כדי לשלוח להושעיה צריך להיכנס עם קוד מנוי',
     'msg.noCodesForThisEmail':'לא נמצאו קודים המשויכים למייל הזה. אם שילמתם במייל אחר — נסו איתו.',
-    'msg.noGameToAddToSheet':'אין משחק להוסיף — לחצו "ייצר משחק" קודם',
+    'msg.noGameToAddToSheet':'אין משחק להוסיף — לחצו "להכין משחק" קודם',
     'msg.noImageFilesInSelection':'לא נמצאו קבצי תמונה בבחירה.\n\nנתמכים: JPG, PNG, HEIC/HEIF (אייפון), WebP, AVIF, GIF, BMP, TIFF, SVG.',
     'msg.noImagesForThisDesign':'לא נמצאו תמונות לעיצוב הזה',
     'msg.noImagesInPoolUpload':'אין תמונות במאגר — העלו תמונות קודם',
@@ -1894,12 +1951,12 @@ const I18N={
     'lock.waHelpBtn':'עזרה בוואטסאפ',
     'lock.upgradeCurrentTierInfo':'הקוד שלך פותח <b>להורדה</b> עד <b id="upg-current"></b> קלפים. המשחק עצמו נשאר שלכם בכל גודל — אפשר להמשיך לערוך ולצפות בתצוגה מקדימה, והתשלום הוא על ההורדה להדפסה:',
     'lock.upgradeOfferBodyHtml':'<b>רוצים רק משחק אחד? זה בדיוק זה.</b><br>\n      משלמים פעם אחת, ובמשך חודש יוצרים ומדפיסים כמה משחקים שרוצים.\n      <b>אין חיוב חוזר</b> — אחרי חודש פשוט נגמר, אלא אם תבחרו לחדש.',
-    'onboard.packageInfoHtml':'🕹️ <strong>חבילה אחת = 4 משחקים שונים</strong> (מאצ׳טו קלאסי, המגדל, הבאר, השלישייה) · מתאים לימי הולדת, חתונות, בר/בת מצווה, בתי ספר, תנועות נוער ועוד —\n      <a href="matchito-info.html" target="_blank" rel="noopener noreferrer" style="color:var(--purple);font-weight:700;text-decoration:underline">לכל הרעיונות וההשראה ←</a>',
+    'onboard.packageInfoHtml':'🕹️ <strong>עם אותם קלפים משחקים 4 משחקים שונים.</strong>\n      <a href="matchito-info.html" target="_blank" rel="noopener noreferrer" style="color:var(--purple);font-weight:700;text-decoration:underline">איך משחקים? ←</a>',
     'header.stepUploadHtml':'<span class="n">1</span>העלאה',
     'header.stepEditHtml':'<span class="n">2</span>עריכה',
     'header.stepExportHtml':'<span class="n">3</span>ייצוא',
     'upload.cropHintTextHtml':'✂️ <strong>מתמונה אחת אפשר להפיק כמה סמלים</strong> — לחצו על ✂ ליד תמונה קבוצתית וחתכו כל פרצוף בנפרד. <strong>כך חמש תמונות מספיקות למשחק שלם.</strong>',
-    'edit.algoCheckBannerHtml':'🔍 <strong>בדיקת אלגוריתם:</strong> לחצו על שני קלפים — הסמל המשותף היחיד יסומן אוטומטית',
+    'edit.algoCheckBannerHtml':'🔍 <strong>רוצים לבדוק?</strong> לחצו על שני קלפים, והתמונה הזהה תסומן',
     'export.printShopNotesHtml':'📦 עמוד לכל קלף · הגב: בסוף, או אחרי כל קלף להדפסה דו-צדדית · בליד 3–5 מ"מ לבחירה · 300 DPI.<br>\n          🗞️ גיליון גדול לבית דפוס — דורש חיתוך עצמי.<br>\n          ✂️ חיתוך צורני (מגנטים, מדבקות): ZIP עם 3 קבצים — גרפיקה לבד · הדמיה (עם קו חיתוך) · חיתוך לבד. בכל קובץ עמוד לכל קלף, באותו גודל ומיקום. קו אדום 0.15 מ"מ, סימני חיתוך בפינות, צבעי CMYK. אם הגב מופעל — הוא העמוד האחרון בכל קובץ.',
     'edit.cardEditModalTitleHtml':'✏️ עריכת קלף <span id="ce-idx"></span>',
     'edit.cardEditInstructionsHtml':'לחצו על סמל כדי לבחור אותו · גררו כדי להזיז · הסרגל משנה גודל<br>\n        השינויים חלים על הקלף הזה בלבד',
@@ -1907,10 +1964,10 @@ const I18N={
     'account.cloudSaveDescHtml':'חברו כתובת מייל והעיצובים שלכם יישמרו אונליין. תוכלו להמשיך מכל מכשיר, וגם אם תאבדו את הטלפון העבודה לא תלך לאיבוד.<br>\n      <strong>המסלול שלכם לא משתנה — המייל משמש לגיבוי בלבד.</strong>',
     // ⚠️ שלב ג1ב: תבניות innerHTML ב-JS שהוחרגו בשלב ב׳ "כי הן מכילות HTML" —
     // חלקן גלויות ללקוח. הועברו למילון עם ה-HTML המלא, כמו data-i18n-html.
-    'upload.needMoreImagesHtml':'⚠️ נדרשות לפחות <strong>7 תמונות</strong>. העלית {n} — אנא הוסף עוד {need}.',
-    'upload.mathRecommendationHtml':'💡 <strong>המלצה מתמטית:</strong> העלית <strong>{n} נכסים</strong>. כדי ליצור משחק מושלם, באפשרותך:',
+    'upload.needMoreImagesHtml':'צריך לפחות <strong>7 תמונות</strong>. יש לכם {n}. הוסיפו עוד {need}.',
+    'upload.mathRecommendationHtml':'💡 העליתם <strong>{n} תמונות</strong>. בחרו גודל משחק:',
     'upload.roptCardsCount':'{total} קלפים',
-    'upload.roptSymbolsPerCard':'{spc} סמלים לקלף',
+    'upload.roptSymbolsPerCard':'{spc} תמונות בכל קלף',
     'edit.deckStatsHtml':'<div class="stat-row"><span>קלפים</span><span class="stat-v">{cards}</span></div>\n     <div class="stat-row"><span>סמלים/קלף</span><span class="stat-v">{spc}</span></div>\n     <div class="stat-row"><span>תמונות</span><span class="stat-v">{total}</span></div>\n     <div class="stat-row"><span>סדר (q)</span><span class="stat-v">{q}</span></div>',
     'export.downloadDoneTitle':'✅ הקובץ ירד למכשיר',
     'export.downloadDoneFindHint':'חפשו אותו בתיקיית ההורדות (Downloads) או בהתראות של הדפדפן.',
@@ -1985,17 +2042,24 @@ const I18N={
     'lock.tierUpToCards':'Up to {tier} cards · ₪{price}',
     'lock.tierIncludesSmaller':'Includes packs of {included} cards',
     'lock.tierOneTimePayment':'One-time payment · one month access',
-    'onboard.title':'Welcome to the One Match generator!',
-    'onboard.subtitle':'Create your own custom matching card game in three simple steps',
-    'onboard.step1Title':'Step 1 — Upload symbols',
-    'onboard.step1Desc':'Drag in images (PNG, JPG, SVG, HEIC) or pick a ready-made pack. You can crop symbols out of larger images with the ✂️ tool, and remove backgrounds automatically',
-    'onboard.step2Title':'Step 2 — Create and design',
-    'onboard.step2Desc':'The system calculates cards automatically using precise math. You can design the frame, background and symbol layout',
-    'onboard.step3Title':'Step 3 — Export',
-    'onboard.step3Desc':'A print-ready PDF at home, or a ZIP of individual PNGs — you can also order professional printing with home delivery (for an extra fee) · or play on your phone in the Player, no printing 📱',
+    'onboard.title':'What is One Match?',
+    'onboard.subtitle':'A card game with your own photos. Any two cards share exactly one picture. The first to spot it and call its name wins.',
+    'onboard.step1Title':'1. Add photos',
+    'onboard.step1Desc':'Family photos, from your phone or computer. 7 photos for a small game, 21 for a family game.',
+    'onboard.step2Title':'2. The site makes the cards',
+    'onboard.step2Desc':'Nothing to work out. You can choose colors and a frame.',
+    'onboard.step3Title':'3. Print and play',
+    'onboard.step3Desc':'Print at home, order printing from us (extra fee), or play on your phone.',
     'onboard.contactLabel':'💬 Have a question? We are here',
     'onboard.contactBtn':'📱 Questions on WhatsApp',
     'onboard.startBtn':'🚀 Let’s get started!',
+    'onboard.demoAlt':'Two cards. Grandma is on both; all the other pictures are different.',
+    'onboard.demoCap':'Grandma is on both cards. Found her? Call out: "Grandma!"',
+    'onboard.openLink':'❓ What is One Match?',
+    'upload.tipTitle':'❓ How many photos do I need?',
+    'upload.tipHtml':'7 photos — a small game<br>21 photos — a family game<br><b>Which photos?</b><br>One for each person. The same person can appear several times, if you can see a difference: Dad with a hat, Dad without a hat. Each picture needs its own name.',
+    'upload.exTitle':'💍 Not 21 people? Example: a game for an engaged couple',
+    'upload.exHtml':'<p>21 pictures, all about two people:</p><ul><li>👩 👨 photos of the two of them</li><li>🎓 where they studied</li><li>⚽ 🎸 their hobbies</li><li>🏖️ 🗼 places they visited</li></ul><div class="ob-demo" role="img" aria-label="Two cards. The beach trip is on both."><div class="ob-card" aria-hidden="true"><span>👩</span><span>🎓</span><span class="hit">🏖️</span><span>🎸</span></div><div class="ob-card" aria-hidden="true"><span class="hit">🏖️</span><span>⚽</span><span>👨</span><span>🗼</span></div></div><p class="ob-cap">The beach trip is on both cards.</p><p>A logo or a drawing works too, not only a photo. Short on pictures? The "Symbol library" has ready-made ones.</p>',
     'header.homeLink':'→ Website',
     'sync.localOnly':'💾 Your game is saved only in this browser.',
     'sync.localOnlyAct':'Back up to the cloud →',
@@ -2025,11 +2089,11 @@ const I18N={
     'header.adminBtnTitle':'Admin panel',
     'confirm.defaultTitle':'Confirm deletion',
     'confirm.defaultOkBtn':'Delete',
-    'upload.title':'Upload symbols',
-    'upload.desc':'Drag images here — every upload adds to your library. Click ✂ on an image to crop more symbols out of it.',
-    'upload.dropText':'Drag images here',
-    'upload.dropSubtext':'or click to choose files · every upload adds to your library',
-    'upload.formatsNote':'JPG · PNG · HEIC (iPhone) · WebP · AVIF · GIF · BMP · TIFF · SVG · you can select multiple files',
+    'upload.title':'Add photos',
+    'upload.desc':'Choose photos from your phone or computer. You can add more at any time.',
+    'upload.dropText':'Tap here to choose photos',
+    'upload.dropSubtext':'You can pick many photos at once. On a computer you can also drag them here.',
+    'upload.formatsNote':'All photo types work, including iPhone photos',
     'upload.multiPickBtn':'📁 Select multiple files (Xiaomi / Android)',
     'upload.emojiLibBtn':'🔎 Symbol library',
     'upload.packsTitle':'🧰 Or start from a ready-made pack',
@@ -2053,7 +2117,7 @@ const I18N={
     'upload.designFileLoadBtn':'⬆️ Load from file',
     'upload.designFileShareBtn':'📤 Save to Files / Share',
     'upload.designFileDesc':'The file contains your images and settings. Keep it safe — you can load it on any device.',
-    'upload.galleryTitle':'📦 Asset library',
+    'upload.galleryTitle':'📷 My photos',
     'upload.selectAllBtn':'☑️ Select all',
     'upload.clearSelectionBtn':'◻️ Clear all',
     'upload.deleteSelectedBtn':'🗑 Delete selected',
@@ -2061,12 +2125,12 @@ const I18N={
     'upload.cardShapeLabel':'Card shape:',
     'upload.cardShapeRound':'⭕ Round',
     'upload.cardShapeSquare':'⬜ Square',
-    'upload.symbolShapeLabel':'Symbol shape:',
+    'upload.symbolShapeLabel':'Picture shape:',
     'upload.symbolShapeRound':'⭕ Round',
     'upload.symbolShapeSquare':'⬜ Square',
-    'upload.sizesTitle':'Available sizes',
+    'upload.sizesTitle':'How many photos for each game?',
     'upload.sizesColImages':'Images',
-    'upload.sizesColSymbolsPerCard':'Symbols/card',
+    'upload.sizesColSymbolsPerCard':'Pictures per card',
     'upload.sizesColCards':'Cards',
     'upload.sizesColSuitableFor':'Suitable for…',
     'upload.suitableToddlers':'Young kids',
@@ -2095,11 +2159,11 @@ const I18N={
     'upload.decodeErrorGeneric':'Decoding error',
     'upload.deleteFolderBtnTitle':'Delete all {n} symbols in folder "{folder}"',
     'upload.galleryCountWithSources':'{n} symbols · {nSrc} sources',
-    'upload.galleryCountPlain':'{n} symbols',
+    'upload.galleryCountPlain':'{n} photos',
     'upload.selectedCountOfTotal':'{n} of {total} selected',
     'upload.needAtLeast7Add':'At least 7 required — add {need} more',
-    'upload.createGameFromAssets':'Create game from {n} assets ✨',
-    'upload.exactMatch':'Exact match ✓',
+    'upload.createGameFromAssets':'Make a game from {n} photos ✨',
+    'upload.exactMatch':'Ready ✓',
     'upload.addNeeded':'Add {need} images',
     'upload.symbolsRestored':'{n} symbols restored ↩',
     'upload.deleteSymbolBody':'Delete "{name}"?',
@@ -2693,7 +2757,7 @@ const I18N={
     'sh.bulkNone':'No selected face symbols to sharpen',
     'faces.allBtn':'🙂 Find faces in all photos',
     'upload.sourcesFolder':'📷 Original photos ({n})',
-    'faces.checkDupes':'{n} faces were added. Check that no person appears twice — untick ☑ the duplicates.',
+    'faces.checkDupes':'{n} faces were added. The same person can appear again if you can see a difference. If two faces look the same, keep ☑ on only one.',
     'faces.addedOne':'🙂 One face was added as a symbol',
     'faces.noneFound':'No faces were found in the photos',
     'faces.allDone':'All photos have already been checked for faces',
@@ -2707,7 +2771,7 @@ const I18N={
     'aiMsg.retry':'🔄 Try again',
     'aiMsg.close':'Close',
     'aihelp.title':'ℹ️ How 🙂 ✨ 🔍 work',
-    'aihelp.bodyHtml':'🙂 <b>Find faces</b> — every face in the photo becomes a separate symbol.<br>⚠️ <b>Check that the same person does not appear twice:</b> if grandma appears in three photos, keep only one symbol of her — otherwise two cards will show her and the game gets confused.<br>✨ <b>Remove background</b> — removes the background from the symbols you selected. 🖼 brings it back.<br>🔍 <b>Sharpen</b> — sharpens a blurry face. A second tap undoes it.<br>📷 The original photos are kept in the first folder, so that 🖼 can bring the background back.',
+    'aihelp.bodyHtml':'🙂 <b>Find faces</b> — every face in the photo becomes a separate symbol.<br>👤 <b>The same person can appear several times, if you can see a difference:</b> Dad with a hat, Dad without a hat. Each picture needs its own name. If two pictures look the same, keep only one.<br>✨ <b>Remove background</b> — removes the background from the symbols you selected. 🖼 brings it back.<br>🔍 <b>Sharpen</b> — sharpens a blurry face. A second tap undoes it.<br>📷 The original photos are kept in the first folder, so that 🖼 can bring the background back.',
     'unit.mm':'{v} mm',
     'account.title':'☁️ Account & sync',
     'account.desc':'Sign in to back up your designs to your personal account — so they won’t disappear if you switch devices or clear your browser. Sign in by email, no password needed.',
@@ -2766,7 +2830,7 @@ const I18N={
     'msg.magicLinkSentCloudsave':'📩 We’ve sent a sign-in link to your email — open it from this device. Your design will save automatically once you sign in.',
     'msg.needCodeToSendStuck':'To send this to Hoshaya you need to sign in with a subscriber code',
     'msg.noCodesForThisEmail':'No codes were found for this email. If you paid with a different email, try that one.',
-    'msg.noGameToAddToSheet':'No game to add — click "Create game" first',
+    'msg.noGameToAddToSheet':'No game to add — tap "Make a game" first',
     'msg.noImageFilesInSelection':'No image files were found in your selection.\n\nSupported: JPG, PNG, HEIC/HEIF (iPhone), WebP, AVIF, GIF, BMP, TIFF, SVG.',
     'msg.noImagesForThisDesign':'No images found for this design',
     'msg.noImagesInPoolUpload':'No images in your library — upload images first',
@@ -2805,21 +2869,21 @@ const I18N={
     'lock.waHelpBtn':'Help on WhatsApp',
     'lock.upgradeCurrentTierInfo':'Your code unlocks <b>downloading</b> up to <b id="upg-current"></b> cards. The game itself stays yours at any size — keep editing and previewing; payment is only for the print download:',
     'lock.upgradeOfferBodyHtml':'<b>Just want one game? This is exactly that.</b><br>\n      Pay once, and for a month create and print as many games as you like.\n      <b>No recurring charges</b> — after a month it simply ends, unless you choose to renew.',
-    'onboard.packageInfoHtml':'🕹️ <strong>One pack = 4 different games</strong> (Classic Match, The Tower, The Well, The Trio) · great for birthdays, weddings, bar/bat mitzvahs, schools, youth groups and more —\n      <a href="matchito-info.html" target="_blank" rel="noopener noreferrer" style="color:var(--purple);font-weight:700;text-decoration:underline">For all the ideas and inspiration ←</a>',
+    'onboard.packageInfoHtml':'🕹️ <strong>The same cards play 4 different games.</strong>\n      <a href="matchito-info.html" target="_blank" rel="noopener noreferrer" style="color:var(--purple);font-weight:700;text-decoration:underline">How to play ←</a>',
     'header.stepUploadHtml':'<span class="n">1</span>Upload',
     'header.stepEditHtml':'<span class="n">2</span>Edit',
     'header.stepExportHtml':'<span class="n">3</span>Export',
     'upload.cropHintTextHtml':'✂️ <strong>One photo can yield several symbols</strong> — click ✂ next to a group photo and crop each face separately. <strong>Five photos are enough for a whole game.</strong>',
-    'edit.algoCheckBannerHtml':'🔍 <strong>Algorithm check:</strong> click two cards — the one shared symbol will be highlighted automatically',
+    'edit.algoCheckBannerHtml':'🔍 <strong>Want to check?</strong> Tap two cards and the matching picture will be highlighted',
     'export.printShopNotesHtml':'📦 One page per card · back: at the end, or after every card for double-sided printing · 3–5 mm bleed of your choice · 300 DPI.<br>\n          🗞️ Large sheet for a print shop — requires self-cutting.<br>\n          ✂️ Die-cut (magnets, stickers): a ZIP with 3 files — graphics only · proof (with cut line) · cut line only. Each file has one page per card, same size and position. Red 0.15 mm line, corner crop marks, CMYK colours. If the back is on, it is the last page of each file.',
     'edit.cardEditModalTitleHtml':'✏️ Edit card <span id="ce-idx"></span>',
     'edit.cardEditInstructionsHtml':'Click a symbol to select it · drag to move it · the slider changes its size<br>\n        Changes apply to this card only',
     'edit.cutoutInstructionsHtml':'Paint green over what you want to <b>keep</b>, and red over the <b>background</b>. Rough strokes are enough — you can always fix it again.',
     'account.cloudSaveDescHtml':'Connect your email and your designs will be saved online. You can continue from any device, and even if you lose your phone the work won’t be lost.<br>\n      <strong>Your plan won’t change — the email is used for backup only.</strong>',
-    'upload.needMoreImagesHtml':'⚠️ At least <strong>7 images</strong> are required. You uploaded {n} — please add {need} more.',
-    'upload.mathRecommendationHtml':'💡 <strong>Math recommendation:</strong> You uploaded <strong>{n} assets</strong>. To create a perfect game, you can:',
+    'upload.needMoreImagesHtml':'You need at least <strong>7 photos</strong>. You have {n}. Add {need} more.',
+    'upload.mathRecommendationHtml':'💡 You added <strong>{n} photos</strong>. Choose a game size:',
     'upload.roptCardsCount':'{total} cards',
-    'upload.roptSymbolsPerCard':'{spc} symbols/card',
+    'upload.roptSymbolsPerCard':'{spc} pictures on each card',
     'edit.deckStatsHtml':'<div class="stat-row"><span>Cards</span><span class="stat-v">{cards}</span></div>\n     <div class="stat-row"><span>Symbols/card</span><span class="stat-v">{spc}</span></div>\n     <div class="stat-row"><span>Images</span><span class="stat-v">{total}</span></div>\n     <div class="stat-row"><span>Order (q)</span><span class="stat-v">{q}</span></div>',
     'export.downloadDoneTitle':'✅ File downloaded to your device',
     'export.downloadDoneFindHint':'Look for it in your Downloads folder or your browser’s notifications.',
@@ -2876,6 +2940,10 @@ function applyI18n(root){
   (root||document).querySelectorAll('[data-i18n-ph]').forEach(el=>{
     const k=el.getAttribute('data-i18n-ph');const v=t(k);
     if(v!==k)el.placeholder=v;
+  });
+  (root||document).querySelectorAll('[data-i18n-aria]').forEach(el=>{
+    const k=el.getAttribute('data-i18n-aria');const v=t(k);
+    if(v!==k)el.setAttribute('aria-label',v);
   });
   // title+aria-label תמיד זהים בקוד הזה — מפתח אחד ממלא את שניהם.
   (root||document).querySelectorAll('[data-i18n-title]').forEach(el=>{
@@ -3254,35 +3322,39 @@ window.applyI18n=applyI18n;
 <div class="modal-bg" id="onboard-modal" hidden data-esc="#onboard-start">
   <div class="modal-card" style="max-width:490px;width:96%">
     <div style="text-align:center;padding:.3rem 0 1rem">
-      <div style="font-size:2.6rem;margin-bottom:.4rem">🎯</div>
-      <h2 dir="auto" data-i18n="onboard.title" style="font-size:1.2rem;font-weight:900;color:var(--indigo);margin-bottom:.25rem">ברוכים הבאים למחולל מאצ׳טו!</h2>
-      <p data-i18n="onboard.subtitle" style="color:var(--muted);font-size:.84rem;line-height:1.55">צרו משחק מאצ׳טו מותאם אישית בשלושה שלבים פשוטים</p>
+      <h2 dir="auto" data-i18n="onboard.title" style="font-size:1.5rem;font-weight:900;color:var(--indigo);margin-bottom:.25rem">מה זה מאצ׳טו?</h2>
+      <p dir="auto" data-i18n="onboard.subtitle" style="color:var(--text);font-size:1.1rem;line-height:1.55">משחק קלפים עם התמונות שלכם. בכל שני קלפים יש תמונה אחת זהה. מי שמוצא אותה ראשון וקורא בשמה — זכה.</p>
+      <div class="ob-demo" role="img" data-i18n-aria="onboard.demoAlt" aria-label="שני קלפים. סבתא מופיעה בשניהם, וכל שאר התמונות שונות.">
+        <div class="ob-card" aria-hidden="true"><span class="hit">👵</span><span>👦</span><span>🐶</span><span>⚽</span></div>
+        <div class="ob-card" aria-hidden="true"><span>👧</span><span>🎂</span><span>🚲</span><span class="hit">👵</span></div>
+      </div>
+      <p dir="auto" class="ob-cap" data-i18n="onboard.demoCap">סבתא נמצאת בשני הקלפים. מצאתם? קוראים: "סבתא!"</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:.55rem;margin-bottom:1rem">
       <div class="ob-step">
         <div class="ob-ico">🖼️</div>
-        <div><strong data-i18n="onboard.step1Title" style="color:var(--indigo)">שלב 1 — העלאת סמלים</strong><div data-i18n="onboard.step1Desc" class="ob-s">גררו תמונות (PNG, JPG, SVG, HEIC) או בחרו חבילה מוכנה. ניתן לחתוך סמלים מתמונות גדולות עם כלי ✂️ וגם לבצע הסרת רקע אוטומטית</div></div>
+        <div><strong dir="auto" data-i18n="onboard.step1Title" style="color:var(--indigo)">1. מעלים תמונות</strong><div dir="auto" data-i18n="onboard.step1Desc" class="ob-s">תמונות של המשפחה, מהטלפון או מהמחשב. 7 תמונות למשחק קטן, 21 למשחק משפחתי.</div></div>
       </div>
       <div class="ob-step">
         <div class="ob-ico">✨</div>
-        <div><strong data-i18n="onboard.step2Title" style="color:var(--purple)">שלב 2 — יצירה ועיצוב</strong><div data-i18n="onboard.step2Desc" class="ob-s">המערכת מחשבת קלפים אוטומטית לפי מתמטיקה מדויקת. ניתן לעצב מסגרת, רקע ופריסת סמלים</div></div>
+        <div><strong dir="auto" data-i18n="onboard.step2Title" style="color:var(--purple)">2. האתר מכין את הקלפים</strong><div dir="auto" data-i18n="onboard.step2Desc" class="ob-s">לא צריך לחשב כלום. אפשר לבחור צבעים ומסגרת.</div></div>
       </div>
       <div class="ob-step">
         <div class="ob-ico">📥</div>
-        <div><strong data-i18n="onboard.step3Title" style="color:#065F46">שלב 3 — ייצוא</strong><div data-i18n="onboard.step3Desc" class="ob-s">PDF מוכן להדפסה בבית או ZIP של PNG בודדים — ואפשר גם להזמין הדפסה מקצועית בבית דפוס עם משלוח עד הבית (בתוספת תשלום) · או משחקים בטלפון בנגן, בלי להדפיס 📱</div></div>
+        <div><strong dir="auto" data-i18n="onboard.step3Title" style="color:#065F46">3. מדפיסים ומשחקים</strong><div dir="auto" data-i18n="onboard.step3Desc" class="ob-s">מדפיסים בבית, מזמינים מאיתנו הדפסה (בתוספת תשלום), או משחקים בטלפון.</div></div>
       </div>
     </div>
-    <div data-i18n-html="onboard.packageInfoHtml" style="background:rgba(238,236,251,.7);border:1.5px solid #c7d2fe;border-radius:10px;padding:.7rem 1rem;text-align:center;margin-bottom:.7rem;font-size:.78rem;color:var(--indigo);line-height:1.6">
-      🕹️ <strong>חבילה אחת = 4 משחקים שונים</strong> (מאצ׳טו קלאסי, המגדל, הבאר, השלישייה) · מתאים לימי הולדת, חתונות, בר/בת מצווה, בתי ספר, תנועות נוער ועוד —
-      <a href="matchito-info.html" target="_blank" rel="noopener noreferrer" style="color:var(--purple);font-weight:700;text-decoration:underline">לכל הרעיונות וההשראה ←</a>
+    <div data-i18n-html="onboard.packageInfoHtml" style="background:rgba(238,236,251,.7);border:1.5px solid #c7d2fe;border-radius:10px;padding:.7rem 1rem;text-align:center;margin-bottom:.7rem;font-size:1rem;color:var(--indigo);line-height:1.6">
+      🕹️ <strong>עם אותם קלפים משחקים 4 משחקים שונים.</strong>
+      <a href="matchito-info.html" target="_blank" rel="noopener noreferrer" style="color:var(--purple);font-weight:700;text-decoration:underline">איך משחקים? ←</a>
     </div>
+    <button data-i18n="onboard.startBtn" class="btn btn-cta" id="onboard-start" style="width:100%;justify-content:center;margin-bottom:.7rem">🚀 בואו נתחיל!</button>
     <div style="background:rgba(240,253,244,.85);border:1.5px solid #bbf7d0;border-radius:10px;padding:.75rem 1rem;text-align:center;margin-bottom:.9rem">
-      <div data-i18n="onboard.contactLabel" style="font-size:.8rem;color:#166534;font-weight:600;margin-bottom:.35rem">💬 יש שאלה? אנחנו זמינים</div>
+      <div data-i18n="onboard.contactLabel" style="font-size:1rem;color:#166534;font-weight:600;margin-bottom:.35rem">💬 יש שאלה? אנחנו זמינים</div>
       <a data-i18n="onboard.contactBtn" id="wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ok" style="display:inline-flex;justify-content:center;padding:.5rem 1.4rem">
         📱 שאלות בוואטסאפ
       </a>
     </div>
-    <button data-i18n="onboard.startBtn" class="btn btn-cta" id="onboard-start" style="width:100%;justify-content:center">🚀 בואו נתחיל!</button>
   </div>
 </div>
 
@@ -3316,21 +3388,30 @@ window.applyI18n=applyI18n;
 <!-- ══ SCREEN 1: UPLOAD ══ -->
 <section id="s1" class="scr on">
   <div class="box">
-    <h2 data-i18n="upload.title" class="box-h">העלאת סמלים</h2>
+    <h2 data-i18n="upload.title" class="box-h">מעלים תמונות</h2>
     <!-- D-89B: אזהרה קבועה כשהעבודה שמורה רק בדפדפן הזה / הודעה כשמחוברים ואין כאן משחק -->
     <div id="local-note" hidden role="status" style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:.5rem .8rem;font-size:.86rem;line-height:1.5;margin-bottom:.6rem">
       <span id="local-note-txt"></span>
       <button type="button" id="local-note-act" class="btn btn-ghost" style="padding:.25rem .6rem;min-height:auto;font-size:.86rem;font-weight:700;color:var(--indigo)"></button>
       <button type="button" id="local-note-x" class="btn btn-ghost" hidden style="padding:.25rem .55rem;min-height:auto;margin-inline-start:auto" aria-label="סגירה">✕</button>
     </div>
-    <p data-i18n="upload.desc" class="box-s">גררו תמונות לכאן — כל העלאה נוספת מצטברת למאגר. לחצו ✂ על תמונה כדי להפיק ממנה סמלים נוספים.</p>
+    <p data-i18n="upload.desc" class="box-s" style="margin-bottom:.4rem">בחרו תמונות מהטלפון או מהמחשב. אפשר להוסיף עוד בכל רגע.</p>
+    <details class="up-how">
+      <summary dir="auto" data-i18n="upload.tipTitle">❓ כמה תמונות צריך?</summary>
+      <div class="up-tip" dir="auto" data-i18n-html="upload.tipHtml">7 תמונות — משחק קטן<br>21 תמונות — משחק משפחתי<br><b>אילו תמונות?</b><br>תמונה לכל אדם. אפשר לשים אותו אדם כמה פעמים, אם רואים הבדל. למשל: אבא עם כובע, אבא בלי כובע. לכל תמונה צריך שם אחר.</div>
+      <details class="up-ex">
+        <summary dir="auto" data-i18n="upload.exTitle">💍 אין 21 אנשים? דוגמה: משחק לזוג מאורס</summary>
+        <div dir="auto" data-i18n-html="upload.exHtml"><p>21 תמונות, והכול על שני אנשים:</p><ul><li>👩 👨 תמונות שלו ושלה</li><li>🎓 איפה הם למדו</li><li>⚽ 🎸 התחביבים שלהם</li><li>🏖️ 🗼 מקומות שטיילו בהם</li></ul><div class="ob-demo" role="img" aria-label="שני קלפים. הטיול לים מופיע בשניהם."><div class="ob-card" aria-hidden="true"><span>👩</span><span>🎓</span><span class="hit">🏖️</span><span>🎸</span></div><div class="ob-card" aria-hidden="true"><span class="hit">🏖️</span><span>⚽</span><span>👨</span><span>🗼</span></div></div><p class="ob-cap">הטיול לים נמצא בשני הקלפים.</p><p>אפשר גם לוגו או ציור, לא רק צילום. חסרות תמונות? יש ציורים מוכנים ב"ספריית סמלים".</p></div>
+      </details>
+    </details>
+    <button type="button" class="ob-open" dir="auto" data-i18n="onboard.openLink">❓ מה זה מאצ׳טו?</button>
 
     <!-- ── Single Upload Component ── -->
     <div class="uz" id="uz">
       <div class="uz-ico">🖼️</div>
-      <div data-i18n="upload.dropText" class="uz-t">גררו תמונות לכאן</div>
-      <div data-i18n="upload.dropSubtext" class="uz-s">או לחצו לבחירת קבצים · כל העלאה מצטברת למאגר</div>
-      <div data-i18n="upload.formatsNote" class="uz-hint">JPG · PNG · HEIC (אייפון) · WebP · AVIF · GIF · BMP · TIFF · SVG · ניתן לבחור מספר קבצים</div>
+      <div data-i18n="upload.dropText" class="uz-t">לחצו כאן לבחירת תמונות</div>
+      <div data-i18n="upload.dropSubtext" class="uz-s">אפשר לבחור הרבה תמונות ביחד. במחשב אפשר גם לגרור לכאן.</div>
+      <div data-i18n="upload.formatsNote" class="uz-hint">כל סוגי התמונות מתאימים, גם מאייפון</div>
       <!-- image/* לבדו לא מספיק: בחלק מבוררי הקבצים בנייד ובענן (Drive/OneDrive) HEIC/HEIF/AVIF
            מגיעים בלי MIME ונחסמים מהבחירה. הסיומות המפורשות פותחות אותם. -->
       <input type="file" id="fi" multiple accept="image/*,.heic,.heif,.avif,.jfif,.jpe,.bmp,.tif,.tiff,.svg,.webp,.gif,.png,.jpg,.jpeg" style="display:none">
@@ -3372,8 +3453,8 @@ window.applyI18n=applyI18n;
     <!-- ── Inline Active Gallery ── -->
     <div id="gallery" class="gallery" style="display:none">
       <div class="gallery-hdr">
-        <div data-i18n="upload.galleryTitle" class="og-t">📦 מאגר נכסים</div><button type="button" class="help-btn" data-help="crop" data-i18n-title="help.btnTitle" title="הסבר">?</button>
-        <span class="gallery-count" id="gallery-count">0 נכסים</span>
+        <div data-i18n="upload.galleryTitle" class="og-t">📷 התמונות שלי</div><button type="button" class="help-btn" data-help="crop" data-i18n-title="help.btnTitle" title="הסבר">?</button>
+        <span class="gallery-count" id="gallery-count">0 תמונות</span>
         <span class="under-lim" id="under-lim" style="display:none"></span>
       </div>
       <div id="crop-hint" class="crop-hint" style="display:none">
@@ -3394,7 +3475,7 @@ window.applyI18n=applyI18n;
       <!-- D-62: הסבר לכלים — פתוח בפעם הראשונה, מצב הקיפול נשמר במכשיר (localStorage dobble_ai_help) -->
       <details class="ai-help" id="ai-help" open>
         <summary data-i18n="aihelp.title">ℹ️ איך עובדים 🙂 ✨ 🔍</summary>
-        <div data-i18n-html="aihelp.bodyHtml">🙂 <b>מצא פנים</b> — כל פרצוף בתמונה הופך לסמל נפרד.<br>⚠️ <b>בדקו שאותו אדם לא מופיע פעמיים:</b> אם סבתא מופיעה בשלוש תמונות, השאירו רק סמל אחד שלה — אחרת שני קלפים יראו אותה והמשחק יתבלבל.<br>✨ <b>הסר רקע</b> — מסיר את הרקע מהסמלים שבחרתם. 🖼 מחזיר אותו.<br>🔍 <b>חדד</b> — מחדד פרצוף מטושטש. לחיצה שנייה מבטלת.<br>📷 התמונות המקוריות שמורות בתיקייה הראשונה, כדי ש-🖼 יוכל להחזיר רקע.</div>
+        <div data-i18n-html="aihelp.bodyHtml">🙂 <b>מצא פנים</b> — כל פרצוף בתמונה הופך לסמל נפרד.<br>👤 <b>אותו אדם יכול להופיע כמה פעמים, אם רואים הבדל:</b> אבא עם כובע, אבא בלי כובע. לכל תמונה צריך שם אחר. שתי תמונות שנראות אותו דבר — השאירו רק אחת.<br>✨ <b>הסר רקע</b> — מסיר את הרקע מהסמלים שבחרתם. 🖼 מחזיר אותו.<br>🔍 <b>חדד</b> — מחדד פרצוף מטושטש. לחיצה שנייה מבטלת.<br>📷 התמונות המקוריות שמורות בתיקייה הראשונה, כדי ש-🖼 יוכל להחזיר רקע.</div>
       </details>
       <div class="gallery-grid" id="gallery-grid"></div>
     </div>
@@ -3447,7 +3528,7 @@ window.applyI18n=applyI18n;
         <select id="shape-art-letter"><option value="נ">נ</option><option value="ג">ג</option><option value="ה">ה</option><option value="ש">ש</option><option value="auto" data-i18n="shape.artLetterAuto">לפי מספר הקלף</option></select></label>
     </div>
     <div class="shape-row">
-      <span data-i18n="upload.symbolShapeLabel" class="shape-lbl">צורת סמל:</span>
+      <span data-i18n="upload.symbolShapeLabel" class="shape-lbl">צורת התמונה:</span>
       <div class="shape-grp" id="symshp">
         <button data-i18n="upload.symbolShapeRound" class="sbt on" data-s="circle">⭕ עגול</button>
         <button data-i18n="upload.symbolShapeSquare" class="sbt"    data-s="square">⬜ מרובע</button>
@@ -3457,7 +3538,7 @@ window.applyI18n=applyI18n;
     <!-- D-102: שם מתחת לכל תמונה ("לומדים לקרוא") — כבוי כברירת מחדל -->
     <div class="shape-row" id="lab-row" style="flex-wrap:wrap">
       <span data-i18n="lab.label" class="shape-lbl">שם מתחת לתמונה:</span>
-      <label style="display:flex;align-items:center;gap:.4rem;font-size:.9rem;font-weight:700"><input type="checkbox" id="lab-on"><span data-i18n="lab.on">להציג שם מתחת לכל סמל</span></label>
+      <label style="display:flex;align-items:center;gap:.4rem;font-size:1rem;font-weight:700"><input type="checkbox" id="lab-on"><span data-i18n="lab.on">להציג שם מתחת לכל סמל</span></label>
       <span id="lab-opts" hidden>
         <button type="button" id="lab-font-toggle" aria-expanded="false" aria-controls="lab-font-wrap" data-i18n="lab.fontLink" style="background:none;border:none;color:var(--indigo);cursor:pointer;font-family:inherit;font-size:.85rem;text-decoration:underline;padding:.3rem .2rem">🔤 להחליף פונט</button>
         <span id="lab-font-wrap" hidden><label for="lab-font" data-i18n="lab.font" style="font-size:.85rem;font-weight:700">גופן</label><select id="lab-font"></select></span>
@@ -3467,14 +3548,14 @@ window.applyI18n=applyI18n;
     </div>
 
     <div class="brow" style="justify-content:flex-end">
-      <button class="btn btn-cta" id="btn-create" disabled>ייצר משחק מ-0 נכסים ✨</button>
+      <button class="btn btn-cta" id="btn-create" disabled>להכין משחק מ-0 תמונות ✨</button>
     </div>
   </div>
 
   <div class="box">
-    <h2 data-i18n="upload.sizesTitle" class="box-h">גדלים אפשריים</h2>
+    <h2 data-i18n="upload.sizesTitle" class="box-h">כמה תמונות צריך לכל משחק?</h2>
     <table class="ref-table">
-      <thead><tr><th data-i18n="upload.sizesColImages">תמונות</th><th data-i18n="upload.sizesColSymbolsPerCard">סמלים/קלף</th><th data-i18n="upload.sizesColCards">קלפים</th><th data-i18n="upload.sizesColSuitableFor">מתאים ל…</th></tr></thead>
+      <thead><tr><th data-i18n="upload.sizesColImages">תמונות</th><th data-i18n="upload.sizesColSymbolsPerCard">תמונות בקלף</th><th data-i18n="upload.sizesColCards">קלפים</th><th data-i18n="upload.sizesColSuitableFor">מתאים ל…</th></tr></thead>
       <tbody>
         <tr><td>7</td><td>3</td><td>7</td><td data-i18n="upload.suitableToddlers">ילדים קטנים</td></tr>
         <tr><td>13</td><td>4</td><td>13</td><td data-i18n="upload.suitableKids6">ילדים 6+</td></tr>
@@ -3589,7 +3670,7 @@ window.applyI18n=applyI18n;
       </aside>
 
       <div class="cards-main">
-        <div class="vfy-banner"><span data-i18n-html="edit.algoCheckBannerHtml">🔍 <strong>בדיקת אלגוריתם:</strong> לחצו על שני קלפים — הסמל המשותף היחיד יסומן אוטומטית</span><button type="button" class="help-btn" data-help="cardedit" data-i18n-title="help.btnTitle" title="הסבר">?</button></div>
+        <div class="vfy-banner"><span data-i18n-html="edit.algoCheckBannerHtml">🔍 <strong>רוצים לבדוק?</strong> לחצו על שני קלפים, והתמונה הזהה תסומן</span><button type="button" class="help-btn" data-help="cardedit" data-i18n-title="help.btnTitle" title="הסבר">?</button></div>
         <div class="cards-grid" id="cgrid"></div>
       </div>
 
@@ -8827,13 +8908,13 @@ function resetState(){
   fi.value='';
   document.getElementById('rec').classList.remove('on');
   document.getElementById('btn-create').disabled=true;
-  document.getElementById('btn-create').textContent='ייצר משחק מ-0 נכסים ✨';
+  document.getElementById('btn-create').textContent=t('upload.createGameFromAssets',{n:0});
   document.getElementById('cgrid').innerHTML='';
   document.getElementById('prev-wrap').style.display='none';
   document.getElementById('gen-ov').style.display='none';
   document.getElementById('gallery').style.display='none';
   document.getElementById('gallery-grid').innerHTML='';
-  document.getElementById('gallery-count').textContent='0 נכסים';
+  document.getElementById('gallery-count').textContent=t('upload.galleryCountPlain',{n:0});
   document.getElementById('under-lim').style.display='none';
   document.getElementById('g-sel-count').textContent='';
 }
@@ -10600,7 +10681,7 @@ async function expPrintPDF(setp,opts){
   opts=opts||{};
   // admin:true — כפתור "📦 PDF להדפסה" בטבלת הלקוחות (מנהל בלבד, במצב תמיכה): בלי גב = בלי דף גב, לא שגיאה
   if(!window.jspdf?.jsPDF)throw new Error('ספריית jsPDF לא נטענה — נדרש חיבור לאינטרנט');
-  if(!S.deck?.length)throw new Error('אין משחק לייצוא — לחצו "ייצר משחק" קודם');
+  if(!S.deck?.length)throw new Error('אין משחק לייצוא — לחצו "להכין משחק" קודם');
   if(S.isSilhouette)throw new Error('מצב Silhouette לא מיועד לבית דפוס — כבו אותו ונסו שוב');
   const noBack=!S.back.enabled;
   if(noBack&&!opts.admin)throw new Error('בית הדפוס דורש עיצוב גב. הפעילו את עורך הגב ונסו שוב');
@@ -10783,7 +10864,7 @@ function dieCutLine(pdf,pxTrim,pxBleed,k,o=0){
 async function expDieCutPDF(setp){
   if(!window.jspdf?.jsPDF)throw new Error(t('msg.jspdfNotLoaded'));
   if(!window.cmykJpeg?.fromCanvas)throw new Error(t('export.dieCutCmykLoadFail'));
-  if(!S.deck?.length)throw new Error('אין משחק לייצוא — לחצו "ייצר משחק" קודם');
+  if(!S.deck?.length)throw new Error('אין משחק לייצוא — לחצו "להכין משחק" קודם');
   if(S.isSilhouette)throw new Error('מצב Silhouette לא מיועד לבית דפוס — כבו אותו ונסו שוב');
   const safeMm=(S.frame.w||0)+(S.symPad||0);
   if(safeMm<DIECUT.minSafeMm)toast(t('export.dieCutPadWarn',{mm:+safeMm.toFixed(1),min:DIECUT.minSafeMm}),'err');
@@ -10890,7 +10971,7 @@ async function expSheetPDF(setp){
   // מגש ריק = תואם ל-100% להתנהגות הקודמת (job יחיד "נוכחי").
   const jobs=sheetTray.length?sheetTray.slice():[{current:true}];
   if(jobs.length===1&&jobs[0].current){
-    if(!S.deck?.length)throw new Error('אין משחק לייצוא — לחצו "ייצר משחק" קודם');
+    if(!S.deck?.length)throw new Error('אין משחק לייצוא — לחצו "להכין משחק" קודם');
     if(S.isSilhouette)throw new Error('מצב Silhouette לא מיועד לבית דפוס — כבו אותו ונסו שוב');
   }
   const{jsPDF}=window.jspdf;
@@ -12731,11 +12812,12 @@ renderDesigns();
 
 // ══ ONBOARDING ══
 document.getElementById('onboard-start').addEventListener('click',()=>{
-  localStorage.setItem('dobble_onboarded','1');
+  if(!localStorage.getItem('dobble_onboarded'))localStorage.setItem('dobble_onboarded','2');   // D-123: 2 = ביקר אחרי השינוי, עוד בלי קוד
   document.getElementById('onboard-modal').hidden=true;
   const li=document.getElementById('lock-inp');
   if(li)li.focus();
 });
+document.querySelectorAll('.ob-open').forEach(b=>b.addEventListener('click',()=>{document.getElementById('onboard-modal').hidden=false;}));
 function updateWaLink(){
   const n=localStorage.getItem('dobble_wa')||DCFG.whatsapp||'';
   const el=document.getElementById('wa-link');
@@ -14426,6 +14508,7 @@ function unlockFromSession(session,maxOrder){
   const ls=document.getElementById('lock-screen');
   if(!ls)return;
   sessionStorage.setItem('dobble_unlocked','1');
+  try{localStorage.setItem('dobble_had_code','1');}catch(e){}   // D-123
   sessionStorage.setItem('dobble_max_order',String(maxOrder!=null?maxOrder:91));
   // שומרים מי נכנס — לקוד מנוי מוציאים את הקוד מהמייל הסינתטי; אחרת המייל האמיתי
   try{

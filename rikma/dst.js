@@ -24,7 +24,7 @@
   }
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const css = (c, k) => `rgb(${c.map(v => Math.min(255, Math.round(v * k))).join()})`;
-  // מצייר על קנבס ברוחב maxPx לכל היותר. fabric=null: רק החוטים, רקע שקוף (המוצרים, S-359). השוליים: pad
+  // מצייר על קנבס ברוחב maxPx לכל היותר. fabric=null: רק החוטים, רקע שקוף (המוצרים, S-361). השוליים: pad
   const padOf = d => Math.max(d.w, d.h) * .09 + 2;
   function draw(cv, d, hexes, maxPx = 1200, fabric = '#ece3d2') {
     const pad = padOf(d), W = d.w + pad*2, H = d.h + pad*2;

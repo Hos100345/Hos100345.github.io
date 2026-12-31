@@ -214,7 +214,7 @@ function near(){const k=root(R.kind),s=sis(k),ink=(h,n)=>{const r=got(k);return{
   if(k==='only')return[me,ink('#7a4a2b','קו חום'),ink('#1f3d73','קו כחול')];
   return[me,s&&!(R.alts[s]&&!R.alts[s].r)?{k:s,t:T0,h:{},n:'קו חזק יותר'}:col(WARM,'צבעים חזקים'),col(SOFT,'צבעים רכים')];}
 const WA='972505918734'; // הוואטסאפ של עיצובישי, כמו בחנות. קישור לא יכול לצרף תמונה, לכן קודם שומרים ואז שולחים
-// S-359: על איזה מוצר לרקום. הרשימה, המחירים והציור: rikma/products.js. המחיר לא מוצג בדף של הרוקמת
+// S-361: על איזה מוצר לרקום. הרשימה, המחירים והציור: rikma/products.js. המחיר לא מוצג בדף של הרוקמת
 let prodP=null;const prodReady=()=>{if(window.RikmaProducts)return true;if(!prodP){const e=document.createElement('script');prodP=withTimeout(new Promise((ok,no)=>{e.src=new URL('products.js?v=1',ENGINE).href;e.onload=ok;e.onerror=()=>no(new Error('load'));document.head.append(e);}),20000,'load').then(rebuild,()=>{prodP=null;});}return false;};
 const prod=()=>R.prod&&window.RikmaProducts?RikmaProducts.by(R.prod):null;
 let emb={key:''};function embroidery(){const hx=hexes(),key=hx.join()+R.job+R.kind;if(emb.key!==key||emb.r!==R.res){const c=document.createElement('canvas');DST.draw(c,R.res.d,hx,900,null);emb={key,r:R.res,c,pic:{}};}return emb;}
