@@ -1,0 +1,19 @@
+// השוואה חוזרת של מנוע הרקמה (S-365): node tools/rikma-bench.mjs <תיקיית תמונות> <תיקיית פלט> [כתובת הדף] [שם,שם]
+// מעלה כל תמונה לדף הלקוח, שומר כל גרסה כ-DST וכתמונה, וקורא את ה-DST חזרה כדי למדוד. דורש playwright ושרת על תיקיית הריפו.
+import { createRequire } from 'module'; import fs from 'fs'; import path from 'path';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const [src, out, url = 'http://localhost:8131/rikma/try/', only] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
+const pics = fs.readdirSync(src).filter(f => /\.(png|jpe?g|webp)$/i.test(f) && (!only || only.split(',').includes(f.replace(/\.\w+$/, '')))), rows = [], b = await chromium.launch();
+const one = async f => { const id = f.replace(/\.\w+$/, ''), p = await b.newPage({ viewport: { width: 1200, height: 900 } }), bad = []; p.on('pageerror', e => bad.push(e.message)); await p.route(/huggingface|jsdelivr/, r => r.abort());
+  try { await p.goto(url); await p.waitForSelector('.rkp'); const t0 = Date.now(); await p.setInputFiles('input[type=file]', path.join(src, f)); await p.waitForFunction(() => RikmaUI.R.res || RikmaUI.R.err, null, { timeout: 90000 }); const first = Date.now()-t0;
+    const G = '[aria-label="שלוש גרסאות"]'; await p.waitForFunction(g => document.querySelectorAll(g+' button').length === 3 && !document.querySelector(g+' i'), G, { timeout: 90000 }); const all = Date.now()-t0;
+    for (let i = 0; i < 3; i++) { await p.click(`${G} button >> nth=${i}`); const o = await p.evaluate(() => { const R = RikmaUI.R, d = R.res.d, W = Math.ceil(d.w)+3, H = Math.ceil(d.h)+3, A = new Float32Array(W*H); let mx = 0, tiny = 0;
+        for (const s of d.segs) { const l = Math.hypot(s[2]-s[0], s[3]-s[1]), n = Math.ceil(l/.25) || 1; mx = Math.max(mx, l); if (l < .4) tiny++; for (let k = 0; k < n; k++) A[(Math.round(s[1]+(s[3]-s[1])*(k+.5)/n-d.y0)+1)*W + Math.round(s[0]+(s[2]-s[0])*(k+.5)/n-d.x0)+1] += l/n; }
+        const V = []; for (let y = 1; y < H-1; y++) for (let x = 1; x < W-1; x++) { let v = 0; for (const a of [-1, 0, 1]) for (const c of [-1, 0, 1]) v += A[(y+a)*W+x+c]; if (v > 5) V.push(v/9); } V.sort((a, c) => a-c);
+        return { kind: R.kind, w: d.w/10, h: d.h/10, stitches: d.stitches, threads: R.res.used.length, trims: R.res.trims, lost: R.res.lost, longest: mx, tiny: tiny/d.segs.length, dens: V[V.length >> 1], dens99: V[Math.floor(V.length*.99)], heavy: R.res.heavy*100, jpg: R.cv.toDataURL('image/jpeg', .9), file: [...R.res.file] }; });
+      fs.writeFileSync(path.join(out, `${id}-${i}.jpg`), Buffer.from(o.jpg.split(',')[1], 'base64')); fs.writeFileSync(path.join(out, `${id}-${i}.dst`), Buffer.from(o.file)); delete o.jpg; delete o.file;
+      const fail = [Math.min(o.w, o.h) > 20.3 || Math.max(o.w, o.h) > 30.3 ? 'חורג מהחישוק' : '', o.threads > 10 ? 'יותר מ-10 חוטים' : '', o.longest > 7.6 ? 'תפר ארוך' : '', first > 30000 ? 'איטי' : ''].filter(Boolean); rows.push({ id, i, first, all, ...o, fail }); }
+    if (bad.length) rows.push({ id, fail: bad }); } catch (e) { rows.push({ id, fail: [e.message.slice(0, 120), ...bad] }); } await p.close(); };
+const q = pics.slice(); await Promise.all([1, 2, 3].map(async () => { while (q.length) await one(q.shift()); })); await b.close();
+rows.sort((a, c) => a.id < c.id ? -1 : a.id > c.id ? 1 : a.i-c.i); fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(rows, null, 1));
+for (const r of rows) console.log(r.kind ? [r.id.padEnd(10), r.kind.padEnd(7), (r.first/1000).toFixed(1)+'s', (r.all/1000).toFixed(1)+'s', `${r.w.toFixed(1)}x${r.h.toFixed(1)}`, 'st '+r.stitches, 'thr '+r.threads, 'trim '+r.trims, 'lost '+(r.lost*100).toFixed(1)+'%', 'max '+r.longest.toFixed(1), 'dens '+r.dens.toFixed(1)+'/'+r.dens99.toFixed(1), 'heavy '+r.heavy.toFixed(1)+'%', r.fail.join(', ')].join('  ') : r.id+'  ✗ '+r.fail.join(' | '));
