@@ -2,7 +2,7 @@
    כל שינוי מריץ את המנוע מחדש ב-Worker, והתצוגה מצוירת מקובץ ה-DST עצמו. שום דבר לא נשלח לשרת. */
 window.RikmaUI=(()=>{
 'use strict';
-const ENGINE=new URL('../rikma/digitize.js?v=6',document.currentScript.src).href; // הקובץ נטען גם מ-/rikma/dst/
+const ENGINE=new URL('../rikma/digitize.js?v=7',document.currentScript.src).href; // הקובץ נטען גם מ-/rikma/dst/
 const HOOP=[200,300],MAXCOL=10,MAXCM=30;
 // הפונטים: אותו מאגר כמו בכל האתר (js/hebrew-fonts.js), בלי "אפקטים" — הם נרקמים כהרבה נקודות וחיתוכים (נבדק 29/12)
 const LIB=(f,v)=>new URL('../js/'+f+'?v='+v,ENGINE).href, FCAT=[['friendly','ידידותי ועגול'],['daily','רגיל'],['display','כותרות'],['serif','קלאסי'],['hand','כתב יד']];
@@ -159,7 +159,7 @@ function later(){clearTimeout(tmr);tmr=setTimeout(make,450);}
 const KIND={light:['אור וצל, קו עדין',{colors:0,line:'pencil',lit:true}],lightb:['אור וצל, קו חזק',{colors:0,line:'black',lit:true}],pencil:['עם קו עיפרון',{colors:0,line:'pencil'}],black:['עם קו שחור',{colors:0,line:'black'}],main:['כמו בתמונה',{colors:0}],only:['רק קווים',{colors:0,line:'black',only:true}],few:['מעט חוטים',{colors:4,detail:14}],full:['גם הרקע רקום',{colors:0,offHex:[]}]};
 async function compute(P,id){let r;
   for(let turn=0;turn<3;turn++){const g=await raster(P.crop,P.line,P.lit);if(id!==R.job)return null;const mmW=g.w*g.mm,mmH=g.h*g.mm,name=R.mode==='name',close=name&&tight(g);
-    r=await engine({...g,lineKind:P.line,lineHex:P.line==='pencil'&&R.auto!==1&&!P.only?'#6a564a':undefined,only:P.only,id,colors:name?1:P.colors,fabric:R.fabric,border:R.border,offHex:name?[]:P.offHex,text:name,photo:!name&&R.auto!==1,detail:P.detail||R.detail||5,styles:R.style,order:R.order,base:R.base,pull:R.pull,lineW:R.lineW});if(id!==R.job)return null;r.tight=close;
+    r=await engine({...g,lineKind:P.line,lineHex:P.line==='pencil'&&R.auto!==1&&!P.only?'#6a564a':undefined,only:P.only,id,colors:name?1:P.colors,fabric:R.fabric,border:R.border,offHex:name?[]:P.offHex,text:name,photo:!name&&R.auto!==1,detail:P.detail||R.detail||5,styles:R.style,flow:R.flow!==false,order:R.order,base:R.base,pull:R.pull,lineW:R.lineW});if(id!==R.job)return null;r.tight=close;
     if(name)break;
     if(P.crop){const real=(r.box[2]-r.box[0])/(R.cm*10);if(Math.abs(real-1)<.015)break;P.crop[4]*=real;continue;}
     // הרוחב שביקשו הוא של הרקמה, לא של התמונה עם השוליים: חותכים את השוליים ומריצים שוב
@@ -204,7 +204,7 @@ function save(){if(!R.res){toast(R.busy?'רגע, עוד מכין…':'קודם �
 function savePic(){if(!R.cv)return;R.cv.toBlob(b=>b?download(b,'rikma.jpg'):toast('לא הצליח'),'image/jpeg',.92);}
 
 // S-356: סוגי תפר, כיוון וצפיפות לכל חוט (הרוקמת)
-const TYPES=[['','מילוי רגיל'],['satin','סאטן, מבריק'],['contour','לפי הצורה'],['circle','עיגולים'],['cross','איקסים'],['meander','קו מתפתל'],['fade','מעבר בין שני צבעים'],['plaid','משבצות, שני צבעים']],TWO=new Set(['fade','plaid']),FREE=new Set(['contour','circle','cross','meander']);
+const TYPES=[['','אוטומטי'],['straight','ישר, בכיוון אחד'],['satin','סאטן, מבריק'],['contour','לפי הצורה'],['circle','עיגולים'],['cross','איקסים'],['meander','קו מתפתל'],['fade','מעבר בין שני צבעים'],['plaid','משבצות, שני צבעים']],TWO=new Set(['fade','plaid']),FREE=new Set(['contour','circle','cross','meander']);
 const ANG=[['','לבד'],['shape','לאורך הצורה'],[0,'שוכב ↔'],[90,'עומד ↕'],[135,'אלכסון ↗'],[45,'אלכסון ↘']],DENS=[['','רגיל'],[.8,'צפוף'],[1.3,'דליל'],[1.8,'דליל מאוד']],openF=new Set();
 const other=h=>{const c=rgb(h),d=(c[0]*.3+c[1]*.59+c[2]*.11)>120;return'#'+c.map(v=>Math.round(d?v*.55:v+(255-v)*.55).toString(16).padStart(2,'0')).join('');}; // החוט השני: כהה או בהיר יותר. אפשר להחליף ברשימה
 // ── הגרסה של הלקוח (rikma/try): תמונה ← 3 רקמות ← בוחרים ← עוד 2 דומות. בלי חוטים, דקות וקבצים ──

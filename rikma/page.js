@@ -23,6 +23,6 @@ function rebuild(){const p=$('panel'),a=document.activeElement,i=p.contains(a)?[
   p.replaceChildren(...RikmaUI.panel());if(i>=0){const f=p.querySelectorAll(FOC)[i];if(f)f.focus({preventScroll:true});}
   st.className=(!R.erasing&&(R.cv||R.busy)?'':'empty')+(R.busy?' busy':'');
   if(R.cv){R.cv.setAttribute('role','img');R.cv.setAttribute('aria-label','כך תיראה הרקמה');st.replaceChildren(R.cv);}else st.replaceChildren(el('p',{},R.busy?'🧵 מכין את הרקמה…':'כאן תופיע הרקמה'));}
-(function open(){withTimeout(Promise.all([loadScript(AT('dst.js?v=2')),loadScript(AT('../studio/rikma.js?v=10'))]),20000).then(()=>{RikmaUI.R.simple=RikmaUI.R.page=true;RikmaUI.R.pro=!SIMPLE;rebuild();},()=>$('panel').replaceChildren(el('p',{role:'alert'},'הדף לא נטען. בדקו את האינטרנט.'),el('button',{type:'button',class:'btn',on:{click:()=>location.reload()}},'לנסות שוב')));})();
+(function open(){withTimeout(Promise.all([loadScript(AT('dst.js?v=2')),loadScript(AT('../studio/rikma.js?v=11'))]),20000).then(()=>{RikmaUI.R.simple=RikmaUI.R.page=true;RikmaUI.R.pro=!SIMPLE;rebuild();},()=>$('panel').replaceChildren(el('p',{role:'alert'},'הדף לא נטען. בדקו את האינטרנט.'),el('button',{type:'button',class:'btn',on:{click:()=>location.reload()}},'לנסות שוב')));})();
 Object.assign(window,{el,sec,toast,withTimeout,loadScript,download,readImages,rebuild,IMG_ACC,natW,natH}); // rikma.js מצפה להם
 })();
