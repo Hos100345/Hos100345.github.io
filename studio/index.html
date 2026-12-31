@@ -2822,6 +2822,7 @@ function mmShopFix(){if(!mmShop())return;MM.backs=false;if(!MM_CORNERS.some(c=>c
 // לכן ההדפסה גולשת MM_LZ.B מ"מ מעבר לחיתוך, והרווח בין הקלפים כפול ממנה, כדי שקלף לא יקבל צבע מהשכן. MM.lz = מצב לייזר, עובד רק אצל מנהל.
 const MM_LZ={size:63,gap:4,r:4,B:2,m:6};
 const mmLz=()=>!!(isAdmin&&MM.lz);
+function mmLzOn(){MM.lz=true;MM.size=MM_LZ.size;MM.shape='rounded';MM.r=MM_LZ.r;MM.front.frame.id='none';MM.back.frame.id='none';rebuild();}
 function mmLzLayout(f){if(!mmLz())return f();const o=[G.gap,G.m,G.mode];G.gap=MM_LZ.gap;G.m=MM_LZ.m;G.mode='manual';try{return f();}finally{[G.gap,G.m,G.mode]=o;}} // רק לזיכרון — המרווח לא נדבק למוצרים אחרים
 async function mmLaserPDF(){
   if(!window.jspdf){toast('ספריית ה-PDF לא נטענה — צריך חיבור לאינטרנט');return;}
@@ -2832,10 +2833,10 @@ async function mmLaserPDF(){
   const pdf=new jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'}),B=MM_LZ.B;try{pdf.viewerPreferences({PrintScaling:'None'});}catch(e){}
   for(let i=0;i<b.pages.length;i++){if(i)pdf.addPage();toast('מכין דף '+(i+1)+' מתוך '+b.pages.length+'…');await new Promise(r=>setTimeout(r,0));let it=null,u=null;
     b.pages[i].placed.forEach(p=>{if(p.item!==it){it=p.item;u=renderBleed(it,B,0);}pdf.addImage(u,'JPEG',p.X-B,p.Y-B,it.w+2*B,it.h+2*B);});}
-  download(pdf.output('blob'),`memory-laser-${stamp()}.pdf`);toast('מוכן — הדפסה בגודל 100%, בלי "התאם לדף"');}
+  download(pdf.output('blob'),`${SUBL.order||'memory'}-laser-${mmDims().w/10}cm-${b.pages.length}pages.pdf`);toast('מוכן — הדפסה בגודל 100%, בלי "התאם לדף"');}
 function mmLaserSec(){if(!isAdmin)return null;const on=mmLz();
-  return sec('🔥 חיתוך בלייזר (מנהל)',false,
-    el('button',{type:'button',class:'btn '+(on?'ghost':'gold'),'aria-pressed':String(on),on:{click:()=>{if(on){MM.lz=false;rebuild();return;}MM.lz=true;MM.size=MM_LZ.size;MM.shape='rounded';MM.r=MM_LZ.r;MM.front.frame.id='none';MM.back.frame.id='none';rebuild();toast('קלפים 6.3 ס"מ, 12 בדף, בלי מסגרת');}}},on?'✓ מותאם ללייזר (ללחוץ כדי לבטל)':'📐 להתאים ללייזר: 6.3 ס"מ, בלי מסגרת'),
+  return sec('🔒 🔥 חיתוך בלייזר (מנהל)',true,
+    el('button',{type:'button',class:'btn '+(on?'ghost':'gold'),'aria-pressed':String(on),on:{click:()=>{if(on){MM.lz=false;rebuild();return;}mmLzOn();toast('קלפים 6.3 ס"מ, 12 בדף, בלי מסגרת');}}},on?'✓ מותאם ללייזר (ללחוץ כדי לבטל)':'📐 להתאים ללייזר: 6.3 ס"מ, בלי מסגרת'),
     on?el('div',{class:'inline'},el('button',{type:'button',class:'btn gold',on:{click:mmLaserPDF}},'⬇️ דפים להדפסה (A4)'),
       el('button',{type:'button',class:'btn ghost',on:{click:()=>{const pg=cur.build().pages.find(p=>p.kind==='front');if(!pg){toast('אין קלפים לחיתוך');return;}download(new Blob([laserDXF(pg)],{type:'application/dxf'}),'memory-'+(mmDims().w/10)+'cm-'+pg.placed.length+'_CM.dxf');toast('קובץ לייזר מוכן');}}},'⬇️ קובץ ללייזר (DXF)')):null,
     on?el('p',{class:'hint'},'ההדפסה גדולה מהחיתוך ב-2 מ"מ מכל צד. מדפיסים ב-100%, בלי "התאם לדף".'):null);}
@@ -2848,7 +2849,8 @@ const Memory={id:'memory',printShop:true,label:'זיכרון',
       if(MM.mode==='imageName'&&name){cards.push(photoCard(d,{img,name:'',symIdx:sym},MM.front,opt),photoCard(d,{img:null,name,symIdx:null},MM.front,opt));}
       else{const a=photoCard(d,{img,name:MM.mode==='same'?name:'',symIdx:sym},MM.front,opt);cards.push(a,a);}}
     const r=mmLzLayout(()=>paginate(cards,{allowRot:false,backs:MM.backs?()=>(MIKDASH&&qtMkBackImg()?qtMkBack(d):backItem(d,MM.back)):null}));r.summary=n+' זוגות · '+cards.length+' קלפים';return r;},
-  panel(){_mmHadImgs=!!MM.images.length;mmShopFix();const shop=mmShop();return[easyBox(),
+  panel(){_mmHadImgs=!!MM.images.length;mmShopFix();const shop=mmShop();return[mmLaserSec(),easyBox(), // S-364: בראש שלב 1. בסוף הוא נבלע ב"סיום" כשיש גם שלב גב (הזמנה פתוחה)
+    
     sec('קלפים',true,num(MM,'size','גודל (מ"מ)',{min:25,max:100,step:.5}),
       ...(shop?[seg(MM,'shape',MM_CORNERS,{after:()=>rebuild()})]:[shapePicker(MM,'shape',['rounded','rect','circle','hex','heart','star','cloud','tri','oct','house','flower','drop','shield'].concat(MM.cut?['custom']:[]),{w:id=>id==='custom'?40*mmCutAr():40,h:id=>id==='custom'?40/mmCutAr():40,r:MM.r}),
       el('div',{class:'inline'},el('button',{type:'button',class:'btn gold',on:{click:mmDrawShape}},MM.cut?'✏️ לצייר צורה חדשה על התמונה':'✏️ לצייר צורת חיתוך בעצמי על התמונה')),el('p',{class:'hint'},'מציירים באצבע (או בעכבר) קו סביב מה שרוצים — הקלף ייחתך בדיוק לפי הצורה, וכל הקלפים באותה צורה. אפשר גם לבחור מלבן ביחס התמונה.')]),['rounded','tri','oct','house'].includes(MM.shape)?rng(MM,'r','עיגול פינות',0,15,.5):null),
@@ -2860,7 +2862,7 @@ const Memory={id:'memory',printShop:true,label:'זיכרון',
     MIKDASH?null:easyMini(),MIKDASH?null:mmCapSec(),easyMini(),
     decoEditor(MM.front,{title:'רקע הפנים',text:false}),
     shop?null:easyMini(),shop?null:sec('גב',false,tog(MM,'backs','להוסיף גב מעוצב',{rebuildOnChange:true}),MIKDASH&&!MM.backs?el('p',{class:'hint'},'בלי גב — ההורדה להדפסה בבית חינם.'):null),MM.backs?decoEditor(MM.back,{title:'עיצוב הגב'}):null,
-    mmLaserSec(),printSection()];}
+    printSection()];}
 };
 
 
@@ -9926,7 +9928,8 @@ async function ordDl(o,name){if(ordFar(o,name))await ordBack(o);return sb.storag
 async function openOrderDesign(o,subl){toast('טוען את הזמנה '+o.code+'…'); // subl (S-144): אחרי הפתיחה — ישר קובץ הסובלימציה, על הנייר שנבחר
   try{const {data:blob,error:e}=await withTimeout(ordDl(o,'design.zip'),150000,'timeout');
     if(e||!blob){toast('קובץ העיצוב לא נמצא');return;}const ok=await importDesignZip(blob,o.code);
-    if(ok&&subl&&cur.id==='puzzle'&&pzBlank())await pzSublimationPDF();}
+    if(ok&&subl&&cur.id==='puzzle'&&pzBlank())await pzSublimationPDF();
+    if(ok&&subl==='laser'&&cur.id==='memory'){mmLzOn();await mmLaserPDF();}} // S-364
   catch(e){toast(e.message==='timeout'?'הטעינה לוקחת יותר מדי זמן — נסו שוב':'הפתיחה נכשלה — נסו שוב');}}
 // S-155: איחוד הזמנות מחזיקי מפתחות מאותה צורה לדפי שבלונה משותפים (גם דף חלקי — הנייר מכסה רק את הכיסים המלאים).
 // כל מחזיק מצויר בזמן שמצב ההזמנה שלו פעיל (הציור קורא ל-KC הגלובלי), לקנבס קטן; אחר כך מסדרים את הקנבסים בכיסי השבלונה ברצף.
@@ -10335,12 +10338,12 @@ function ordersSection(){
         o.summary?el('div',{class:'hint'},o.summary):null,o.customer_note?el('div',{},'💬 '+o.customer_note):null,
         ordContact(o),o.pay_flow==='link'?ordPayInfo(o):null, // S-290
         el('div',{class:'acts'},o.pay_flow==='link'&&o.status!=='done'?el('button',{type:'button',class:'open',on:{click:()=>upd({status:'done',printed:true})}},'✅ הודפס'):null, /* S-290: יורד מ"פתוחות", לא נמחק */
-          (o.files||[]).includes('design.zip')?el('button',{type:'button',class:'open',on:{click:()=>{pvClose();openOrderDesign(o);}}},'✏️ פתח בסטודיו'):null,o.product==='keychains'&&(o.files||[]).includes('design.zip')?[el('button',{type:'button',class:'open',on:{click:()=>kcMerge([o])}},'🔑 דף שבלונה')]:null,o.product==='puzzle'&&(o.files||[]).includes('design.zip')?el('button',{type:'button',class:'open',on:{click:()=>pzCustomerSend(o)}},'🧩 תמונה ללקוח'):null,sublOrderOk(o)?[el('button',{type:'button',class:'open',on:{click:()=>o.product==='puzzle'?openOrderDesign(o,true):sublBatch([o])}},'🖨️ קובץ סובלימציה')]:null,
+          (o.files||[]).includes('design.zip')?el('button',{type:'button',class:'open',on:{click:()=>{pvClose();openOrderDesign(o);}}},'✏️ פתח בסטודיו'):null,o.product==='keychains'&&(o.files||[]).includes('design.zip')?[el('button',{type:'button',class:'open',on:{click:()=>kcMerge([o])}},'🔑 דף שבלונה')]:null,o.product==='puzzle'&&(o.files||[]).includes('design.zip')?el('button',{type:'button',class:'open',on:{click:()=>pzCustomerSend(o)}},'🧩 תמונה ללקוח'):null,o.product==='memory'&&(o.files||[]).includes('design.zip')?el('button',{type:'button',class:'open',on:{click:()=>{pvClose();openOrderDesign(o,'laser');}}},'🔥 דפים ללייזר (6.3 ס"מ)'):null,sublOrderOk(o)?[el('button',{type:'button',class:'open',on:{click:()=>o.product==='puzzle'?openOrderDesign(o,true):sublBatch([o])}},'🖨️ קובץ סובלימציה')]:null,
           (o.files||[]).includes('print.pdf')&&!['cancelled','uploading'].includes(o.status)?el('button',{type:'button',class:'open',on:{click:async()=>{if(await sublBatch([o],{queue:true}))load();}}},o.status==='done'?'🖨️ להדפיס שוב':'🖨️ לאשר ולהדפיס'):null, /* S-209: נבנה מחדש מהעיצוב, בלי מראה, עם החומר */
           o.customer_phone.length>8?el('a',{href:`https://wa.me/972${o.customer_phone.slice(1)}?text=${encodeURIComponent('שלום, לגבי הזמנה '+o.code)}`,target:'_blank',rel:'noopener'},'וואטסאפ'):o.customer_email?el('a',{href:'mailto:'+o.customer_email+'?subject='+encodeURIComponent('הזמנה '+o.code)},'✉️ מייל'):null),
         // S-222: פעולות פחות שכיחות — מקופלות, כדי שכל הזמנה תהיה קצרה
         el('details',{class:'omore'},el('summary',{},'עוד ▾'),el('div',{class:'acts'},
-          (o.files||[]).filter(n=>n!=='design.zip').map(n=>el('button',{type:'button',on:{click:()=>dl(n)}},n==='print.pdf'?'PDF הדפסה':n==='preview.jpg'?'תצוגה':'קובץ חיתוך')),
+          (o.files||[]).filter(n=>n!=='design.zip').map(n=>el('button',{type:'button',on:{click:()=>dl(n)}},n==='print.pdf'?(o.product==='memory'?'PDF של הלקוח ('+((o.design&&o.design.state&&o.design.state.size||50)/10)+' ס"מ)':'PDF הדפסה'):n==='preview.jpg'?'תצוגה':'קובץ חיתוך')),
           el('button',{type:'button',on:{click:()=>upd({paid:!o.paid})}},o.paid?'בטל שולם':'סמן שולם'),
           o.status!=='done'?el('button',{type:'button',on:{click:()=>upd({status:'done',printed:true})}},'סמן הודפס'):null,
           el('button',{type:'button',on:{click:()=>upd({archived:!o.archived})}},o.archived?'↩ להחזיר לפתוחות':'📦 לארכיון'),
