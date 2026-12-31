@@ -436,7 +436,7 @@ function run(o) { // {rgba,w,h,mm,colors,fabric,border,offHex:null|[צבעים �
   if (o.line) { const cloth = new Uint8Array(256); cloth[255] = 1; for (const k of off) cloth[k] = 1; let face = null; if (o.photo) { const one = new Float32Array(o.w*o.h); for (let i = 0; i < one.length; i++) one[i] = seg.skin[seg.L[i]] ? 1 : 0; const B = boxBlur(one, o.w, o.h, Math.round(5/o.mm)); face = i => B[i] > .45; }
     const b = lineBlock(o.line, i => !cloth[seg.L[i]], o.w, o.h, o.mm, F, o.lineKind, seg.pal.length, o.lineW || 1, face); if (b && b.runs.length) { bl.push(b); seg.pal.push({ hex: o.lineHex || (o.lineKind === 'pencil' ? '#4a4744' : '#161616'), share: 0, bg: false, line: true }); } }
   if (!bl.length) throw new Error('empty');
-  return { ...dst(bl, 'rikma'), pal: seg.pal, used: bl.map(b => b.k), off, lit: seg.lit >= 0, lost: bl.reduce((a, b) => a + seg.gone[b.k], 0) / Math.max(1, bl.reduce((a, b) => a + seg.all[b.k], 0)) };
+  return { ...dst(bl, 'rikma-' + (o.ver || 0)), pal: seg.pal, used: bl.map(b => b.k), off, lit: seg.lit >= 0, lost: bl.reduce((a, b) => a + seg.gone[b.k], 0) / Math.max(1, bl.reduce((a, b) => a + seg.all[b.k], 0)) };
 }
 root.DIG = { run, sketch };
 if (typeof WorkerGlobalScope !== 'undefined' && root instanceof WorkerGlobalScope) root.onmessage = e => { try { root.postMessage({ id: e.data.id, ...(e.data.sketch ? sketch(e.data) : run(e.data)) }); } catch (x) { root.postMessage({ id: e.data.id, error: x.message === 'empty' ? 'empty' : 'fail', detail: String(x && x.stack) }); } };
