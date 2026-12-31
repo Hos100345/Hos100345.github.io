@@ -33,7 +33,7 @@
     'leather':     { mm: 260, sku: '8609', name: 'תמונה מעור עם מעמד', size: '20×25 ס״מ', area: [[.23, .06], [.82, .05], [.70, .91], [.11, .82]] },
     'scale':       { mm: 280, sku: '9608', name: 'משקל זכוכית דיגיטלי', size: '26×26 ס״מ · הדפסה מלאה', area: [[.09, .07], [.91, .07], [.95, .91], [.05, .91]], radius: .06 },
     'apron-purple':{ mm: 700, sku: 'apron-p', name: 'סינר סגול עם כיס להדפסה', size: 'הדפסה על הכיס הלבן 18×25.5 ס״מ', area: [[.352, .205], [.566, .205], [.566, .44], [.352, .44]] }, // S-226: תמונה של הושעיה, רקע הוסר
-    'apron':       { mm: 790, sku: '7603', name: 'סינר מבוגר', size: 'הדפסה על כל הסינר · 58×79 ס״מ', area: [[.1, .1], [.9, .1], [.93, .99], [.07, .99]], alpha: .92 }, // S-226: צילום אמיתי של הושעיה
+    'apron':       { mm: 790, sku: '7603', name: 'סינר מבוגר', size: '58×79 ס״מ · הדפסה 34×38 ס״מ באמצע', body: { w: 580, h: 790, pw: 340, ph: 380, top: 235, box: [.03, .115, .97, .985] }, alpha: .92 }, // S-226: צילום אמיתי של הושעיה · S-366: w/h = מידת הסינר (מהקטלוג, לאמת במדידה), pw/ph = ההדפסה, top = מהקצה העליון של הבד
     'backpack-red':{ mm: 330, sku: '7309-1', name: 'תיק גב לגן עם קלפה', size: 'הדפסה על הקלפה הלבנה 23.5×19 ס״מ', area: [[.035, .245], [.81, .19], [.862, .768], [.04, .79]], alpha: .95 }, // S-244 הצילום של הושעיה
     // S-247: שאר הקטלוג — תמונת המוצר = רינדור התלת־ממד (js/subl-3d.js), שטח ההדפסה נמדד מהרינדור
     'z-8585':{ mm: 200, sku: '8585', name: 'אבן בזלת 30×20', size: '30×20 ס״מ', area: [[0.157, 0.183], [0.874, 0.208], [0.861, 0.779], [0.168, 0.671]] },
@@ -58,10 +58,17 @@
     'z-8519':{ mm: 110, sku: '8519', name: 'עציץ קרמיקה', size: 'גובה 10 ס״מ · קוטר 9 ס״מ · הדפסה מסביב לכל העציץ', area: [[0.164, 0.064], [0.838, 0.064], [0.737, 0.879], [0.264, 0.879]] }, // S-297: רינדור התלת־ממד, השטח נמדד מרינדור מג׳נטה
     'z-8714-2':{ mm: 200, sku: '8714-2', name: 'האג מאג טרמי — פנינה נוצצים', size: 'גובה 12 · קוטר 8 ס״מ', area: [[0.196, 0.197], [0.747, 0.196], [0.726, 0.798], [0.227, 0.809]] },
     'z-7402-2':{ mm: 200, sku: '7402-2', name: 'פד לעכבר מרובע', size: '23×19 ס״מ · הדפסה מלאה', area: [[0.256, 0.308], [0.899, 0.338], [0.819, 0.744], [0.059, 0.671]] }, // S-281
-    'apron-kid':   { mm: 450, sku: '7602', name: 'סינר ילדים', size: 'הדפסה על כל הסינר · 34×45 ס״מ', area: [[.1, .1], [.9, .1], [.93, .99], [.07, .99]], alpha: .92 },
+    'apron-kid':   { mm: 450, sku: '7602', name: 'סינר ילדים', size: '34×45 ס״מ · הדפסה 26×28 ס״מ באמצע', body: { w: 340, h: 450, pw: 260, ph: 280, top: 155, box: [.03, .115, .97, .985] }, alpha: .92 },
     'runner':      { mm: 420, sku: '7410-17', name: 'ראנר שולחן פשתן', size: '32×120 ס״מ', area: [[.10, .73], [.85, .23], [.92, .31], [.16, .82]], stretch: true },
     'doormat':     { mm: 450, sku: '7413', name: 'שטיחון כניסה', size: 'הדפסה 25×56 ס״מ', area: [[.17, .37], [.86, .36], [.88, .60], [.13, .63]], alpha: .9 }
   };
+  /* S-366: מוצר עם body — התמונה והדפסה בקנה מידה אמיתי. body.w/h = מידת הבד במ"מ, box = איפה הבד יושב בתמונה (0..1). מכאן מחושבים mm, area ומקום התמונה (im) */
+  Object.keys(P).forEach(function (k) {
+    var p = P[k], b = p.body; if (!b) return;
+    var fw = b.w / (b.box[2] - b.box[0]), fh = b.h / (b.box[3] - b.box[1]), S = Math.max(fw, fh), x0 = (1 - fw / S) / 2, y0 = (1 - fh / S) / 2;
+    var cx = x0 + (b.box[0] + b.box[2]) / 2 * fw / S, t = y0 + (b.box[1] * fh + b.top) / S, w = b.pw / S / 2, h = b.ph / S;
+    p.mm = S; p.im = [x0, y0, fw / S, fh / S]; p.area = [[cx - w, t], [cx + w, t], [cx + w, t + h], [cx - w, t + h]];
+  });
   /* ── ציור: המוצר, ועליו ההדפסה בשטח ההדפסה בלבד ── */
   function cover(ctx, im, x, y, w, h) { var s = Math.max(w / im.width, h / im.height), sw = w / s, sh = h / s; ctx.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, x, y, w, h); }
   function heartPath(ctx, x0, y0, x1, y1) {
@@ -114,7 +121,7 @@
   }
   function render(cv, prod, im, printIm) {
     var ctx = cv.getContext('2d'), W = cv.width, H = cv.height; ctx.clearRect(0, 0, W, H);
-    ctx.drawImage(im, 0, 0, W, H);
+    var R = prod.im || [0, 0, 1, 1]; ctx.drawImage(im, R[0] * W, R[1] * H, R[2] * W, R[3] * H);
     if (!printIm) return;
     ctx.save(); ctx.globalCompositeOperation = prod.blend || 'multiply'; ctx.globalAlpha = prod.alpha || 1;
     if (prod.cyl) { ctx.beginPath(); ctx.rect(prod.cyl.x0 * W - 2, prod.cyl.y0 * H, (prod.cyl.x1 - prod.cyl.x0) * W + 4, (prod.cyl.y1 - prod.cyl.y0) * H); ctx.clip(); drawCyl(ctx, printIm, prod.cyl, W, H); }
