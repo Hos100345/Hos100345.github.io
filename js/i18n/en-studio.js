@@ -1066,6 +1066,7 @@ ITZ_I18N.add('en', {
   /* gift catalog — notes, colors, sizes */
   '3 לזוג': '3 per pair',
   '9 צורות — הצורה המדויקת לפי המלאי': '9 shapes — the exact shape depends on stock',
+  "ההדפסה באמצע, ושאר הסינר לבן": "The print is in the middle; the rest of the apron is white",
   'גדול מדף A3': 'Larger than A3',
   'גובה ההדפסה לפי המכבש': 'Print height depends on the press',
   'הדפסה מלאה': 'Full print',

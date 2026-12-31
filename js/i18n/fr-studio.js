@@ -1015,6 +1015,7 @@ ITZ_I18N.add('fr', {
   "תמונה מעץ עם רגל ניקל (קטן)": "Photo sur bois avec support nickelé (petite)",
   "3 לזוג": "3 par paire",
   "9 צורות — הצורה המדויקת לפי המלאי": "9 formes — la forme exacte dépend du stock",
+  "ההדפסה באמצע, ושאר הסינר לבן": "L'impression est au centre, le reste du tablier est blanc",
   "גדול מדף A3": "Plus grand que A3",
   "גובה ההדפסה לפי המכבש": "La hauteur d’impression dépend de la presse",
   "הדפסה מלאה": "Impression totale",
