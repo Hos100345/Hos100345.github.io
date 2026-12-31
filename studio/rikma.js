@@ -1,14 +1,34 @@
 /* S-352: 🧵 רקמה — המסך. נטען מתוך studio/index.html (rkReady, מנהל בלבד) וגם מ-rikma/page.js (הדפים rikma/dst לרוקמת ו-rikma/try ללקוח; שינוי כאן = להעלות ?v= בשני המקומות) ומשתמש בכלים שלו: el, sec, toast, readImages, download, rebuild.
-   כל שינוי מריץ את המנוע מחדש ב-Worker, והתצוגה מצוירת מקובץ ה-DST עצמו. שום דבר לא נשלח לשרת. */
+   כל שינוי מריץ את המנוע מחדש ב-Worker, והתצוגה מצוירת מקובץ ה-DST עצמו. שום דבר לא נשלח לשרת, חוץ ממה שהרוקמת שולחת בעצמה (rikma/feedback.js, S-367). */
 window.RikmaUI=(()=>{
 'use strict';
-const ENGINE=new URL('../rikma/digitize.js?v=9',document.currentScript.src).href; // הקובץ נטען גם מ-/rikma/dst/
+const ENGINE=new URL('../rikma/digitize.js?v=10',document.currentScript.src).href; // הקובץ נטען גם מ-/rikma/dst/
 const HOOP=[200,300],MAXCOL=10,MAXCM=30;
 // הפונטים: אותו מאגר כמו בכל האתר (js/hebrew-fonts.js), בלי "אפקטים" — הם נרקמים כהרבה נקודות וחיתוכים (נבדק 29/12)
 const LIB=(f,v)=>new URL('../js/'+f+'?v='+v,ENGINE).href, FCAT=[['friendly','ידידותי ועגול'],['daily','רגיל'],['display','כותרות'],['serif','קלאסי'],['hand','כתב יד']];
 const DET=[[1,'כל הפרטים'],[5,'רגיל'],[14,'רק הגדולים']];
 const R={mode:'pic',img:null,name:'',font:'Fredoka',fcat:'friendly',thick:0,cut:null,con:0,bri:0,sat:0,detail:0,wait:'',cm:18,colors:0,fabric:'towel',cloth:'#ece3d2',border:true,offHex:null,thr:{},tune:{con:0,bri:0,sat:0,warm:0},raw:false,kind:'',alts:{},style:{},order:null,base:1,pull:1,lineW:1,lines:1,simple:false,page:false,pro:false,whole:null,picked:false,look:0,prod:'',crop:null,res:null,cv:null,busy:false,err:'',job:0};
 document.head.append(el('style',{},'.rkp .btn{min-height:44px;min-width:44px;border:2px solid #0A2A5C}.rkp .btn.ghost{border-color:#7C8CA3}.rkp .btn[aria-pressed=true]{background:#0A2A5C;color:#fff}.rkp .rkgo{background:#0A2A5C;color:#fff}.rkp input[type=color]{width:52px;min-width:52px;height:44px;padding:2px;flex:none}.rkp input[type=text],.rkp input[type=number]{min-height:44px;min-width:0;flex:1;border:1px solid #6B7A90;border-radius:8px;padding:6px 10px;font:inherit}.rkp input[type=text]{width:0}.rkp input[type=number]{flex:none}.rkp input[type=file]{min-height:44px;max-width:100%}.rkp .rkrow{display:flex;gap:8px;align-items:center;margin:6px 0}.rkp .rkrow .btn{flex:none;padding:8px 10px;white-space:nowrap}.rkp p.hint{margin:6px 0}.rkp .rkrow>.hint:nth-child(2){flex:1}.rkp .rkstep{display:flex;gap:8px;align-items:center;margin:6px 0}.rkp .rkstep span{flex:1}.rkp .rkstep output{min-width:52px;text-align:center;font-weight:700}.rkp .rkfonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:10px 0}.rkp .rkfonts .btn{display:grid;gap:2px;justify-items:center;padding:8px 4px;overflow:hidden}.rkp .rkfonts span{font-size:1.5rem;line-height:1.3;white-space:nowrap}.rkp .rkfonts small{font-weight:400;font-size:.82rem}.rkp .rkpics{display:grid;gap:8px;border-top:1px solid #CFE4F4;padding-top:10px}.rkp h3{margin:0;font-size:1.05rem;color:#0A2A5C}.rkp .rklb{font-weight:700;margin-top:4px}.rkp .rker canvas{max-height:none!important;width:100%;touch-action:none;cursor:crosshair}.rkp .rkth canvas{display:block;max-width:100%;max-height:170px;border-radius:8px;background:repeating-conic-gradient(#fff 0 25%,#E1E7EE 0 50%) 0 0/16px 16px}.rkp .rkpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.rkp .rkpick .btn{display:grid;align-content:start;gap:4px;padding:5px;justify-items:center;font-size:.95rem;line-height:1.25}.rkp .rkpick canvas,.rkp .rkpick i{width:100%;aspect-ratio:1;object-fit:contain;border-radius:7px;background:#ece3d2;display:grid;place-items:center;font-style:normal;color:#4A4233;font-weight:500}.rkp .rkpick small{font-weight:400;font-size:.82rem}.rkp input[type=checkbox]{width:24px;height:24px}.rkp select{min-height:44px;font:inherit;border:1px solid #6B7A90;border-radius:8px;padding:6px 8px;background:#fff;color:inherit;flex:1;min-width:0}.rkp .rkfold{border:1px solid #CFE4F4;border-radius:10px;margin:0 0 6px}.rkp .rkfold summary{min-height:44px;padding:9px 12px;cursor:pointer;font:600 1rem/1.5 inherit;color:#0A2A5C}.rkp .rkfold>div{padding:0 12px 10px;display:grid;gap:8px}.rkp .rkfold label{display:flex;gap:8px;align-items:center}.rkp .rkfold label span{width:84px;flex:none}.rkp .rkbig{grid-template-columns:repeat(3,minmax(0,1fr))}.rkp .rkbig .btn{font-size:1rem}.rkp .rkprod canvas{background:#dfe9f2}.rkp .rkprod b{font-size:1.05rem}.rkp .rkon canvas{display:block;width:auto;max-width:100%;max-height:62vh;margin:auto;border-radius:10px}'));
+// S-367: גרסאות התוכנה, כדי שהרוקמת תדע מה השתנה. המספר נכתב גם בתוך קובץ ה-DST ובשמו. שינוי בתפרים = גרסה חדשה בראש הרשימה
+const VERS=[[12,'31/12/2026','אפשר לשלוח להושעיה את הקובץ ותמונה של מה שיצא. מספר הגרסה מופיע כאן ובשם הקובץ.'],
+  [11,'31/12/2026','פחות חוט נערם בין צבעים. אותיות עבות נקיות בפינות. צבעים ופנים מקרוב לא נעלמים. אזהרה כשהחוט צפוף מדי.'],
+  [10,'31/12/2026','כיתוב ולוגו: הקו יושב על הקצה של האות, והסיבובים מלאים וחלקים.'],
+  [9,'31/12/2026','צילומים: התפרים הולכים עם השיער, הפנים והבגד.'],
+  [8,'31/12/2026','רואים את הרקמה על מוצרים.'],
+  [7,'30/12/2026','אור וצל על פנים. מסמנים מה ייכנס לרקמה בעיגול, במרובע או בנקודות.'],
+  [6,'29/12/2026','קו עדין בתמונות של אנשים. אפשר להוסיף או למחוק קו ביד.'],
+  [5,'29/12/2026','סוג תפר, כיוון, צפיפות וסדר לכל חוט.'],
+  [4,'29/12/2026','כמה רקמות מוכנות לבחירה, קו שחור או קו עיפרון.'],
+  [3,'29/12/2026','משחקים עם צבעי החוטים.'],
+  [2,'29/12/2026','פונטים, עובי אותיות והסרת רקע.'],
+  [1,'29/12/2026','הגרסה הראשונה.']],VER=VERS[0][0];
+let verSeen=0;try{verSeen=+localStorage.getItem('rikma_ver')||0;localStorage.setItem('rikma_ver',VER);}catch(e){}
+const versBox=()=>{const line=([n,d,t])=>el('p',{class:'hint'},el('b',{},'גרסה '+n+' · '+d),n>verSeen&&verSeen?' · חדש':'',el('br'),t);return sec('📋 גרסאות התוכנה · גרסה '+VER,verSeen>0&&verSeen<VER,...VERS.slice(0,3).map(line),el('details',{class:'rkfold'},el('summary',{},'גרסאות קודמות'),el('div',{},...VERS.slice(3).map(line))));};
+let feedP=null;const feed=()=>{if(window.RikmaFeed)return RikmaFeed;if(!feedP){const e=document.createElement('script');feedP=withTimeout(new Promise((ok,no)=>{e.src=new URL('feedback.js?v=1',ENGINE).href;e.onload=ok;e.onerror=()=>no(new Error('load'));document.head.append(e);}),20000,'load').then(rebuild,()=>{});}return null;};
+// מה שצריך כדי לשחזר את אותה רקמה
+const info=()=>({mode:R.mode,kind:R.kind,cm:R.cm,fabric:R.fabric,trims:R.res.trims,threads:R.res.used.map(k=>{const t=thread(R.res.pal[k].hex);return{hex:t.hex,name:String(t.name).slice(0,40)};}),detail:R.detail,border:R.border,base:R.base,pull:R.pull,lineW:R.lineW,lines:R.lines,flow:R.flow,style:R.style,off:R.offHex,...(R.mode==='name'?{text:R.name,font:R.font,thick:R.thick}:{})});
+// בדף של הרוקמת: שליחה וגרסאות. אצל המנהל בסטודיו: מה שנשלח. בדף הלקוח: כלום
+const extra=B=>{if(R.page&&!R.pro)return[];const f=feed();return[f&&R.pro?f.box(R,B,{ver:VER,info}):null,f&&!R.page&&!R.simple?f.inbox(B):null,R.pro||!R.simple?versBox():null];};
 let W=null,tmr=0,ac=null,painted={},libP={};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const nameOf=x=>{const[r,g,b]=rgb(x).map(v=>v/255),M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,c=M-m;if(c<.1)return l>.88?'לבן':l<.16?'שחור':l>.6?'אפור בהיר':l<.35?'אפור כהה':'אפור';if(l<.09)return'שחור';
@@ -159,7 +179,7 @@ function later(){clearTimeout(tmr);tmr=setTimeout(make,450);}
 const KIND={light:['אור וצל, קו עדין',{colors:0,line:'pencil',lit:true}],lightb:['אור וצל, קו חזק',{colors:0,line:'black',lit:true}],pencil:['עם קו עיפרון',{colors:0,line:'pencil'}],black:['עם קו שחור',{colors:0,line:'black'}],main:['כמו בתמונה',{colors:0}],only:['רק קווים',{colors:0,line:'black',only:true}],few:['מעט חוטים',{colors:4,detail:14}],full:['גם הרקע רקום',{colors:0,offHex:[]}]};
 async function compute(P,id){let r;
   for(let turn=0;turn<3;turn++){const g=await raster(P.crop,P.line,P.lit);if(id!==R.job)return null;const mmW=g.w*g.mm,mmH=g.h*g.mm,name=R.mode==='name',close=name&&tight(g);
-    r=await engine({...g,thin:!name&&!P.crop&&R.auto===1?.45:1,lineKind:P.line,lineHex:P.line==='pencil'&&R.auto!==1&&!P.only?'#6a564a':undefined,only:P.only,id,colors:name?1:P.colors,fabric:R.fabric,border:R.border,offHex:name?[]:P.offHex,offAuto:!name&&!!(P.offHex&&P.offHex.auto),text:name,photo:!name&&R.auto!==1,detail:P.detail||R.detail||5,styles:R.style,flow:R.flow!==false,order:R.order,base:R.base,pull:R.pull,lineW:R.lineW});if(id!==R.job)return null;r.tight=close;
+    r=await engine({...g,ver:VER,thin:!name&&!P.crop&&R.auto===1?.45:1,lineKind:P.line,lineHex:P.line==='pencil'&&R.auto!==1&&!P.only?'#6a564a':undefined,only:P.only,id,colors:name?1:P.colors,fabric:R.fabric,border:R.border,offHex:name?[]:P.offHex,offAuto:!name&&!!(P.offHex&&P.offHex.auto),text:name,photo:!name&&R.auto!==1,detail:P.detail||R.detail||5,styles:R.style,flow:R.flow!==false,order:R.order,base:R.base,pull:R.pull,lineW:R.lineW});if(id!==R.job)return null;r.tight=close;
     if(name)break;
     if(P.crop){const real=(r.box[2]-r.box[0])/(R.cm*10);if(Math.abs(real-1)<.015)break;P.crop[4]*=real;continue;}
     // הרוחב שביקשו הוא של הרקמה, לא של התמונה עם השוליים: חותכים את השוליים ומריצים שוב
@@ -203,7 +223,7 @@ function warns(r){const o=[],a=Math.min(r.d.w,r.d.h),b=Math.max(r.d.w,r.d.h);
   if(r.lost>.025)o.push('חלק מהפרטים דקים מדי לחוט ונעלמו. אפשר להגדיל את הרקמה.');
   if(r.tight)o.push('הרווחים בין חלקי האותיות קטנים, והם עלולים להיסגר על הבד. אפשר להגדיל, או לבחור פונט אחר.');if(R.mode==='pic'&&r.trims>160)o.push('יש הרבה נקודות קטנות, והמכונה תחתוך הרבה פעמים. כדאי לבחור "רק הגדולים" או להסיר רקע.');if(r.heavy>.1)o.push('יש הרבה מקומות שהחוט צפוף בהם מאוד, והרקמה תצא קשה. אפשר להגדיל אותה, לבחור פחות צבעים, או גרסה בלי קו שחור.');if(minutes(r)>60)o.push('זו עבודה ארוכה במכונה. רקמה קטנה יותר, או צבע שנשאר בד, יקצרו אותה.');return o;}
 function save(){if(!R.res){toast(R.busy?'רגע, עוד מכין…':'קודם שמים תמונה או כותבים שם');return;}
-  const f=(R.mode==='name'?'name':'picture')+'-'+Math.round(R.res.d.w/10)+'cm-'+new Date().toTimeString().slice(0,5).replace(':','')+'.dst';download(new Blob([R.res.file],{type:'application/octet-stream'}),f);toast('✓ הקובץ ירד: '+f);}
+  const f=(R.mode==='name'?'name':'picture')+'-'+Math.round(R.res.d.w/10)+'cm-v'+VER+'-'+new Date().toTimeString().slice(0,5).replace(':','')+'.dst';download(new Blob([R.res.file],{type:'application/octet-stream'}),f);toast('✓ הקובץ ירד: '+f);}
 function savePic(){if(!R.cv)return;R.cv.toBlob(b=>b?download(b,'rikma.jpg'):toast('לא הצליח'),'image/jpeg',.92);}
 
 // S-356: סוגי תפר, כיוון וצפיפות לכל חוט (הרוקמת)
@@ -243,7 +263,7 @@ function simple(B,src,photo){const r=R.res,go=i=>{const o=near()[i];if(o.k!==R.k
   const send=!two?null:R.pro?sec('6. הקובץ למכונה',true,el('p',{class:'hint'},`${(r.d.w/10).toFixed(1)} על ${(r.d.h/10).toFixed(1)} ס״מ · ${r.used.length===1?'חוט אחד':r.used.length+' חוטים'} · בערך ${minutes(r)} דקות במכונה`),...warns(r).map(t=>el('p',{class:'hint',role:'alert',style:'color:#8A5A00;font-weight:700'},'⚠ '+t)),
     el('div',{class:'inline'},B('⬇️ קובץ למכונה (DST)',save),B('תמונה של הרקמה',savePic,false)),el('p',{class:'hint'},'גודל, סוג בד, חוטים וסוגי תפר נמצאים באפשרויות המתקדמות.')):sec('6. שולחים אלינו',true,el('div',{class:'inline'},B('⬇️ קודם שומרים את תמונת הרקמה',savePic)),el('div',{class:'inline'},el('a',{class:'btn rkgo',style:'text-decoration:none;display:inline-flex;align-items:center',target:'_blank',rel:'noopener',href:`https://wa.me/${WA}?text=${encodeURIComponent(waText())}`},'💬 ואז שולחים בוואטסאפ')),
     el('p',{class:'hint'},'בוואטסאפ מצרפים שתי תמונות: הרקמה ששמרתם, והתמונה המקורית.'));
-  return[el('div',{class:'rkp'},modes(B),...(R.erasing?[er.line?linesBox(B,'✏️ לתקן את הקווים'):photo]:[up,photo,three,two,lines,two&&products(tile),send,R.pro?el('div',{class:'inline'},B('⚙️ אפשרויות מתקדמות',()=>swap(false),false)):null]))];}
+  return[el('div',{class:'rkp'},modes(B),...(R.erasing?[er.line?linesBox(B,'✏️ לתקן את הקווים'):photo]:[up,photo,three,two,lines,two&&products(tile),send,R.pro?el('div',{class:'inline'},B('⚙️ אפשרויות מתקדמות',()=>swap(false),false)):null,...extra(B)]))];}
 
 return{
   R,download:save,
@@ -276,7 +296,7 @@ return{
     const what=sec('מה לרקום?',true,pick('מה לרקום','mode',[['pic','🖼️ תמונה'],['name','✍️ שם או כיתוב']],()=>{R.res=R.cv=null;R.job++;R.busy=false;ready()?make():rebuild();}),...src,
       R.busy?el('p',{class:'hint',role:'status'},'🧵 מכין את הרקמה… לפעמים זה לוקח חצי דקה.'):null,R.err?el('p',{class:'hint',role:'alert',style:'color:#b91c1c'},'⚠ '+R.err):null);
     if(R.simple)return simple(B,src,R.img?pics():null);
-    const photo=R.mode==='pic'&&R.img?pics():null;if(!R.res)return[el('div',{class:'rkp'},modes(B),what,photo)];
+    const photo=R.mode==='pic'&&R.img?pics():null;if(!R.res)return[el('div',{class:'rkp'},modes(B),what,photo,...extra(B))];
     const r=R.res,cm=v=>{v=Math.max(2,Math.min(MAXCM,Math.round(v*2)/2||12));if(v===R.cm)return;R.cm=v;const i=document.getElementById('rkcm');if(i)i.value=v;later();};
     const size=sec('גודל ובד',true,el('div',{class:'inline'},B('−',()=>cm(R.cm-1),false),el('label',{for:'rkcm'},'רוחב בס״מ'),el('input',{id:'rkcm',type:'number',inputmode:'decimal',min:2,max:MAXCM,step:.5,value:R.cm,style:'width:90px',on:{change:e=>cm(+e.target.value)}}),B('+',()=>cm(R.cm+1),false)),
       el('p',{class:'hint'},`יוצא ${(r.d.w/10).toFixed(1)} על ${(r.d.h/10).toFixed(1)} ס״מ · ${r.d.stitches.toLocaleString('he-IL')} תפרים · בערך ${minutes(r)} דקות במכונה`),
@@ -316,6 +336,6 @@ return{
       R.mode==='pic'&&KIND[R.kind]&&KIND[R.kind][1].line?sel('עובי הקו',[[1,'עדין'],[1.4,'עבה']],R.lineW,v=>{R.lineW=+v;make();}):null,
       Object.values(R.style).some(z=>Object.keys(z).length)||R.order||R.base!==1||R.pull!==1||R.lineW!==1?el('div',{class:'inline'},B('להחזיר הכול לרגיל',()=>{R.style={};R.order=null;R.base=R.pull=R.lineW=1;make();},false)):null)));
     const out=sec('הקובץ',true,el('div',{class:'inline'},B('⬇️ קובץ למכונה (DST)',save),B('תמונה של הרקמה',savePic,false)),el('p',{class:'hint'},'קובץ DST לא שומר צבעים. את החוטים בוחרים במכונה, לפי הסדר שלמעלה. לפני עבודה ללקוח כדאי לרקום פעם אחת לניסיון.'));
-    return[el('div',{class:'rkp'},modes(B),what,gallery,R.mode==='pic'?linesBox(B,'✏️ הקווים'):null,photo,play,size,cols,adv,out)];}
+    return[el('div',{class:'rkp'},modes(B),what,gallery,R.mode==='pic'?linesBox(B,'✏️ הקווים'):null,photo,play,size,cols,adv,out,...extra(B))];}
 };
 })();
