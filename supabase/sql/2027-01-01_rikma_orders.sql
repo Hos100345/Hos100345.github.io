@@ -1,6 +1,6 @@
 -- S-368: הזמנות רקמה מלקוחות (/rikma/shop/, Edge Function rikma-order).
 -- RLS דלוק בלי policies: רק הפונקציה (service_role) ניגשת. הקבצים: bucket rikma, תיקיית orders/.
--- ⛔ המכירה סגורה עד שיש שורה פתוחה ב-site_products עם key='rikma'. השורה נוספת רק כשמעלים לאתר (למטה, בהערה).
+-- המכירה דורשת שורה פתוחה ב-site_products (key='rikma'), ובזמן הניסיון גם קוד כניסה (rikma_gate, למטה).
 create table if not exists public.rikma_orders (
   id uuid primary key,
   num int generated always as identity (start with 501) unique,
@@ -31,5 +31,33 @@ end $$;
 revoke all on function notify.on_rikma_order() from public, anon, authenticated;
 create or replace trigger rikma_order_notify after insert on public.rikma_orders for each row execute function notify.on_rikma_order();
 
--- ביום ההעלאה לאתר, ורק אז (פותח את המכירה, ומוסיף מתג ב-manage.html ← מוצרים):
--- insert into public.site_products(key,label,enabled,sort) values ('rikma','🧵 רקמה',true,145) on conflict (key) do update set enabled=true;
+-- קוד כניסה לדף המכירה בזמן הניסיון. הקוד עצמו רק במסד, לא כאן (הריפו ציבורי). photos = מזהי התמונות האמיתיות ב-bucket rikma, תיקיית shop/.
+create table if not exists public.rikma_gate (id int primary key default 1 check (id=1), code text, photos jsonb not null default '[]');
+alter table public.rikma_gate enable row level security;
+revoke all on public.rikma_gate from anon, authenticated;
+grant select on public.rikma_gate to service_role;
+create table if not exists public.rikma_gate_tries (id bigint generated always as identity primary key, at timestamptz not null default now(), who text not null);
+alter table public.rikma_gate_tries enable row level security;
+revoke all on public.rikma_gate_tries from anon, authenticated;
+grant select, insert, delete on public.rikma_gate_tries to service_role;
+create index if not exists rikma_gate_tries_at on public.rikma_gate_tries (at desc);
+insert into public.rikma_gate(id,code) values (1, lpad((floor(random()*900000)+100000)::int::text,6,'0')) on conflict (id) do nothing;
+
+-- המתג של המכירה (מופיע ב-manage.html ← מוצרים). בזמן הניסיון הוא פתוח, והקוד שומר:
+insert into public.site_products(key,label,enabled,sort) values ('rikma','🧵 רקמה',true,145) on conflict (key) do nothing;
+-- פתיחה לקהל: update public.rikma_gate set code=null where id=1;
+
+-- הרקמה רק להושעיה, לא לשאר מנהלי הסטודיו (הושעיה 1/1: "שרק אני והיא נראה את זה ולא כל העובדים").
+-- מי שנוסף: insert into public.rikma_viewers(email) values ('...'); המייל רק במסד, לא כאן.
+create table if not exists public.rikma_viewers (email text primary key);
+alter table public.rikma_viewers enable row level security;
+revoke all on public.rikma_viewers from anon, authenticated;
+create or replace function public.is_rikma_admin() returns boolean language sql stable security definer set search_path to 'public' as $f$
+  select coalesce(lower(auth.jwt()->>'email'),'') = 'hoshaya@gmail.com'
+      or exists(select 1 from public.rikma_viewers v where v.email = lower(auth.jwt()->>'email'))
+$f$;
+revoke all on function public.is_rikma_admin() from public, anon;
+grant execute on function public.is_rikma_admin() to authenticated;
+
+-- הזמנה מהאתר נכנסת מיד לרשימה של הרוקמת, ומחכה לאישור של הושעיה:
+alter table public.rikma_jobs add column if not exists hold boolean not null default false;

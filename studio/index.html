@@ -6242,12 +6242,16 @@ const Ocr={id:'ocr',label:'📝 מחלץ טקסט',
     return[acct,imgSec,runSec,outSec];}};
 Admin.adminOnly=true;
 // ── S-352: 🧵 רקמה (מנהל בלבד בינתיים): תמונה או שם → קובץ DST למכונת רקמה. המסך: studio/rikma.js · המנוע: rikma/digitize.js (Worker) · הציור: rikma/dst.js. הכול במכשיר, בלי שרת.
-let rkLoad=null;
+let rkLoad=null,rkView='',rkFrame=null;
 function rkReady(){if(window.RikmaUI)return true;if(!rkLoad)rkLoad=withTimeout(Promise.all(['../rikma/dst.js?v=3','rikma.js?v=15'].map(loadScript)),20000,'rikma').then(()=>{if(cur===Rikma)rebuild();},()=>{rkLoad=null;toast('לא הצלחתי לפתוח. בדקו את האינטרנט ונסו שוב.');});return false;}
-const Rikma={id:'rikma',printShop:false,adminOnly:true,label:'🧵 רקמה',
+const Rikma={id:'rikma',printShop:false,adminOnly:true,ownerOnly:true,label:'🧵 רקמה',
   intro:'שמים תמונה או כותבים שם, ומקבלים קובץ DST למכונת הרקמה.',fonts:()=>[],
   build(){return rkReady()?RikmaUI.build():{pages:[],summary:'פותח…'};},
-  panel(){return rkReady()?RikmaUI.panel():[el('p',{class:'hint',role:'status'},'פותח…')];}};
+  panel(){ // שני חלקים: התוכנה, והאתר הקטן של הרוקמת (rikma/) בדיוק כמו שהיא רואה אותו, עם ההזמנות
+    const sg=el('div',{class:'inline',role:'group','aria-label':'מה לפתוח'},...[['','🧵 התוכנה'],['site','👀 האתר של הרוקמת']].map(([k,t])=>el('button',{type:'button',class:'btn'+(rkView===k?'':' ghost'),'aria-pressed':String(rkView===k),style:rkView===k?'background:#0A2A5C;color:#fff':undefined,on:{click:()=>{rkView=k;rebuild();}}},t)));
+    if(rkView){rkFrame=rkFrame||el('iframe',{src:'../rikma/',title:'האתר של הרוקמת',allow:'clipboard-write',style:'display:block;width:100%;height:78vh;border:1.5px solid #cbd5e1;border-radius:12px;background:#fff'});
+      return[sg,el('p',{class:'hint'},'ככה הרוקמת רואה את זה. אצלך יש גם כפתורים לאישור הזמנה ולקוד משתמש.'),rkFrame,el('a',{class:'btn ghost',style:'text-decoration:none',href:'../rikma/',target:'_blank',rel:'noopener'},'לפתוח במסך גדול')];}
+    return[sg,...(rkReady()?RikmaUI.panel():[el('p',{class:'hint',role:'status'},'פותח…')])];}};
 // ── S-90: 🎨 סובלימציה — כל המוצרים המוכנים מקטלוג זיקית בלשונית אחת (מנהל בלבד בינתיים, כדי לא להעמיס).
 // בוחרים קטגוריה ומוצר → תמונה + כיתוב → קובץ להדפסה בגודל אמיתי, הפוך במראה (חוץ מזכוכית), לשני הצדדים כשהמוצר דו־צדדי.
 // מידות = שטח ההדפסה מהקטלוג (מ"מ). מחיר = עלות מזיקית (לפני מע"מ) — רק למנהל, לא מחיר ללקוח.
@@ -8925,7 +8929,7 @@ async function importDesignZip(file,from){ // from = קוד הזמנה כשהמ�
     if(!confirm(from?'לפתוח את הזמנה '+from+' בסטודיו? העיצוב שעל המסך יוחלף.':'לפתוח את העיצוב מהקובץ? העיצוב שעל המסך יוחלף.'))return;
     PICK=null;makeStates();restoreFrom(d.state);if(MIKDASH){qtMkInit();mmMkInit();bgMkInit();dmMkInit();giftMkInit();v3Page=false;}
     for(const path in d.lists||{}){const arr=d.lists[path].map(id=>objs[id]).filter(Boolean);if(arr.length)setSlot(path,arr);}
-    const p=PRODUCTS.find(x=>x.id===d.tab);if(p&&(!p.adminOnly||isAdmin))cur=p;
+    const p=PRODUCTS.find(x=>x.id===d.tab);if(p&&admSees(p))cur=p;
     SUBL.order=from||'';SUBL.copies=1; // S-144: שם הקובץ לסובלימציה נושא את קוד ההזמנה
     _imgLast='';buildTabs();rebuild();window.scrollTo(0,0);
     toast(from?'הזמנה '+from+' פתוחה — בחרו "גיליון לבית דפוס" או "PDF דפי A4"':'העיצוב נפתח'+(Object.keys(objs).length?' עם '+Object.keys(objs).length+' תמונות':''));return true;}
@@ -9009,7 +9013,7 @@ function drawPagebar(){pagebar.innerHTML='';if(snWhole()){pagebar.append(el('spa
 function buildTabs(){const t=document.getElementById('tabs');t.innerHTML='';document.body.classList.toggle('focus-min',!!FOCUS&&!isAdmin); // S-163/164: ללקוח במוצר יחיד — בסרגל העליון רק חזרה לחנות + שלחו לחבר (שקוף וצף בטלפון)
   // S-42: במצב מוצר יחיד יש בשורה גם קישור "כל הסטודיו" — קישור לא יכול לשבת בתוך tablist, אז שם השורה היא ניווט רגיל
   if(FOCUS)t.removeAttribute('role');else t.setAttribute('role','tablist');
-  PRODUCTS.filter(p=>(!p.adminOnly||isAdmin)&&(!p.linkOnly||isAdmin||p===FOCUS||p===cur)&&(!PROD_OFF.has(p.id)||(isAdmin&&FOCUS===p))&&(!FOCUS||p===FOCUS||p===cur)).forEach(p=>t.append(el('button',{role:FOCUS?undefined:'tab',type:'button','aria-selected':FOCUS?undefined:String(p===cur),'aria-current':FOCUS&&p===cur?'page':undefined,title:PROD_OFF.has(p.id)?'כבוי — לקוחות לא רואים (manage.html ← מוצרים)':undefined,on:{click:()=>{cur=p;if(p.enter)p.enter();curPage=0;buildTabs();rebuild();window.scrollTo(0,0);}}},p.label+(PROD_OFF.has(p.id)?' 🚫':''))));
+  PRODUCTS.filter(p=>admSees(p)&&(!p.linkOnly||isAdmin||p===FOCUS||p===cur)&&(!PROD_OFF.has(p.id)||(isAdmin&&FOCUS===p))&&(!FOCUS||p===FOCUS||p===cur)).forEach(p=>t.append(el('button',{role:FOCUS?undefined:'tab',type:'button','aria-selected':FOCUS?undefined:String(p===cur),'aria-current':FOCUS&&p===cur?'page':undefined,title:PROD_OFF.has(p.id)?'כבוי — לקוחות לא רואים (manage.html ← מוצרים)':undefined,on:{click:()=>{cur=p;if(p.enter)p.enter();curPage=0;buildTabs();rebuild();window.scrollTo(0,0);}}},p.label+(PROD_OFF.has(p.id)?' 🚫':''))));
   if(!FOCUS||isAdmin)t.append(el('a',{class:'tab-lib',href:'../library/',target:'_blank',rel:'noopener'},'📚 ספריית תמונות')); // S-261: לשונית לספריית העיצובים (בקשת הושעיה 6/12) — מנהל (גם במוצר יחיד) — בלשונית חדשה, כדי שהעבודה בסטודיו לא תאבד
   if(FOCUS)t.append(isAdmin?el('a',{class:'tab-all',href:'./'},'☰ כל הסטודיו'):MIKDASH?el('a',{class:'tab-all',href:'../mikdash/'},'→ חזרה לחנות המקדש'):el('a',{class:'tab-all',href:storeBack()},'→ חזרה לחנות'));}
 
@@ -9389,7 +9393,8 @@ function saleTick(){if(SALE.until&&Date.now()>=SALE.until)saleSet(null);}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)saleTick();});
 if(sb)withTimeout(sb.rpc('studio_sale'),8000,'sale').then(({data})=>{if(data&&data.ok)saleSet(data);}).catch(()=>{});
 if(sb)withTimeout(sb.from('studio_prices').select('product,per_sheet,min_price'),8000,'prices').then(({data})=>{(data||[]).forEach(r=>{if(r.product in PRICE&&r.per_sheet>0)PRICE[r.product]=r.per_sheet;if(r.min_price>=0)PRICE_MIN[r.product]=r.min_price;});try{updateOrderBtn();}catch(e){}}).catch(()=>{});
-let isAdmin=false;
+let isAdmin=false,rkOk=false; // rkOk = מי שרואה את הרקמה: הושעיה ומי שב-rikma_viewers, לא כל מנהלי הסטודיו (S-368). ההרשאה האמיתית בשרת: is_rikma_admin
+const admSees=p=>!p.adminOnly||(isAdmin&&(!p.ownerOnly||rkOk));
 // W-83: מוצר כבוי (טבלה site_products, enabled=false — מנוהל ב-manage.html ← מוצרים) לא מופיע ללקוח בסטודיו.
 // מנהל רואה אותו עם 🚫. הרשימה האחרונה שמורה במכשיר (אותו מפתח כמו js/products-off.js באתר) ומתעדכנת מהשרת; תקלת רשת = לא מסתירים כלום חדש.
 let PROD_OFF=new Set((()=>{try{const a=JSON.parse(localStorage.getItem('site_products_off')||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}})());
@@ -9907,7 +9912,7 @@ addEventListener('storage',e=>{if(e.key===CART_IDX&&!CART.busy)cartLoad().then((
 // ── מנהל ──
 let _pendTab=null;
 function setAdmin(on){isAdmin=on;updateAdmTop();document.body.classList.toggle('admin',on);document.getElementById('ver').innerHTML='';document.getElementById('ver').append(VERSION,on?el('span',{class:'adminbadge',style:'margin-inline-start:8px'},'מנהל'):'');
-  if(!on&&cur.adminOnly)cur=Stickers;if(on&&_pendTab){cur=_pendTab;_pendTab=null;}prodOffGuard();buildTabs();rebuild();if(window.studioEasy)studioEasy.refresh();}
+  if(!admSees(cur))cur=Stickers;if(on&&_pendTab){if(admSees(_pendTab))cur=_pendTab;_pendTab=null;}prodOffGuard();buildTabs();rebuild();if(window.studioEasy)studioEasy.refresh();}
 function openLogin(){const i=document.getElementById('loginEmail');try{if(!i.value)i.value=localStorage.getItem('studio_login_email')||'';}catch(e){}document.getElementById('loginMsg').textContent='';document.getElementById('loginModal').hidden=false;i.focus();}
 const wasAdmin=()=>{try{return !!localStorage.getItem('studio_was_admin');}catch(e){return false;}};
 let _authChecked=false;function updateAdmTop(){const b=document.getElementById('admTop');if(b)b.hidden=isAdmin||!_authChecked||!admEntryOk();gwTop();giftGuard();} // S-257
@@ -10444,10 +10449,10 @@ async function ordDelete(o,reload){
   if(sb){let _admEm=null,_admOk=false; // S-233: מנהל = ADMIN_EMAIL, או מייל בטבלה studio_admins (השרת מחליט — RPC is_studio_admin; ההרשאה האמיתית ב-RLS)
     const setA=(on,em)=>{try{if(on&&em!==ADMIN_EMAIL)localStorage.setItem('studio_admin',em);else if(!on)localStorage.removeItem('studio_admin');}catch(e){}if(on){try{localStorage.setItem('studio_was_admin','1');}catch(e){}}if(on!==isAdmin){setAdmin(on);if(on)toast('נכנסת כמנהל');}_authChecked=true;updateAdmTop();};
     const apply=async sess=>{const em=(sess?.user?.email||'').toLowerCase();
-      if(!em){_admEm=null;setA(false);return;}
-      if(em===ADMIN_EMAIL){_admEm=em;setA(true,em);return;}
+      if(!em){_admEm=null;rkOk=false;setA(false);return;}
+      if(em===ADMIN_EMAIL){_admEm=em;rkOk=true;setA(true,em);return;}
       if(_admEm===em){if(_admOk!==isAdmin)setA(_admOk,em);return;}
-      _admEm=em;try{const {data,error}=await withTimeout(sb.rpc('is_studio_admin'),15000,'timeout');_admOk=!error&&data===true;}catch(e){_admOk=false;_admEm=null;}
+      _admEm=em;rkOk=false;try{const [{data,error},rk]=await Promise.all([withTimeout(sb.rpc('is_studio_admin'),15000,'timeout'),withTimeout(sb.rpc('is_rikma_admin'),15000,'timeout').catch(()=>({}))]);_admOk=!error&&data===true;rkOk=rk.data===true;}catch(e){_admOk=false;_admEm=null;}
       if(_admEm===em)setA(_admOk,em);};
     const chk=async()=>{try{const {data}=await sb.auth.getSession();apply(data.session);}catch(e){}};
     // כשהאפליקציה כבר פתוחה, אנדרואיד מעביר אליה את הקישור כשינוי של ה-# בלבד — בלי טעינה מחדש,
