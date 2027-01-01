@@ -13,7 +13,7 @@ $('grid').append(...P.LIST.map(p=>{const pic=real.has(p.id)?'photos/'+p.id+'.web
 $('heroPic').src=src('img/robe.webp');
 if(REAL_ON){$('real').hidden=false;$('simNote').textContent='חלק מהתמונות הן הדמיה מהמחשב.';$('realList').append(...REAL.map(([id,t])=>mk('figure',{},mk('img',{src:src('photos/'+id+'.webp'),alt:t,loading:'lazy'}),mk('figcaption',{},t))));}
 function go(){const it=P.by(location.hash.slice(1)),was=!$('work').hidden;$('home').hidden=!!it;$('work').hidden=!it;if(!it){if(was)scrollTo(0,0);return;}
-  document.title=it.n+' עם רקמה אישית · עיצובישי';if(R&&R.prod!==it.id){R.prod=it.id;R.swap=false;rebuild();}if(!was)scrollTo(0,0);}
+  document.title=it.n+' עם רקמה אישית · עיצובישי';if(R&&R.prod!==it.id){R.prod=it.id;R.swap=false;if(!R.res)R.cm=RikmaUI.fitCm(3);if(!RikmaUI.refit(true))rebuild();}if(!was)scrollTo(0,0);}
 addEventListener('hashchange',go);$('back').onclick=()=>{location.hash='pick';};
 return{open(r){R=r;r.shop=true;r.mode='name';r.picked=false;const it=P.by(location.hash.slice(1));r.prod=it?it.id:'';r.cm=it?Math.min(it.max[0],it.max[1]*3)*.75:12;go();}};
 })();

@@ -261,7 +261,7 @@ function fitCm(a){const it=prod()||{max:[30,24]},[mw,mh]=it.max;return Math.max(
 function refit(force){if(!R.shop||!R.res)return false;const d=R.res.d,c=fitCm(d.w/d.h),now=d.w/10;if(force?Math.abs(c-R.cm)<.5:now<=c+.6)return false;R.cm=c;make();return true;}
 function products(tile,B){const T=R.shop?'על המוצר':'5. על איזה מוצר?';if(!prodReady())return sec(T,true,el('p',{class:'hint',role:'status'},'טוען מוצרים…'));
   const d3=three(),it=prod(),big=it&&!d3?onProd(it,1000):null;if(big){big.setAttribute('role','img');big.setAttribute('aria-label','הרקמה על '+it.n);}
-  const grid=()=>el('div',{class:'rkpick rkbig rkprod',role:'group','aria-label':'מוצרים'},RikmaProducts.LIST.map(p=>{const c=d3?small3(p):onProd(p,240);c.setAttribute('aria-hidden','true');return tile([p.n,R.pro?null:el('br'),R.pro?null:el('b',{},p.p+' ₪')],c,R.prod===p.id,()=>{R.prod=p.id;R.swap=false;if(!refit())rebuild();const b=document.querySelector('.rkon');if(b)b.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});}));
+  const grid=()=>el('div',{class:'rkpick rkbig rkprod',role:'group','aria-label':'מוצרים'},RikmaProducts.LIST.map(p=>{const c=d3?small3(p):onProd(p,240);c.setAttribute('aria-hidden','true');return tile([p.n,R.pro?null:el('br'),R.pro?null:el('b',{},p.p+' ₪')],c,R.prod===p.id,()=>{R.prod=p.id;R.swap=false;if(!refit(true))rebuild();const b=document.querySelector('.rkon');if(b)b.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});}));
   const show=it?el('div',{class:'rkon'},...(d3?big3(it,B):[big]),el('p',{class:'hint'},el('b',{},it.n+(R.pro?'':' · '+it.p+' ₪')),it.s?' · '+it.s:'')):null;
   return sec(T,true,...(R.shop&&it&&!R.swap?[show,el('div',{class:'inline'},B('להחליף מוצר',()=>{R.swap=true;rebuild();},false))]:[grid(),show]),
     el('p',{class:'hint'},(R.pro?'':'המחיר כולל את המוצר, הרקמה והאריזה. המשלוח לא כלול. ')+'זו הדמיה מהמחשב. את הצבע והמידה מתאמים איתנו.'+(it&&it.kit?' בערכה מתאמים גם מה לרקום על כל פריט.':'')));}
@@ -296,7 +296,7 @@ function simple(B,src,photo){const r=R.res,go=i=>{const o=near()[i];if(o.k!==R.k
   return[el('div',{class:'rkp'},modes(B),...(R.erasing?[er.line?linesBox(B,'✏️ לתקן את הקווים'):photo]:[up,photo,three_,two,lines,two&&products(tile,B),send,R.pro?el('div',{class:'inline'},B('⚙️ אפשרויות מתקדמות',()=>swap(false),false)):null,...extra(B)]))];}
 
 return{
-  R,download:save,
+  R,download:save,refit,fitCm,
   build(){if(!R.cv)return{pages:[],summary:R.busy?'מכין את הרקמה…':'שימו תמונה או כתבו שם'};
     const c=R.cv,U={x:10,y:10,w:190,h:277},s=Math.min(U.w/c.width,U.h/c.height),w=c.width*s,h=c.height*s;
     return{pages:[{kind:'front',label:'הרקמה',cut:false,placed:[{X:U.x+(U.w-w)/2,Y:U.y,rot:0,item:{w,h,draw(x){x.drawImage(c,0,0,w,h);}}}]}],summary:R.busy?'מכין שוב…':`${(R.res.d.w/10).toFixed(1)} על ${(R.res.d.h/10).toFixed(1)} ס״מ`};},
