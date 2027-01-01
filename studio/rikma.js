@@ -28,7 +28,7 @@ let feedP=null;const feed=()=>{if(window.RikmaFeed)return RikmaFeed;if(!feedP){c
 // מה שצריך כדי לשחזר את אותה רקמה
 const info=()=>({mode:R.mode,w:+R.res.d.w.toFixed(1),h:+R.res.d.h.toFixed(1),stitches:R.res.d.stitches,kind:R.kind,cm:R.cm,fabric:R.fabric,trims:R.res.trims,threads:R.res.used.map(k=>{const t=thread(R.res.pal[k].hex);return{hex:t.hex,name:String(t.name).slice(0,40)};}),detail:R.detail,border:R.border,base:R.base,pull:R.pull,lineW:R.lineW,lines:R.lines,flow:R.flow,style:R.style,off:R.offHex,...(R.mode==='name'?{text:R.name,font:R.font,thick:R.thick}:{})});
 // בדף של הרוקמת: שליחה וגרסאות. אצל המנהל בסטודיו: מה שנשלח. בדף הלקוח: כלום
-const extra=B=>{if(R.page&&!R.pro)return[];const f=feed();return[f&&R.pro?f.box(R,B,{ver:VER,info}):null,!R.page&&!R.simple&&prodReady()&&pull('RikmaOrder','order.js?v=1')?RikmaOrder.inbox(B):null,f&&!R.page&&!R.simple?f.inbox(B):null,R.pro||!R.simple?versBox():null];};
+const extra=B=>{if(R.page&&!R.pro)return[];const f=feed();return[f&&R.pro?f.box(R,B,{ver:VER,info}):null,!R.page&&!R.simple&&prodReady()&&pull('RikmaOrder','order.js?v=2')?RikmaOrder.inbox(B):null,f&&!R.page&&!R.simple?f.inbox(B):null,R.pro||!R.simple?versBox():null];};
 let W=null,tmr=0,ac=null,painted={},libP={};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const nameOf=x=>{const[r,g,b]=rgb(x).map(v=>v/255),M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,c=M-m;if(c<.1)return l>.88?'לבן':l<.16?'שחור':l>.6?'אפור בהיר':l<.35?'אפור כהה':'אפור';if(l<.09)return'שחור';
@@ -278,7 +278,7 @@ function shop(B,tile,src,photo,three_,two,lines){const r=R.res,pic=R.mode==='pic
   const ink=ok&&!pic?sec('2. צבע החוט',true,el('div',{class:'rkink',role:'group','aria-label':'צבע החוט'},INK.map(([h,n])=>{const on=R.ink===h;return el('button',{type:'button','aria-pressed':String(on),on:{click:()=>{R.ink=h;inked();paint();rebuild();}}},el('i',{style:'background:'+h}),n);}))):null;
   const size=ok?el('div',{class:'rkfit',role:'group','aria-label':'גודל הרקמה'},el('b',{},'גודל הרקמה:'),...[[.5,'קטן'],[.75,'בינוני'],[1,'גדול']].map(([v,t])=>B(t,()=>{if(R.sz===v)return;R.sz=v;if(!refit(true))rebuild();},R.sz===v)),el('span',{class:'hint'},`${Math.round(r.d.w/10)} על ${Math.round(r.d.h/10)} ס״מ`)):null;
   const P=ok?products(tile,B):null;if(P&&size)P.querySelector('.body').insertBefore(size,P.querySelector('.rkon')?P.querySelector('.rkon').nextSibling:null);
-  const order=ok&&it&&!R.busy?(pull('RikmaOrder','order.js?v=1')?RikmaOrder.box(R,B,{it,ver:VER,info,minutes:minutes(r),shot:()=>shotOf(it)}):null):null;
+  const order=ok&&it&&!R.busy?(pull('RikmaOrder','order.js?v=2')?RikmaOrder.box(R,B,{it,ver:VER,info,minutes:minutes(r),shot:()=>shotOf(it)}):null):null;
   return[el('div',{class:'rkp'},...(R.erasing?[er.line?linesBox(B,'✏️ לתקן את הקווים'):photo]:[what,pic?photo:null,pic?three_:null,pic?two:ink,lines,P,order]))];}
 const inked=()=>{if(R.shop&&R.mode==='name'&&R.res){R.ink=R.ink||INK[0][0];for(const k of R.res.used)R.thr[R.res.pal[k].hex]={hex:R.ink,name:INK.find(x=>x[0]===R.ink)[1]};}};
 function simple(B,src,photo){const r=R.res,go=i=>{const o=near()[i];if(o.k!==R.kind)choose(o.k);R.look=i;R.tune={...o.t};R.thr={...o.h};paint();rebuild();};
