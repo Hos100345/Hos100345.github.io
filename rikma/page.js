@@ -1,8 +1,8 @@
-// הכלים של דפי הרקמה הנפרדים: rikma/dst (רוקמת) ו-rikma/try (לקוח, data-simple). המסך עצמו: studio/rikma.js (S-352).
-// שינוי כאן = להעלות ?v= בשני הדפים
+// הכלים של דפי הרקמה הנפרדים: rikma/dst (רוקמת) ו-rikma/try (לקוח, data-simple) ו-rikma/shop (מכירה, data-shop). המסך עצמו: studio/rikma.js (S-352).
+// שינוי כאן = להעלות ?v= בשלושת הדפים
 (()=>{
 'use strict';
-const ME=document.currentScript,AT=f=>new URL(f,ME.src).href,SIMPLE=ME.hasAttribute('data-simple');
+const ME=document.currentScript,AT=f=>new URL(f,ME.src).href,SHOP=ME.hasAttribute('data-shop'),SIMPLE=SHOP||ME.hasAttribute('data-simple');
 const $=id=>document.getElementById(id),IMG_ACC='image/*',natW=i=>i.naturalWidth||i.width,natH=i=>i.naturalHeight||i.height;
 function el(tag,attrs={},...kids){const e=document.createElement(tag);for(const k in attrs){if(k==='on')for(const ev in attrs.on)e.addEventListener(ev,attrs.on[ev]);else if(attrs[k]!==undefined&&attrs[k]!==null)e.setAttribute(k,attrs[k]);}
   kids.flat().forEach(c=>{if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(c));});return e;}
@@ -23,6 +23,6 @@ function rebuild(){const p=$('panel'),a=document.activeElement,i=p.contains(a)?[
   p.replaceChildren(...RikmaUI.panel());if(i>=0){const f=p.querySelectorAll(FOC)[i];if(f)f.focus({preventScroll:true});}
   st.className=(!R.erasing&&(R.cv||R.busy)?'':'empty')+(R.busy?' busy':'');
   if(R.cv){R.cv.setAttribute('role','img');R.cv.setAttribute('aria-label','כך תיראה הרקמה');st.replaceChildren(R.cv);}else st.replaceChildren(el('p',{},R.busy?'🧵 מכין את הרקמה…':'כאן תופיע הרקמה'));}
-(function open(){withTimeout(Promise.all([loadScript(AT('dst.js?v=3')),loadScript(AT('../studio/rikma.js?v=14'))]),20000).then(()=>{RikmaUI.R.simple=RikmaUI.R.page=true;RikmaUI.R.pro=!SIMPLE;rebuild();},()=>$('panel').replaceChildren(el('p',{role:'alert'},'הדף לא נטען. בדקו את האינטרנט.'),el('button',{type:'button',class:'btn',on:{click:()=>location.reload()}},'לנסות שוב')));})();
+(function open(){withTimeout(Promise.all([loadScript(AT('dst.js?v=3')),loadScript(AT('../studio/rikma.js?v=15'))]),20000).then(()=>{RikmaUI.R.simple=RikmaUI.R.page=true;RikmaUI.R.pro=!SIMPLE;if(SHOP&&window.RikmaShop)RikmaShop.open(RikmaUI.R);rebuild();},()=>$('panel').replaceChildren(el('p',{role:'alert'},'הדף לא נטען. בדקו את האינטרנט.'),el('button',{type:'button',class:'btn',on:{click:()=>location.reload()}},'לנסות שוב')));})();
 Object.assign(window,{el,sec,toast,withTimeout,loadScript,download,readImages,rebuild,IMG_ACC,natW,natH}); // rikma.js מצפה להם
 })();
