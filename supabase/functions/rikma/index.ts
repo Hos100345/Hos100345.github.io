@@ -1,14 +1,16 @@
 // rikma — עבודות רקמה (W-119). הדף: /rikma/
 // ⚠ verify_jwt=false: הרוקמת מזדהה במפתח אישי בכותרת x-rikma-key (ב-rikma_keys רק sha256 שלו).
-//   הושעיה מזדהה בכניסה הרגילה של הסטודיו, והשרת בודק is_studio_admin().
-// הרוקמת: list, get, status (רק המעברים ב-WORKER), photo, dst. המנהל: כל אלה + create, edit, keys, new_key, revoke_key.
+//   המפתח: קישור ארוך ישן, או קוד משתמש של 8 ספרות (מוגבל ל-10 טעויות לכתובת רשת ב-15 דקות).
+//   hold=true: הזמנה מהאתר שהושעיה עוד לא אישר. הרוקמת רואה אותה ולא יכולה לשנות.
+//   הושעיה מזדהה בכניסה הרגילה של הסטודיו, והשרת בודק is_rikma_admin().
+// הרוקמת: list, get, status (רק המעברים ב-WORKER), photo, dst. המנהל: כל אלה + create, edit, approve, keys, new_key, revoke_key.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-rikma-key", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 const STATUSES = ["new", "work", "problem", "done", "delivered", "cancelled"];
 const WORKER: Record<string, string[]> = { new: ["work", "problem"], work: ["done", "problem"], problem: ["work"], done: ["work"] };
-const COLS = "id,num,created_at,updated_at,due_at,status,product,item_color,qty,place,wording,note,problem,threads,dst_path,dst_by,stitches,width_mm,height_mm,thumb,ref_path,photos";
+const COLS = "id,num,created_at,updated_at,due_at,status,product,item_color,qty,place,wording,note,problem,threads,dst_path,dst_by,stitches,width_mm,height_mm,thumb,ref_path,photos,hold";
 class Bad extends Error { constructor(m: string, public code = 400) { super(m); } }
 
 async function sha(s: string) {
@@ -40,14 +42,19 @@ Deno.serve(async (req) => {
     let who = "", admin = false;
     const key = (req.headers.get("x-rikma-key") || "").trim();
     if (key) {
-      if (!/^[A-Za-z0-9_-]{32,80}$/.test(key)) throw new Bad("bad_key", 401);
+      const short = /^\d{8}$/.test(key), net = "k:" + (await sha(req.headers.get("cf-connecting-ip") || (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown")).slice(0, 24);
+      if (!short && !/^[A-Za-z0-9_-]{32,80}$/.test(key)) throw new Bad("bad_key", 401);
+      if (short) {
+        const n = await db.from("rikma_gate_tries").select("id", { count: "exact", head: true }).eq("who", net).gte("at", new Date(Date.now() - 9e5).toISOString());
+        if (n.error) throw new Error(n.error.message); if ((n.count || 0) >= 10) throw new Bad("too_many_codes", 429);
+      }
       const k: any = ok(await db.from("rikma_keys").select("id,name").eq("key_hash", await sha(key)).eq("active", true).maybeSingle());
-      if (!k) throw new Bad("bad_key", 401);
+      if (!k) { if (short) ok(await db.from("rikma_gate_tries").insert({ who: net })); throw new Bad("bad_key", 401); }
       who = k.name;
       await db.from("rikma_keys").update({ last_seen: new Date().toISOString() }).eq("id", k.id);
     } else {
       const user = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { auth: { persistSession: false }, global: { headers: { Authorization: req.headers.get("authorization") || "" } } });
-      const { data, error } = await user.rpc("is_studio_admin");
+      const { data, error } = await user.rpc("is_rikma_admin");
       if (error || data !== true) throw new Bad("not_admin", 401);
       admin = true; who = "הושעיה";
     }
@@ -73,7 +80,10 @@ Deno.serve(async (req) => {
     if (action === "list") {
       let q = db.from("rikma_jobs").select(COLS).order("created_at", { ascending: false }).limit(200);
       if (!admin) q = q.neq("status", "cancelled");
-      return json({ ok: true, who, admin, jobs: ok(await q) });
+      const g: any = ok(await db.from("rikma_gate").select("code").eq("id", 1).maybeSingle()); // כדי שדף הלקוח ייפתח לה בלי קוד נוסף
+      const jobs: any[] = ok(await q) as any[], bare = jobs.filter((j) => !j.thumb && j.ref_path); // הזמנה מהאתר: התמונה שהלקוח ראה
+      if (bare.length) { const s: any[] = ok(await bucket.createSignedUrls(bare.map((j) => j.ref_path), 3600)) as any[]; bare.forEach((j, i) => { j.thumb = s[i]?.signedUrl || null; }); }
+      return json({ ok: true, who, admin, shop: g?.code || null, jobs });
     }
     if (action === "get") {
       const j = await load(); delete j.log;
@@ -92,6 +102,7 @@ Deno.serve(async (req) => {
       const j = await load(), to = String(b.status || "");
       if (!STATUSES.includes(to)) throw new Bad("bad_status");
       if (!admin && !(WORKER[j.status] || []).includes(to)) throw new Bad("not_allowed", 403);
+      if (j.hold && !(admin && to === "cancelled")) throw new Bad("not_allowed", 403);
       const problem = to === "problem" ? str(b.problem, 1000) : null;
       if (to === "problem" && !problem) throw new Bad("no_problem_text");
       return await save(j, { status: to, problem }, to);
@@ -104,7 +115,7 @@ Deno.serve(async (req) => {
     }
     if (action === "dst") { // קובץ מתוקן. הישן נשאר באחסון
       const j = await load();
-      if (!admin && !["new", "work", "problem"].includes(j.status)) throw new Bad("not_allowed", 403);
+      if (!admin && (j.hold || !["new", "work", "problem"].includes(j.status))) throw new Bad("not_allowed", 403);
       const p = await put(`${j.id}/${crypto.randomUUID()}.dst`, dst(b.file), "application/octet-stream");
       const back = admin && j.status === "problem" ? { status: "new", problem: null } : {};
       return await save(j, { ...dstInfo(b), dst_path: p, dst_by: who, ...back }, "dst");
@@ -125,11 +136,17 @@ Deno.serve(async (req) => {
       if (r) row.ref_path = await put(`${id}/ref.jpg`, r, "image/jpeg");
       return json({ ok: true, job: ok(await db.from("rikma_jobs").insert(row).select(COLS).single()) });
     }
+    if (action === "approve") { // הזמנה מהאתר: מעכשיו הרוקמת יכולה להתחיל
+      const j = await load(); if (!j.hold || j.status !== "new") throw new Bad("changed", 409);
+      const r = await save(j, { hold: false }, "approve");
+      ok(await db.from("rikma_orders").update({ status: "sent" }).eq("job_id", j.id));
+      return r;
+    }
     if (action === "edit") return await save(await load(), { ...fields(), ...(b.threads ? { threads: threads(b.threads) } : {}) }, "edit");
     if (action === "keys") return json({ ok: true, keys: ok(await db.from("rikma_keys").select("id,name,created_at,last_seen").eq("active", true).order("created_at")) });
     if (action === "new_key") {
       const name = str(b.name, 60); if (!name) throw new Bad("no_name");
-      const raw = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(30)))).replace(/\+/g, "-").replace(/\//g, "_");
+      const raw = String(crypto.getRandomValues(new BigUint64Array(1))[0] % 90000000n + 10000000n); // קוד משתמש, 8 ספרות
       ok(await db.from("rikma_keys").insert({ name, key_hash: await sha(raw) }));
       return json({ ok: true, key: raw });
     }

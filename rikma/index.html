@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>עבודות רקמה · עיצובישי</title>
-<!-- W-119: מסך עבודה לרוקמת. קישור אישי: /rikma/#k=<מפתח> · הושעיה: הכניסה הרגילה של הניהול · ניסיון בלי שרת: /rikma/?demo=1
+<title>רקמה · עיצובישי</title>
+<!-- W-119: האתר הקטן של הרוקמת: הזמנות, מה הלקוח רואה (shop/), והתוכנה (dst/). כניסה: קוד משתמש (S-368) · הושעיה: הכניסה הרגילה של הניהול · ניסיון בלי שרת: /rikma/?demo=1
      ההרשאה האמיתית בשרת (Edge Function rikma). אין כאן פרטי לקוח ולא מחירים. -->
 <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -52,6 +52,9 @@ input[type=color]{width:52px;flex:none;padding:3px}input[type=file]{padding:9px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 .demo{background:var(--c-accent);color:var(--c-brand)}.demo div{max-width:1080px;margin:auto;padding:8px 16px;display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}
 .demo button{min-height:44px;border-radius:var(--r-pill);border:2px solid var(--c-brand);background:transparent;color:var(--c-brand);font:700 .95rem var(--font-ui);padding:0 16px;cursor:pointer}.demo button[aria-pressed=true]{background:var(--c-brand);color:#fff}
+#nav{max-width:1080px;margin:auto;padding:0 16px 10px;display:flex;gap:8px;flex-wrap:wrap}#nav button{flex:1 1 auto;padding:0 10px}#frames iframe{display:block;width:100%;height:calc(100dvh - 20px);border:0;background:#fff}
+#codef{display:grid;gap:10px}#codef input{font-size:1.5rem;letter-spacing:.15em;text-align:center}#codeErr{color:var(--c-bad);font-weight:700;margin:0}#codeErr:empty{display:none}
+.st.hold{background:#ece3d2;color:var(--c-brand)}
 #msg{position:fixed;inset-inline:16px;bottom:18px;margin:auto;max-width:460px;background:var(--c-brand);color:#fff;border-radius:var(--r-md);padding:14px 18px;font-weight:500;box-shadow:var(--sh-3);z-index:9}
 #msg:empty{display:none}
 footer{text-align:center;padding:0 16px 30px;font-size:.9rem}footer a{color:var(--c-primary-2)}
@@ -60,7 +63,9 @@ footer{text-align:center;padding:0 16px 30px;font-size:.9rem}footer a{color:var(
 <body>
 <div class="demo" id="demo" hidden><div><b>זה ניסיון. שום דבר לא נשמר.</b><span class="row">
 <button type="button" id="as-w" aria-pressed="true">מה הרוקמת רואה</button><button type="button" id="as-a" aria-pressed="false">מה הושעיה רואה</button></span></div></div>
-<header><div class="bar"><img src="../images/brand/itzuvishi-logo-192.webp" alt="עיצובישי"><h1 class="ds-title">עבודות רקמה</h1><span id="who" class="muted"></span></div></header>
+<header><div class="bar"><img src="../images/brand/itzuvishi-logo-192.webp" alt="עיצובישי"><h1 class="ds-title">רקמה</h1><span id="who" class="muted"></span><button type="button" id="out-b" class="ds-btn ds-btn--ghost" hidden>יציאה</button></div>
+<nav id="nav" class="tabs" aria-label="החלקים של הדף" hidden><button type="button" data-v="jobs" aria-pressed="true">🛍️ הזמנות</button><button type="button" data-v="shop" aria-pressed="false">👀 דף הלקוח</button><button type="button" data-v="dst" aria-pressed="false">🧵 התוכנה</button></nav></header>
+<div id="frames" hidden></div>
 <main id="main" tabindex="-1" style="outline:none"><p>רגע, טוען…</p></main>
 <footer><a href="../accessibility.html">הצהרת נגישות</a></footer>
 <div id="msg" role="status" aria-live="polite"></div>
@@ -71,10 +76,10 @@ footer{text-align:center;padding:0 16px 30px;font-size:.9rem}footer a{color:var(
 const $=i=>document.getElementById(i),main=$('main');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const DEMO=!!window.RIKMA_DEMO||/[?&]demo\b/.test(location.search);
-const ST={new:'חדש',work:'בעבודה',problem:'יש בעיה',done:'הרקמה מוכנה',delivered:'הגיע להושעיה',cancelled:'בוטל'};
+const ST={new:'חדש',work:'בעבודה',problem:'יש בעיה',done:'הרקמה מוכנה',delivered:'הגיע להושעיה',cancelled:'בוטל',hold:'מחכה לאישור של הושעיה'},stOf=j=>j.hold&&j.status==='new'?'hold':j.status;
 const HOOP=[200,300],MAXCOL=10; // החישוק הגדול של הרוקמת במ"מ, ומספר המחטים
 const PAL=[['#1f4fa8','כחול'],['#c3141b','אדום'],['#f2b705','צהוב'],['#0a2a5c','כחול כהה'],['#1f7a4d','ירוק'],['#ffffff','לבן'],['#111111','שחור'],['#d66a9b','ורוד'],['#7a4a24','חום'],['#8a8f98','אפור']];
-const ERR={bad_key:'הקישור לא פעיל. בקשו מהושעיה קישור חדש.',changed:'משהו השתנה בינתיים. פתחו את העבודה שוב.',file_size:'הקובץ גדול מדי.',bad_dst:'זה לא קובץ DST. בחרו קובץ שנגמר ב-dst.',not_dst:'זה לא קובץ DST. בחרו קובץ שנגמר ב-dst.',empty_dst:'אין תפרים בקובץ הזה.',bad_file:'הקובץ לא נפתח. נסו קובץ אחר.',too_many:'אפשר עד 6 תמונות לעבודה.',no_product:'כתבו איזה מוצר.',no_file:'צריך לבחור קובץ DST או תמונה.',no_problem_text:'כתבו מה הבעיה.',not_found:'העבודה לא נמצאה.'};
+const ERR={bad_key:'הקוד לא נכון. בדקו ונסו שוב.',too_many_codes:'היו הרבה ניסיונות. נסו שוב בעוד רבע שעה.',not_allowed:'אי אפשר לעשות את זה עכשיו.',changed:'משהו השתנה בינתיים. פתחו את העבודה שוב.',file_size:'הקובץ גדול מדי.',bad_dst:'זה לא קובץ DST. בחרו קובץ שנגמר ב-dst.',not_dst:'זה לא קובץ DST. בחרו קובץ שנגמר ב-dst.',empty_dst:'אין תפרים בקובץ הזה.',bad_file:'הקובץ לא נפתח. נסו קובץ אחר.',too_many:'אפשר עד 6 תמונות לעבודה.',no_product:'כתבו איזה מוצר.',no_file:'צריך לבחור קובץ DST או תמונה.',no_problem_text:'כתבו מה הבעיה.',not_found:'העבודה לא נמצאה.'};
 let jobs=[],admin=false,tab='todo',view='list',key='',token='',busy=false,timer;
 const say=t=>{$('msg').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',6000);};
 const fail=e=>say(ERR[e&&e.message]||'לא הצליח. בדקו את האינטרנט ונסו שוב.');
@@ -143,18 +148,18 @@ const go=v=>{try{history.pushState({v},'');}catch(e){}};
 addEventListener('popstate',()=>{if(view!=='list'&&view!=='gate')run(list);});
 
 // ── רשימה ──
-async function list(){const o=await api('list');jobs=o.jobs;admin=!!o.admin;$('who').textContent=o.who?'שלום, '+o.who:'';drawList();}
+async function list(){const o=await api('list');jobs=o.jobs;admin=!!o.admin;$('who').textContent=o.who?'שלום, '+o.who:'';hub(o.shop);drawList();}
 function drawList(){
   const todo=jobs.filter(active),fin=jobs.filter(j=>!active(j)),rows=(tab==='todo'?todo:fin).slice();
   if(tab==='todo')rows.sort((a,b)=>(a.due_at||'9').localeCompare(b.due_at||'9'));
-  show(`${admin?`<div class="row" style="margin-bottom:16px"><button class="ds-btn ds-btn--primary" id="add">➕ הזמנת רקמה חדשה</button><button class="ds-btn ds-btn--secondary" id="link">🔗 קישור לרוקמת</button></div>`:''}
+  show(`${admin?`<div class="row" style="margin-bottom:16px"><button class="ds-btn ds-btn--primary" id="add">➕ הזמנת רקמה חדשה</button><button class="ds-btn ds-btn--secondary" id="link">🔑 קוד לרוקמת</button></div>`:''}
   <div class="row tabs"><button type="button" id="t1" aria-pressed="${tab==='todo'}">לעשות (${todo.length})</button><button type="button" id="t2" aria-pressed="${tab!=='todo'}">מוכנות (${fin.length})</button></div>
   ${rows.length?`<ul class="list">${rows.map(card).join('')}</ul>`:`<div class="ds-card"><p>${tab==='todo'?'אין עכשיו עבודות לעשות.':'עוד אין עבודות מוכנות.'}</p></div>`}`,'list');
   on('t1',()=>{tab='todo';drawList();$('t1').focus();});on('t2',()=>{tab='fin';drawList();$('t2').focus();});on('add',form);on('link',links);
   main.querySelectorAll('.job').forEach(b=>b.addEventListener('click',()=>run(()=>open(b.dataset.id))));
 }
 function card(j){const late=active(j)&&j.due_at&&new Date(j.due_at)<new Date();
-  return `<li><button type="button" class="job" data-id="${esc(j.id)}">${j.thumb?`<img class="pic" alt="" src="${esc(j.thumb)}">`:'<span class="pic"></span>'}<span class="txt"><span class="st ${esc(j.status)}">${ST[j.status]}</span>
+  return `<li><button type="button" class="job" data-id="${esc(j.id)}">${j.thumb?`<img class="pic" alt="" src="${esc(j.thumb)}">`:'<span class="pic"></span>'}<span class="txt"><span class="st ${esc(stOf(j))}">${ST[stOf(j)]}</span>
   <b>${esc(j.wording||j.product)}</b><span class="l">${esc(j.product)}${j.qty>1?` · ${j.qty} יחידות`:''}</span>
   <span class="l ${late?'late':'muted'}">${j.due_at&&active(j)?(late?'⚠ היה צריך להיות מוכן ':'עד ')+esc(day(j.due_at)):'מספר '+j.num}</span></span></button></li>`;}
 
@@ -164,14 +169,15 @@ async function again(id,text){const o=await api('get',{id});drawJob(o);if(text)s
 function drawJob(o){
   const j=o.job,u=o.dst?un64(o.dst):null,d=u?DST.parse(u):null,bad=checks(j);
   const facts=[['מספר',j.num],['מוצר',j.product],['צבע המוצר',j.item_color],['כמה',j.qty],['איפה לרקום',j.place],['מה כתוב',j.wording],['גודל הרקמה',size(j)],['תפרים',j.stitches?j.stitches.toLocaleString('he-IL'):''],['מוכן עד',j.due_at?day(j.due_at):''],['הקובץ מאת',d?j.dst_by:'']].filter(x=>x[1]!=null&&x[1]!=='');
-  const s=j.status,A=[];
+  const s=j.status,A=[],hold=stOf(j)==='hold',site=j.dst_by==='האתר',cap=site?'מה הלקוח ראה':'התמונה המקורית';
   if(d)A.push(`<button class="ds-btn ds-btn--secondary" id="dl">⬇️ להוריד קובץ למכונה (DST)</button>`);
   if(!admin){
-    if(s==='new')A.unshift('<button class="ds-btn ds-btn--primary" id="work">קיבלתי, מתחילה</button>');
+    if(s==='new'&&!hold)A.unshift('<button class="ds-btn ds-btn--primary" id="work">קיבלתי, מתחילה</button>');
     if(s==='problem')A.unshift('<button class="ds-btn ds-btn--primary" id="work">הסתדר, ממשיכה</button>');
     if(s==='work')A.unshift('<button class="ds-btn ds-btn--primary" id="done">✓ הרקמה מוכנה</button>');
     if(s==='done')A.push('<button class="ds-btn ds-btn--ghost" id="work">טעות, עוד לא מוכן</button>');
   }else{
+    if(hold)A.unshift('<button class="ds-btn ds-btn--primary" id="appr">✓ לאשר ולהעביר לרוקמת</button>');
     if(s==='done')A.unshift('<button class="ds-btn ds-btn--primary" id="deliv">✓ הגיע אליי</button>');
     if(active(j))A.push('<button class="ds-btn ds-btn--ghost" id="cancel">לבטל את ההזמנה</button>');
     if(s==='cancelled'||s==='delivered')A.push('<button class="ds-btn ds-btn--ghost" id="reopen">להחזיר ל"לעשות"</button>');
@@ -179,15 +185,16 @@ function drawJob(o){
   show(`<p><button class="ds-btn ds-btn--ghost" id="back" style="padding-inline:0">→ לכל העבודות</button></p><div class="two"><div>
   <div class="stage" id="stage">${d?`<canvas id="cv" role="img" aria-label="${esc('תמונת הרקמה: '+(j.wording||j.product))}"></canvas>`:o.ref?`<img alt="התמונה שצריך לרקום" src="${esc(o.ref)}">`:''}</div>
   <p class="muted" style="margin-top:6px">${d?'התמונה מצוירת מהתפרים שבקובץ. על הבד זה יכול לצאת קצת שונה.':'עוד אין קובץ למכונה. צריך להכין אותו מהתמונה.'}</p>
-  ${d&&o.ref?`<h3>התמונה המקורית</h3><div class="photos"><img alt="התמונה המקורית" src="${esc(o.ref)}"></div>`:''}
+  ${d&&o.ref?`<h3>${cap}</h3><div class="photos"><img alt="${cap}" src="${esc(o.ref)}"></div>`:''}
   ${o.photos.length?`<h3>תמונות של הרקמה המוכנה</h3><div class="photos">${o.photos.map((p,i)=>`<img alt="הרקמה המוכנה, תמונה ${i+1}" src="${esc(p)}">`).join('')}</div>`:''}
-  </div><div><span class="st ${esc(s)}">${ST[s]}</span><h2>${esc(j.wording||j.product)}</h2>
+  </div><div><span class="st ${esc(stOf(j))}">${ST[stOf(j)]}</span><h2>${esc(j.wording||j.product)}</h2>
+  ${hold&&!admin?'<div class="box note">לא להתחיל עדיין. הושעיה צריך לאשר קודם.</div>':''}
   ${j.problem?`<div class="box bad"><b>הבעיה:</b> ${esc(j.problem)}</div>`:''}${bad.map(t=>`<div class="box bad">⚠ ${t}</div>`).join('')}
   ${j.note?`<div class="box note"><b>הערה:</b> ${esc(j.note)}</div>`:''}
   <dl>${facts.map(f=>`<dt>${f[0]}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl>
   ${d?`<h3>החוטים, לפי הסדר</h3><ol class="th">${j.threads.map((t,i)=>`<li><span class="sw" style="background:${/^#[0-9a-f]{6}$/i.test(t.hex)?t.hex:'#888'}"></span>${i+1}. ${esc(t.name)}</li>`).join('')}</ol>`:''}
   <div class="acts">${A.join('')}</div>
-  ${s!=='cancelled'&&s!=='delivered'?`<h3>עוד</h3>
+  ${s!=='cancelled'&&s!=='delivered'&&!(hold&&!admin)?`<h3>עוד</h3>
   ${s==='work'||s==='done'?`<label for="ph">📷 להוסיף תמונה של הרקמה</label><input type="file" id="ph" accept="image/*">`:''}
   ${active(j)?`<label for="fx">${d?'להעלות קובץ DST מתוקן':'להעלות קובץ DST'}</label><input type="file" id="fx">`:''}
   ${!admin&&(s==='new'||s==='work')?`<label for="pr">יש בעיה? כתבי מה</label><textarea id="pr" rows="2" maxlength="1000"></textarea><button class="ds-btn ds-btn--secondary wide" id="prb" style="margin-top:8px">לשלוח להושעיה</button>`:''}`:''}
@@ -196,6 +203,7 @@ function drawJob(o){
   const st=(x,t,extra)=>async()=>{await api('status',{id:j.id,status:x,...extra});await again(j.id,t);};
   on('back',async()=>{await list();});
   on('work',st('work','סימנו: בעבודה.'));on('done',st('done','כל הכבוד! הושעיה יראה שזה מוכן.'));on('deliv',st('delivered','סומן שהגיע אליך.'));
+  on('appr',async()=>{await api('approve',{id:j.id});await again(j.id,'אושר. הרוקמת יכולה להתחיל.');});
   on('reopen',st('new','חזר לרשימה.'));
   let sure=false;on('cancel',async()=>{if(!sure){sure=true;$('cancel').textContent='בטוח? ללחוץ שוב כדי לבטל';return;}await st('cancelled','ההזמנה בוטלה.')();});
   on('prb',async()=>{const t=$('pr').value.trim();if(!t){$('pr').focus();throw new Error('no_problem_text');}await st('problem','נשלח. הושעיה יראה את זה.',{problem:t})();});
@@ -234,19 +242,28 @@ function form(){
 // ── הושעיה: קישור אישי לרוקמת ──
 async function links(){
   const o=await api('keys');go('links');
-  show(`<p><button class="ds-btn ds-btn--ghost" id="back" style="padding-inline:0">→ לכל העבודות</button></p><h2>קישור לרוקמת</h2><p>מי שיש לו את הקישור רואה את עבודות הרקמה. הוא לא רואה לקוחות, מחירים או הזמנות אחרות.</p>
-  ${o.keys.length?`<h3>קישורים פעילים</h3><ul class="list">${o.keys.map((k,i)=>`<li class="ds-card"><b>${esc(k.name)}</b><p class="muted">${k.last_seen?'נכנסה לאחרונה: '+esc(day(k.last_seen)):'עוד לא נכנסה'}</p><button class="ds-btn ds-btn--secondary" id="rv${i}">לבטל את הקישור</button></li>`).join('')}</ul>`:''}
-  <form id="nk" style="max-width:420px"><label for="nm">שם הרוקמת</label><input id="nm" maxlength="60"><button class="ds-btn ds-btn--primary wide" style="margin-top:12px">ליצור קישור</button></form><div id="out"></div>`,'links');
+  show(`<p><button class="ds-btn ds-btn--ghost" id="back" style="padding-inline:0">→ לכל העבודות</button></p><h2>קוד משתמש לרוקמת</h2><p>מי שיש לו את הקוד רואה את עבודות הרקמה. הוא לא רואה לקוחות, מחירים או הזמנות אחרות.</p>
+  ${o.keys.length?`<h3>קודים פעילים</h3><ul class="list">${o.keys.map((k,i)=>`<li class="ds-card"><b>${esc(k.name)}</b><p class="muted">${k.last_seen?'נכנסה לאחרונה: '+esc(day(k.last_seen)):'עוד לא נכנסה'}</p><button class="ds-btn ds-btn--secondary" id="rv${i}">לבטל את הקוד</button></li>`).join('')}</ul>`:''}
+  <form id="nk" style="max-width:420px"><label for="nm">שם הרוקמת</label><input id="nm" maxlength="60"><button class="ds-btn ds-btn--primary wide" style="margin-top:12px">ליצור קוד</button></form><div id="out"></div>`,'links');
   on('back',list);
-  o.keys.forEach((k,i)=>{let sure=false;on('rv'+i,async()=>{if(!sure){sure=true;$('rv'+i).textContent='בטוח? ללחוץ שוב';return;}await api('revoke_key',{id:k.id});await links();say('הקישור בוטל.');});});
+  o.keys.forEach((k,i)=>{let sure=false;on('rv'+i,async()=>{if(!sure){sure=true;$('rv'+i).textContent='בטוח? ללחוץ שוב';return;}await api('revoke_key',{id:k.id});await links();say('הקוד בוטל.');});});
   on('nk',async()=>{const name=$('nm').value.trim();if(!name){$('nm').focus();say('כתבו שם.');return;}
-    const r=await api('new_key',{name}),url=`https://www.hoshaya.co.il/rikma/#k=${r.key}`,txt=`היי ${name}, זה הקישור שלך לעבודות הרקמה. לא להעביר אותו הלאה: ${url}`;
-    $('out').innerHTML=`<div class="box ok" style="margin-top:14px"><p><b>הקישור מוכן.</b> הוא מוצג רק עכשיו.</p><input id="lk" readonly dir="ltr" aria-label="הקישור" value="${esc(url)}"><p class="row" style="margin:10px 0 0"><button class="ds-btn ds-btn--primary" id="cp" type="button">להעתיק</button><a class="ds-btn ds-btn--secondary" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">לשלוח בוואטסאפ</a></p></div>`;
-    on('cp',async()=>{try{await navigator.clipboard.writeText(url);say('הועתק.');}catch(e){$('lk').select();say('סמנו את הקישור והעתיקו.');}});},'submit');
+    const r=await api('new_key',{name}),url='https://www.hoshaya.co.il/rikma/',txt=`היי ${name}, זה האתר של הרקמה:\n${url}\nקוד משתמש: ${r.key}\nהקוד אישי, לא להעביר הלאה.`;
+    $('out').innerHTML=`<div class="box ok" style="margin-top:14px"><p><b>הקוד מוכן.</b> הוא מוצג רק עכשיו.</p><input id="lk" readonly dir="ltr" aria-label="הקוד" value="${esc(r.key)}"><p class="row" style="margin:10px 0 0"><button class="ds-btn ds-btn--primary" id="cp" type="button">להעתיק</button><a class="ds-btn ds-btn--secondary" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">לשלוח בוואטסאפ</a></p></div>`;
+    on('cp',async()=>{try{await navigator.clipboard.writeText(txt);say('הועתק.');}catch(e){$('lk').select();say('סמנו את הקוד והעתיקו.');}});},'submit');
 }
 
 // ── התחלה ──
-function gate(t){show(`<div class="ds-card" style="max-width:520px;margin:30px auto"><h2>כניסה</h2><p>${t}</p><p>רוקמת? נכנסים דרך הקישור האישי שקיבלת מהושעיה.</p><p><a class="ds-btn ds-btn--secondary" href="../manage.html">כניסת מנהל</a></p></div>`,'gate');}
+function gate(t){show(`<div class="ds-card" style="max-width:520px;margin:30px auto"><h2>כניסה</h2><p>${t}</p><form id="codef" novalidate><label for="code" style="margin:0">קוד המשתמש שלך</label><input id="code" inputmode="numeric" autocomplete="off" dir="ltr" maxlength="12" aria-describedby="codeErr"><p id="codeErr" role="alert"></p><button class="ds-btn ds-btn--primary wide">כניסה</button></form></div>`,'gate');
+  on('codef',async()=>{const c=$('code').value.replace(/\D/g,''),bad=m=>{$('codeErr').textContent=m;$('code').focus();};$('codeErr').textContent='';if(c.length!==8)return bad('בקוד יש 8 ספרות.');
+    key=c;token='';try{await list();try{localStorage.setItem('rikma_key',c);}catch(x){}}catch(e){key='';bad(ERR[e&&e.message]||'לא הצליח. בדקו את האינטרנט ונסו שוב.');}},'submit');}
+// שלושת החלקים. דף הלקוח והתוכנה הם הדפים עצמם (shop/, dst/), ונשארים פתוחים כשעוברים ביניהם
+let hubOn=false;const FR={shop:['shop/','הדף שהלקוח רואה'],dst:['dst/','תוכנת הרקמה']};
+function hub(code){if(DEMO)return;try{if(code)localStorage.setItem('rikma_code',code);}catch(e){}$('out-b').hidden=!key;if(hubOn)return;hubOn=true;$('nav').hidden=false;
+  const nb=[...$('nav').children];nb.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v;nb.forEach(x=>x.setAttribute('aria-pressed',x===b));main.hidden=v!=='jobs';$('frames').hidden=v==='jobs';
+    if(v==='jobs'){if(view==='list')run(list);return;}let f=$('fr-'+v);if(!f){f=document.createElement('iframe');f.id='fr-'+v;f.src=FR[v][0];f.title=FR[v][1];f.allow='clipboard-write';$('frames').append(f);}
+    for(const x of $('frames').children)x.hidden=x!==f;$('nav').scrollIntoView({block:'start'});}));}
+$('out-b').addEventListener('click',()=>{try{localStorage.removeItem('rikma_key');localStorage.removeItem('rikma_code');}catch(e){}location.href='./';});
 async function start(){
   if(DEMO){$('demo').hidden=false;await demoInit();
     const as=a=>{admin=a;$('as-a').setAttribute('aria-pressed',a);$('as-w').setAttribute('aria-pressed',!a);tab='todo';return list();};
@@ -260,9 +277,9 @@ async function start(){
         c.auth.onAuthStateChange((_,x)=>{token=x?.access_token||token;});}
       if(token){try{return await list();}catch(e){if(e.message!=='not_admin')throw e;token='';}}
       key=localStorage.getItem(K)||'';}
-    if(!key)return gate('העמוד הזה פתוח רק למי שעובד עם עיצובישי.');
+    if(!key)return gate('האתר הזה פתוח רק למי שקיבל קוד מהושעיה.');
     await list();
-  }catch(e){gate(ERR[e&&e.message]||'לא הצלחנו לטעון. בדקו את האינטרנט ורעננו את הדף.');}
+  }catch(e){if(e&&e.message==='bad_key'){key='';try{localStorage.removeItem(K);}catch(x){}return gate('הקוד השמור כבר לא פעיל. כתבו את הקוד שלך.');}gate(ERR[e&&e.message]||'לא הצלחנו לטעון. בדקו את האינטרנט ורעננו את הדף.');}
 }
 start();
 </script>

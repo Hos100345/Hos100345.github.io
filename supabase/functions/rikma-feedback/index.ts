@@ -1,6 +1,6 @@
 // rikma-feedback — S-367: הרוקמת שולחת קובץ DST ותמונה של מה שיצא, מתוך /rikma/dst/.
 // ⚠ verify_jwt=false: send פתוח בלי כניסה (לדף אין כניסה), ולכן מוגבל בגודל, בסוג הקובץ ובכמות ליום.
-//   list, done: רק מנהל הסטודיו, השרת בודק is_studio_admin().
+//   list, done: רק הושעיה (לא כל מנהלי הסטודיו), השרת בודק is_rikma_admin().
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS" };
@@ -45,7 +45,7 @@ Deno.serve(async (req) => {
     }
 
     const user = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { auth: { persistSession: false }, global: { headers: { Authorization: req.headers.get("authorization") || "" } } });
-    const { data, error } = await user.rpc("is_studio_admin");
+    const { data, error } = await user.rpc("is_rikma_admin");
     if (error || data !== true) throw new Bad("not_admin", 401);
     if (b.action === "list") {
       const rows: any[] = ok(await db.from("rikma_feedback").select("id,num,created_at,version,note,info,dst_path,sim_path,orig_path,photos,done_at").order("created_at", { ascending: false }).limit(40)) as any[];
