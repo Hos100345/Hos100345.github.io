@@ -27,3 +27,13 @@ begin
 end $$;
 revoke all on function notify.on_rikma_feedback() from public, anon, authenticated;
 create or replace trigger rikma_feedback_notify after insert on public.rikma_feedback for each row execute function notify.on_rikma_feedback();
+
+-- S-369: שמירה אוטומטית. הורדת קובץ בדף של הרוקמת (עם קוד משתמש) נשמרת לבד, והצילום נוסף לאותה שורה.
+alter table public.rikma_feedback add column if not exists auto boolean not null default false;
+alter table public.rikma_feedback add column if not exists key_id uuid references public.rikma_keys(id) on delete set null;
+alter table public.rikma_feedback add column if not exists hash text;
+alter table public.rikma_feedback add column if not exists photo_at timestamptz;
+alter table public.rikma_feedback add column if not exists hidden boolean not null default false; -- שורת בדיקה: לא ברשימה של הושעיה ובלי התראה
+create unique index if not exists rikma_feedback_key_hash on public.rikma_feedback (key_id, hash) where hash is not null;
+-- פונקציית ההתראה העדכנית: 2027-01-01_notify_outbox.sql
+create or replace trigger rikma_feedback_photo after update of photo_at on public.rikma_feedback for each row execute function notify.on_rikma_feedback();
