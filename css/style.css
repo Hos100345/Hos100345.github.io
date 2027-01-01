@@ -1467,6 +1467,14 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 @media (min-width: 1440px) {
   .nav-link { padding: 0.4rem 0.45rem; font-size: 0.88rem; }
 }
+/* W-124: בצרפתית וברוסית המילים ארוכות, וכפתור הוואטסאפ יצא מהמסך במחשב — כאן מותר לרדת לשורה שנייה */
+@media (min-width: 1280px) {
+  .nav-links { align-items: center; }
+  .nav-lang { flex-shrink: 0; color: rgba(255,255,255,.9); } /* בורר השפה היה כהה על כהה */
+  .site-header.scrolled .nav-lang { color: var(--text); }
+  html[lang="fr"] .nav-link, html[lang="ru"] .nav-link { display: block; white-space: normal; text-align: center; line-height: 1.2; }
+  html[lang="fr"] .nav-brand-text, html[lang="ru"] .nav-brand-text { max-width: 12rem; line-height: 1.2; }
+}
 
 /* ---- כפתור וואטסאפ ראשי בהירו ---- */
 .btn-hero-wa {

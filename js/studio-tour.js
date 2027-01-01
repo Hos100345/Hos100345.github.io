@@ -18,7 +18,7 @@
 .st-click{position:fixed;z-index:10001;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:3px solid #C9A227;pointer-events:none;animation:stclk .6s ease-out forwards}
 @keyframes stclk{from{transform:scale(.4);opacity:1}to{transform:scale(3.2);opacity:0}}
 .st-bar{position:fixed;z-index:10003;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 20px));background:#fff;color:#14294D;border-radius:16px;box-shadow:0 10px 30px rgba(10,20,40,.35);
-  padding:.7rem .8rem .6rem;font:1rem/1.5 Rubik,system-ui,sans-serif;direction:rtl}
+  padding:.7rem .8rem .6rem;font:1rem/1.5 Rubik,system-ui,sans-serif}
 .st-bar.top{top:calc(10px + env(safe-area-inset-top,0px))}.st-bar.bot{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 .st-cap{min-height:3em;font-weight:600}
 .st-row{display:flex;align-items:center;gap:6px;margin-top:.45rem}
@@ -278,7 +278,7 @@
     const prev = B('⏮', 'הצעד הקודם', () => T && show(T.i - 1)), next = B('⏭', 'הצעד הבא', () => T && show(T.i + 1));
     const progW = document.createElement('div'); progW.className = 'st-prog'; const prog = document.createElement('i'); progW.append(prog);
     const num = document.createElement('span'); num.className = 'st-num';
-    const voice = window.speechSynthesis ? hebVoice() : null;
+    const voice = window.speechSynthesis && document.documentElement.lang === 'he' ? hebVoice() : null; // S-371: ההקראה בעברית בלבד
     const snd = voice ? B('🔊', 'הקראה בקול', () => { if (!T) return; T.voice = T.voice ? null : voice; snd.setAttribute('aria-pressed', String(!!T.voice)); if (T.voice) speak(T.steps[T.i].text); else speechSynthesis.cancel(); }) : null;
     if (snd) snd.setAttribute('aria-pressed', 'false');
     const x = B('✕', 'סגירת ההסבר', close);
