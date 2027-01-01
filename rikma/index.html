@@ -150,12 +150,13 @@ addEventListener('popstate',()=>{if(view!=='list'&&view!=='gate')run(list);});
 // ── רשימה ──
 async function list(){const o=await api('list');jobs=o.jobs;admin=!!o.admin;$('who').textContent=o.who?'שלום, '+o.who:'';hub(o.shop);drawList();}
 function drawList(){
-  const todo=jobs.filter(active),fin=jobs.filter(j=>!active(j)),rows=(tab==='todo'?todo:fin).slice();
+  const todo=jobs.filter(active),gone=jobs.filter(j=>j.status==='cancelled'),fin=jobs.filter(j=>!active(j)&&j.status!=='cancelled'),rows=(tab==='todo'?todo:tab==='gone'?gone:fin).slice();
   if(tab==='todo')rows.sort((a,b)=>(a.due_at||'9').localeCompare(b.due_at||'9'));
   show(`${admin?`<div class="row" style="margin-bottom:16px"><button class="ds-btn ds-btn--primary" id="add">➕ הזמנת רקמה חדשה</button><button class="ds-btn ds-btn--secondary" id="link">🔑 קוד לרוקמת</button></div>`:''}
-  <div class="row tabs"><button type="button" id="t1" aria-pressed="${tab==='todo'}">לעשות (${todo.length})</button><button type="button" id="t2" aria-pressed="${tab!=='todo'}">מוכנות (${fin.length})</button></div>
-  ${rows.length?`<ul class="list">${rows.map(card).join('')}</ul>`:`<div class="ds-card"><p>${tab==='todo'?'אין עכשיו עבודות לעשות.':'עוד אין עבודות מוכנות.'}</p></div>`}`,'list');
-  on('t1',()=>{tab='todo';drawList();$('t1').focus();});on('t2',()=>{tab='fin';drawList();$('t2').focus();});on('add',form);on('link',links);
+  <div class="row tabs"><button type="button" id="t1" aria-pressed="${tab==='todo'}">לעשות (${todo.length})</button><button type="button" id="t2" aria-pressed="${tab==='fin'}">מוכנות (${fin.length})</button>${gone.length&&tab==='gone'?`<button type="button" id="t3" aria-pressed="true">מבוטלות (${gone.length})</button>`:''}</div>
+  ${rows.length?`<ul class="list">${rows.map(card).join('')}</ul>`:`<div class="ds-card"><p>${tab==='todo'?'אין עכשיו עבודות לעשות.':'עוד אין עבודות מוכנות.'}</p></div>`}
+  ${gone.length&&tab!=='gone'?'<p style="margin-top:26px"><button class="ds-btn ds-btn--ghost" id="t3" style="padding-inline:0">להציג עבודות שבוטלו</button></p>':''}`,'list');
+  on('t1',()=>{tab='todo';drawList();$('t1').focus();});on('t2',()=>{tab='fin';drawList();$('t2').focus();});on('t3',()=>{tab='gone';drawList();$('t3').focus();});on('add',form);on('link',links);
   main.querySelectorAll('.job').forEach(b=>b.addEventListener('click',()=>run(()=>open(b.dataset.id))));
 }
 function card(j){const late=active(j)&&j.due_at&&new Date(j.due_at)<new Date();

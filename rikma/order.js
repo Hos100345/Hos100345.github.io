@@ -33,7 +33,7 @@ function box(R,B,ctx){const it=ctx.it,total=it.p*S.qty;
     S.err?el('p',{class:'rko-err',role:'alert'},'⚠ '+S.err):null,S.busy?el('p',{class:'hint',role:'status'},'שולח את ההזמנה…'):el('div',{class:'inline'},B('לשלוח הזמנה · '+total+' ₪',()=>send(R,ctx))),
     el('p',{class:'hint'},'עוד לא משלמים. התמונה שלכם נשלחת אלינו רק בלחיצה הזאת.'),el('p',{class:'hint'},el('a',{href:'https://wa.me/'+WA,target:'_blank',rel:'noopener'},'יש שאלה? כתבו לנו בוואטסאפ')));}
 // ── הושעיה ──
-const I={items:null,open:false,busy:false,err:''},ST={new:'חדשה',sent:'אצל הרוקמת',done:'מוכנה',closed:'נסגרה'};
+const I={items:null,open:false,old:false,busy:false,err:''},ST={new:'חדשה',sent:'אצל הרוקמת',done:'מוכנה',closed:'נסגרה'};
 const token=async()=>{const{data}=await sb.auth.getSession();return data&&data.session&&data.session.access_token;};
 async function load(){if(I.busy)return;I.busy=true;I.err='';rebuild();try{const t=await token();if(!t)throw new Error('not_admin');I.items=(await call({action:'list'},t)).items;}catch(e){console.warn('rikma order',e);I.err=ERR[e.message]||'לא נטען. בדקו את האינטרנט ולחצו "לרענן".';}finally{I.busy=false;rebuild();}}
 async function act(body){try{const j=await call(body,await token());I.items=null;if(j.job)toast('✓ עבר לרוקמת, עבודה '+j.job);load();}catch(e){toast(ERR[e.message]||'לא נשמר. נסו שוב.');}}
@@ -44,8 +44,9 @@ function inbox(B){const pic=(u,t)=>u?el('a',{href:u,target:'_blank',rel:'noopene
     el('div',{class:'rkpick'},pic(it.shot,'מה שהלקוח ראה'),pic(it.sim,'הרקמה'),pic(it.orig,'התמונה המקורית')),
     el('div',{class:'inline'},it.phone?el('a',{class:'btn ghost',style:'text-decoration:none',href:'https://wa.me/'+tel,target:'_blank',rel:'noopener'},'💬 וואטסאפ ללקוח'):null,it.dst?B('⬇️ קובץ DST',()=>getDst(it),false):null,it.status==='new'?B('✓ לאשר ולהעביר לרוקמת',()=>act({action:'forward',id:it.id}),false):null,
       it.status==='sent'?B('✓ מוכנה',()=>act({action:'status',id:it.id,status:'done'}),false):null,it.status!=='closed'?B('לסגור',()=>act({action:'status',id:it.id,status:'closed'}),false):B('לפתוח שוב',()=>act({action:'status',id:it.id,status:'new'}),false)));};
+  const live=(I.items||[]).filter(i=>i.status!=='closed');
   const d=el('details',{class:'sec',open:I.open?'':undefined},el('summary',{},'🛍️ הזמנות רקמה מלקוחות'),el('div',{class:'body'},I.busy?el('p',{class:'hint',role:'status'},'טוען…'):null,I.err?el('p',{class:'hint',role:'alert',style:'color:#b91c1c'},'⚠ '+I.err):null,
-    I.items&&!I.items.length?el('p',{class:'hint'},'עוד אין הזמנות.'):null,...(I.items||[]).map(card),el('p',{class:'hint'},'לרוקמת עוברים רק המוצר, הרקמה והקובץ, וההזמנה מופיעה אצלה מיד. היא מתחילה רק אחרי שלחצת "להעביר לרוקמת". בלי שם, טלפון או כתובת של הלקוח.'),I.busy?null:el('div',{class:'inline'},B('🔄 לרענן',load,false))));
+    I.items&&!live.length?el('p',{class:'hint'},'אין הזמנות פתוחות.'):null,...(I.old?I.items||[]:live).map(card),el('p',{class:'hint'},'לרוקמת עוברים רק המוצר, הרקמה והקובץ, וההזמנה מופיעה אצלה מיד. היא מתחילה רק אחרי שלחצת "להעביר לרוקמת". בלי שם, טלפון או כתובת של הלקוח.'),I.busy?null:el('div',{class:'inline'},B('🔄 לרענן',load,false),!I.old&&(I.items||[]).length>live.length?B('להציג הזמנות סגורות',()=>{I.old=true;rebuild();},false):null)));
   d.addEventListener('toggle',()=>{I.open=d.open;if(d.open&&!I.items&&!I.busy&&!I.err)load();});return d;}
 return{box,inbox,S};
 })();
