@@ -62,7 +62,7 @@ ITZ_I18N.add('fr', {
   "טוען עיצובים…": "Chargement des designs…",
   "עיצובים": "Designs",
   "עוד עיצובים": "Plus de designs",
-  "© 2026 עיצובישי · הושעיה וולמן · בקעת הירדן וצפון ים המלח": "© 2026 Itzuvishi · Hoshaya Wolman · Vallée du Jourdain et nord de la mer Morte",
+  "© <0>{0}</0> עיצובישי · הושעיה וולמן · בקעת הירדן וצפון ים המלח": "© <0>{0}</0> Itzuvishi · Hoshaya Wolman · Vallée du Jourdain et nord de la mer Morte",
   "🔐 כניסת מנהל": "🔐 Connexion administrateur",
   "כמה אהבתם?": "Vous avez aimé ?",
   "🎨 עצבו בעצמכם": "🎨 Créez-le vous-même",
