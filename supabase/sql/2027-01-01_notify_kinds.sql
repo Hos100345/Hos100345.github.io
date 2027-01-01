@@ -1,7 +1,10 @@
--- S-370: שלושה סוגי התראות: קלפים ומשחקים / סובלימציה / רקמה (הושעיה 1/1). הושעיה מקבל את כולן, עם הסוג בתחילת הכותרת.
--- סובלימציה נשלחת גם לערוץ נפרד (notify.settings: ntfy_topic_subl) למי שעובדת על סובלימציה. שמות הערוצים רק במסד, לא כאן.
+-- S-370: שלושה סוגי התראות: קלפים ומשחקים / סובלימציה / רקמה (הושעיה 1/1). הסוג בתחילת הכותרת, וערוץ ntfy לכל סוג, כדי שאפשר יהיה לקבוע צליל או שקט לכל אחד.
+-- notify.settings: ntfy_topic (קלפים) / ntfy_topic_subl (גם לעובדת) / ntfy_topic_rikma. main_gets_all=1: הערוץ הראשי מקבל גם את השאר, עד שהושעיה מתחבר לערוצים החדשים; אז 0. שמות הערוצים רק במסד, לא כאן.
 insert into notify.settings (k, v) select 'ntfy_topic_subl', 'itz-subl-' || replace(gen_random_uuid()::text, '-', '')
   where not exists (select 1 from notify.settings where k = 'ntfy_topic_subl');
+insert into notify.settings (k, v) select 'ntfy_topic_rikma', 'itz-rikma-' || replace(gen_random_uuid()::text, '-', '')
+  where not exists (select 1 from notify.settings where k = 'ntfy_topic_rikma');
+insert into notify.settings (k, v) select 'main_gets_all', '1' where not exists (select 1 from notify.settings where k = 'main_gets_all');
 alter table public.notify_outbox add column if not exists kind text not null default 'cards';
 alter table public.notify_outbox add column if not exists channel text not null default 'ntfy_topic';
 
@@ -23,10 +26,12 @@ declare kd text := case when send.kind in ('subl','rikma') then send.kind else '
         t text := case kd when 'subl' then '👕 סובלימציה · ' when 'rikma' then '🧵 רקמה · ' else '🃏 קלפים · ' end || send.title;
         c text := case when send.click ~ '^https://www\.hoshaya\.co\.il/' then send.click else 'https://www.hoshaya.co.il/manage.html#orders' end;
 begin
-  insert into public.notify_outbox (title, msg, click, kind) values (t, send.msg, c, kd);
-  if kd = 'subl' then -- העובדת נכנסת לסטודיו, לא ל-manage.html
+  if kd = 'cards' or coalesce((select v from notify.settings where k = 'main_gets_all'), '1') = '1' then
+    insert into public.notify_outbox (title, msg, click, kind) values (t, send.msg, c, kd);
+  end if;
+  if kd <> 'cards' then -- העובדת נכנסת לסטודיו, לא ל-manage.html
     insert into public.notify_outbox (title, msg, click, kind, channel)
-      values (t, send.msg, case when c like '%/manage.html%' then 'https://www.hoshaya.co.il/studio/?admin#admin-orders' else c end, kd, 'ntfy_topic_subl');
+      values (t, send.msg, case when kd = 'subl' and c like '%/manage.html%' then 'https://www.hoshaya.co.il/studio/?admin#admin-orders' else c end, kd, 'ntfy_topic_' || kd);
   end if;
   perform net.http_post(url := 'https://sccivxenkyzxolpraexf.supabase.co/functions/v1/notify-push', body := '{}'::jsonb);
 end $$;
